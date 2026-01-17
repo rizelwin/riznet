@@ -1,0 +1,38 @@
+import Script from 'next/script'
+
+export default function ArticleSchema({
+  title,
+  description,
+  url,
+  image,
+  datePublished,
+}: {
+  title: string
+  description: string
+  url: string
+  image: string
+  datePublished: string
+}) {
+  return (
+    <Script
+      id="article-schema"
+      type="application/ld+json"
+      strategy="afterInteractive"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: title,
+          description,
+          image,
+          datePublished,
+          mainEntityOfPage: url,
+          author: {
+            '@type': 'Person',
+            name: 'Rizel Winhaner',
+          },
+        }),
+      }}
+    />
+  )
+}

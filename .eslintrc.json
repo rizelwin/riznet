@@ -1,0 +1,23 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "plugins": ["@typescript-eslint"],
+  "rules": {
+
+    "@next/next/no-img-element": "off",
+
+
+    "@typescript-eslint/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXAttribute[name.name='onError']",
+        "message": "🚫 Avoid `onError` in JSX — use `<FallbackImage />` instead."
+      }
+    ],
+
+
+    "react/no-unescaped-entities": "warn"
+  }
+}

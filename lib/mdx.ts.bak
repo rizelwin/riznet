@@ -1,0 +1,74 @@
+// lib/mdx.ts (versi dioptimalkan)
+
+import fs from 'fs';
+import path from 'path';
+import matter from 'gray-matter';
+import { remark } from 'remark';
+import html from 'remark-html';
+
+const articlesCache = new Map<string, Article>();
+
+export interface ArticleFrontMatter {
+  title: string;
+  excerpt: string;
+  tags: string[];
+  category: string;
+  date: string;
+  updated?: string;
+  author: string;
+  reading_time: number;
+  og_image: string;
+  canonical_url?: string;
+}
+
+export interface Article {
+  slug: string;
+  content: string;
+  frontMatter: ArticleFrontMatter;
+}
+
+function getAllArticlesMetadata(): { slug: string; fullPath: string; frontMatter: ArticleFrontMatter }[] {
+  const articlesDirectory = path.join(process.cwd(), 'content', 'articles');
+  const fileNames = fs.readdirSync(articlesDirectory);
+
+  return fileNames
+    .filter((fileName) => fileName.endsWith('.md'))
+    .map((fileName) => {
+      const slug = fileName.replace(/\.md$/, '');
+      const fullPath = path.join(articlesDirectory, fileName);
+      const fileContents = fs.readFileSync(fullPath, 'utf8');
+      const { data } = matter(fileContents);
+      return { slug, fullPath, frontMatter: data as ArticleFrontMatter };
+    });
+}
+
+async function processArticleContent(fullPath: string): Promise<string> {
+  const fileContents = fs.readFileSync(fullPath, 'utf8');
+  const { content } = matter(fileContents);
+  const processed = await remark().use(html).process(content);
+  return processed.toString();
+}
+
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (articlesCache.has(slug)) {
+    return articlesCache.get(slug)!;
+  }
+
+  const allMeta = getAllArticlesMetadata();
+  const meta = allMeta.find((m) => m.slug === slug);
+  if (!meta) return null;
+
+  const content = await processArticleContent(meta.fullPath);
+  const article: Article = {
+    slug,
+    content,
+    frontMatter: meta.frontMatter,
+  };
+
+  articlesCache.set(slug, article);
+  return article;
+}
+
+export function getAllArticlesMetadataOnly() {
+  return getAllArticlesMetadata().map(({ slug, frontMatter }) => ({ slug, frontMatter }));
+}

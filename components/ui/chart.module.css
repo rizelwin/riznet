@@ -1,0 +1,534 @@
+/* 🌈 Generated for components\ui\chart.tsx */
+/* 💡 Edit sesuai kebutuhan — ini aman & scoped */
+
+/* -- use -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- client -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- import -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- as -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- from -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- react -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- cn -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- lib -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- utils -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- const -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- light -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dark -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- export -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- type -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- in -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- string -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- label -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- icon -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- color -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- theme -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- never -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- keyof -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- typeof -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- config -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- createContext -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- null -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- function -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- useChart -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- context -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- useContext -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- if -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- throw -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- new -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- must -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- be -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- used -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- within -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- return -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- id -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- className -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- children -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- props -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- div -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- uniqueId -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- useId -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- chartId -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- chart -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- replace -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- value -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- data-slot -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- data-chart -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-cartesian-axis-tick_text -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fill-muted-foreground -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-cartesian-grid_line -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- stroke -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- ccc -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- stroke-border -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-curve -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-tooltip-cursor -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-polar-grid_ -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-radial-bar-background-sector -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fill-muted -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-rectangle -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-reference-line_ -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- aspect-video -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-dot -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fff -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- stroke-transparent -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-layer -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- outline-hidden -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-sector -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- recharts-surface -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- colorConfig -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- entries -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- filter -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- length -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- style -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dangerouslySetInnerHTML -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- map -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- prefix -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- key -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- itemConfig -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- join -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- active -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- payload -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- indicator -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dot -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- hideLabel -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- false -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- hideIndicator -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- labelFormatter -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- labelClassName -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- formatter -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- nameKey -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- labelKey -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- boolean -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- line -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dashed -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- tooltipLabel -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- useMemo -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- item -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dataKey -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- name -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- getPayloadConfigFromPayload -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- nestLabel -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- border -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- index -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- indicatorColor -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fill -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- svg -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- undefined -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- shrink-0 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- bg -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- leading-none -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- span -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- tabular-nums -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- toLocaleString -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- hideIcon -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- verticalAlign -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- bottom -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- top -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- pb-3 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- pt-3 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- backgroundColor -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- to -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- extract -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- unknown -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- object -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- payloadPayload -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- let -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- configLabelKey -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- else -- */
+  /* 🎨 Contoh gaya colorful:
+  */

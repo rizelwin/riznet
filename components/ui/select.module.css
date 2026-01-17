@@ -1,0 +1,370 @@
+/* 🌈 Generated for components\ui\select.tsx */
+/* 💡 Edit sesuai kebutuhan — ini aman & scoped */
+
+/* -- use -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- client -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- import -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- as -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- from -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- react -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- radix-ui -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- react-select -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- lucide-react -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- cn -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- lib -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- utils -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- function -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- props -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- typeof -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- return -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- data-slot -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-group -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-value -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- className -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- size -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- default -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- children -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- sm -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-trigger -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- data-size -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- data -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- placeholder -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- not -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- class -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- text -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- focus-visible -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- ring-ring -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- aria-invalid -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- ring-destructive -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- dark -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- border -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- whitespace-nowrap -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- color -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- box-shadow -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- outline-none -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- ring -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- slot -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- line-clamp-1 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- pointer-events-none -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- shrink-0 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- size-4 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- asChild -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- position -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- popper -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-content -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- state -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- open -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- animate-in -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- closed -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- animate-out -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fade-out-0 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- fade-in-0 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- zoom-out-95 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- zoom-in-95 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- side -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- bottom -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- slide-in-from-top-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- left -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- slide-in-from-right-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- right -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- slide-in-from-left-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- top -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- slide-in-from-bottom-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- relative -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- z-50 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- origin -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- translate-y-1 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- translate-x-1 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- var -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- scroll-my-1 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-label -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-item -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- pr-8 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- pl-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- outline-hidden -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-none -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- span -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- last -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- absolute -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- right-2 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- size-3 -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-separator -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-scroll-up-button -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- select-scroll-down-button -- */
+  /* 🎨 Contoh gaya colorful:
+  */
+
+/* -- export -- */
+  /* 🎨 Contoh gaya colorful:
+  */
