@@ -7,7 +7,7 @@ excerpt: "Laptop >85°C? Risiko kerusakan permanen pada CPU/GPU."
 thumbnail: "/og/cara-atasi-laptop-cepat-panas-overheating.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-atasi-laptop-cepat-panas-overheating"
+canonicalUrl: "https://riznetofficial.com//cara-atasi-laptop-cepat-panas-overheating"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -227,7 +227,7 @@ tapi yang paling tahan lama.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh thermal scan untuk laptop Anda?

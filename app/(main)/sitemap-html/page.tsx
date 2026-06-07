@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 
-const BASE_URL = "https://riznet-official.vercel.app";
+const BASE_URL = "https://riznetofficial.com/";
 
 export const metadata: Metadata = {
   title: " Peta Situs — Riz.Net Official",

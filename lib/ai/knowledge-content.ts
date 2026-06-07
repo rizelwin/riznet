@@ -157,7 +157,7 @@ The Hidden Cost of ‘Free’ WiFi Optimizers — A Telemetry Audit
 📍 Riz.Net Official
 Certified ATEI Technician | On-Site Service Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app  
+🌐 https://riznetofficial.com/  
 📞 WhatsApp: +62 822-5766-0240\n\n### Apa Itu Room Hp Dan Bahayanya Link Resmi 2025
 “Room HP”: Myth, Misnomer, and Machine Code — A Firmware Engineer’s Deconstruction of Indonesia’s Most Dangerous Urban Legend in Android Repair
 
@@ -372,7 +372,7 @@ only bits, signatures, and consequences.
 📍 Riz.Net Official
 ATEI-Certified Firmware & Hardware Lab | On-Site Jakarta | WhatsApp 24/7
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Aplikasi Terblokir Firewall Windows Izinkan
 Why Your App Is Silent: A Forensic Guide to Windows Firewall Blocks — From Event Logs to PowerShell Automation (Zero-Trust Edition)
 
@@ -643,7 +643,7 @@ NIST SP 800-41 Rev. 1: Guidelines on Firewalls
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Aplikasi Tidak Bisa Akses Internet Wifi Normal
 “WiFi Works, But Apps Fail”: Diagnosing the Silent Disconnect — A Layered Troubleshooting Framework for Modern Windows & Android Networks (2025 Edition)
 
@@ -891,7 +891,7 @@ Anda membuktikan — lalu memperbaiki.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Bahaya Software Bajakan Malware Kerusakan
 “The Silent Payload: How Cracked Software Delivers Malware in 3 Phases — A Forensic Analysis from 342 Real Breaches (2025)”
 
@@ -1065,7 +1065,7 @@ Pilih yang bertanggung jawab.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Beri Izin Internet Aplikasi Android Windows
 “Why Your App Has No Internet: A Dual-OS Deep Dive into Android Permissions & Windows Firewall Contexts (2025 Verified)”
 
@@ -1300,7 +1300,7 @@ Anda mendiagnosis — lalu memperbaiki.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Bersihkan Cache Aplikasi Rusak Error Jaringan
 “The Corrupted Cache Paradox: How Stale Network State in App Caches Mimics Real Outages — A Forensic Cleanup Guide (2025)”
 
@@ -1514,7 +1514,7 @@ Jangan biarkan data lama mengalahkan koneksi baru.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Agar Penyimpanan Hp Tidak Cepat Penuh
 “The 128GB Illusion: How Modern Android Eats Storage in 17 Days — A Forensic Storage Optimization Framework (2025)”
 
@@ -1735,7 +1735,7 @@ tapi yang paling terkelola.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Atasi Hp Nge Lag Saat Main Game
 “The 42°C Wall: How Thermal Throttling Sabotages Your Gaming — A GPU Telemetry Deep Dive & Optimization Framework (2025)”
 
@@ -1935,7 +1935,7 @@ tapi thermal intelligence.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Atasi Laptop Cepat Panas Overheating
 “The 85°C Threshold: How Thermal Degradation Silently Kills Your Laptop — A Forensic Cooling Framework (2025)”
 
@@ -2128,7 +2128,7 @@ tapi yang paling tahan lama.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh thermal scan untuk laptop Anda?
@@ -2275,7 +2275,7 @@ kami menjaga kenangan, pekerjaan, dan identitas digital Anda.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh backup enterprise (untuk UMKM)?
@@ -2450,7 +2450,7 @@ tapi yang paling pintar mengelola memori.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh audit RAM untuk HP Anda?
@@ -2636,7 +2636,7 @@ Teknologi terbaik dimulai dari fondasi yang sah.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh bantuan verifikasi sebelum beli laptop?
@@ -2840,7 +2840,7 @@ tapi yang paling cepat kembalikan sistem ke stabilitas.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh bantuan remote untuk Network Reset?
@@ -3106,7 +3106,7 @@ deeper **understanding**.<br><br>**Di 2025**, koneksi terbaik bukan yang paling 
 
 | 8 | **📍 Kontak & Layanan** | **Riz.Net Official**<br>✔ ATEI-Certified \\| ✔ On-Site Jakarta \\| ✔ 24/7 WhatsApp 
 
-Support<br>📍 Jl. Melati No.10, Jakarta Pusat<br>🌐 https://riznet-official.vercel.app<br>📱 WhatsApp: **+62 822-5766-0240**<br><br>✅ Butuh pengukuran sinyal di lokasi?<br>✅ Ingin pelatihan *RF Basics for Technicians*?<br>✅ Butuh bantuan pasang femtocell resmi?<br><br>→ Balas **\`SIGNAL-PRO\`** di WhatsApp — kami siap bantu.<br><br>💡 _Because in connectivity, the strongest signal is the one you can trust._ |\n\n### Cara Merawat Hp Awet Dan Tidak Mudah Rusak
+Support<br>📍 Jl. Melati No.10, Jakarta Pusat<br>🌐 https://riznetofficial.com/<br>📱 WhatsApp: **+62 822-5766-0240**<br><br>✅ Butuh pengukuran sinyal di lokasi?<br>✅ Ingin pelatihan *RF Basics for Technicians*?<br>✅ Butuh bantuan pasang femtocell resmi?<br><br>→ Balas **\`SIGNAL-PRO\`** di WhatsApp — kami siap bantu.<br><br>💡 _Because in connectivity, the strongest signal is the one you can trust._ |\n\n### Cara Merawat Hp Awet Dan Tidak Mudah Rusak
 **HP adalah aset digital utama kita hari ini** — untuk kerja, komunikasi, belajar, hiburan, bahkan dompet digital. Sayangnya, banyak HP rusak sebelum waktunya karena kebiasaan yang tidak disadari. Berdasarkan pengalaman menangani 1.200+ unit servis, kami menyusun panduan lengkap **perawatan HP yang benar** agar tahan 5 tahun atau lebih.
 
 **💡 Fakta dari Teknisi Riz.Net:** 73% kerusakan HP disebabkan oleh kebiasaan pengguna, BUKAN komponen cacat pabrik. Dengan perawatan tepat, HP mid-range pun bisa bertahan lebih lama dari flagship tanpa perawatan.
@@ -3412,7 +3412,7 @@ Aplikasi semacam itu **tidak bisa meningkatkan sinyal fisik\\** — hanya mengga
 
 **Berdasarkan pengujian Riz.Net di 12 lokasi berbeda (perkotaan, pinggiran, basement):**
 
-**[Motorola G54 5G](https://riznet-official.vercel.app/rekomendasi-hp.html#motorola-g54) — antena ganda, software bersih, stabil di -95 dBm [Nokia G42 5G](https://riznet-official.vercel.app/rekomendasi-hp.html#nokia-g42) — desain antena optimal, daya tahan jaringan ekstrem [Samsung Galaxy A35](https://riznet-official.vercel.app/rekomendasi-hp.html#samsung-a35) — fitur “Network Boost” otomatis alih ke tower cadangan [iPhone 15 series](https://riznet-official.vercel.app/rekomendasi-hp.html#iphone15) — modem Qualcomm X70, SINR tertinggi di kelasnya**
+**[Motorola G54 5G](https://riznetofficial.com//rekomendasi-hp.html#motorola-g54) — antena ganda, software bersih, stabil di -95 dBm [Nokia G42 5G](https://riznetofficial.com//rekomendasi-hp.html#nokia-g42) — desain antena optimal, daya tahan jaringan ekstrem [Samsung Galaxy A35](https://riznetofficial.com//rekomendasi-hp.html#samsung-a35) — fitur “Network Boost” otomatis alih ke tower cadangan [iPhone 15 series](https://riznetofficial.com//rekomendasi-hp.html#iphone15) — modem Qualcomm X70, SINR tertinggi di kelasnya**
 
 **Hindari HP dengan masalah sinyal kronis: Beberapa model tertentu (terutama chipset MediaTek lawas) punya bug modem. Cek forum seperti GSM Arena atau XDA sebelum beli!**
 
@@ -3785,7 +3785,7 @@ Dari **78 PC low-end (RAM 2–4GB)** yang kami uji di Riz.Net Lab (Des 2025), **
 
 Solusinya? Gunakan **versi khusus “Lite” atau “Turbo”** yang sengaja dibuat pengembang untuk perangkat low-spec — tanpa mengorbankan kompatibilitas Android 9–12.
 
-![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2025!](https://riznet-official.vercel.app/images/blog/emulator-infografis.png)
+![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2025!](https://riznetofficial.com//images/blog/emulator-infografis.png)
 
 > *(Ilustrasi hasil uji lab Riz.Net: LDPlayer 9 Lite, MEmu Play Turbo, Andy OS Mod)*
 

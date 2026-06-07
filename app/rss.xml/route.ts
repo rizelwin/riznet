@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 export async function GET(request: NextRequest) {
-  const baseUrl = 'https://riznet-official.vercel.app';
+  const baseUrl = 'https://riznetofficial.com/';
   const articlesDir = path.join(process.cwd(), 'content', 'articles');
   const files = fs.readdirSync(articlesDir);
   const articles = files

@@ -7,7 +7,7 @@ excerpt: "Tidak perlu jadi IT pro — 3 command PowerShell ini cukup."
 thumbnail: "/og/powershell-diagnosa-masalah-wifi-pemula.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/powershell-diagnosa-masalah-wifi-pemula"
+canonicalUrl: "https://riznetofficial.com//powershell-diagnosa-masalah-wifi-pemula"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

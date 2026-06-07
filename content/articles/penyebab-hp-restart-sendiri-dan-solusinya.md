@@ -7,7 +7,7 @@ excerpt: "HP restart sendiri saat gaming? Ini 4 penyebab utama."
 thumbnail: "/og/penyebab-hp-restart-sendiri-dan-solusinya.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/penyebab-hp-restart-sendiri-dan-solusinya"
+canonicalUrl: "https://riznetofficial.com//penyebab-hp-restart-sendiri-dan-solusinya"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

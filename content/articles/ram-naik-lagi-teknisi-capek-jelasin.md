@@ -7,7 +7,7 @@ category: "opini"
 date: "2026-01-06"
 author: "Rizelwinhaner"
 reading_time: 6
-canonical_url: "https://riznet-official.vercel.app/ram-naik-lagi-teknisi-capek-jelasin"
+canonical_url: "https://riznetofficial.com//ram-naik-lagi-teknisi-capek-jelasin"
 badge: "viral"
 tags: [
   "ram",

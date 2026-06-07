@@ -1,4 +1,5 @@
 // app/(main)/layout.tsx
+import type { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { CookieConsent } from '@/components/cookie-consent';
@@ -8,6 +9,13 @@ import { CommentSectionWrapper } from '@/components/comment-section-wrapper';
 import { ViewCounter } from '@/components/view-counter';
 import { Suspense } from 'react';
 import { AnimatedContentWrapper } from '@/components/AnimatedContentWrapper';
+import { StorePromoCard } from '@/components/StorePromoCard';
+
+export const metadata: Metadata = {
+  other: {
+    'google-adsense-account': 'ca-pub-3718715222356798',
+  },
+};
 
 export default function MainLayout({
   children,
@@ -47,6 +55,7 @@ export default function MainLayout({
               <div className="h-48 animate-pulse rounded-xl border bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 dark:border-gray-700"/>
             }
           >
+            <StorePromoCard/>
             <CommentSectionWrapper/>
           </Suspense>
         </div>

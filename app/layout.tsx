@@ -11,13 +11,17 @@ import LocalSchema from '@/components/schema/LocalSchema';
 import GlobalSchema from '@/components/schema/GlobalSchema';
 
 import { NotificationProvider } from '@/app/providers/NotificationProvider';
+import FloatingAIButton from '@/components/FloatingAIButton';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'] });
 
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com/';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  alternates: {
+    canonical: BASE_URL,
+  },
   title: {
     default: 'Electronics Repair in Jakarta | Riz.Net Official',
     template: '%s | Riz.Net',
@@ -59,7 +63,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'id-ID',
+    locale: 'id_ID',
     title: 'Riz.Net — Professional Electronics Repair in Jakarta',
     description:
       'ATEI-certified technician offering phone, laptop & PC repair with 2-month warranty, free diagnostics, and 24/7 WhatsApp support.',
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
     url: BASE_URL,
     images: [
       {
-        url: `${BASE_URL}/og/homepage-og.jpg`,
+        url: `${BASE_URL}og/homepage-og.jpg`,
         width: 1200,
         height: 630,
         alt: 'Riz.Net Official — Electronics Repair Service in Jakarta',
@@ -80,10 +84,13 @@ export const metadata: Metadata = {
     creator: '@rizelwinhaner',
     title: 'Riz.Net Official',
     description: 'Professional Electronics Repair in Jakarta',
-    images: [`${BASE_URL}/og/homepage-og.jpg`],
+    images: [`${BASE_URL}og/homepage-og.jpg`],
   },
   verification: {
     google: 'googlec3c421023d5084ee',
+    other: {
+      'msvalidate.01': 'D26718D4023A318498ED18A41D34A310',
+    },
   },
   icons: {
     icon: [
@@ -100,13 +107,12 @@ export const metadata: Metadata = {
         url: '/safari-pinned-tab.svg',
         color: '#1d4ed8',
       },
-      {
-        rel: 'fluid-icon',
-        url: '/icon.svg',
-      },
     ],
   },
   manifest: '/manifest.json',
+  other: {
+    'fluid-icon': '/icon.svg',
+  },
 };
 
 export default function RootLayout({
@@ -116,16 +122,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id-ID" suppressHydrationWarning>
-      <head>
-        <meta
-          name="google-site-verification"
-          content="googlec3c421023d5084ee"
-        />
-
-        <meta name="msvalidate.01" content="D26718D4023A318498ED18A41D34A310"/>
-        <link rel="canonical" href={BASE_URL}/>
-      </head>
-
       <body
         className={`${inter.className} font-sans antialiased min-h-screen flex flex-col`}
       >
@@ -144,6 +140,7 @@ export default function RootLayout({
           <NotificationProvider>
             {children}
           </NotificationProvider>
+          <FloatingAIButton/>
         </ThemeProvider>
 
         <Analytics/>

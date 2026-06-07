@@ -2,8 +2,7 @@
 'use client';
 
 import Script from 'next/script';
-
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com';
 
 const BUSINESS_DATA = {
   name: 'Riz.Net Official',
@@ -13,6 +12,7 @@ const BUSINESS_DATA = {
   alternateName: 'Jasa Servis HP, Laptop & Pengembangan Web Profesional',
   url: BASE_URL,
   telephone: '+6282257660240',
+  email: 'rizelwinhaner@gmail.com',
   address: {
     streetAddress: 'Jl. Melati No.10',
     addressLocality: 'Jakarta Pusat',
@@ -33,12 +33,21 @@ const generateBusinessJsonLd = () => ({
   '@graph': [
     {
       '@type': 'ElectronicsStore',
+      '@id': `${BASE_URL}#local-business`,
       name: BUSINESS_DATA.name,
       legalName: BUSINESS_DATA.legalName,
       description: BUSINESS_DATA.description,
       alternateName: BUSINESS_DATA.alternateName,
       url: BUSINESS_DATA.url,
       telephone: BUSINESS_DATA.telephone,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'Customer Support',
+        telephone: BUSINESS_DATA.telephone,
+        email: BUSINESS_DATA.email,
+        availableLanguage: ['id', 'en'],
+        areaServed: 'ID-JK',
+      },
       address: {
         '@type': 'PostalAddress',
         ...BUSINESS_DATA.address,
@@ -97,6 +106,9 @@ const generateBusinessJsonLd = () => ({
             '@type': 'Service',
             name: 'Smartphone & Laptop Hardware Repair',
             serviceType: 'Electronics Repair',
+            provider: { '@type': 'Organization', name: BUSINESS_DATA.name },
+            areaServed: ['ID', 'Jakarta', 'Jawa Barat', 'Jawa Timur'],
+            description: 'Professional repair of smartphones, laptops, and PCs with 2-month warranty, free diagnostics, and data backup.',
           },
         },
         {
@@ -105,6 +117,9 @@ const generateBusinessJsonLd = () => ({
             '@type': 'Service',
             name: 'Full-Stack Web Development (Next.js, TypeScript, Supabase)',
             serviceType: 'Web Development',
+            provider: { '@type': 'Organization', name: BUSINESS_DATA.name },
+            areaServed: ['ID', 'US', 'SG', 'Global'],
+            description: 'Modern, secure, and scalable web applications built with Next.js 16, TypeScript, Tailwind CSS, and Supabase.',
           },
         },
         {
@@ -113,6 +128,9 @@ const generateBusinessJsonLd = () => ({
             '@type': 'Service',
             name: 'Cybersecurity Consultation & Secure Application Architecture',
             serviceType: 'Cybersecurity Services',
+            provider: { '@type': 'Organization', name: BUSINESS_DATA.name },
+            areaServed: ['ID', 'US', 'SG', 'Global'],
+            description: 'Security audits, threat modeling, and secure coding practices for startups and enterprises.',
           },
         },
       ],
@@ -124,8 +142,13 @@ export default function LocalSchema() {
   const jsonLd = generateBusinessJsonLd();
 
   return (
-    <Script id="local-business-schema" type="application/ld+json">
-      {JSON.stringify(jsonLd)}
-    </Script>
+    <Script
+      id="local-business-schema"
+      type="application/ld+json"
+      strategy="afterInteractive"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd),
+      }}
+    />
   );
 }

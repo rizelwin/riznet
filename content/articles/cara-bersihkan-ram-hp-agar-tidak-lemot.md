@@ -7,7 +7,7 @@ excerpt: "RAM penuh bikin HP lemot — tapi jangan pakai 'RAM Cleaner' palsu!"
 thumbnail: "/og/cara-bersihkan-ram-hp-agar-tidak-lemot.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-bersihkan-ram-hp-agar-tidak-lemot"
+canonicalUrl: "https://riznetofficial.com//cara-bersihkan-ram-hp-agar-tidak-lemot"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -200,7 +200,7 @@ tapi yang paling pintar mengelola memori.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh audit RAM untuk HP Anda?

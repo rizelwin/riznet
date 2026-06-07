@@ -7,7 +7,7 @@ excerpt: "HP bisa awet 5+ tahun jika hindari 3 kesalahan ini."
 thumbnail: "/og/cara-merawat-hp-awet-dan-tidak-mudah-rusak.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-merawat-hp-awet-dan-tidak-mudah-rusak"
+canonicalUrl: "https://riznetofficial.com//cara-merawat-hp-awet-dan-tidak-mudah-rusak"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

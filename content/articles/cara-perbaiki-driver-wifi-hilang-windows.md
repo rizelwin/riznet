@@ -7,7 +7,7 @@ excerpt: "WiFi adapter tidak muncul di Device Manager? Ini solusinya."
 thumbnail: "/og/cara-perbaiki-driver-wifi-hilang-windows.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-perbaiki-driver-wifi-hilang-windows"
+canonicalUrl: "https://riznetofficial.com//cara-perbaiki-driver-wifi-hilang-windows"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

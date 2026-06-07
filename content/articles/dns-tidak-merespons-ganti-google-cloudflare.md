@@ -7,7 +7,7 @@ excerpt: "Error 'DNS server not responding' bisa diatasi dalam 1 menit."
 thumbnail: "/og/dns-tidak-merespons-ganti-google-cloudflare.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/dns-tidak-merespons-ganti-google-cloudflare"
+canonicalUrl: "https://riznetofficial.com//dns-tidak-merespons-ganti-google-cloudflare"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

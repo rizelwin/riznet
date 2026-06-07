@@ -1,4 +1,4 @@
-// app/providers.tsx ✅ HARUS PAKAI "use client"
+// app/providers.tsx
 'use client';
 
 import { useEffect } from 'react';

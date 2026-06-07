@@ -1,7 +1,7 @@
 // app/faq/page.tsx
 import { AdSlot } from "@/components/ad-slot";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznet-official.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznetofficial.com/";
 
 export const metadata = {
   title: "FAQ — Common Questions & Comment Policy | Riz.Net Official",

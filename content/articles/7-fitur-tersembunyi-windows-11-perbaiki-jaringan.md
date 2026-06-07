@@ -6,7 +6,7 @@ date: "2025-12-23"
 author: "Rizelwinhaner"
 reading_time: 5
 og_image: "/og/7-fitur-tersembunyi-windows-11-perbaiki-jaringan.jpg"
-canonical_url: "https://riznet-official.vercel.app/7-fitur-tersembunyi-windows-11-perbaiki-jaringan"
+canonical_url: "https://riznetofficial.com//7-fitur-tersembunyi-windows-11-perbaiki-jaringan"
 badge: "baca juga"
 tags: [
   "windows",
@@ -184,5 +184,5 @@ The Hidden Cost of ‘Free’ WiFi Optimizers — A Telemetry Audit
 📍 Riz.Net Official
 Certified ATEI Technician | On-Site Service Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app  
+🌐 https://riznetofficial.com/  
 📞 WhatsApp: +62 822-5766-0240

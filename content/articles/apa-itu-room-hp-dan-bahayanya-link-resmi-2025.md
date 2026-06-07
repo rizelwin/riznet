@@ -7,7 +7,7 @@ updated: "2025-12-23"
 author: "Rizelwinhaner"
 reading_time: 8
 og_image: "/og/apa-itu-room-hp-dan-bahayanya-link-resmi-2025.jpg"
-canonical_url: "https://riznet-official.vercel.app/apa-itu-room-hp-dan-bahayanya-link-resmi-2025"
+canonical_url: "https://riznetofficial.com//apa-itu-room-hp-dan-bahayanya-link-resmi-2025"
 badge: "baca juga"
 tags: [
   "room-hp",
@@ -247,5 +247,5 @@ only bits, signatures, and consequences.
 📍 Riz.Net Official
 ATEI-Certified Firmware & Hardware Lab | On-Site Jakarta | WhatsApp 24/7
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

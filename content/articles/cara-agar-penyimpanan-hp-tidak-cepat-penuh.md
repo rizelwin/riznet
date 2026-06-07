@@ -7,7 +7,7 @@ excerpt: "HP 128GB bisa habis dalam 2 minggu jika tidak dikelola."
 thumbnail: "/og/cara-agar-penyimpanan-hp-tidak-cepat-penuh.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-agar-penyimpanan-hp-tidak-cepat-penuh"
+canonicalUrl: "https://riznetofficial.com//cara-agar-penyimpanan-hp-tidak-cepat-penuh"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -255,5 +255,5 @@ tapi yang paling terkelola.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

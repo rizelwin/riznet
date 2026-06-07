@@ -1,7 +1,7 @@
 // components/footer.tsx
 import Link from 'next/link';
 
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com/';
 
 export function Footer() {
   return (

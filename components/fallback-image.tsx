@@ -2,16 +2,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image, { ImageProps } from 'next/image';
 
-export interface FallbackImageProps {
+export interface FallbackImageProps extends Omit<ImageProps, 'src' | 'alt'> {
   src: string;
   alt: string;
-  width: number;
-  height: number;
-  className?: string;
   fallbackType?: 'avatar' | 'logo' | 'generic';
   fallback?: string;
   nameInitial?: string;
+  priority?: boolean;
 }
 
 const SUPABASE_STORAGE_URL = 'https://naokscpvlzvwoonlkaeu.supabase.co/storage/v1/object/public/v1/';
@@ -25,6 +24,8 @@ export default function FallbackImage({
   fallbackType = 'generic',
   fallback = '/placeholder-user.jpg',
   nameInitial = 'R',
+  priority = false,
+  ...rest
 }: FallbackImageProps) {
   const [imgSrc, setImgSrc] = useState<string>(src);
   const [hasError, setHasError] = useState(false);
@@ -61,7 +62,6 @@ export default function FallbackImage({
     );
   }
 
-
   let finalSrc = imgSrc;
 
   if (hasError && imgSrc.startsWith('/og/')) {
@@ -74,15 +74,16 @@ export default function FallbackImage({
   }
 
   return (
-    <img
+    <Image
       src={finalSrc}
       alt={alt}
       width={width}
       height={height}
       className={className}
       onError={handleError}
+      priority={priority}
       decoding="async"
-      style={{ objectFit: 'cover' }}
+      {...rest}
     />
   );
 }

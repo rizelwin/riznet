@@ -7,7 +7,7 @@ excerpt: "SSD lebih cepat, tapi apakah lebih awet? Ini data lifetime sebenarnya.
 thumbnail: "/og/perbedaan-ssd-dan-hdd-mana-lebih-awet.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/perbedaan-ssd-dan-hdd-mana-lebih-awet."
+canonicalUrl: "https://riznetofficial.com//perbedaan-ssd-dan-hdd-mana-lebih-awet."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

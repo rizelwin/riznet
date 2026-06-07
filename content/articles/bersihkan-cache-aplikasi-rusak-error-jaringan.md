@@ -7,7 +7,7 @@ excerpt: "Cache korup bisa bikin aplikasi gagal koneksi — meski jaringan stabi
 thumbnail: "/og/bersihkan-cache-aplikasi-rusak-error-jaringan.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/bersihkan-cache-aplikasi-rusak-error-jaringan"
+canonicalUrl: "https://riznetofficial.com//bersihkan-cache-aplikasi-rusak-error-jaringan"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -248,5 +248,5 @@ Jangan biarkan data lama mengalahkan koneksi baru.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

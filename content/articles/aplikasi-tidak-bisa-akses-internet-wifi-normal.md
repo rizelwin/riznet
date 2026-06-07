@@ -7,7 +7,7 @@ excerpt: "WiFi lancar, browser jalan — tapi WhatsApp/Instagram error? Ini peny
 thumbnail: "/og/aplikasi-tidak-bisa-akses-internet-wifi-normal.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/aplikasi-tidak-bisa-akses-internet-wifi-normal"
+canonicalUrl: "https://riznetofficial.com//aplikasi-tidak-bisa-akses-internet-wifi-normal"
 category: "article"
 badge: "baca juga"
 tags: [
@@ -281,5 +281,5 @@ Anda membuktikan — lalu memperbaiki.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

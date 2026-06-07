@@ -1,4 +1,6 @@
 // components/schema/FAQPageSchema.tsx
+'use client';
+
 import Script from 'next/script';
 
 export default function FAQPageSchema({ faqs }: { faqs: { question: string; answer: string }[] }) {
@@ -7,12 +9,14 @@ export default function FAQPageSchema({ faqs }: { faqs: { question: string; answ
   const faqPage = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
+    '@id': 'https://riznetofficial.com/faq#faq-schema',
+    mainEntity: faqs.map((faq, index) => ({
       '@type': 'Question',
-      name: faq.question,
+      '@id': `https://riznetofficial.com/faq#question-${index + 1}`,
+      name: faq.question.trim(),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: faq.answer.trim(),
       },
     })),
   };
@@ -21,7 +25,10 @@ export default function FAQPageSchema({ faqs }: { faqs: { question: string; answ
     <Script
       id="faq-schema"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage, null, 0) }}
+      strategy="afterInteractive"
+      dangerouslySetInnerHTML={{ 
+        __html: JSON.stringify(faqPage) 
+      }}
     />
   );
 }

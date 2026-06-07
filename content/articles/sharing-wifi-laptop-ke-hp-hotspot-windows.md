@@ -7,7 +7,7 @@ excerpt: "Laptop pakai WiFi, HP butuh internet? Jadikan laptop sebagai hotspot."
 thumbnail: "/og/sharing-wifi-laptop-ke-hp-hotspot-windows.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/sharing-wifi-laptop-ke-hp-hotspot-windows"
+canonicalUrl: "https://riznetofficial.com//sharing-wifi-laptop-ke-hp-hotspot-windows"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

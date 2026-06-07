@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AdSlot } from '@/components/ad-slot';
 import { Card } from '@/components/ui/card';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznet-official.vercel.app';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com/';
 
 export const metadata = {
   title: 'Privacy Policy — Riz.Net Official',

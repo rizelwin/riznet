@@ -3,13 +3,13 @@ import { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import HomeClient from './HomeClient';
 
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com/';
 
 export const metadata: Metadata = {
   title: 'Riz.Net — Certified Electronics Repair in Jakarta | Mobile, Laptop & PC',
   description:
     'ATEI-certified technician offering OEM-grade repairs for smartphones, laptops, and PCs in Central Jakarta. Transparent diagnostics, genuine parts, 30-day warranty. ESD-safe facility.',
- keywords: [
+  keywords: [
     'servis hp jakarta',
     'service laptop cepat',
     'perbaikan motherboard',
@@ -86,6 +86,11 @@ export const metadata: Metadata = {
     description: 'Transparent diagnostics | Genuine OEM parts | 30-day warranty',
     images: [`${BASE_URL}/og.jpg`],
   },
+
+  other: {
+    'google-site-verification': 'googlec3c421023d5084ee',
+    'msvalidate.01': '"D26718D4023A318498ED18A41D34A310"',
+  },
 };
 
 export const viewport: Viewport = {
@@ -95,49 +100,49 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
-
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "ElectronicsStore",
-      "@id": `${BASE_URL}#business`,
-      "name": "Riz.Net",
-      "url": BASE_URL,
-      "telephone": "+6282257660240",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jl. Melati No.10",
-        "addressLocality": "Jakarta Pusat",
-        "addressCountry": "ID",
+      '@type': 'ElectronicsStore',
+      '@id': `${BASE_URL}#business`,
+      name: 'Riz.Net',
+      url: BASE_URL,
+      telephone: '+6282257660240',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Jl. Melati No.10',
+        addressLocality: 'Jakarta Pusat',
+        addressCountry: 'ID',
       },
-      "description":
-        "ATEI-certified electronics repair service for smartphones, laptops, and PCs in Central Jakarta. Transparent diagnostics, genuine OEM parts, 30-day warranty.",
-      "serviceArea": "Jakarta and surrounding areas (within 15 km of Central Jakarta)",
-      "image": `${BASE_URL}/og.jpg`,
-      "founder": { "@id": "#person" }
+      description:
+        'ATEI-certified electronics repair service for smartphones, laptops, and PCs in Central Jakarta. Transparent diagnostics, genuine OEM parts, 30-day warranty.',
+      serviceArea: 'Jakarta and surrounding areas (within 15 km of Central Jakarta)',
+      image: `${BASE_URL}/og.jpg`,
+      founder: { '@id': '#person' },
     },
     {
-      "@type": "Person",
-      "@id": "#person",
-      "name": "Rizelwinhaner",
-      "jobTitle": "ATEI-Certified Electronics Technician",
-      "worksFor": { "@id": "#business" },
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "name": "Sertifikasi Teknisi Elektronika Profesional",
-        "recognizedBy": {
-          "@type": "Organization",
-          "name": "Asosiasi Teknisi Elektronika Indonesia (ATEI)"
-        }
-      }
-    }
-  ]
+      '@type': 'Person',
+      '@id': '#person',
+      name: 'Rizelwinhaner',
+      jobTitle: 'ATEI-Certified Electronics Technician',
+      worksFor: { '@id': '#business' },
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Sertifikasi Teknisi Elektronika Profesional',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: 'Asosiasi Teknisi Elektronika Indonesia (ATEI)',
+        },
+      },
+    },
+  ],
 };
 
 export default function HomePage() {
   return (
     <>
+
       <Script id="structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>

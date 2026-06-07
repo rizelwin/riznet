@@ -36,7 +36,7 @@ export default function AdminSidebar() {
         <Link href="/admin" className="flex items-center gap-3 group">
           <div className="relative h-9 w-9 rounded-lg bg-white/5 overflow-hidden">
             <Image
-              src="https://riznet-official.vercel.app/assets/logo.png"
+              src="https://riznetofficial.com//assets/logo.png"
               alt="Riz.Net Logo"
               fill
               sizes="36px"

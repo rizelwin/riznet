@@ -73,7 +73,7 @@ export default function CommentForm({
     <div className="border border-border/50 rounded-xl p-4 bg-background/70 backdrop-blur-sm">
       <div className="flex items-start gap-3">
         <img
-          src="https://riznet-official.vercel.app/assets/logo.png"
+          src="https://riznetofficial.com//assets/logo.png"
           alt="Riz.Net"
           className="w-8 h-8 rounded-full object-cover"
         />

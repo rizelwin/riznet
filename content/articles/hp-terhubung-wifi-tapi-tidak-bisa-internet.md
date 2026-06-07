@@ -7,7 +7,7 @@ excerpt: "WiFi lancar di laptop, tapi HP error? Ini 5 solusi teknis."
 thumbnail: "/og/hp-terhubung-wifi-tapi-tidak-bisa-internet.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/hp-terhubung-wifi-tapi-tidak-bisa-internet."
+canonicalUrl: "https://riznetofficial.com//hp-terhubung-wifi-tapi-tidak-bisa-internet."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

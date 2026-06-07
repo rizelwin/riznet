@@ -1348,6 +1348,22 @@ body.dark .footer-main {
 }
 
 
+
+
+.glass-blue {
+  @apply bg-blue-50/30 backdrop-blur-md border border-blue-200/30;
+}
+
+.glass-blue:hover {
+  @apply shadow-[0_8px_32px_rgba(59,130,246,0.15)];
+}
+
+
+.shadow-glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+
   .photo-preview {
     position: relative;
     display: inline-block;
@@ -1383,7 +1399,9 @@ body.dark .footer-main {
     background: oklch(var(--color-destructive) / 0.8);
   }
 
-
+.image-with-shadow {
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+}
 
 @layer components {
   .section-card {

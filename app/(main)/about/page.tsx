@@ -2,7 +2,7 @@
 import { AdSlot } from "@/components/ad-slot";
 import type { Metadata } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznet-official.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznetofficial.com/";
 
 export const metadata: Metadata = {
   title: "About Riz.Net Official — Trusted Tech Repair in Jakarta",

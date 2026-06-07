@@ -69,7 +69,7 @@ export async function validateFrontmatter() {
       if (typeof fm.canonical_url !== 'string') {
         errors.push('canonical_url must be a string');
       } else {
-        const expectedUrl = `https://riznet-official.vercel.app/${slug}`;
+        const expectedUrl = `https://riznetofficial.com//${slug}`;
         if (fm.canonical_url.trim() !== expectedUrl) {
           errors.push(`canonical_url should be "${expectedUrl}"`);
         }

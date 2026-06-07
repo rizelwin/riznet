@@ -15,7 +15,7 @@ import RelatedArticleCard from '@/components/RelatedArticleCard';
 export const dynamic = 'force-dynamic';
 export const revalidate = false;
 
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com/';
 
 export async function generateMetadata({
   params,

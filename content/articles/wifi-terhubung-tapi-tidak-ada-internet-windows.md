@@ -7,7 +7,7 @@ excerpt: "WiFi connected, tapi browser error — ini 5 solusi teknis."
 thumbnail: "/og/wifi-terhubung-tapi-tidak-ada-internet-windows.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/wifi-terhubung-tapi-tidak-ada-internet-windows."
+canonicalUrl: "https://riznetofficial.com//wifi-terhubung-tapi-tidak-ada-internet-windows."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

@@ -12,7 +12,7 @@ export async function GET(
     return new Response('Not found', { status: 404 });
   }
 
-  const baseUrl = 'https://riznet-official.vercel.app';
+  const baseUrl = 'https://riznetofficial.com/';
   const articleUrl = `${baseUrl}/artikel/${slug}`;
 
   const techArticle = {

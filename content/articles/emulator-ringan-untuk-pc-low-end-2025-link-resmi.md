@@ -7,7 +7,7 @@ excerpt: "PC Intel Celeron bisa main game Android dengan 3 emulator ini."
 thumbnail: "/og/emulator-ringan-untuk-pc-low-end-2025-link-resmi.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/emulator-ringan-untuk-pc-low-end-2025-link-resmi"
+canonicalUrl: "https://riznetofficial.com//emulator-ringan-untuk-pc-low-end-2025-link-resmi"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -47,7 +47,7 @@ Dari **78 PC low-end (RAM 2–4GB)** yang kami uji di Riz.Net Lab (Des 2025), **
 
 Solusinya? Gunakan **versi khusus “Lite” atau “Turbo”** yang sengaja dibuat pengembang untuk perangkat low-spec — tanpa mengorbankan kompatibilitas Android 9–12.
 
-![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2025!](https://riznet-official.vercel.app/images/blog/emulator-infografis.png)
+![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2025!](https://riznetofficial.com//images/blog/emulator-infografis.png)
 
 > *(Ilustrasi hasil uji lab Riz.Net: LDPlayer 9 Lite, MEmu Play Turbo, Andy OS Mod)*
 

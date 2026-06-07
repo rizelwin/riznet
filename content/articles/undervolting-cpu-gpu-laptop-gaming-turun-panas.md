@@ -7,7 +7,7 @@ excerpt: "Undervolting turunkan suhu 10–15°C tanpa turunkan performa."
 thumbnail: "/og/undervolting-cpu-gpu-laptop-gaming-turun-panas.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/undervolting-cpu-gpu-laptop-gaming-turun-panas"
+canonicalUrl: "https://riznetofficial.com//undervolting-cpu-gpu-laptop-gaming-turun-panas"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

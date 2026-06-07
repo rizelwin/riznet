@@ -1,12 +1,11 @@
-// app/(main)/reviews/page.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { createClient } from '@/lib/supabase/client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star } from 'lucide-react';
 import styles from './reviews.module.css';
@@ -16,85 +15,20 @@ type Review = {
   rating: number;
   comment: string;
   user_email?: string;
+  user_name?: string;
   is_verified: boolean;
   created_at: string;
   page_path?: string;
-};
-
-const generateReviewStructuredData = (reviews: Review[]) => {
-  const avgRating = reviews.length > 0
-    ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-    : '4.9';
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ElectronicsStore',
-    name: 'CV Rizelwinhaner Teknologi',
-    image: 'https://riznet-official.vercel.app/assets/logo.png',
-    url: 'https://riznet-official.vercel.app',
-    telephone: '+6282257660240',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Jl. Melati No.10',
-      addressLocality: 'Jakarta Pusat',
-      addressRegion: 'DKI Jakarta',
-      postalCode: '10110',
-      addressCountry: 'ID',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: -6.1823,
-      longitude: 106.8423,
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
-    },
-    priceRange: 'Rp50.000 – Rp1.000.000',
-    servesCuisine: 'Electronic Repair Services',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: avgRating,
-      reviewCount: reviews.length.toString(),
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: reviews.map((r) => ({
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: r.rating.toString(),
-        bestRating: '5',
-        worstRating: '1',
-      },
-      author: { '@type': 'Person', name: 'Verified Customer' },
-      reviewBody: r.comment,
-      datePublished: new Date(r.created_at).toISOString().split('T')[0],
-    })),
-    description:
-      'Professional repair services for mobile phones, laptops, and PCs in Jakarta with 2-month warranty and 24-hour consultation.',
-  };
 };
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
+  const [userName, setUserName] = useState('');
   const { toast } = useToast();
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      setIsLoggedIn(!!user);
-    };
-    checkAuth();
-  }, []);
 
   const loadReviews = async () => {
     try {
@@ -126,6 +60,7 @@ export default function ReviewsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedComment = comment.trim();
+    const trimmedName = userName.trim();
 
     if (trimmedComment.length < 20) {
       toast({
@@ -154,6 +89,7 @@ export default function ReviewsPage() {
           payload: {
             rating,
             comment: trimmedComment,
+            user_name: trimmedName || 'Pelanggan',
             device_type: deviceType,
             page_path: '/reviews',
           },
@@ -167,10 +103,11 @@ export default function ReviewsPage() {
       }
 
       setComment('');
+      setUserName('');
       setRating(5);
       toast({
-        title: 'Terima kasih!',
-        description: 'Ulasan Anda telah dikirim.',
+        title: 'Terima kasih! 🎉',
+        description: 'Ulasan Anda telah berhasil dikirim.',
       });
       loadReviews();
     } catch (err: any) {
@@ -187,17 +124,12 @@ export default function ReviewsPage() {
 
   const avgRating = reviews.length > 0
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-    : '4.9';
+    : '0.0';
+
+  const verifiedReviews = reviews.filter((r) => r.is_verified);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateReviewStructuredData(reviews)),
-        }}
-      />
-
       <main className="container mx-auto px-4 py-8 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -205,9 +137,11 @@ export default function ReviewsPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">Ulasan Pelanggan</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
+            Ulasan Pelanggan
+          </h1>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Dipercaya oleh ratusan pelanggan di Jakarta. Setiap ulasan diverifikasi.
+            Pendapat jujur dari pelanggan yang telah menggunakan layanan kami.
           </p>
 
           <div className="mt-6 flex flex-col items-center">
@@ -225,87 +159,83 @@ export default function ReviewsPage() {
                 />
               ))}
             </div>
+            {/* ✅ Jumlah review JUJUR dari database */}
             <p className="text-sm text-gray-500 mt-2">
               Berdasarkan {reviews.length} ulasan terverifikasi
             </p>
           </div>
         </motion.div>
 
-        {isLoggedIn ? (
-          <motion.section
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mb-12 p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
-          >
-            <h2 className="text-xl font-semibold text-white mb-4">Bagikan Pengalaman Anda</h2>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <Label className="block text-white mb-2">Penilaian Anda</Label>
-                <div role="radiogroup" aria-label="Penilaian" className="flex gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setRating(star)}
-                      className={`text-2xl transition-transform hover:scale-110 ${
-                        rating >= star ? 'text-yellow-400' : 'text-gray-600'
-                      }`}
-                      aria-label={`Beri bintang ${star}`}
-                    >
-                      ★
-                    </button>
-                  ))}
-                </div>
-              </div>
+        <motion.section
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2 }}
+          className="mb-12 p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
+        >
+          <h2 className="text-xl font-semibold text-white mb-4">
+            Bagikan Pengalaman Anda
+          </h2>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <Label htmlFor="name" className="block text-white mb-2">
+                Nama Anda (opsional)
+              </Label>
+              <Input
+                id="name"
+                type="text"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                placeholder="Contoh: Budi (kosongkan untuk 'Pelanggan')"
+                maxLength={50}
+                className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
+              />
+            </div>
 
-              <div>
-                <Label htmlFor="comment" className="block text-white mb-2">
-                  Ulasan Anda
-                </Label>
-                <Textarea
-                  id="comment"
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="Apa yang Anda sukai dari layanan kami? (min. 20 karakter)"
-                  rows={4}
-                  required
-                  className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
-                />
+            <div>
+              <Label className="block text-white mb-2">Penilaian Anda</Label>
+              <div role="radiogroup" aria-label="Penilaian" className="flex gap-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    className={`text-2xl transition-transform hover:scale-110 ${
+                      rating >= star ? 'text-yellow-400' : 'text-gray-600'
+                    }`}
+                    aria-label={`Beri bintang ${star}`}
+                  >
+                    ★
+                  </button>
+                ))}
               </div>
+            </div>
 
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-2.5 transition-all"
-              >
-                {submitting ? 'Mengirim...' : 'Kirim Ulasan'}
-              </Button>
-            </form>
-          </motion.section>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mb-12 p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 text-center"
-          >
-            <p className="text-white mb-4">
-              🔐 Masuk dengan Google untuk memberikan ulasan terverifikasi.
-            </p>
+            <div>
+              <Label htmlFor="comment" className="block text-white mb-2">
+                Ulasan Anda
+              </Label>
+              <Textarea
+                id="comment"
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Ceritakan pengalaman Anda dengan layanan kami (min. 20 karakter)"
+                rows={4}
+                required
+                className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
+              />
+            </div>
+
             <Button
-              onClick={() => {
-                const supabase = createClient();
-                supabase.auth.signInWithOAuth({ provider: 'google' });
-              }}
-              variant="outline"
-              className="border-white/30 text-white hover:bg-white/10"
+              type="submit"
+              disabled={submitting}
+              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-2.5 transition-all"
             >
-              Masuk dengan Google
+              {submitting ? 'Mengirim...' : 'Kirim Ulasan'}
             </Button>
-          </motion.div>
-        )}
+          </form>
+        </motion.section>
 
+        {/* List Reviews */}
         <AnimatePresence mode="wait">
           {loading ? (
             <motion.div
@@ -317,7 +247,7 @@ export default function ReviewsPage() {
             >
               <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent" />
             </motion.div>
-          ) : reviews.length === 0 ? (
+          ) : verifiedReviews.length === 0 ? (
             <motion.div
               key="empty"
               initial={{ opacity: 0 }}
@@ -325,38 +255,64 @@ export default function ReviewsPage() {
               exit={{ opacity: 0 }}
               className="text-center py-12 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10"
             >
-              <p className="text-gray-400">Belum ada ulasan.</p>
+              <div className="text-5xl mb-4">💬</div>
+              <p className="text-gray-400 text-lg mb-2">
+                Belum ada ulasan
+              </p>
+              <p className="text-gray-500 text-sm">
+                Jadilah yang pertama membagikan pengalaman Anda!
+              </p>
             </motion.div>
           ) : (
             <motion.div key="list" layout className="space-y-5">
-              {reviews
-                .filter((r) => r.is_verified)
-                .map((review) => (
-                  <motion.div
-                    key={review.id}
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
-                  >
-                    <div className="flex items-center gap-1 mb-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={16}
-                          fill={i < review.rating ? 'currentColor' : 'none'}
-                          className={i < review.rating ? 'text-yellow-400' : 'text-gray-600'}
-                        />
-                      ))}
+              {verifiedReviews.map((review) => (
+                <motion.div
+                  key={review.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                        {(review.user_name || 'P').charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <p className="text-white font-medium text-sm">
+                          {review.user_name || 'Pelanggan'}
+                        </p>
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              size={12}
+                              fill={i < review.rating ? 'currentColor' : 'none'}
+                              className={i < review.rating ? 'text-yellow-400' : 'text-gray-600'}
+                            />
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-gray-200 mb-3 leading-relaxed">{review.comment}</p>
-                    <div className="flex justify-between items-center text-xs text-gray-500">
-                      <span>Pelanggan Terverifikasi</span>
-                      <span>{new Date(review.created_at).toLocaleDateString('id-ID')}</span>
-                    </div>
-                  </motion.div>
-                ))}
+                  </div>
+                  <p className="text-gray-200 mb-3 leading-relaxed">
+                    {review.comment}
+                  </p>
+                  <div className="flex justify-between items-center text-xs text-gray-500">
+                    <span className="flex items-center gap-1">
+                      ✓ Pelanggan Terverifikasi
+                    </span>
+                    <span>
+                      {new Date(review.created_at).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>

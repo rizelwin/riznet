@@ -7,7 +7,7 @@ excerpt: "WiFi terhubung tapi tidak bisa buka situs tertentu? Bisa jadi diblokir
 thumbnail: "/og/deteksi-wifi-diblokir-isp-router-solusi.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/deteksi-wifi-diblokir-isp-router-solusi"
+canonicalUrl: "https://riznetofficial.com//deteksi-wifi-diblokir-isp-router-solusi"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

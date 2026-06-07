@@ -7,7 +7,7 @@ excerpt: "Laptop baru tapi tidak bisa update? Bisa jadi pakai lisensi retail ile
 thumbnail: "/og/cek-keaslian-windows-office-laptop.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cek-keaslian-windows-office-laptop"
+canonicalUrl: "https://riznetofficial.com//cek-keaslian-windows-office-laptop"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

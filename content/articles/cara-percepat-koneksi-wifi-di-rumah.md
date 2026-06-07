@@ -7,7 +7,7 @@ excerpt: "Speedtest 100 Mbps, tapi download hanya 2 MB/s? Ini penyebab & solusin
 thumbnail: "/og/cara-percepat-koneksi-wifi-di-rumah.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-percepat-koneksi-wifi-di-rumah"
+canonicalUrl: "https://riznetofficial.com//cara-percepat-koneksi-wifi-di-rumah"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -113,7 +113,7 @@ Aplikasi semacam itu **tidak bisa meningkatkan sinyal fisik\** — hanya menggan
 
 **Berdasarkan pengujian Riz.Net di 12 lokasi berbeda (perkotaan, pinggiran, basement):**
 
-**[Motorola G54 5G](https://riznet-official.vercel.app/rekomendasi-hp.html#motorola-g54) — antena ganda, software bersih, stabil di -95 dBm [Nokia G42 5G](https://riznet-official.vercel.app/rekomendasi-hp.html#nokia-g42) — desain antena optimal, daya tahan jaringan ekstrem [Samsung Galaxy A35](https://riznet-official.vercel.app/rekomendasi-hp.html#samsung-a35) — fitur “Network Boost” otomatis alih ke tower cadangan [iPhone 15 series](https://riznet-official.vercel.app/rekomendasi-hp.html#iphone15) — modem Qualcomm X70, SINR tertinggi di kelasnya**
+**[Motorola G54 5G](https://riznetofficial.com//rekomendasi-hp.html#motorola-g54) — antena ganda, software bersih, stabil di -95 dBm [Nokia G42 5G](https://riznetofficial.com//rekomendasi-hp.html#nokia-g42) — desain antena optimal, daya tahan jaringan ekstrem [Samsung Galaxy A35](https://riznetofficial.com//rekomendasi-hp.html#samsung-a35) — fitur “Network Boost” otomatis alih ke tower cadangan [iPhone 15 series](https://riznetofficial.com//rekomendasi-hp.html#iphone15) — modem Qualcomm X70, SINR tertinggi di kelasnya**
 
 **Hindari HP dengan masalah sinyal kronis: Beberapa model tertentu (terutama chipset MediaTek lawas) punya bug modem. Cek forum seperti GSM Arena atau XDA sebelum beli!**
 

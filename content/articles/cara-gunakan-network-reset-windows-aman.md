@@ -7,7 +7,7 @@ excerpt: "Network Reset bisa perbaiki 90% masalah jaringan — tanpa reinstall W
 thumbnail: "/og/cara-gunakan-network-reset-windows-aman.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-gunakan-network-reset-windows-aman"
+canonicalUrl: "https://riznetofficial.com//cara-gunakan-network-reset-windows-aman"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -229,7 +229,7 @@ tapi yang paling cepat kembalikan sistem ke stabilitas.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh bantuan remote untuk Network Reset?

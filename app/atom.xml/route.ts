@@ -3,9 +3,9 @@ export async function GET() {
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title type="text">Riz.Net — Service HP, Laptop &amp; PC Profesional Jakarta</title>
   <subtitle type="text">Tips teknologi, update layanan, dan panduan perbaikan dari teknisi bersertifikat ATEI.</subtitle>
-  <link href="https://riznet-official.vercel.app/atom.xml" rel="self" type="application/atom+xml"/>
-  <link href="https://riznet-official.vercel.app" rel="alternate" type="text/html"/>
-  <id>https://riznet-official.vercel.app/</id>
+  <link href="https://riznetofficial.com//atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://riznetofficial.com/" rel="alternate" type="text/html"/>
+  <id>https://riznetofficial.com//</id>
   <updated>${new Date().toISOString()}</updated>
   <author>
     <name>Rizelwinhaner</name>
@@ -13,8 +13,8 @@ export async function GET() {
   </author>
   <entry>
     <title type="html">Layanan Service HP dan Laptop Profesional</title>
-    <link href="https://riznet-official.vercel.app/blog" rel="alternate" type="text/html"/>
-    <id>https://riznet-official.vercel.app/blog</id>
+    <link href="https://riznetofficial.com//blog" rel="alternate" type="text/html"/>
+    <id>https://riznetofficial.com//blog</id>
     <updated>${new Date().toISOString()}</updated>
     <summary type="html">Teknisi bersertifikat ATEI siap membantu Anda 24/7</summary>
     <author>

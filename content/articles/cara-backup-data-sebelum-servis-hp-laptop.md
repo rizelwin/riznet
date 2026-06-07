@@ -7,7 +7,7 @@ excerpt: "Lebih dari 200 klien kehilangan data karena tidak backup sebelum servi
 thumbnail: "/og/cara-backup-data-sebelum-servis-hp-laptop.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-backup-data-sebelum-servis-hp-laptop"
+canonicalUrl: "https://riznetofficial.com//cara-backup-data-sebelum-servis-hp-laptop"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -172,7 +172,7 @@ kami menjaga kenangan, pekerjaan, dan identitas digital Anda.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240
 
 ✅ Butuh backup enterprise (untuk UMKM)?

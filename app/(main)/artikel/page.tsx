@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Technical Articles & Guides | Riz.Net",
     description: "Honest technical solutions from experienced technicians — repair, optimization, security, and daily tips.",
-    url: "https://riznet-official.vercel.app/artikel",
+    url: "https://riznetofficial.com//artikel",
     siteName: "Riz.Net Official",
     locale: "id-ID",
     type: "website",

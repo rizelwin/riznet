@@ -32,5 +32,4 @@
 
 ---
 
-> 📌 File ini di-generate otomatis oleh `scripts/update-knowledge-base.mjs`.  
-> Jangan edit manual — jalankan script untuk update.
+> 📌 File ini di-generate otomatis oleh `scripts/update-knowledge-base.mjs`.

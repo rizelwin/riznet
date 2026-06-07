@@ -34,7 +34,15 @@ async function logAudit(
   action: string,
   payload: any
 ) {
-  await supabase.from("audit_logs").insert({ user_id: userId, action, payload });
+  try {
+    await supabase.from("audit_logs").insert({ 
+      user_id: userId, 
+      action, 
+      payload 
+    });
+  } catch (error) {
+    console.error("Audit log error:", error);
+  }
 }
 
 /* ===================== VALIDATION SCHEMAS ===================== */
@@ -58,11 +66,13 @@ const LikeCommentSchema = z.object({
   ip_hash: z.string().min(1),
 });
 
+// ⭐ UPDATED: Tambah user_name field
 const CreateReviewSchema = z.object({
   rating: z.number().int().min(1).max(5),
   comment: z.string().min(20),
-  device_type: z.string().min(1),
+  device_type: z.string().optional(),
   page_path: z.string().optional().refine((val) => !val || val.startsWith("/"), "Must start with '/'"),
+  user_name: z.string().max(50).optional(),
 });
 
 const VoteReviewSchema = z.object({
@@ -102,7 +112,7 @@ const AdminUpdateReviewSchema = z.object({
 
 /* ===================== API ROUTE ===================== */
 export async function POST(req: NextRequest) {
-  const supabase = await createClient(); // ✅ Awaited
+  const supabase = await createClient();
 
   let body: any;
   try {
@@ -193,36 +203,79 @@ export async function POST(req: NextRequest) {
     }
 
     /* ================= REVIEWS ================= */
+    // ⭐ UPDATED: Tidak perlu login, pakai review_text
     case "create_review": {
-      if (!user) return unauthorized();
       const parsed = CreateReviewSchema.safeParse(payload);
       if (!parsed.success) return badRequest("Invalid review data");
-      const { rating, comment, device_type, page_path } = parsed.data;
+      const { rating, comment, device_type, page_path, user_name } = parsed.data;
 
-      const { error } = await supabase.from("reviews").insert({
-        user_id: user.id,
-        user_email: user.email,
+      // ⭐ Insert dengan mapping ke kolom yang ada di database
+      const insertData: any = {
+        user_id: user?.id ?? null,
         rating,
-        comment,
-        device_type,
-        page_path,
+        review_text: comment,  // ⭐ PENTING: Pakai review_text bukan comment
         is_verified: true,
-      });
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      };
 
-      await logAudit(supabase, user.id, "create_review", payload);
+      // Tambah kolom opsional kalau ada
+      if (user?.email) insertData.user_email = user.email;
+      if (user_name) insertData.user_name = user_name;
+      if (device_type) insertData.device_type = device_type;
+      if (page_path) insertData.page_path = page_path;
+
+      const { error } = await supabase.from("reviews").insert(insertData);
+      
+      if (error) {
+        console.error('Create review error:', error);
+        return NextResponse.json({ error: error.message }, { status: 500 });
+      }
+
+      if (user?.id) {
+        await logAudit(supabase, user.id, "create_review", payload);
+      }
+      
       return NextResponse.json({ success: true });
     }
 
     case "get_public_reviews": {
+      // ⭐ Map review_text ke comment untuk frontend
       const { data, error } = await supabase
         .from("reviews")
-        .select("*")
+        .select(`
+          id,
+          user_id,
+          user_email,
+          user_name,
+          rating,
+          review_text,
+          device_type,
+          page_path,
+          is_verified,
+          created_at
+        `)
         .eq("is_verified", true)
         .order("created_at", { ascending: false });
 
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ success: true, data });
+      if (error) {
+        console.error('Get reviews error:', error);
+        return NextResponse.json({ error: error.message }, { status: 500 });
+      }
+
+      // ⭐ Transform data: map review_text ke comment
+      const transformedData = (data || []).map((review: any) => ({
+        id: review.id,
+        user_id: review.user_id,
+        user_email: review.user_email,
+        user_name: review.user_name || 'Pelanggan',
+        rating: review.rating,
+        comment: review.review_text,  // ⭐ Map review_text ke comment
+        device_type: review.device_type,
+        page_path: review.page_path,
+        is_verified: review.is_verified,
+        created_at: review.created_at,
+      }));
+
+      return NextResponse.json({ success: true, data: transformedData });
     }
 
     case "vote_review": {
@@ -295,29 +348,30 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true });
     }
 
-     case "admin_list_reviews": {
-     if (!(await requireAdmin(supabase, user?.id))) return forbidden();
-     const { data, error } = await supabase
-     .from("reviews")
-     .select("*")
-      .order("created_at", { ascending: false });
-     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-     return NextResponse.json({ data });
+    case "admin_list_reviews": {
+      if (!(await requireAdmin(supabase, user?.id))) return forbidden();
+      const { data, error } = await supabase
+        .from("reviews")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ data });
     }
 
-     case "admin_update_review": {
-     if (!(await requireAdmin(supabase, user?.id))) return forbidden();
-     const parsed = AdminUpdateReviewSchema.safeParse(payload);
-     if (!parsed.success) return badRequest("Invalid update payload");
-     const { id, update } = parsed.data;
+    case "admin_update_review": {
+      if (!(await requireAdmin(supabase, user?.id))) return forbidden();
+      const parsed = AdminUpdateReviewSchema.safeParse(payload);
+      if (!parsed.success) return badRequest("Invalid update payload");
+      const { id, update } = parsed.data;
 
-     const { error } = await supabase.from("reviews").update(update).eq("id", id);
-     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      const { error } = await supabase.from("reviews").update(update).eq("id", id);
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-     await logAudit(supabase, user?.id ?? null, "admin_update_review", payload);
-     return NextResponse.json({ success: true });
+      await logAudit(supabase, user?.id ?? null, "admin_update_review", payload);
+      return NextResponse.json({ success: true });
     }
-      default:
+
+    default:
       return badRequest("Unknown action");
   }
 }

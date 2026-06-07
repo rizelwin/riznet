@@ -7,7 +7,7 @@ excerpt: "Kampus/kantor batasi 1 device per MAC? Ini cara ganti tanpa risiko."
 thumbnail: "/og/ganti-mac-address-jaringan-dibatasi-aman.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/ganti-mac-address-jaringan-dibatasi-aman"
+canonicalUrl: "https://riznetofficial.com//ganti-mac-address-jaringan-dibatasi-aman"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

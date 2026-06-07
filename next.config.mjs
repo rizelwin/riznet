@@ -1,23 +1,22 @@
-/** @type {import('next').NextConfig} */
+// next.config.mjs
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'naokscpvlzwuoonlkaeu.supabase.co',
-        pathname: '/storage/v1/object/public/v1/**',
-      },
-    ],
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 604800,
+  // ...images config
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production',
+  },
+
+  experimental: {
+    esmExternals: 'loose',
+  },
+
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) {
+      Object.assign(config.resolve, {
+        alias: {
+          ...config.resolve.alias,
+        },
+      });
+    }
+    return config;
   },
 };
-
-let config = nextConfig;
-
-if (process.env.ANALYZE === 'true') {
-  const { default: withBundleAnalyzer } = await import('@next/bundle-analyzer');
-  config = withBundleAnalyzer({ enabled: true })(nextConfig);
-}
-
-export default config;

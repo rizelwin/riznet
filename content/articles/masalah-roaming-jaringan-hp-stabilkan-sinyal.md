@@ -7,7 +7,7 @@ excerpt: "Sinyal gonta-ganti antara 4G/3G? Ini bukan gangguan — tapi fitur."
 thumbnail: "/og/masalah-roaming-jaringan-hp-stabilkan-sinyal.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/masalah-roaming-jaringan-hp-stabilkan-sinyal."
+canonicalUrl: "https://riznetofficial.com//masalah-roaming-jaringan-hp-stabilkan-sinyal."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

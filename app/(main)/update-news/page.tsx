@@ -105,7 +105,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
 ];
 
 
-const BASE_URL = 'https://riznet-official.vercel.app';
+const BASE_URL = 'https://riznetofficial.com/';
 const FALLBACK_OG_IMAGE = `${BASE_URL}/og.jpg`;
 
 export const metadata: Metadata = {

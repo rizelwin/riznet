@@ -7,7 +7,7 @@ excerpt: "Aplikasi tidak bisa akses internet? Bisa jadi izin internet-nya dimati
 thumbnail: "/og/beri-izin-internet-aplikasi-android-windows.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/beri-izin-internet-aplikasi-android-windows"
+canonicalUrl: "https://riznetofficial.com//beri-izin-internet-aplikasi-android-windows"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -268,5 +268,5 @@ Anda mendiagnosis — lalu memperbaiki.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

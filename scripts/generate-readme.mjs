@@ -95,7 +95,7 @@ async function getPackageInfo() {
 
 const renderReadme = async (treeLines, pkg) => `
 
-![Riz.Net Logo](https://riznet-official.vercel.app/assets/logo.png)
+![Riz.Net Logo](https://riznetofficial.com//assets/logo.png)
 *Professional • Trusted • 24/7 Support • Jakarta & Greater Area*
 
 > **Built by Rizel Winhaner** — ATEI-Certified Electronics Technician  
@@ -179,7 +179,7 @@ node scripts/generate-readme.mjs
 
 - **24/7 WhatsApp**: [+62 822-5766-0240](https://wa.me/6282257660240)  
 - **Workshop Address**: Jl. Melati No.10, Central Jakarta  
-- **Website**: [https://riznet-official.vercel.app](https://riznet-official.vercel.app)
+- **Website**: [https://riznetofficial.com/](https://riznetofficial.com/)
 
 > ✅ **Hardware Warranty**: 2 months  
 > ✅ **Free**: Initial consultation & basic data backup  

@@ -9,6 +9,6 @@ export const metadata = {
       'Fast, reliable 24/7 repair service for phones, laptops, and PCs in Jakarta. Free consultation, OEM parts, 30-day warranty.',
   },
   alternates: {
-    canonical: 'https://riznet-official.vercel.app/contact',
+    canonical: 'https://riznetofficial.com/contact',
   },
 };

@@ -7,7 +7,7 @@ excerpt: "HP 5000mAh habis dalam 8 jam? Ini 5 setting yang wajib diubah."
 thumbnail: "/og/cara-hemat-baterai-hp-tahan-seharian.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-hemat-baterai-hp-tahan-seharian"
+canonicalUrl: "https://riznetofficial.com//cara-hemat-baterai-hp-tahan-seharian"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

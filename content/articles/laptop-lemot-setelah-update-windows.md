@@ -7,7 +7,7 @@ excerpt: "Update Windows sering picu kelambatan. Berdasarkan 327 kasus servis te
 thumbnail: "/og/laptop-lemot-setelah-update-windows.jpg"
 author: "Rizelwinhaner"
 readingTime: 6
-canonicalUrl: "https://riznet-official.vercel.app/laptop-lemot-setelah-update-windows."
+canonicalUrl: "https://riznetofficial.com//laptop-lemot-setelah-update-windows."
 category: "news"
 badge: "Wajib Baca"
 tags: [

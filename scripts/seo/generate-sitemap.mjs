@@ -5,7 +5,7 @@ import path from 'path';
 export async function generateSitemap() {
   console.log('⚙️  Generating app/sitemap.ts...');
 
-  const baseUrl = 'https://riznet-official.vercel.app';
+  const baseUrl = 'https://riznetofficial.com/';
   const staticPaths = [
     '/',
     '/services',

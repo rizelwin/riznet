@@ -7,7 +7,7 @@ excerpt: "Setiap merek punya bug WiFi berbeda — ini solusi per merek."
 thumbnail: "/og/masalah-wifi-hp-samsung-xiaomi-iphone-per-merek.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/masalah-wifi-hp-samsung-xiaomi-iphone-per-merek."
+canonicalUrl: "https://riznetofficial.com//masalah-wifi-hp-samsung-xiaomi-iphone-per-merek."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

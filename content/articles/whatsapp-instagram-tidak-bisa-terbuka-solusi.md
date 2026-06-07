@@ -7,7 +7,7 @@ excerpt: "Aplikasi stuck di splash screen? Ini 3 penyebab utama."
 thumbnail: "/og/whatsapp-instagram-tidak-bisa-terbuka-solusi.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/whatsapp-instagram-tidak-bisa-terbuka-solusi."
+canonicalUrl: "https://riznetofficial.com//whatsapp-instagram-tidak-bisa-terbuka-solusi."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

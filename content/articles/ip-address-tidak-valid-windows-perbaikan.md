@@ -7,7 +7,7 @@ excerpt: "Error 'IP address is not valid' muncul setelah update Windows."
 thumbnail: "/og/ip-address-tidak-valid-windows-perbaikan.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/ip-address-tidak-valid-windows-perbaikan."
+canonicalUrl: "https://riznetofficial.com//ip-address-tidak-valid-windows-perbaikan."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

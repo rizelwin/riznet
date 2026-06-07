@@ -7,7 +7,7 @@ excerpt: "Firewall Windows bisa memblokir aplikasi tanpa notifikasi. Begini cara
 thumbnail: "/og/aplikasi-terblokir-firewall-windows-izinkan.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/aplikasi-terblokir-firewall-windows-izinkan"
+canonicalUrl: "https://riznetofficial.com//aplikasi-terblokir-firewall-windows-izinkan"
 category: "article"
 badge: "untuk di baca"
 tags: [
@@ -304,5 +304,5 @@ NIST SP 800-41 Rev. 1: Guidelines on Firewalls
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

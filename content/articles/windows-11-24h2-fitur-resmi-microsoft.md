@@ -7,7 +7,7 @@ excerpt: "Panduan teknis dari Riz.Net — CV Rizelwinhaner Teknologi."
 thumbnail: "/og/windows-11-24h2-fitur-resmi-microsoft.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/windows-11-24h2-fitur-resmi-microsoft"
+canonicalUrl: "https://riznetofficial.com//windows-11-24h2-fitur-resmi-microsoft"
 category: "news"
 badge: "Eksklusif Partner"
 tags: [

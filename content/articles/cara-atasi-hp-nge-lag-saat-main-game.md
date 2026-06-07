@@ -7,7 +7,7 @@ excerpt: "HP flagship kini punya GPU canggih — tapi jika suhu >42°C, sistem t
 thumbnail: "/og/cara-atasi-hp-nge-lag-saat-main-game.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/cara-atasi-hp-nge-lag-saat-main-game"
+canonicalUrl: "https://riznetofficial.com//cara-atasi-hp-nge-lag-saat-main-game"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [
@@ -233,5 +233,5 @@ tapi thermal intelligence.
 📍 Riz.Net Official
 ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
-🌐 https://riznet-official.vercel.app
+🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240

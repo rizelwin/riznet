@@ -7,7 +7,7 @@ excerpt: "HP 95% penuh sering error jaringan — ini hubungannya dengan sistem."
 thumbnail: "/og/penyimpanan-penuh-bikin-error-jaringan-hp.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/penyimpanan-penuh-bikin-error-jaringan-hp"
+canonicalUrl: "https://riznetofficial.com//penyimpanan-penuh-bikin-error-jaringan-hp"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

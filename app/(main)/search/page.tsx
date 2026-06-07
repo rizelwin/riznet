@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { Search, Zap, MessageCircle, FileText, Wrench } from "lucide-react";
 import Link from "next/link";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznet-official.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznetofficial.com/";
 
 export const metadata: Metadata = {
   title: "Search Results | Riz.Net Official",

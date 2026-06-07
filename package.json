@@ -1,6 +1,6 @@
 {
-  "name": "my-v0-project",
-  "version": "0.1.0",
+  "name": "riznet-project",
+  "version": "0.6.4",
   "private": true,
   "scripts": {
     "analyze": "cross-env ANALYZE=true next build",
@@ -16,9 +16,11 @@
     "updater": "tsx scripts/simple-updater.mjs"
   },
   "dependencies": {
-    "@ai-sdk/google": "^3.0.8",
+    "@ai-sdk/google": "3.0.80",
     "@ai-sdk/groq": "^3.0.8",
-    "@ai-sdk/openai": "2.0.11",
+    "@ai-sdk/openai": "3.0.67",
+    "@ai-sdk/provider": "3.0.10",
+    "@ai-sdk/provider-utils": "4.0.27",
     "@google/genai": "^1.36.0",
     "@hookform/resolvers": "^3.10.0",
     "@huggingface/inference": "^4.13.9",
@@ -56,13 +58,14 @@
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.36.1",
     "@vercel/analytics": "1.6.1",
-    "ai": "^5.0.121",
+    "ai": "6.0.196",
     "axios": "^1.13.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "1.0.4",
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
+    "emoji-picker-react": "^4.19.1",
     "esbuild": "^0.27.2",
     "formidable": "^3.5.4",
     "framer-motion": "^12.26.2",
@@ -135,5 +138,11 @@
     "tsx": "^4.21.0",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5.9.3"
+  },
+  "pnpm": {
+   "overrides": {
+  "@ai-sdk/provider": "3.0.10",
+  "@ai-sdk/provider-utils": "4.0.27"
+}
   }
 }

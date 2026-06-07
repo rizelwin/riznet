@@ -7,7 +7,7 @@ excerpt: "Windows 11 25H2 Resmi Rilis. Panduan teknis dari Riz.Net — CV Rizelw
 thumbnail: "/og/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton"
+canonicalUrl: "https://riznetofficial.com//windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton"
 category: "news"
 badge: "Breaking News"
 tags: [

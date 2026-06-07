@@ -7,7 +7,7 @@ excerpt: "HP jadi penghangat tangan? Ini cara turunkan suhu saat jadi hotspot."
 thumbnail: "/og/hp-cepat-panas-saat-pakai-hotspot-solusi.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/hp-cepat-panas-saat-pakai-hotspot-solusi."
+canonicalUrl: "https://riznetofficial.com//hp-cepat-panas-saat-pakai-hotspot-solusi."
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

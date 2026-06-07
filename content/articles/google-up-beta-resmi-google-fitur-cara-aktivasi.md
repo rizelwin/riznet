@@ -7,7 +7,7 @@ excerpt: "Google UP menggantikan Project Mainline — update keamanan tanpa rebo
 thumbnail: "/og/google-up-beta-resmi-google-fitur-cara-aktivasi.jpg"
 author: "Rizelwinhaner"
 readingTime: 1
-canonicalUrl: "https://riznet-official.vercel.app/google-up-beta-resmi-google-fitur-cara-aktivasi"
+canonicalUrl: "https://riznetofficial.com//google-up-beta-resmi-google-fitur-cara-aktivasi"
 category: "article"
 badge: "Eksklusif Partner"
 tags: [

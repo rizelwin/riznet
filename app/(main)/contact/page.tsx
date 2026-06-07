@@ -1,9 +1,8 @@
-// app/contact/page.tsx
 'use client';
 
 import { useEffect, useState } from 'react';
 import { AdSlot } from '@/components/ad-slot';
-import { MapPin, Phone, Mail, Clock, MessageCircle, Star } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Star } from 'lucide-react';
 import Link from 'next/link';
 
 interface Review {
@@ -13,6 +12,66 @@ interface Review {
   created_at: string;
 }
 
+function RizNetAIIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg 
+      className={className} 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#3b82f6"/>
+          <stop offset="50%" stopColor="#8b5cf6"/>
+          <stop offset="100%" stopColor="#ec4899"/>
+        </linearGradient>
+      </defs>
+
+      <circle 
+        cx="12" 
+        cy="12" 
+        r="10" 
+        stroke="url(#aiGradient)" 
+        strokeWidth="1.5"
+        className="opacity-30"
+      />
+      <path 
+        d="M12 6C9.5 6 7.5 7.5 7.5 9.5C7.5 10.5 8 11.3 8.7 11.8C8.3 12.3 8 13 8 13.8C8 15.5 9.5 17 11.3 17H12.7C14.5 17 16 15.5 16 13.8C16 13 15.7 12.3 15.3 11.8C16 11.3 16.5 10.5 16.5 9.5C16.5 7.5 14.5 6 12 6Z" 
+        fill="url(#aiGradient)"
+        className="animate-pulse"
+        style={{ animationDuration: '3s' }}
+      />
+      
+      {/* Neural Nodes */}
+      <circle cx="10" cy="9" r="0.8" fill="white"/>
+      <circle cx="14" cy="9" r="0.8" fill="white"/>
+      <circle cx="12" cy="11" r="0.8" fill="white"/>
+      <circle cx="10" cy="13" r="0.8" fill="white"/>
+      <circle cx="14" cy="13" r="0.8" fill="white"/>
+      
+      {/* Connection Lines */}
+      <line x1="10" y1="9" x2="12" y2="11" stroke="white" strokeWidth="0.5" opacity="0.6"/>
+      <line x1="14" y1="9" x2="12" y2="11" stroke="white" strokeWidth="0.5" opacity="0.6"/>
+      <line x1="12" y1="11" x2="10" y2="13" stroke="white" strokeWidth="0.5" opacity="0.6"/>
+      <line x1="12" y1="11" x2="14" y2="13" stroke="white" strokeWidth="0.5" opacity="0.6"/>
+      
+      {/* Sparkles */}
+      <path 
+        d="M18 5L18.5 6.5L20 7L18.5 7.5L18 9L17.5 7.5L16 7L17.5 6.5L18 5Z" 
+        fill="url(#aiGradient)"
+        className="animate-ping"
+        style={{ animationDuration: '2s' }}
+      />
+      <path 
+        d="M5 16L5.3 17L6.3 17.3L5.3 17.6L5 18.6L4.7 17.6L3.7 17.3L4.7 17L5 16Z" 
+        fill="url(#aiGradient)"
+        className="animate-ping"
+        style={{ animationDuration: '2.5s' }}
+      />
+    </svg>
+  );
+}
 
 export default function ContactPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -43,6 +102,7 @@ export default function ContactPage() {
 
   const mapEmbedUrl =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.283794027252!2d106.82518417522202!3d-6.17511629404108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3bc5a61d2c5%3A0x6c5d2b95b641b2d2!2sJl.%20Melati%20No.10%2C%20Petojo%20Utara%2C%20Kec.%20Gambir%2C%20Kota%20Jakarta%20Pusat!5e0!3m2!1sen!2sus!4v1718912000000!5m2!1sen!2sus';
+  
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-4">
@@ -57,29 +117,37 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-12 text-center">
-          <div className="flex justify-center mb-4">
-            <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center">
-              <MessageCircle className="h-6 w-6 text-blue-600 dark:text-blue-400"/>
-            </div>
+        <div className="bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 dark:from-blue-900/20 dark:via-purple-900/20 dark:to-pink-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-0 left-0 w-32 h-32 bg-blue-500 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute bottom-0 right-0 w-32 h-32 bg-purple-500 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+            <div className="absolute top-1/2 left-1/2 w-32 h-32 bg-pink-500 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Prefer Instant Help?
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
-            Try our AI Assistant first — get a diagnostic suggestion in seconds.
-          </p>
-          <Link
-            href="/help"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 px-5 rounded-lg transition-colors"
-          >
-            <MessageCircle className="w-4 h-4"/>
-            Open AI Chat
-          </Link>
+          
+          <div className="relative z-10">
+            <div className="flex justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-blue-900/50 dark:via-purple-900/50 dark:to-pink-900/50 flex items-center justify-center shadow-lg">
+                <RizNetAIIcon className="w-10 h-10" />
+              </div>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              AI-Powered Instant Support
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 mb-4 text-base">
+              Get diagnostic suggestions in seconds with RizNet AI Assistant
+            </p>
+            <Link
+              href="/help"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-500 hover:via-purple-500 hover:to-pink-500 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+            >
+              <RizNetAIIcon className="w-5 h-5"/>
+              Chat with AI Support
+            </Link>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-12">
-          <div className="border border-border rounded-lg p-6 bg-card">
+          <div className="border border-border rounded-lg p-6 bg-card hover:shadow-lg transition-shadow duration-300">
             <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
               <Phone className="h-6 w-6 text-accent"/>
             </div>
@@ -97,7 +165,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="border border-border rounded-lg p-6 bg-card">
+          <div className="border border-border rounded-lg p-6 bg-card hover:shadow-lg transition-shadow duration-300">
             <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
               <Mail className="h-6 w-6 text-primary"/>
             </div>
@@ -113,7 +181,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="border border-border rounded-lg p-6 bg-card">
+          <div className="border border-border rounded-lg p-6 bg-card hover:shadow-lg transition-shadow duration-300">
             <div className="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center mb-4">
               <MapPin className="h-6 w-6 text-success"/>
             </div>
@@ -124,7 +192,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="border border-border rounded-lg p-6 bg-card">
+          <div className="border border-border rounded-lg p-6 bg-card hover:shadow-lg transition-shadow duration-300">
             <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
               <Clock className="h-6 w-6 text-destructive"/>
             </div>
@@ -173,7 +241,7 @@ export default function ContactPage() {
           ) : reviews.length > 0 ? (
             <div className="space-y-4">
               {reviews.map((review) => (
-                <div key={review.id} className="border border-border rounded-lg p-5 bg-card">
+                <div key={review.id} className="border border-border rounded-lg p-5 bg-card hover:shadow-md transition-shadow duration-300">
                   <div className="flex items-center gap-2 mb-2">
                     {[...Array(5)].map((_, i) => (
                       <Star
@@ -186,7 +254,7 @@ export default function ContactPage() {
                       />
                     ))}
                   </div>
-                  <p className="text-muted-foreground italic">“{review.comment}”</p>
+                  <p className="text-muted-foreground italic">"{review.comment}"</p>
                   <p className="text-sm text-gray-500 mt-2">— Verified Customer</p>
                 </div>
               ))}

@@ -103,15 +103,16 @@ export default function HomeClient() {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 300 }}
               >
-                <FallbackImage
-                  src="/og/foto-teknisi.webp"
-                  alt="Rizelwinhaner — ATEI-Certified Electronics Technician"
-                  width={192}
-                  height={192}
-                  className="w-48 h-48 object-cover rounded-full shadow-lg border-4 border-white dark:border-gray-800"
-                  fallbackType="avatar"
-                  nameInitial="R"
-                />
+               <FallbackImage
+               src="/og/foto-teknisi.webp"
+               alt="Rizelwinhaner — ATEI-Certified Electronics Technician"
+               width={192}
+               height={192}
+               className="w-48 h-48 object-cover rounded-full shadow-lg border-4 border-white dark:border-gray-800"
+               fallbackType="avatar"
+               nameInitial="R"
+               priority
+             />
                 <motion.span
                   className="absolute -bottom-2 right-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 font-semibold px-3 py-1 rounded-full text-xs shadow-md"
                   initial={{ opacity: 0, scale: 0.8 }}
