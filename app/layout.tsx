@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 import SchemaGate from '@/components/schema/SchemaGate';
 import BusinessSchema from '@/components/schema/BusinessSchema';
@@ -144,6 +145,8 @@ export default function RootLayout({
         </ThemeProvider>
 
         <Analytics/>
+
+        <GoogleAnalytics gaId="G-GBRXF8RFCJ"/>
 
         <Script
           async

@@ -159,7 +159,6 @@ export default function ReviewsPage() {
                 />
               ))}
             </div>
-            {/* ✅ Jumlah review JUJUR dari database */}
             <p className="text-sm text-gray-500 mt-2">
               Berdasarkan {reviews.length} ulasan terverifikasi
             </p>
@@ -185,7 +184,6 @@ export default function ReviewsPage() {
                 type="text"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-                placeholder="Contoh: Budi (kosongkan untuk 'Pelanggan')"
                 maxLength={50}
                 className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
               />
