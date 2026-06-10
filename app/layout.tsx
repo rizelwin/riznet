@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     images: [`${BASE_URL}og/homepage-og.jpg`],
   },
   verification: {
-    google: 'googlec3c421023d5084ee',
+    google: 'google08c218f935da0411.html',
     other: {
       'msvalidate.01': 'D26718D4023A318498ED18A41D34A310',
     },

@@ -22,6 +22,7 @@
     "@ai-sdk/provider": "3.0.10",
     "@ai-sdk/provider-utils": "4.0.27",
     "@google/genai": "^1.36.0",
+    "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^3.10.0",
     "@huggingface/inference": "^4.13.9",
     "@langchain/community": "^1.1.4",
