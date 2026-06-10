@@ -1,5 +1,5 @@
-// Service Worker untuk Riz.Net Official — Generated on 2026-06-10T05:32:55.089Z
-const CACHE_NAME = 'riznet-v1781069575091';
+// Service Worker untuk Riz.Net Official — Generated on 2026-06-10T06:05:00.150Z
+const CACHE_NAME = 'riznet-v1781071500151';
 const CORE_ASSETS = [
   "/",
   "/offline",
@@ -47,10 +47,12 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
+  // Hanya tangani permintaan dari origin sendiri
   if (url.origin !== self.location.origin) {
     return;
   }
 
+  // Strategi: cache-first untuk aset statis, network-first untuk API & dinamis
   if (
     request.destination === 'document' ||
     request.destination === 'image' ||
@@ -62,6 +64,7 @@ self.addEventListener('fetch', (event) => {
     request.url.endsWith('.svg') ||
     request.url.endsWith('.ico')
   ) {
+    // Cache-first
     event.respondWith(
       caches.match(request).then((cached) => {
         return (
@@ -73,6 +76,7 @@ self.addEventListener('fetch', (event) => {
             }
             return response;
           }).catch(() => {
+            // Fallback ke offline untuk halaman
             if (request.destination === 'document') {
               return caches.match('/offline');
             }
@@ -81,6 +85,7 @@ self.addEventListener('fetch', (event) => {
       })
     );
   } else {
+    // Network-first (misal: API, artikel dinamis)
     event.respondWith(
       fetch(request).catch(() => {
         if (request.destination === 'document') {
