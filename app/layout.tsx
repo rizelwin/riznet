@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'Riz.Net Official',
     'electronics technician jakarta',
   ],
-  authors: [{ name: 'RizelWinhaner', url: BASE_URL }],
+  authors: [{ name: 'Rizelwinhaner', url: BASE_URL }],
   creator: 'RizelWinhaner',
   publisher: 'CV Rizelwinhaner Teknologi',
   generator: 'Next.js 16',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@rizelwinhaner',
+    site: 'https://riznetofficial.com/',
     creator: '@rizelwinhaner',
     title: 'Riz.Net Official',
     description: 'Professional Electronics Repair in Jakarta',
@@ -112,8 +112,9 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   other: {
-    'fluid-icon': '/icon.svg',
-  },
+  'fluid-icon': '/icon.svg',
+  'google-adsense-account': 'ca-pub-3718715222356798',
+},
 };
 
 export default function RootLayout({
@@ -147,13 +148,6 @@ export default function RootLayout({
         <Analytics/>
 
         <GoogleAnalytics gaId="G-GBRXF8RFCJ"/>
-
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3718715222356798"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
 
         <Script id="register-sw" strategy="afterInteractive">
           {`

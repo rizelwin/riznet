@@ -107,13 +107,6 @@ export function CookieConsent() {
       strategy="afterInteractive"
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3718715222356798"
       crossOrigin="anonymous"
-      onLoad={() => {
-        try {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn('AdSense push failed:', e);
-        }
-      }}
     />
   ) : null;
 }

@@ -77,13 +77,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://riznetofficial.com/7-fitur-tersembunyi-windows-11-perbaiki-jaringan',
-      lastModified: new Date('2026-06-10T06:05:01.358Z'),
+      lastModified: new Date('2026-06-10T07:34:56.033Z'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: 'https://riznetofficial.com/apa-itu-room-hp-dan-bahayanya-link-resmi-2025',
-      lastModified: new Date('2026-06-10T06:05:01.360Z'),
+      lastModified: new Date('2026-06-10T07:34:56.034Z'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -299,7 +299,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://riznetofficial.com/ram-naik-lagi-teknisi-capek-jelasin',
-      lastModified: new Date('2026-06-10T06:05:01.366Z'),
+      lastModified: new Date('2026-06-10T07:34:56.042Z'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },

@@ -1,5 +1,5 @@
-// Service Worker untuk Riz.Net Official — Generated on 2026-06-10T06:05:00.150Z
-const CACHE_NAME = 'riznet-v1781071500151';
+// Service Worker untuk Riz.Net Official — Generated on 2026-06-10T07:34:54.915Z
+const CACHE_NAME = 'riznet-v1781076894917';
 const CORE_ASSETS = [
   "/",
   "/offline",

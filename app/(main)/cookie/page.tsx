@@ -65,7 +65,7 @@ export default function CookiePolicyPage() {
                 url: `${BASE_URL}/icon.svg`,
               },
             },
-            dateModified: '2025-12-30',
+            dateModified: '2026-06-10',
             mainEntity: {
               '@type': 'WebSite',
               name: 'Riz.Net Official',
@@ -86,7 +86,7 @@ export default function CookiePolicyPage() {
         <header className="hero text-center mb-8">
           <h1 className="text-4xl font-bold">Cookie Policy</h1>
           <p className="update-date text-muted-foreground italic mt-2">
-            Last updated: December 30, 2025
+            Last updated: June 10, 2026
           </p>
         </header>
 
