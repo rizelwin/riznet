@@ -34,7 +34,6 @@ export async function generateSitemap() {
   '/disclaimer',
   '/copyright',
   '/subscribe',
-  '/sitemap-html',
   '/downloads',
   '/offline',
   '/not-found',
