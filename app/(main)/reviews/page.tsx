@@ -7,8 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star } from 'lucide-react';
-import styles from './reviews.module.css';
+import { Star, BadgeCheck, Smile, Send } from 'lucide-react';
 
 type Review = {
   id: string;
@@ -20,6 +19,8 @@ type Review = {
   created_at: string;
   page_path?: string;
 };
+
+const QUICK_EMOJIS = ['😀', '😍', '👍', '🔥', '✨', '🙏', '💯', '😎', '🚀', '❤️'];
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -40,7 +41,11 @@ export default function ReviewsPage() {
 
       if (!res.ok) throw new Error('Failed to fetch reviews');
       const { data } = await res.json();
-      setReviews(data || []);
+      // Sort by newest first
+      const sortedData = (data || []).sort((a: Review, b: Review) => 
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
+      setReviews(sortedData);
     } catch (err) {
       console.error('Failed to load reviews:', err);
       toast({
@@ -57,6 +62,10 @@ export default function ReviewsPage() {
     loadReviews();
   }, []);
 
+  const handleEmojiClick = (emoji: string) => {
+    setComment((prev) => prev + emoji);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedComment = comment.trim();
@@ -65,7 +74,7 @@ export default function ReviewsPage() {
     if (trimmedComment.length < 20) {
       toast({
         title: 'Ulasan terlalu pendek',
-        description: 'Minimal 20 karakter.',
+        description: 'Minimal 20 karakter agar ulasan lebih bermakna.',
         variant: 'destructive',
       });
       return;
@@ -75,9 +84,7 @@ export default function ReviewsPage() {
     try {
       const deviceType = typeof window !== 'undefined'
         ? /Android|iPhone|iPad/.test(navigator.userAgent)
-          ? navigator.userAgent.includes('Android')
-            ? 'Android'
-            : 'iOS'
+          ? navigator.userAgent.includes('Android') ? 'Android' : 'iOS'
           : 'Desktop'
         : 'General Service';
 
@@ -89,7 +96,7 @@ export default function ReviewsPage() {
           payload: {
             rating,
             comment: trimmedComment,
-            user_name: trimmedName || 'Pelanggan',
+            user_name: trimmedName || 'Pengguna Anonim',
             device_type: deviceType,
             page_path: '/reviews',
           },
@@ -106,8 +113,8 @@ export default function ReviewsPage() {
       setUserName('');
       setRating(5);
       toast({
-        title: 'Terima kasih! 🎉',
-        description: 'Ulasan Anda telah berhasil dikirim.',
+        title: 'Ulasan Terkirim!',
+        description: 'Terima kasih telah membagikan pengalaman Anda.',
       });
       loadReviews();
     } catch (err: any) {
@@ -129,111 +136,125 @@ export default function ReviewsPage() {
   const verifiedReviews = reviews.filter((r) => r.is_verified);
 
   return (
-    <>
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            Ulasan Pelanggan
-          </h1>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Pendapat jujur dari pelanggan yang telah menggunakan layanan kami.
-          </p>
+    <main className="min-h-screen bg-black text-white selection:bg-indigo-500/30">
+      <div className="container mx-auto px-4 py-8 max-w-2xl">
 
-          <div className="mt-6 flex flex-col items-center">
-            <div className="text-5xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
-              {avgRating}
-            </div>
-            <div className="flex gap-1 mt-2">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-between mb-8 border-b border-white/10 pb-6"
+        >
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Ulasan Pelanggan</h1>
+            <p className="text-sm text-gray-400 mt-1">
+              Lihat apa kata mereka tentang layanan kami.
+            </p>
+          </div>
+          <div className="text-right">
+            <div className="text-3xl font-bold text-white">{avgRating}</div>
+            <div className="flex items-center justify-end gap-0.5 mt-1">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  size={20}
-                  fill={i < Math.round(Number(avgRating)) ? 'currentColor' : 'none'}
-                  stroke="currentColor"
-                  className={i < Math.round(Number(avgRating)) ? 'text-indigo-400' : 'text-gray-600'}
+                  size={16}
+                  fill={i < Math.round(Number(avgRating)) ? '#fbbf24' : 'none'}
+                  stroke={i < Math.round(Number(avgRating)) ? '#fbbf24' : '#4b5563'}
+                  className="transition-colors"
                 />
               ))}
             </div>
-            <p className="text-sm text-gray-500 mt-2">
-              Berdasarkan {reviews.length} ulasan terverifikasi
-            </p>
+            <p className="text-xs text-gray-500 mt-1">{reviews.length} ulasan terverifikasi</p>
           </div>
         </motion.div>
 
         <motion.section
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-          className="mb-12 p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
+          className="mb-10 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md"
         >
-          <h2 className="text-xl font-semibold text-white mb-4">
-            Bagikan Pengalaman Anda
-          </h2>
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <Label htmlFor="name" className="block text-white mb-2">
-                Nama Anda (opsional)
-              </Label>
-              <Input
-                id="name"
-                type="text"
-                value={userName}
-                onChange={(e) => setUserName(e.target.value)}
-                maxLength={50}
-                className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
-              />
-            </div>
-
-            <div>
-              <Label className="block text-white mb-2">Penilaian Anda</Label>
-              <div role="radiogroup" aria-label="Penilaian" className="flex gap-2">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    onClick={() => setRating(star)}
-                    className={`text-2xl transition-transform hover:scale-110 ${
-                      rating >= star ? 'text-yellow-400' : 'text-gray-600'
-                    }`}
-                    aria-label={`Beri bintang ${star}`}
-                  >
-                    ★
-                  </button>
-                ))}
+          <form onSubmit={handleSubmit} className="flex gap-4">
+            {/* Avatar Placeholder */}
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
+                {userName ? userName.charAt(0).toUpperCase() : 'A'}
               </div>
             </div>
 
-            <div>
-              <Label htmlFor="comment" className="block text-white mb-2">
-                Ulasan Anda
-              </Label>
+            <div className="flex-1 space-y-3">
+              <div>
+                <Input
+                  type="text"
+                  value={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                  placeholder="Nama Anda (opsional)"
+                  maxLength={50}
+                  className="bg-transparent border-0 border-b border-white/10 rounded-none px-0 py-2 text-sm focus-visible:ring-0 focus-visible:border-indigo-500 transition-colors placeholder:text-gray-600"
+                />
+              </div>
+
               <Textarea
-                id="comment"
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Ceritakan pengalaman Anda dengan layanan kami (min. 20 karakter)"
-                rows={4}
-                required
-                className="bg-white/5 border-white/20 text-white placeholder:text-gray-400"
+                placeholder="Apa pengalaman Anda dengan layanan kami?"
+                rows={3}
+                className="bg-transparent border-0 resize-none focus-visible:ring-0 px-0 py-2 text-base placeholder:text-gray-600 min-h-[80px]"
               />
-            </div>
 
-            <Button
-              type="submit"
-              disabled={submitting}
-              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-2.5 transition-all"
-            >
-              {submitting ? 'Mengirim...' : 'Kirim Ulasan'}
-            </Button>
+              <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                <div className="flex items-center gap-1">
+                  <span className="text-xs text-gray-500 mr-2">Nilai:</span>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setRating(star)}
+                      className="transition-transform hover:scale-110 focus:outline-none"
+                      aria-label={`Beri bintang ${star}`}
+                    >
+                      <Star
+                        size={18}
+                        fill={rating >= star ? '#fbbf24' : 'none'}
+                        stroke={rating >= star ? '#fbbf24' : '#4b5563'}
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1">
+                  {QUICK_EMOJIS.map((emoji) => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      onClick={() => handleEmojiClick(emoji)}
+                      className="text-lg hover:scale-125 transition-transform p-1 rounded-md hover:bg-white/10"
+                      title={`Tambahkan ${emoji}`}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <Button
+                  type="submit"
+                  disabled={submitting || comment.trim().length < 20}
+                  className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-1.5 h-9 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+                >
+                  {submitting ? (
+                    <span className="animate-pulse">Mengirim...</span>
+                  ) : (
+                    <>
+                      <span>Kirim</span>
+                      <Send size={16} />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
           </form>
         </motion.section>
 
-        {/* List Reviews */}
         <AnimatePresence mode="wait">
           {loading ? (
             <motion.div
@@ -243,7 +264,7 @@ export default function ReviewsPage() {
               exit={{ opacity: 0 }}
               className="flex justify-center py-12"
             >
-              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent" />
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
             </motion.div>
           ) : verifiedReviews.length === 0 ? (
             <motion.div
@@ -251,70 +272,73 @@ export default function ReviewsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-center py-12 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10"
+              className="text-center py-16 border border-dashed border-white/10 rounded-2xl"
             >
-              <div className="text-5xl mb-4">💬</div>
-              <p className="text-gray-400 text-lg mb-2">
-                Belum ada ulasan
-              </p>
-              <p className="text-gray-500 text-sm">
-                Jadilah yang pertama membagikan pengalaman Anda!
-              </p>
+              <div className="text-4xl mb-4 opacity-50">💬</div>
+              <p className="text-gray-300 font-medium text-lg">Belum ada ulasan</p>
+              <p className="text-gray-500 text-sm mt-1">Jadilah yang pertama membagikan pengalaman Anda!</p>
             </motion.div>
           ) : (
-            <motion.div key="list" layout className="space-y-5">
-              {verifiedReviews.map((review) => (
+            <motion.div 
+              key="list" 
+              layout 
+              className="space-y-0"
+            >
+              {verifiedReviews.map((review, index) => (
                 <motion.div
                   key={review.id}
                   layout
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className="p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10"
+                  transition={{ delay: index * 0.05 }}
+                  className="group flex gap-4 p-4 border-b border-white/10 hover:bg-white/[0.02] transition-colors cursor-default"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold">
-                        {(review.user_name || 'P').charAt(0).toUpperCase()}
-                      </div>
-                      <div>
-                        <p className="text-white font-medium text-sm">
-                          {review.user_name || 'Pelanggan'}
-                        </p>
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              size={12}
-                              fill={i < review.rating ? 'currentColor' : 'none'}
-                              className={i < review.rating ? 'text-yellow-400' : 'text-gray-600'}
-                            />
-                          ))}
-                        </div>
-                      </div>
+                  {/* Reviewer Avatar */}
+                  <div className="flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center text-zinc-300 font-bold text-sm">
+                      {(review.user_name || 'A').charAt(0).toUpperCase()}
                     </div>
                   </div>
-                  <p className="text-gray-200 mb-3 leading-relaxed">
-                    {review.comment}
-                  </p>
-                  <div className="flex justify-between items-center text-xs text-gray-500">
-                    <span className="flex items-center gap-1">
-                      ✓ Pelanggan Terverifikasi
-                    </span>
-                    <span>
-                      {new Date(review.created_at).toLocaleDateString('id-ID', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })}
-                    </span>
+
+                  <div className="flex-1 min-w-0">
+                    {/* Header: Name, Verified, Date */}
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-bold text-white text-[15px] truncate">
+                        {review.user_name || 'Pengguna Anonim'}
+                      </span>
+                      {review.is_verified && (
+                        <BadgeCheck size={16} className="text-sky-500 fill-sky-500/10" />
+                      )}
+                      <span className="text-gray-500 text-[15px]">·</span>
+                      <span className="text-gray-500 text-[15px] hover:underline cursor-pointer">
+                        {new Date(review.created_at).toLocaleDateString('id-ID', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                    <p className="text-[15px] text-gray-200 mt-1 leading-relaxed whitespace-pre-wrap break-words">
+                      {review.comment}
+                    </p>
+
+                    <div className="flex items-center gap-1 mt-3">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={14}
+                          fill={i < review.rating ? '#fbbf24' : 'none'}
+                          stroke={i < review.rating ? '#fbbf24' : '#3f3f46'}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               ))}
             </motion.div>
           )}
         </AnimatePresence>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

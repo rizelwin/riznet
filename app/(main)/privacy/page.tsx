@@ -1,4 +1,3 @@
-// app/privacy/page.tsx
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { AdSlot } from '@/components/ad-slot';
@@ -10,7 +9,7 @@ export const metadata = {
   title: 'Privacy Policy — Riz.Net Official',
   description: 'Transparency on data usage, cookies, and Google AdSense integration. We do not sell your personal data.',
   keywords: 'riz.net privacy policy, cookie policy, google adsense indonesia, personal data protection, technician jakarta',
-  authors: [{ name: 'Rizel Winhaner' }],
+  authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: `${BASE_URL}/privacy`,
@@ -37,7 +36,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@rizelwinhaner',
+    site: 'https://riznetofficial.com',
     creator: '@rizelwinhaner',
     title: 'Privacy Policy • Riz.Net',
     description: 'Your data is safe. We do not collect personal information without consent. Learn more here.',
@@ -62,7 +61,7 @@ export default function PrivacyPage() {
               name: 'Riz.Net Official',
               logo: { '@type': 'ImageObject', url: `${BASE_URL}/icon.svg` },
             },
-            dateModified: '2025-12-06',
+            dateModified: '2026-06-11',
           }),
         }}
       />
@@ -71,13 +70,13 @@ export default function PrivacyPage() {
         <header className="hero text-center mb-6">
           <h1 className="text-4xl font-bold">Privacy Policy</h1>
           <p className="update-date text-muted-foreground font-medium mt-1">
-            Last updated: December 6, 2025
+            Last updated: June 11, 2026
           </p>
         </header>
 
         <section className="mb-10">
           <p className="text-lg max-w-3xl mx-auto">
-            Riz.Net Official (<strong>"we"</strong>) respects your privacy. This page explains how we handle personal data, use <em>cookies</em>, and integrate third-party services — particularly <strong>Google AdSense</strong> — in compliance with Google’s latest policies (2025).
+            Riz.Net Official (<strong>"we"</strong>) respects your privacy. This page explains how we handle personal data, use <em>cookies</em>, and integrate third-party services — particularly <strong>Google AdSense</strong> — in compliance with Google's latest policies (2025) and Indonesian data protection laws.
           </p>
         </section>
 
@@ -157,7 +156,7 @@ export default function PrivacyPage() {
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">3. Cookie Consent</h2>
           <p className="mb-4">
-            On your first visit, you’ll see a <strong>cookie consent banner</strong>. By clicking <strong>"Accept"</strong>, you consent to non-essential cookies.
+            On your first visit, you'll see a <strong>cookie consent banner</strong>. By clicking <strong>"Accept"</strong>, you consent to non-essential cookies.
           </p>
 
           <Card className="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-5 mb-6">
@@ -180,7 +179,7 @@ export default function PrivacyPage() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">4. Official Google Policies</h2>
-          <p className="mb-4">For complete details, please review Google’s official policies:</p>
+          <p className="mb-4">For complete details, please review Google's official policies:</p>
           <ul className="space-y-2">
             <li>
               <a
@@ -234,7 +233,7 @@ export default function PrivacyPage() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">6. Your Rights</h2>
-          <p>As a visitor, you have the right to:</p>
+          <p className="mb-4">As a visitor, you have the right to:</p>
           <ul className="list-disc pl-6">
             <li>Reject non-essential cookies</li>
             <li>Request information about collected data</li>
@@ -243,10 +242,165 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">7. Contact</h2>
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>⚖️</span> 7. Legal Compliance & Standards
+          </h2>
+          <p className="mb-6">
+            Our privacy practices are designed in compliance with Indonesian laws, international regulations, and industry security standards:
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-4 mb-6">
+            <Card className="bg-emerald-50/60 dark:bg-emerald-900/10 border-l-4 border-emerald-500 p-5">
+              <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+                <span>🇮🇩</span> Indonesian Laws
+              </h3>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <strong>UU PDP (No. 27/2022)</strong>: Data subject rights, breach notification within 3×24 hours, and administrative sanctions compliance
+                </li>
+                <li>
+                  <strong>UU ITE (No. 11/2008)</strong>: Electronic system provider obligations and right to be forgotten
+                </li>
+                <li>
+                  <strong>PP PSTE (No. 71/2019)</strong>: Data localization and disaster recovery requirements
+                </li>
+              </ul>
+            </Card>
+
+            <Card className="bg-blue-50/60 dark:bg-blue-900/10 border-l-4 border-blue-500 p-5">
+              <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+                <span>🇪🇺</span> GDPR (EU Users)
+              </h3>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <strong>Article 5-6</strong>: Lawful data processing principles
+                </li>
+                <li>
+                  <strong>Article 17</strong>: Right to erasure ('right to be forgotten')
+                </li>
+                <li>
+                  <strong>Article 25</strong>: Data protection by design and by default
+                </li>
+                <li>
+                  <strong>Article 32-33</strong>: Security of processing and breach notification
+                </li>
+              </ul>
+            </Card>
+          </div>
+
+          <Card className="bg-purple-50/60 dark:bg-purple-900/10 border-l-4 border-purple-500 p-5">
+            <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+              <span>🔒</span> Security Standards
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <strong>✓ OWASP Top 10 2021</strong>
+                <p className="text-muted-foreground">Web application security compliance</p>
+              </div>
+              <div>
+                <strong>✓ PCI DSS v4.0</strong>
+                <p className="text-muted-foreground">Payment card industry standards</p>
+              </div>
+              <div>
+                <strong>✓ ISO 27001:2022</strong>
+                <p className="text-muted-foreground">Information security management</p>
+              </div>
+              <div>
+                <strong>✓ SOC 2 Type II</strong>
+                <p className="text-muted-foreground">Service organization controls</p>
+              </div>
+            </div>
+          </Card>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>📅</span> 8. Data Retention Policy
+          </h2>
+          <p className="mb-6">
+            We retain data only as long as necessary for its intended purpose, in accordance with legal requirements:
+          </p>
+
+          <Card className="bg-amber-50/60 dark:bg-amber-900/10 border-l-4 border-amber-500 p-5">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-amber-300 dark:border-amber-700">
+                    <th className="text-left py-2 pr-4 font-semibold">Data Type</th>
+                    <th className="text-left py-2 font-semibold">Retention Period</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-amber-200 dark:divide-amber-800">
+                  <tr>
+                    <td className="py-2 pr-4">User account data</td>
+                    <td className="py-2">Until deletion + 30 days grace period</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">Transaction records</td>
+                    <td className="py-2">10 years (Indonesian tax law)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">Audit logs</td>
+                    <td className="py-2">7 years (financial audit requirement)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">Session tokens</td>
+                    <td className="py-2">Maximum 1 hour (auto-expire)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">IP hashes</td>
+                    <td className="py-2">90 days (then auto-purge)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">Anonymous analytics</td>
+                    <td className="py-2">24 months</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>🛡️</span> 9. Privacy by Design
+          </h2>
+          <p className="mb-6">
+            We implement privacy protection at the core of our systems architecture:
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <Card className="bg-slate-50/60 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-700 p-5">
+              <h3 className="font-semibold mb-2 flex items-center gap-2">
+                <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                Data Encryption
+              </h3>
+              <ul className="text-sm space-y-1 text-muted-foreground">
+                <li>✓ All IP addresses hashed using SHA-256 with salt</li>
+                <li>✓ Personal data encrypted at rest (pgcrypto)</li>
+                <li>✓ Column-level encryption for sensitive fields</li>
+              </ul>
+            </Card>
+
+            <Card className="bg-slate-50/60 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-700 p-5">
+              <h3 className="font-semibold mb-2 flex items-center gap-2">
+                <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Automatic Protection
+              </h3>
+              <ul className="text-sm space-y-1 text-muted-foreground">
+                <li>✓ Automatic data anonymization after retention period</li>
+                <li>✓ User consent tracking for all data processing</li>
+                <li>✓ Data portability support (GDPR Article 20)</li>
+              </ul>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold mb-4">10. Contact</h2>
           <Card className="text-center p-6 max-w-2xl mx-auto">
             <p className="mb-2">🔍 Have privacy questions?</p>
-            <p className="mb-4">We’re ready to help — quickly and transparently.</p>
+            <p className="mb-4">We're ready to help — quickly and transparently.</p>
             <Link
               href="https://wa.me/6282257660240?text=Hi%20Riz.Net%2C%20I%20have%20a%20question%20about%20your%20privacy%20policy."
               target="_blank"

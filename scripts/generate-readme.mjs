@@ -98,7 +98,7 @@ const renderReadme = async (treeLines, pkg) => `
 ![Riz.Net Logo](https://riznetofficial.com//assets/logo.png)
 *Professional • Trusted • 24/7 Support • Jakarta & Greater Area*
 
-> **Built by Rizel Winhaner** — ATEI-Certified Electronics Technician  
+> **Built by Rizelwinhaner** — ATEI-Certified Electronics Technician  
 > Expert repair services for smartphones, laptops, and PCs — with warranty, free data backup, and 24/7 WhatsApp consultation.
 
 ---

@@ -29,7 +29,7 @@ export default function ArticleSchema({
           mainEntityOfPage: url,
           author: {
             '@type': 'Person',
-            name: 'Rizel Winhaner',
+            name: 'Rizelwinhaner',
           },
         }),
       }}

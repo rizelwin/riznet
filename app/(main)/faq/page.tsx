@@ -134,21 +134,6 @@ export default function FAQPage() {
         </div>
 
         <div className="container mx-auto px-4 py-12 max-w-4xl">
-          <h1 className="text-4xl font-bold mb-4 text-center">
-            Frequently Asked Questions (FAQ)
-          </h1>
-          <p className="text-center text-muted-foreground mb-12">
-            Find quick answers. Still unsure?{" "}
-            <a
-              href="https://wa.me/6282257660240?text=Hi%20Riz.Net%2C%20I%20have%20a%20question%20about%20your%20service."
-              className="text-accent hover:underline"
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-            >
-              Chat us on WhatsApp
-            </a>
-            .
-          </p>
 
           <div className="space-y-12">
             {faqs.map((category, idx) => (
@@ -177,24 +162,6 @@ export default function FAQPage() {
                 </div>
               </section>
             ))}
-          </div>
-
-          <div className="mt-16 p-8 bg-accent/5 border border-accent/20 rounded-lg text-center">
-            <h2 className="text-2xl font-bold mb-4">
-              Still Have Questions?
-            </h2>
-            <p className="text-muted-foreground mb-6">
-              Our certified technician is ready to help 24/7 via WhatsApp.  
-              <strong>Average response time: under 5 minutes.</strong>
-            </p>
-            <a
-              href="https://wa.me/6282257660240?text=Hi%20Riz.Net%2C%20I%27d%20like%20to%20consult%20about%20a%20repair."
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="inline-block bg-accent text-accent-foreground px-6 py-3 rounded-lg hover:bg-accent/90 transition-colors font-medium"
-            >
-              Chat on WhatsApp Now
-            </a>
           </div>
         </div>
 

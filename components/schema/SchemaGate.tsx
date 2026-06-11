@@ -9,7 +9,6 @@ export default function SchemaGate({
 }) {
   const pathname = usePathname()
 
-  //ADMIN & DASHBOARD
   if (pathname.startsWith('/admin')) return null
 
   return <>{children}</>

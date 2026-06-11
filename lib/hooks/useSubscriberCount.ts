@@ -38,7 +38,6 @@ export function useSubscriberAndReviewCount() {
 
         const reviewCount = count || 0;
 
-        // Gabungkan data
         setData({
           subscribers: subData.count,
           reviews: reviewCount,

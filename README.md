@@ -1,7 +1,7 @@
 ![Riz.Net Logo](https://riznetofficial.com//assets/logo.png)
 *Professional • Trusted • 24/7 Support • Jakarta & Greater Area*
 
-> **Built by Rizel Winhaner** — ATEI-Certified Electronics Technician  
+> **Built by Rizelwinhaner** — ATEI-Certified Electronics Technician  
 > Expert repair services for smartphones, laptops, and PCs — with warranty, free data backup, and 24/7 WhatsApp consultation.
 
 ---
@@ -30,6 +30,8 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── cookie/
 │   │   │   └── page.tsx
+│   │   ├── copyright/
+│   │   │   └── page.tsx
 │   │   ├── disclaimer/
 │   │   │   └── page.tsx
 │   │   ├── faq/
@@ -52,8 +54,6 @@ app/
 │   │   │   ├── loading.tsx
 │   │   │   └── page.tsx
 │   │   ├── services/
-│   │   │   └── page.tsx
-│   │   ├── sitemap-html/
 │   │   │   └── page.tsx
 │   │   ├── subscribe/
 │   │   │   ├── EthicalHackerBootScreen.tsx
@@ -110,7 +110,6 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── admin.module.css
 │   │   ├── layout.tsx
-│   │   ├── middleware.ts
 │   │   └── page.tsx
 │   ├── api/
 │   │   ├── article/
@@ -118,6 +117,8 @@ app/
 │   │   │       └── ld+json/
 │   │   │           └── route.ts
 │   │   ├── articles/
+│   │   │   └── route.ts
+│   │   ├── fetch-software-image/
 │   │   │   └── route.ts
 │   │   ├── interactions/
 │   │   │   └── route.ts
@@ -132,6 +133,15 @@ app/
 │   │   └── support/
 │   │       └── ai-chat/
 │   │           └── route.ts
+│   ├── api-docs/
+│   │   ├── _components/
+│   │   │   ├── BootSequence.tsx
+│   │   │   ├── CodeBlock.tsx
+│   │   │   ├── EndpointCard.tsx
+│   │   │   ├── SearchBar.tsx
+│   │   │   └── Sidebar.tsx
+│   │   ├── layout.tsx
+│   │   └── page.tsx
 │   ├── atom.xml/
 │   │   └── route.ts
 │   ├── auth/
@@ -143,7 +153,16 @@ app/
 │   ├── callback/
 │   ├── dashboard/
 │   │   └── page.tsx
+│   ├── downloads/
+│   │   ├── _data/
+│   │   │   └── software.ts
+│   │   ├── layout.tsx
+│   │   └── page.tsx
 │   ├── login/
+│   │   └── page.tsx
+│   ├── post-login/
+│   │   └── page.tsx
+│   ├── post-signup/
 │   │   └── page.tsx
 │   ├── providers/
 │   │   └── NotificationProvider.tsx
@@ -153,7 +172,6 @@ app/
 │   │   └── page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
-│   ├── middleware.ts
 │   ├── providers.tsx
 │   ├── robots.ts
 │   └── sitemap.ts
@@ -337,6 +355,7 @@ content/
 │       ├── cara-backup-data-sebelum-servis-hp-laptop.md
 │       ├── cara-bersihkan-ram-hp-agar-tidak-lemot.md
 │       ├── cara-cek-keaslian-windows-office-laptop.md
+│       ├── cara-fix-error-bsod-critical-process-died-windows-10.md
 │       ├── cara-gunakan-network-reset-windows-aman.md
 │       ├── cara-hemat-baterai-hp-tahan-seharian.md
 │       ├── cara-meningkatkan-sinyal-hp-tips-praktis.md
@@ -407,12 +426,16 @@ lib/
 │   ├── allowed-comment-slugs.ts
 │   ├── articles.ts
 │   ├── auth.ts
+│   ├── config.ts
 │   ├── markdown-to-html.ts
 │   ├── mdx.ts.bak
 │   ├── reviews.ts
+│   ├── software-image-service.ts
 │   ├── storage.ts
 │   └── utils.ts
 logs/
+│   ├── article-generation.log
+│   ├── generation-errors.log
 │   └── seo-report.json
 public/
 │   ├── assets/
@@ -559,12 +582,14 @@ public/
 │   │       └── win11-25h2-banner.jpg
 │   ├── og/
 │   │   ├── 7-fitur-tersembunyi-windows-11-perbaiki-jaringan.jpg
+│   │   ├── advanced-saas.jpg
 │   │   ├── apa-itu-room-hp-dan-bahayanya-link-resmi-2025.jpg
 │   │   ├── aplikasi-terblokir-firewall-windows-izinkan.jpg
 │   │   ├── aplikasi-tidak-bisa-akses-internet-wifi-normal.jpg
 │   │   ├── bahaya-software-bajakan-malware-kerusakan.jpg
 │   │   ├── beri-izin-internet-aplikasi-android-windows.jpg
 │   │   ├── bersihkan-cache-aplikasi-rusak-error-jaringan.jpg
+│   │   ├── business-web-app.jpg
 │   │   ├── cara-agar-penyimpanan-hp-tidak-cepat-penuh.jpg
 │   │   ├── cara-atasi-hp-nge-lag-saat-main-game.jpg
 │   │   ├── cara-atasi-laptop-cepat-panas-overheating.jpg
@@ -578,10 +603,12 @@ public/
 │   │   ├── cara-perbaiki-driver-wifi-hilang-windows.jpg
 │   │   ├── cara-percepat-koneksi-wifi-di-rumah.jpg
 │   │   ├── cek-keaslian-windows-office-laptop.jpg
+│   │   ├── custom-enterprise.jpg
 │   │   ├── default.jpg
 │   │   ├── deteksi-wifi-diblokir-isp-router-solusi.jpg
 │   │   ├── dns-tidak-merespons-ganti-google-cloudflare.jpg
 │   │   ├── emulator-ringan-untuk-pc-low-end-2025-link-resmi.jpg
+│   │   ├── enterprise-platform.jpg
 │   │   ├── foto-teknisi.jpg
 │   │   ├── foto-teknisi.webp
 │   │   ├── ft1.webp
@@ -597,9 +624,12 @@ public/
 │   │   ├── penyebab-hp-restart-sendiri-dan-solusinya.jpg
 │   │   ├── penyimpanan-penuh-bikin-error-jaringan-hp.jpg
 │   │   ├── perbedaan-ssd-dan-hdd-mana-lebih-awet.jpg
+│   │   ├── personal-site.jpg
 │   │   ├── powershell-diagnosa-masalah-wifi-pemula.jpg
 │   │   ├── ram-naik-lagi-teknisi-capek-jelasin.jpg
 │   │   ├── sharing-wifi-laptop-ke-hp-hotspot-windows.jpg
+│   │   ├── starter-umkm.jpg
+│   │   ├── umkm-pro.jpg
 │   │   ├── undervolting-cpu-gpu-laptop-gaming-turun-panas.jpg
 │   │   ├── whatsapp-instagram-tidak-bisa-terbuka-solusi.jpg
 │   │   ├── wifi-terhubung-tapi-tidak-ada-internet-windows.jpg
@@ -612,7 +642,8 @@ public/
 │   ├── apple-touch-icon.png
 │   ├── BingSiteAuth.xml
 │   ├── browserconfig.xml
-│   ├── default.jpg.png
+│   ├── default.jpg
+│   ├── default.png
 │   ├── facebook.svg
 │   ├── favicon-192x192.png
 │   ├── favicon-512x512.png
@@ -621,6 +652,7 @@ public/
 │   ├── favicon.svg
 │   ├── foto-teknisi.jpg
 │   ├── google-site-verification.txt
+│   ├── google08c218f935da0411.html
 │   ├── googlec3c421023d5084ee.html
 │   ├── icon-dark-32x32.png
 │   ├── icon-light-32x32.png
@@ -655,6 +687,7 @@ scripts/
 │   ├── 03-seed-data.sql
 │   ├── 04-create-functions.sql
 │   ├── compress-images.js
+│   ├── generate-articles-gemini.mjs
 │   ├── generate-kb.mjs
 │   ├── generate-readme.mjs
 │   ├── generate-sw.mjs
@@ -681,8 +714,8 @@ types/
 .env.local
 .eslintrc.json
 .gitignore
-9.0.0
 components.json
+middleware.ts
 next-env.d.ts
 next.config.mjs
 package.json
@@ -702,7 +735,7 @@ tsconfig.tsbuildinfo
 - **`README.md`**  
   - This auto-generated documentation file
 - **`package.json`**  
-  - Name: `my-v0-project` | Version: `0.1.0`
+  - Name: `riznet-project` | Version: `0.6.4`
 - **`app/`**, **`components/`**, **`lib/`**  
   - Core Next.js App Router architecture
 - **`public/`**  
@@ -760,8 +793,6 @@ pnpm run updater
 pnpm exec tsx scripts/simple-updater.mjs
 node scripts/generate-sw.mjs
 node scripts/generate-readme.mjs
-node scripts/seo/generate-robots.mjs
-node scripts/seo/generate-all.mjs
 ```
 
 ---
@@ -778,5 +809,5 @@ node scripts/seo/generate-all.mjs
 
 ---
 
-_📘 This README was auto-generated by `scripts/generate-readme.mjs` on 05/03/2026, 17.19.18._  
+_📘 This README was auto-generated by `scripts/generate-readme.mjs` on 11/06/2026, 22.37.11._  
 © 2021–2026 Riz.Net Official. All rights reserved.

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "ATEI technician Jakarta",
     "phone repair Jakarta",
     "laptop repair center",
-    "Rizel Winhaner",
+    "Rizelwinhaner",
     "on-site tech service Jakarta",
   ],
   openGraph: {

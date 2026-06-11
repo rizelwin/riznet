@@ -90,7 +90,7 @@ export default function GlobalSchema() {
     },
     founder: {
       '@type': 'Person',
-      name: 'Rizel Winhaner',
+      name: 'Rizelwinhaner',
       jobTitle: 'ATEI-Certified Electronics Technician & Full-Stack Developer',
       worksFor: { '@type': 'Organization', name: 'Riz.Net Official' },
     },

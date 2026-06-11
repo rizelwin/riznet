@@ -7,21 +7,38 @@ export async function generateSitemap() {
 
   const baseUrl = 'https://riznetofficial.com/';
   const staticPaths = [
-    '/',
-    '/services',
-    '/contact',
-    '/garansi',
-    '/faq',
-    '/reviews',
-    '/testimoni',
-    '/about',
-    '/privacy',
-    '/terms',
-    '/cookie',
-    '/disclaimer',
-    '/help',
-    '/blog',
-  ];
+  '/',
+  '/id', 
+
+  '/search',
+
+  '/services',
+  '/tracking',
+  '/garansi',
+
+  '/blog',
+  '/artikel',
+  '/update-news',
+  '/reviews',
+  '/testimoni',
+
+  '/about',
+  '/contact',
+  '/faq',
+  '/help',
+  '/api-docs',
+
+  '/privacy',
+  '/terms',
+  '/cookie',
+  '/disclaimer',
+  '/copyright',
+  '/subscribe',
+  '/sitemap-html',
+  '/downloads',
+  '/offline',
+  '/not-found',
+];
 
   const articlesDir = path.join(process.cwd(), 'content', 'articles');
   let articleSlugs = [];

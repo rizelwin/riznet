@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "24/7 tech support Jakarta",
     "Riz.Net search",
   ],
-  authors: [{ name: "Rizel Winhaner", url: BASE_URL }],
+  authors: [{ name: "Rizelwinhaner", url: BASE_URL }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: `${BASE_URL}/search`,

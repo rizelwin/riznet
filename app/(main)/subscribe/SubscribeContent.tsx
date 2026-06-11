@@ -312,22 +312,6 @@ export default function SubscribeContent() {
             Response within 8 minutes • Include your project scope for faster estimation
           </p>
         </motion.div>
-
-        <footer className="mt-24 pt-8 text-center border-t border-gray-800">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()}{' '}
-            <Link href="/" className="text-emerald-400 hover:underline">
-              Riz.Net Official
-            </Link>
-            {' '} CV Rizelwinhaner Teknologi
-          </p>
-          <div className="mt-2 text-sm text-gray-600">
-            Jl. Melati No.10, 10110 •{' '}
-            <Link href="tel:+6282257660240" className="text-emerald-400">
-              +62 822-5766-0240
-            </Link>
-          </div>
-        </footer>
       </div>
     </div>
   );

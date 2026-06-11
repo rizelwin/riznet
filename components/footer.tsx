@@ -172,24 +172,34 @@ export function Footer() {
         </div>
 
 
-        <div className="pt-5 text-center border-t border-border/30">
-          <p className="copyright text-muted-foreground">
-            © {new Date().getFullYear()}{' '}
-            <Link href="/" className="text-primary hover:text-primary/80 font-semibold transition-colors">
-              Riz.Net Official
-            </Link>
-            <span className="font-medium text-accent"> — Professional Phone & Laptop Repair</span>.
-          </p>
-          <div className="mt-2 text-sm leading-relaxed text-muted-foreground/85 text-balance">
-            Jl. Melati No.10, Central Jakarta {' '}
-            <Link
-              href="tel:+6282257660240"
-              className="text-primary underline hover:text-primary/80 transition-colors"
-            >
-              +62 822-5766-0240
-            </Link>
-          </div>
-        </div>
+      <div className="pt-5 text-center border-t border-border/30">
+  <p className="copyright text-muted-foreground">
+    <Link 
+      href="/copyright" 
+      className="inline-flex items-center gap-1 hover:text-primary transition-colors group"
+    >
+      <span className="text-lg group-hover:scale-110 transition-transform">©</span>
+      <span>
+        {new Date().getFullYear()}{' '}
+        <span className="text-primary hover:text-primary/80 font-semibold transition-colors">
+          Riz.Net Official
+        </span>
+      </span>
+    </Link>
+    <span className="font-medium text-accent"> — Professional Phone & Laptop Repair</span>.
+  </p>
+  <div className="mt-2 text-sm leading-relaxed text-muted-foreground/85 text-balance">
+    Jl. Melati No.10, Central Jakarta {' '}
+  </div>
+  <p className="mt-3 text-xs text-muted-foreground/60 italic">
+    <Link 
+      href="/copyright" 
+      className="hover:text-primary transition-colors underline decoration-dotted underline-offset-2"
+    >
+      View Full Copyright Declaration →
+    </Link>
+  </p>
+</div>
       </div>
     </footer>
   );

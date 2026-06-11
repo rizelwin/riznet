@@ -1,15 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { AdSlot } from '@/components/ad-slot';
-import { MapPin, Phone, Mail, Clock, Star } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Star, RefreshCw, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface Review {
   id: string;
   rating: number;
   comment: string;
+  user_name?: string;
   created_at: string;
+  is_verified: boolean;
 }
 
 function RizNetAIIcon({ className = "w-6 h-6" }: { className?: string }) {
@@ -76,33 +79,50 @@ function RizNetAIIcon({ className = "w-6 h-6" }: { className?: string }) {
 export default function ContactPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const res = await fetch('/api/interactions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'get_public_reviews' }),
-        });
+  const fetchReviews = useCallback(async (showRefreshIndicator = false) => {
+    if (showRefreshIndicator) setIsRefreshing(true);
+    
+    try {
+      const res = await fetch('/api/interactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_public_reviews' }),
+        cache: 'no-store', // Force fresh data
+      });
 
-        if (!res.ok) throw new Error('Failed to load reviews');
-        const { data } = await res.json();
-        const verified = (data || []).filter((r: any) => r.is_verified);
-        setReviews(verified.slice(0, 3));
-      } catch (err) {
-        console.error('Failed to load reviews:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchReviews();
+      if (!res.ok) throw new Error('Failed to load reviews');
+      const { data } = await res.json();
+      const verified = (data || []).filter((r: any) => r.is_verified);
+      setReviews(verified.slice(0, 5)); // Show top 5 verified reviews
+      setLastUpdate(new Date());
+    } catch (err) {
+      console.error('Failed to load reviews:', err);
+    } finally {
+      setLoading(false);
+      setIsRefreshing(false);
+    }
   }, []);
 
+  useEffect(() => {
+    fetchReviews();
+
+    const interval = setInterval(() => {
+      fetchReviews(true);
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, [fetchReviews]);
+
   const mapEmbedUrl =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.283794027252!2d106.82518417522202!3d-6.17511629404108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3bc5a61d2c5%3A0x6c5d2b95b641b2d2!2sJl.%20Melati%20No.10%2C%20Petojo%20Utara%2C%20Kec.%20Gambir%2C%20Kota%20Jakarta%20Pusat!5e0!3m2!1sen!2sus!4v1718912000000!5m2!1sen!2sus';
-  
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.283794027252!2d106.82518417522202!3d-6.17511629404108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3bc5a61d2c5%3A0x6c5d2b95b641b2d2!2sJl.%20Melati%20No.10%2C%20Petojo%20Utara%2C%20Kec.%20Gambir%2C%20Kota%20Jakarta%20Pusat!5e0!3m2!1sen!2sus!4v1718912000000!5m2!1sen!2sus';
+
+  const avgRating = reviews.length > 0
+    ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+    : '0.0';
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-4">
@@ -212,22 +232,68 @@ export default function ContactPage() {
           </p>
         </div>
 
-      <div className="rounded-lg overflow-hidden border border-border mb-12 w-full aspect-video relative">
-  <iframe
-    src={mapEmbedUrl}
-    width="100%"
-    height="100%"
-    frameBorder="0"
-    style={{ border: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-    allowFullScreen
-    loading="lazy"
-    title="Riz.Net Location in Central Jakarta"
-  ></iframe>
-</div>
-
+        <div className="rounded-lg overflow-hidden border border-border mb-12 w-full aspect-video relative">
+          <iframe
+            src={mapEmbedUrl}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            style={{ border: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+            allowFullScreen
+            loading="lazy"
+            title="Riz.Net Location in Central Jakarta"
+          ></iframe>
+        </div>
 
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-center mb-8">Trusted by 1,200+ Customers</h2>
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-3">
+              <h2 className="text-2xl font-bold">Trusted by 1,200+ Customers</h2>
+              {reviews.length > 0 && (
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20">
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-3 h-3 ${
+                          i < Math.round(Number(avgRating))
+                            ? 'text-yellow-500 fill-yellow-500'
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-yellow-600 dark:text-yellow-400">
+                    {avgRating}
+                  </span>
+                </div>
+              )}
+            </div>
+            <button
+              onClick={() => fetchReviews(true)}
+              disabled={isRefreshing}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary transition-colors disabled:opacity-50"
+              title="Refresh reviews"
+            >
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+              <span className="text-sm hidden sm:inline">Refresh</span>
+            </button>
+          </div>
+
+          {lastUpdate && (
+            <div className="flex items-center gap-2 mb-4 text-xs text-muted-foreground">
+              <CheckCircle2 className="w-3 h-3 text-green-500" />
+              <span>
+                Last updated: {lastUpdate.toLocaleTimeString('id-ID', { 
+                  hour: '2-digit', 
+                  minute: '2-digit',
+                  second: '2-digit'
+                })}
+              </span>
+              <span className="text-muted-foreground/50">• Auto-refresh every 30s</span>
+            </div>
+          )}
+
           {loading ? (
             <div className="space-y-4">
               {[1, 2, 3].map((i) => (
@@ -239,29 +305,70 @@ export default function ContactPage() {
               ))}
             </div>
           ) : reviews.length > 0 ? (
-            <div className="space-y-4">
-              {reviews.map((review) => (
-                <div key={review.id} className="border border-border rounded-lg p-5 bg-card hover:shadow-md transition-shadow duration-300">
-                  <div className="flex items-center gap-2 mb-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`w-4 h-4 ${
-                          i < review.rating
-                            ? 'text-yellow-500 fill-yellow-500'
-                            : 'text-gray-300'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground italic">"{review.comment}"</p>
-                  <p className="text-sm text-gray-500 mt-2">— Verified Customer</p>
-                </div>
-              ))}
-            </div>
+            <AnimatePresence mode="popLayout">
+              <div className="space-y-4">
+                {reviews.map((review, idx) => (
+                  <motion.div
+                    key={review.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ delay: idx * 0.05 }}
+                    className="border border-border rounded-lg p-5 bg-card hover:shadow-md transition-shadow duration-300"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                          {(review.user_name || 'P').charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-medium text-sm">
+                            {review.user_name || 'Pelanggan'}
+                          </p>
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`w-3 h-3 ${
+                                  i < review.rating
+                                    ? 'text-yellow-500 fill-yellow-500'
+                                    : 'text-gray-300'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Verified</span>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground italic mb-3">"{review.comment}"</p>
+                    <p className="text-xs text-gray-500">
+                      {new Date(review.created_at).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </AnimatePresence>
           ) : (
-            <p className="text-center text-muted-foreground">No reviews yet.</p>
+            <p className="text-center text-muted-foreground py-8">No reviews yet.</p>
           )}
+
+          <div className="mt-6 text-center">
+            <Link
+              href="/reviews"
+              className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
+            >
+              View all reviews
+              <span>→</span>
+            </Link>
+          </div>
         </div>
       </div>
 

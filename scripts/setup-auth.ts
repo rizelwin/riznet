@@ -40,7 +40,7 @@ async function createAdminUser() {
       email,
       email_confirm: true,
       user_metadata: {  // ✅ benar: user_metadata (bukan user_meta)
-        full_name: 'Rizel Winhaner',
+        full_name: 'Rizelwinhaner',
         role: 'admin'
       }
     });

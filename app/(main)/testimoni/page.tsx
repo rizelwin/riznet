@@ -1,14 +1,17 @@
-// app/testimoni/page.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 
 interface Review {
+  id: string;
   user_name: string;
   rating: number;
   comment: string;
   created_at: string;
+  is_verified: boolean;
 }
 
 export default function TestimoniPage() {
@@ -16,34 +19,33 @@ export default function TestimoniPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const mockReviews: Review[] = [
-      {
-        user_name: "Budi Santoso",
-        rating: 5,
-        comment: "Fast and professional laptop service. Transparent pricing and clear warranty. Highly recommended!",
-        created_at: "2025-01-15T10:30:00Z",
-      },
-      {
-        user_name: "Siti Nurhaliza",
-        rating: 5,
-        comment: "My phone, which kept restarting on its own, is now fully fixed. The technician was honest and friendly.",
-        created_at: "2025-01-14T14:20:00Z",
-      },
-      {
-        user_name: "Ahmad Yani",
-        rating: 4,
-        comment: "My overheating gaming laptop now runs cool. They replaced the thermal paste and cleaned all the dust. Excellent!",
-        created_at: "2025-01-13T09:15:00Z",
-      },
-    ];
+    const fetchReviews = async () => {
+      try {
+        const res = await fetch('/api/interactions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'get_public_reviews' }),
+        });
 
-    const timer = setTimeout(() => {
-      setReviews(mockReviews);
-      setLoading(false);
-    }, 1000);
+        if (!res.ok) throw new Error('Failed to fetch reviews');
+        const { data } = await res.json();
 
-    return () => clearTimeout(timer);
+        const verifiedReviews = (data || []).filter((r: Review) => r.is_verified);
+        setReviews(verifiedReviews);
+      } catch (err) {
+        console.error('Failed to load reviews:', err);
+        setReviews([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReviews();
   }, []);
+
+  const avgRating = reviews.length > 0
+    ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+    : '0.0';
 
   return (
     <>
@@ -56,9 +58,45 @@ export default function TestimoniPage() {
         role="main"
         style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1.5rem" }}
       >
-        <header className="hero" role="banner">
-          <h1 className="text-3xl font-bold mb-2">Customer Testimonials</h1>
-        </header>
+        <motion.header 
+          className="hero text-center mb-8" 
+          role="banner"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+            Customer Testimonials
+          </h1>
+          <p className="text-muted-foreground">
+            Live ratings & genuine reviews from our valued customers.
+          </p>
+        </motion.header>
+
+        <motion.div 
+          className="flex flex-col items-center my-8 p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 max-w-md mx-auto"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+        >
+          <div className="text-5xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+            {avgRating}
+          </div>
+          <div className="flex gap-1 mt-2">
+            {[...Array(5)].map((_, i) => (
+              <Star
+                key={i}
+                size={24}
+                fill={i < Math.round(Number(avgRating)) ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                className={i < Math.round(Number(avgRating)) ? 'text-yellow-400' : 'text-gray-600'}
+              />
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground mt-2">
+            Berdasarkan {reviews.length} ulasan terverifikasi
+          </p>
+        </motion.div>
 
         <p
           style={{
@@ -70,7 +108,7 @@ export default function TestimoniPage() {
           }}
         >
           Over <strong>1,200+ customers</strong> have trusted their devices to Riz.Net since 2021.  
-          <br />
+          <br/>
           Below are verified, genuine reviews — <em>unedited and authentic</em>.
         </p>
 
@@ -106,9 +144,12 @@ export default function TestimoniPage() {
               </div>
             ) : reviews.length > 0 ? (
               reviews.map((review, index) => (
-                <div
-                  key={index}
+                <motion.div
+                  key={review.id}
                   className="highlight"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1, duration: 0.4 }}
                   style={{
                     background: "var(--card-bg, #1e293b)",
                     padding: "1.5rem",
@@ -121,7 +162,7 @@ export default function TestimoniPage() {
                     {"★".repeat(review.rating)}
                     {"☆".repeat(5 - review.rating)}
                   </div>
-                  <p style={{ lineHeight: 1.6, marginBottom: "1rem", fontStyle: "italic" }}>
+                  <p style={{ lineHeight: 1.6, marginBottom: "1rem", fontStyle: "italic", color: "var(--foreground, #e2e8f0)" }}>
                     “{review.comment}”
                   </p>
                   <div
@@ -131,14 +172,14 @@ export default function TestimoniPage() {
                       color: "var(--muted-foreground, #94a3b8)",
                     }}
                   >
-                    — {review.user_name} •{" "}
-                    {new Date(review.created_at).toLocaleDateString("en-US", {
+                    — {review.user_name || 'Pelanggan'} •{" "}
+                    {new Date(review.created_at).toLocaleDateString("id-ID", {
                       day: "numeric",
                       month: "short",
                       year: "numeric",
                     })}
                   </div>
-                </div>
+                </motion.div>
               ))
             ) : (
               <div

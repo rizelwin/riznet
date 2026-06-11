@@ -24,7 +24,7 @@ export async function GET(
     dateModified: article.date,
     author: {
       '@type': 'Person',
-      name: article.author || 'Rizel Winhaner',
+      name: article.author || 'Rizelwinhaner',
     },
     publisher: {
       '@type': 'Organization',

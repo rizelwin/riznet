@@ -1,7 +1,5 @@
-// app/disclaimer/page.tsx
 import { Metadata } from "next";
 import { AdSlot } from '@/components/ad-slot';
-import { Card } from '@/components/ui/card';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com/';
 
@@ -9,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Disclaimer — Riz.Net Official',
   description: 'Limitation of liability for Riz.Net Official: educational content only, no guarantees, and Google AdSense compliance.',
   keywords: 'riz.net disclaimer, liability limitation, google adsense policy, tech education jakarta',
-  authors: [{ name: 'Rizel Winhaner' }],
+  authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: `${BASE_URL}/disclaimer`,
@@ -36,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@rizelwinhaner',
+    site: 'https://riznetofficial.com',
     creator: '@rizelwinhaner',
     title: 'Disclaimer • Riz.Net',
     description: 'All content is for educational purposes only. Use at your own risk.',
@@ -61,7 +59,7 @@ export default function DisclaimerPage() {
               name: 'Riz.Net Official',
               logo: { '@type': 'ImageObject', url: `${BASE_URL}/icon.svg` },
             },
-            dateModified: '2025-12-30',
+            dateModified: '2026-06-11',
           }),
         }}
       />
@@ -70,7 +68,7 @@ export default function DisclaimerPage() {
         <header className="hero text-center mb-8">
           <h1 className="text-4xl font-bold">Disclaimer</h1>
           <p className="update-date text-muted-foreground italic mt-2">
-            Last updated: December 2025
+            Last updated: June 2026
           </p>
         </header>
 
@@ -204,6 +202,56 @@ export default function DisclaimerPage() {
               We may update this disclaimer at any time without notice.  
               Please review this page periodically for changes.
             </p>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <div className="highlight bg-primary/10 dark:bg-primary/20 border-l-4 border-primary p-6 rounded-r-lg shadow-sm">
+            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+              <span>📞</span> 6. Support & Documentation
+            </h2>
+            <p className="mb-6 text-base">
+              For questions, support, or legal inquiries regarding this disclaimer and our services, please reach out to us through the following official channels:
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-4 mb-6">
+              {/* Contact Support */}
+              <div className="bg-background/80 dark:bg-background/40 p-4 rounded-lg shadow-sm border border-border">
+                <h3 className="font-semibold mb-3 text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  Contact Support
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  <li><strong>Email:</strong> <a href="mailto:rizelwinhaner@gmail.com" className="text-blue-600 hover:underline dark:text-blue-400 break-all">rizelwinhaner@gmail.com</a></li>
+                  <li><strong>WhatsApp:</strong> <a href="https://wa.me/6282257660240" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">+62 822-5766-0240</a></li>
+                  <li><strong>Website:</strong> <a href="https://riznetofficial.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">riznetofficial.com</a></li>
+                </ul>
+              </div>
+
+              <div className="bg-background/80 dark:bg-background/40 p-4 rounded-lg shadow-sm border border-border">
+                <h3 className="font-semibold mb-3 text-blue-600 dark:text-blue-400 flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  Documentation
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  <li><a href="https://riznetofficial.com/api-docs" className="text-blue-600 hover:underline dark:text-blue-400">API Docs</a></li>
+                  <li><a href="https://riznetofficial.com/privacy" className="text-blue-600 hover:underline dark:text-blue-400">Privacy Policy</a></li>
+                  <li><a href="https://riznetofficial.com/terms" className="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</a></li>
+                </ul>
+              </div>
+
+              <div className="bg-background/80 dark:bg-background/40 p-4 rounded-lg shadow-sm border border-border">
+                <h3 className="font-semibold mb-3 text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  Legal References
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  <li><a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">UU PDP</a> <span className="text-xs text-muted-foreground">(UU No. 27/2022)</span></li>
+                  <li><a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">UU ITE</a> <span className="text-xs text-muted-foreground">(UU No. 11/2008)</span></li>
+                  <li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">GDPR</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
       </main>

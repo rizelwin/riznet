@@ -87,7 +87,7 @@ const generateBusinessJsonLd = () => ({
       ],
       founder: {
         '@type': 'Person',
-        name: 'Rizel Winhaner',
+        name: 'Rizelwinhaner',
         jobTitle: 'ATEI-Certified Electronics Technician & Full-Stack Developer',
         hasCredential: {
           '@type': 'EducationalOccupationalCredential',

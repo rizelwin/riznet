@@ -2,11 +2,11 @@
 ## Database Pengetahuan Servis Elektronik  
 **Dibuat untuk AI Assistant RizBot**  
 *Oleh: RizelWinhaner*  
-*Terakhir diperbarui: 2/6/2026, 13.31.12*
+*Terakhir diperbarui: 11/6/2026, 23.00.25*
 
 ---
 
-## Ringkasan Artikel (43 artikel)
+## Ringkasan Artikel (44 artikel)
 
 ### 7 Fitur Tersembunyi Windows 11 Perbaiki Jaringan
 - File: `7-fitur-tersembunyi-windows-11-perbaiki-jaringan.md`
@@ -58,6 +58,10 @@
 
 ### Cara Cek Keaslian Windows Office Laptop
 - File: `cara-cek-keaslian-windows-office-laptop.md`
+- Sumber: artikel teknis Riz.Net
+
+### Cara Fix Error Bsod Critical Process Died Windows 10
+- File: `cara-fix-error-bsod-critical-process-died-windows-10.md`
 - Sumber: artikel teknis Riz.Net
 
 ### Cara Gunakan Network Reset Windows Aman

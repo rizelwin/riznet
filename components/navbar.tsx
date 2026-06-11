@@ -90,12 +90,14 @@ export function Navbar() {
   ];
 
   const extraNavLinks = [
-    { href: '/about', label: 'About' },
-    { href: '/privacy', label: 'Privacy' },
-    { href: '/terms', label: 'Terms' },
-    { href: '/disclaimer', label: 'Disclaimer' },
-    { href: '/sitemap.xml', label: 'Sitemap', external: true },
-  ];
+  { href: '/about', label: 'About' },
+  { href: '/downloads', label: 'Software Downloads', badge: 'NEW' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/disclaimer', label: 'Disclaimer' },
+  { href: '/copyright', label: 'Copyright' },
+  { href: '/api-docs', label: 'API Docs', external: true },
+];
 
   const closeMenu = () => setIsMenuOpen(false);
 

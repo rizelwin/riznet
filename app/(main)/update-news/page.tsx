@@ -122,7 +122,7 @@ export const metadata: Metadata = {
     'riz.net',
     'tech news',
   ],
-  authors: [{ name: 'Rizel Winhaner' }],
+  authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: `${BASE_URL}/update-news`,
@@ -180,7 +180,7 @@ export default function UpdateNewsPage() {
       url: `${BASE_URL}/${a.slug}`,
       author: {
         '@type': 'Person',
-        name: 'Rizel Winhaner',
+        name: 'Rizelwinhaner',
       },
       publisher: {
         '@type': 'Organization',

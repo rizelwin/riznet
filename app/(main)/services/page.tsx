@@ -10,7 +10,7 @@ export const metadata = {
   title: 'Our Services — Professional Phone, Laptop & PC Repair in Jakarta | Riz.Net Official',
   description: 'Expert 24/7 repair for phones, laptops, PCs, custom builds, SSD upgrades & audio amplifiers in Jakarta. Fast, secure, 30-day warranty.',
   keywords: 'phone repair Jakarta, laptop service, custom PC build, SSD upgrade, audio amplifier repair, technician Central Jakarta, Riz.Net',
-  authors: [{ name: 'Rizel Winhaner' }],
+  authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: `${BASE_URL}/services`,
