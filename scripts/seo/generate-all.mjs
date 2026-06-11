@@ -81,7 +81,6 @@ function generateSitemap(articles) {
 
   // 🛠️ Utility & Misc
   '/subscribe',
-  '/sitemap-html',
   '/downloads',
   '/offline',
   '/not-found',
