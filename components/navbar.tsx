@@ -6,6 +6,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
 import { Search, Moon, Sun, Menu, X } from 'lucide-react';
+import UserMenu from '@/app/login/components/UserMenu';
+import { NotificationBell } from '@/components/notifications/NotificationBell';
+import { toast } from 'sonner';
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -53,6 +56,36 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!user) return;
+
+    const supabase = getSupabaseBrowserClient();
+
+    const channel = supabase
+      .channel('navbar-notifications')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'notifications' },
+        (payload) => {
+          const newNotif = payload.new as any;
+          
+          toast.success(newNotif.title, {
+            description: newNotif.message,
+            duration: 5000,
+            action: newNotif.link ? {
+              label: 'Lihat',
+              onClick: () => router.push(newNotif.link),
+            } : undefined,
+          });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, router]);
+
+  useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
@@ -83,21 +116,16 @@ export function Navbar() {
 
   const mainNavLinks = [
     { href: '/', label: 'Home' },
-    { href: '/services', label: 'Services' },
     { href: '/artikel', label: 'Articles' },
-    { href: '/faq', label: 'FAQ' },
     { href: '/contact', label: 'Contact' },
   ];
 
   const extraNavLinks = [
-  { href: '/about', label: 'About' },
-  { href: '/downloads', label: 'Software Downloads', badge: 'NEW' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms' },
-  { href: '/disclaimer', label: 'Disclaimer' },
-  { href: '/copyright', label: 'Copyright' },
-  { href: '/api-docs', label: 'API Docs', external: true },
-];
+    { href: '/downloads', label: 'Software Downloads', badge: 'NEW' },
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/copyright', label: 'Copyright' },
+    { href: '/api-docs', label: 'API Docs', external: true },
+  ];
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -156,7 +184,6 @@ export function Navbar() {
                 )}
               </Link>
             ))}
-
 
             <div className="relative" ref={moreRef}>
               <button
@@ -228,7 +255,6 @@ export function Navbar() {
             </div>
           </div>
 
-
           <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={toggleTheme}
@@ -246,23 +272,12 @@ export function Navbar() {
               )}
             </button>
 
+            {user && (
+              <NotificationBell user={user} theme={theme} />
+            )}
+
             {user ? (
-              <Link
-                href="/dashboard"
-                className={`hidden sm:block px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center min-w-[80px] ${
-                  pathname === '/dashboard'
-                    ? theme === 'dark'
-                      ? 'text-teal-300 bg-teal-500/10'
-                      : 'text-teal-600 bg-teal-100'
-                    : theme === 'dark'
-                    ? 'text-gray-200 hover:text-teal-300 hover:bg-white/5'
-                    : 'text-gray-700 hover:text-teal-600 hover:bg-gray-100'
-                }`}
-                aria-label="Dashboard"
-                onClick={closeMenu}
-              >
-                Dashboard
-              </Link>
+              <UserMenu />
             ) : (
               <Link
                 href="/login"
@@ -296,7 +311,6 @@ export function Navbar() {
             </button>
           </div>
         </div>
-
 
         {isMenuOpen && (
           <div
@@ -419,7 +433,6 @@ export function Navbar() {
           </div>
         )}
       </div>
-
 
       <style jsx global>{`
         @keyframes slideInUp {

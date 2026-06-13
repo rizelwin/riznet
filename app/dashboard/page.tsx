@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -15,6 +13,7 @@ import { AdSlot } from "@/components/ad-slot";
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [stats, setStats] = useState({
     totalReviews: 0,
     helpfulVotes: 0,
@@ -23,6 +22,7 @@ export default function DashboardPage() {
 
   const router = useRouter();
   const supabaseRef = useRef<any>(null);
+  const retryCountRef = useRef(0);
 
   const safeNumber = (val: any): number => {
     const n = Number(val);
@@ -33,12 +33,23 @@ export default function DashboardPage() {
     try {
       if (!supabaseRef.current) return;
       const supabase = supabaseRef.current;
+      
+      console.log("[Dashboard] 📊 Loading stats for:", userEmail);
+      
       const { data: reviews, error } = await supabase
         .from("reviews")
         .select("rating, helpful_count")
         .eq("user_email", userEmail);
 
-      if (error || !Array.isArray(reviews)) return;
+      if (error) {
+        console.error("[Dashboard] ❌ Error loading reviews:", error);
+        return;
+      }
+
+      if (!Array.isArray(reviews)) {
+        console.warn("[Dashboard] ⚠️ Reviews is not an array");
+        return;
+      }
 
       const totalReviews = reviews.length;
       const helpfulVotes = reviews.reduce(
@@ -56,8 +67,10 @@ export default function DashboardPage() {
         helpfulVotes: Math.round(helpfulVotes),
         avgRating: parseFloat(avgRating.toFixed(1)),
       });
+      
+      console.log("[Dashboard] ✅ Stats loaded:", { totalReviews, helpfulVotes, avgRating });
     } catch (error) {
-      console.error("Error loading stats:", error);
+      console.error("[Dashboard] Error loading stats:", error);
     }
   };
 
@@ -65,15 +78,62 @@ export default function DashboardPage() {
     try {
       if (!supabaseRef.current) return;
       const supabase = supabaseRef.current;
+      
+      console.log("[Dashboard] 🚪 Logging out...");
       await supabase.auth.signOut();
       router.replace("/");
     } catch (err) {
-      console.error("Logout failed:", err);
+      console.error("[Dashboard] Logout failed:", err);
     }
+  };
+
+  // ✅ Fungsi untuk mendapatkan user dengan retry
+  const getUserWithRetry = async (maxRetries = 3) => {
+    if (!supabaseRef.current) return null;
+    const supabase = supabaseRef.current;
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        console.log(`[Dashboard] 🔍 Attempt ${attempt}/${maxRetries} - Getting user...`);
+        
+        // Coba getUser() dulu
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        
+        if (userData?.user) {
+          console.log(`[Dashboard] ✅ User found via getUser():`, userData.user.email);
+          return userData.user;
+        }
+        
+        // Jika getUser() gagal, coba getSession()
+        console.log(`[Dashboard] 🔄 getUser() failed, trying getSession()...`);
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        
+        if (sessionData?.session?.user) {
+          console.log(`[Dashboard] ✅ User found via getSession():`, sessionData.session.user.email);
+          return sessionData.session.user;
+        }
+        
+        // Jika masih gagal, tunggu sebelum retry
+        if (attempt < maxRetries) {
+          console.log(`[Dashboard] ⏳ Waiting 500ms before retry...`);
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+        
+      } catch (err: any) {
+        console.error(`[Dashboard] ❌ Attempt ${attempt} failed:`, err.message);
+        
+        if (attempt < maxRetries) {
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+      }
+    }
+    
+    return null;
   };
 
   useEffect(() => {
     if (typeof window === "undefined") {
+      console.log("[Dashboard] SSR - skipping initialization");
       setLoading(false);
       return;
     }
@@ -82,31 +142,61 @@ export default function DashboardPage() {
 
     const initializeDashboard = async () => {
       try {
+        console.log("[Dashboard] 🔍 Initializing dashboard...");
+        console.log("[Dashboard] 🍪 Current cookies:", document.cookie);
+        
         const supabase = createClient();
         supabaseRef.current = supabase;
 
-        const { data, error } = await supabase.auth.getUser();
+        // ✅ Get user dengan retry
+        const currentUser = await getUserWithRetry(3);
 
         if (!isMounted) return;
 
-        if (error || !data?.user) {
-          router.replace("/login");
+        if (!currentUser) {
+          console.error("[Dashboard] ❌ No user found after 3 attempts");
+          console.log("[Dashboard] 🔄 Redirecting to login...");
+          
+          setError("No user session found. Please login again.");
+          
+          setTimeout(() => {
+            if (isMounted) {
+              router.replace("/login?next=/dashboard");
+            }
+          }, 2000);
+          
           setLoading(false);
           return;
         }
 
-        const user = data.user;
-        setUser(user);
+        console.log("[Dashboard] ✅ User authenticated:", currentUser.email);
+        setUser(currentUser);
 
-        if (user.email) {
-          await loadUserStats(user.email);
+        // Load stats
+        if (currentUser.email) {
+          await loadUserStats(currentUser.email);
         }
 
         setLoading(false);
-      } catch (err) {
-        console.error("Auth initialization failed:", err);
+        console.log("[Dashboard] ✅ Dashboard initialized successfully");
+        
+      } catch (err: any) {
+        console.error("[Dashboard] ❌ Initialization failed:", err);
+        console.error("[Dashboard] Error details:", {
+          message: err.message,
+          name: err.name,
+          stack: err.stack,
+        });
+        
         if (isMounted) {
-          router.replace("/login");
+          setError(err.message || "Failed to initialize dashboard");
+          
+          setTimeout(() => {
+            if (isMounted) {
+              router.replace("/login?next=/dashboard");
+            }
+          }, 2000);
+          
           setLoading(false);
         }
       }
@@ -130,7 +220,27 @@ export default function DashboardPage() {
     );
   }
 
-  if (!user) return null;
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <Card className="max-w-md p-6 text-center border-2 border-yellow-500">
+          <div className="text-5xl mb-4">⚠️</div>
+          <h2 className="text-xl font-bold mb-2">Session Error</h2>
+          <p className="text-muted-foreground mb-4">{error}</p>
+          <p className="text-sm text-muted-foreground mb-4">
+            Redirecting to login page...
+          </p>
+          <Button onClick={() => router.replace("/login")} className="w-full">
+            Go to Login Now
+          </Button>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
 
   const displayName =
     user.user_metadata?.name ||

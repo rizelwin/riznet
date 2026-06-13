@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, BadgeCheck, Smile, Send } from 'lucide-react';
+import { Star, BadgeCheck, Send, Quote } from 'lucide-react';
 
 type Review = {
   id: string;
@@ -41,7 +41,6 @@ export default function ReviewsPage() {
 
       if (!res.ok) throw new Error('Failed to fetch reviews');
       const { data } = await res.json();
-      // Sort by newest first
       const sortedData = (data || []).sort((a: Review, b: Review) => 
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
       );
@@ -136,121 +135,144 @@ export default function ReviewsPage() {
   const verifiedReviews = reviews.filter((r) => r.is_verified);
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-indigo-500/30">
-      <div className="container mx-auto px-4 py-8 max-w-2xl">
-
+    <main className="min-h-screen bg-background text-foreground selection:bg-indigo-500/30">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 max-w-4xl">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between mb-8 border-b border-white/10 pb-6"
+          transition={{ duration: 0.15 }}
+          className="text-center mb-12 sm:mb-16"
         >
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Ulasan Pelanggan</h1>
-            <p className="text-sm text-gray-400 mt-1">
-              Lihat apa kata mereka tentang layanan kami.
-            </p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-indigo-500/20 mb-6">
+            <BadgeCheck size={16} className="text-indigo-400" />
+            <span className="text-xs font-medium text-indigo-400">Ulasan Terverifikasi</span>
           </div>
-          <div className="text-right">
-            <div className="text-3xl font-bold text-white">{avgRating}</div>
-            <div className="flex items-center justify-end gap-0.5 mt-1">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  size={16}
-                  fill={i < Math.round(Number(avgRating)) ? '#fbbf24' : 'none'}
-                  stroke={i < Math.round(Number(avgRating)) ? '#fbbf24' : '#4b5563'}
-                  className="transition-colors"
-                />
-              ))}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+            Ulasan Pelanggan
+          </h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-4 max-w-2xl mx-auto">
+            Lihat apa kata mereka tentang layanan kami.
+          </p>
+          <div className="flex items-center justify-center gap-4 mt-8">
+            <div className="text-center">
+              <div className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">{avgRating}</div>
+              <div className="flex items-center justify-center gap-1 mt-2">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    size={18}
+                    fill={i < Math.round(Number(avgRating)) ? 'currentColor' : 'none'}
+                    stroke="currentColor"
+                    className={i < Math.round(Number(avgRating)) ? 'text-indigo-400' : 'text-slate-500'}
+                  />
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-2">{reviews.length} ulasan</p>
             </div>
-            <p className="text-xs text-gray-500 mt-1">{reviews.length} ulasan terverifikasi</p>
           </div>
         </motion.div>
 
+        {/* Form Section */}
         <motion.section
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="mb-10 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.15, delay: 0.05 }}
+          className="mb-12 sm:mb-16 p-6 sm:p-8 rounded-3xl glass border border-white/10 shadow-2xl"
         >
-          <form onSubmit={handleSubmit} className="flex gap-4">
-            {/* Avatar Placeholder */}
-            <div className="flex-shrink-0">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
-                {userName ? userName.charAt(0).toUpperCase() : 'A'}
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/30">
+              {userName ? userName.charAt(0).toUpperCase() : 'A'}
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-foreground">Bagikan Pengalaman Anda</h2>
+              <p className="text-xs text-muted-foreground">Bantu kami meningkatkan layanan</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <Label htmlFor="userName" className="text-xs font-medium text-muted-foreground mb-2 block">Nama Anda</Label>
+              <Input
+                id="userName"
+                type="text"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                placeholder="Masukkan nama Anda (opsional)"
+                maxLength={50}
+                className="glass border-white/10 rounded-xl px-4 py-3 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500/50 transition-all placeholder:text-muted-foreground text-foreground"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="comment" className="text-xs font-medium text-muted-foreground mb-2 block">Ulasan Anda</Label>
+              <Textarea
+                id="comment"
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Ceritakan pengalaman Anda dengan layanan kami..."
+                rows={4}
+                className="glass border-white/10 rounded-xl resize-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500/50 transition-all placeholder:text-muted-foreground min-h-[120px] text-sm leading-relaxed text-foreground"
+              />
+              <div className="flex items-center justify-between mt-2">
+                <p className="text-xs text-muted-foreground">Minimal 20 karakter</p>
+                <p className="text-xs text-muted-foreground">{comment.length} karakter</p>
               </div>
             </div>
 
-            <div className="flex-1 space-y-3">
-              <div>
-                <Input
-                  type="text"
-                  value={userName}
-                  onChange={(e) => setUserName(e.target.value)}
-                  placeholder="Nama Anda (opsional)"
-                  maxLength={50}
-                  className="bg-transparent border-0 border-b border-white/10 rounded-none px-0 py-2 text-sm focus-visible:ring-0 focus-visible:border-indigo-500 transition-colors placeholder:text-gray-600"
-                />
-              </div>
-
-              <Textarea
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="Apa pengalaman Anda dengan layanan kami?"
-                rows={3}
-                className="bg-transparent border-0 resize-none focus-visible:ring-0 px-0 py-2 text-base placeholder:text-gray-600 min-h-[80px]"
-              />
-
-              <div className="flex items-center justify-between pt-2 border-t border-white/5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-medium text-muted-foreground">Rating:</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-xs text-gray-500 mr-2">Nilai:</span>
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
-                      className="transition-transform hover:scale-110 focus:outline-none"
+                      className="transition-all hover:scale-125 focus:outline-none"
                       aria-label={`Beri bintang ${star}`}
                     >
                       <Star
-                        size={18}
-                        fill={rating >= star ? '#fbbf24' : 'none'}
-                        stroke={rating >= star ? '#fbbf24' : '#4b5563'}
+                        size={22}
+                        fill={rating >= star ? 'currentColor' : 'none'}
+                        stroke="currentColor"
+                        className={rating >= star ? 'text-indigo-400' : 'text-slate-600'}
                       />
                     </button>
                   ))}
                 </div>
-
-                <div className="flex items-center gap-1">
-                  {QUICK_EMOJIS.map((emoji) => (
-                    <button
-                      key={emoji}
-                      type="button"
-                      onClick={() => handleEmojiClick(emoji)}
-                      className="text-lg hover:scale-125 transition-transform p-1 rounded-md hover:bg-white/10"
-                      title={`Tambahkan ${emoji}`}
-                    >
-                      {emoji}
-                    </button>
-                  ))}
-                </div>
               </div>
 
-              <div className="flex justify-end pt-2">
-                <Button
-                  type="submit"
-                  disabled={submitting || comment.trim().length < 20}
-                  className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-1.5 h-9 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
-                >
-                  {submitting ? (
-                    <span className="animate-pulse">Mengirim...</span>
-                  ) : (
-                    <>
-                      <span>Kirim</span>
-                      <Send size={16} />
-                    </>
-                  )}
-                </Button>
+              <div className="flex items-center gap-1 flex-wrap">
+                {QUICK_EMOJIS.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => handleEmojiClick(emoji)}
+                    className="text-lg hover:scale-125 transition-all p-1.5 rounded-lg hover:bg-white/5"
+                    title={`Tambahkan ${emoji}`}
+                  >
+                    {emoji}
+                  </button>
+                ))}
               </div>
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <Button
+                type="submit"
+                disabled={submitting || comment.trim().length < 20}
+                className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold px-8 py-3 h-auto disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105"
+              >
+                {submitting ? (
+                  <span className="animate-pulse">Mengirim...</span>
+                ) : (
+                  <>
+                    <span>Kirim Ulasan</span>
+                    <Send size={16} />
+                  </>
+                )}
+              </Button>
             </div>
           </form>
         </motion.section>
@@ -262,75 +284,86 @@ export default function ReviewsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex justify-center py-12"
+              transition={{ duration: 0.15 }}
+              className="flex flex-col items-center justify-center py-16"
             >
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
+              <p className="text-sm text-muted-foreground mt-4">Memuat ulasan...</p>
             </motion.div>
           ) : verifiedReviews.length === 0 ? (
             <motion.div
               key="empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="text-center py-16 border border-dashed border-white/10 rounded-2xl"
+              transition={{ duration: 0.15 }}
+              className="text-center py-20 border border-dashed border-white/20 rounded-3xl glass"
             >
-              <div className="text-4xl mb-4 opacity-50">💬</div>
-              <p className="text-gray-300 font-medium text-lg">Belum ada ulasan</p>
-              <p className="text-gray-500 text-sm mt-1">Jadilah yang pertama membagikan pengalaman Anda!</p>
+              <Quote size={48} className="mx-auto mb-4 text-muted-foreground" />
+              <p className="text-foreground font-semibold text-lg">Belum ada ulasan</p>
+              <p className="text-muted-foreground text-sm mt-2">Jadilah yang pertama membagikan pengalaman Anda!</p>
             </motion.div>
           ) : (
             <motion.div 
               key="list" 
               layout 
-              className="space-y-0"
+              className="space-y-4"
             >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Ulasan Terbaru</h2>
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              </div>
+
               {verifiedReviews.map((review, index) => (
                 <motion.div
                   key={review.id}
                   layout
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="group flex gap-4 p-4 border-b border-white/10 hover:bg-white/[0.02] transition-colors cursor-default"
+                  transition={{ delay: index * 0.02, duration: 0.15 }}
+                  className="group relative p-6 rounded-2xl glass border border-white/10 hover:border-indigo-500/30 transition-all duration-150 shadow-lg hover:shadow-indigo-500/10"
                 >
-                  {/* Reviewer Avatar */}
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center text-zinc-300 font-bold text-sm">
-                      {(review.user_name || 'A').charAt(0).toUpperCase()}
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border border-white/10 flex items-center justify-center text-indigo-400 font-bold text-base shadow-lg">
+                        {(review.user_name || 'A').charAt(0).toUpperCase()}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex-1 min-w-0">
-                    {/* Header: Name, Verified, Date */}
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-bold text-white text-[15px] truncate">
-                        {review.user_name || 'Pengguna Anonim'}
-                      </span>
-                      {review.is_verified && (
-                        <BadgeCheck size={16} className="text-sky-500 fill-sky-500/10" />
-                      )}
-                      <span className="text-gray-500 text-[15px]">·</span>
-                      <span className="text-gray-500 text-[15px] hover:underline cursor-pointer">
-                        {new Date(review.created_at).toLocaleDateString('id-ID', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
-                      </span>
-                    </div>
-                    <p className="text-[15px] text-gray-200 mt-1 leading-relaxed whitespace-pre-wrap break-words">
-                      {review.comment}
-                    </p>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap mb-2">
+                        <span className="font-semibold text-foreground text-base truncate">
+                          {review.user_name || 'Pengguna Anonim'}
+                        </span>
+                        {review.is_verified && (
+                          <BadgeCheck size={16} className="text-indigo-400 fill-indigo-400/10" />
+                        )}
+                        <span className="text-muted-foreground text-sm">·</span>
+                        <span className="text-muted-foreground text-sm">
+                          {new Date(review.created_at).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      </div>
 
-                    <div className="flex items-center gap-1 mt-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={14}
-                          fill={i < review.rating ? '#fbbf24' : 'none'}
-                          stroke={i < review.rating ? '#fbbf24' : '#3f3f46'}
-                        />
-                      ))}
+                      <div className="flex items-center gap-1 mb-3">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            size={14}
+                            fill={i < review.rating ? 'currentColor' : 'none'}
+                            stroke="currentColor"
+                            className={i < review.rating ? 'text-indigo-400' : 'text-slate-600'}
+                          />
+                        ))}
+                      </div>
+
+                      <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-medium">
+                        {review.comment}
+                      </p>
                     </div>
                   </div>
                 </motion.div>

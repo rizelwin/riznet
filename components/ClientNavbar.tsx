@@ -2,13 +2,20 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Sun, Moon, Menu, X } from "lucide-react";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
+import UserMenu from '@/app/login/components/UserMenu';
+import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { toast } from "sonner";
 
 export function ClientNavbar() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDark, setIsDark] = useState(false);
-
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     const isSystemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -17,6 +24,63 @@ export function ClientNavbar() {
     setIsDark(dark);
     if (dark) document.documentElement.classList.add("dark");
   }, []);
+
+  useEffect(() => {
+    let subscription: { unsubscribe: () => void } | null = null;
+
+    try {
+      const supabase = getSupabaseBrowserClient();
+      const fetchUser = async () => {
+        const { data } = await supabase.auth.getUser();
+        setUser(data.user ?? null);
+      };
+      fetchUser();
+
+      const { data } = supabase.auth.onAuthStateChange(
+        (_event: AuthChangeEvent, session: Session | null) => {
+          setUser(session?.user ?? null);
+        }
+      );
+
+      subscription = data?.subscription ? { unsubscribe: () => data.subscription.unsubscribe() } : null;
+    } catch (error) {
+      console.error("Auth setup error:", error);
+    }
+
+    return () => {
+      subscription?.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const supabase = getSupabaseBrowserClient();
+
+    const channel = supabase
+      .channel("client-navbar-notifications")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "notifications" },
+        (payload) => {
+          const newNotif = payload.new as any;
+          
+          toast.success(newNotif.title, {
+            description: newNotif.message,
+            duration: 5000,
+            action: newNotif.link ? {
+              label: "Lihat",
+              onClick: () => router.push(newNotif.link),
+            } : undefined,
+          });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, router]);
 
   const toggleTheme = useCallback(() => {
     const newDark = !isDark;
@@ -60,6 +124,7 @@ export function ClientNavbar() {
               { href: "/layanan", label: "Layanan" },
               { href: "/artikel", label: "Artikel" },
               { href: "/testimoni", label: "Testimoni" },
+              { href: "/tracking", label: "Lacak Status Service Anda" },
               { href: "/ulasan", label: "Ulasan" },
               { href: "/faq", label: "FAQ" },
               { href: "/kontak", label: "Kontak" },
@@ -118,6 +183,23 @@ export function ClientNavbar() {
               {isDark ? <Moon size={20} /> : <Sun size={20} />}
             </button>
 
+            {user && (
+              <NotificationBell user={user} theme={isDark ? "dark" : "light"} />
+            )}
+
+            {user ? (
+              <div className="hidden md:block">
+                <UserMenu />
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden md:flex px-4 py-2 text-sm font-medium rounded-lg bg-[var(--color-primary)] hover:opacity-90 text-white transition-all items-center justify-center"
+                onClick={closeMenu}
+              >
+                Sign In
+              </Link>
+            )}
 
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -174,6 +256,28 @@ export function ClientNavbar() {
                   {item.label}
                 </Link>
               ))}
+
+              <div className="border-t border-[var(--color-border)] my-2 mx-6"/>
+
+              {user ? (
+                <Link
+                  href="/dashboard"
+                  className="block mx-6 px-4 py-3 text-center font-medium rounded-lg bg-[var(--color-primary)] hover:opacity-90 text-white transition-colors"
+                  role="menuitem"
+                  onClick={closeMenu}
+                >
+                  Dashboard
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  className="block mx-6 px-4 py-3 text-center font-medium rounded-lg bg-[var(--color-primary)] hover:opacity-90 text-white transition-colors"
+                  role="menuitem"
+                  onClick={closeMenu}
+                >
+                  Sign In
+                </Link>
+              )}
             </div>
           </div>
         )}

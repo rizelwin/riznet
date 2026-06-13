@@ -340,7 +340,7 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400">
-                        <CheckCircle2 className="w-3 h-3" />
+                        <CheckCircle2 className="w-3 h-3"/>
                         <span>Verified</span>
                       </div>
                     </div>

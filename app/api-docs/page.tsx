@@ -1,7 +1,6 @@
-// app/api-docs/page.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -27,13 +26,10 @@ import Sidebar from './_components/Sidebar';
 import SearchBar from './_components/SearchBar';
 import EndpointCard from './_components/EndpointCard';
 import CodeBlock from './_components/CodeBlock';
-import BootSequence from './_components/BootSequence';
 
 export default function ApiDocsPage() {
   const [activeSection, setActiveSection] = useState('overview');
-  const [bootComplete, setBootComplete] = useState(false);
 
-  // Search results
   const searchResults = [
     { id: 'articles', title: 'Articles API', description: 'Get all published articles', category: 'CORE', method: 'GET', path: '/api/articles' },
     { id: 'article-single', title: 'Single Article', description: 'Get article by slug', category: 'CORE', method: 'GET', path: '/api/articles/[slug]' },
@@ -49,92 +45,80 @@ export default function ApiDocsPage() {
     { id: 'robots', title: 'Robots.txt', description: 'Robots.txt file', category: 'SEO', method: 'GET', path: '/robots.txt' },
   ];
 
-  if (!bootComplete) {
-    return <BootSequence onComplete={() => setBootComplete(true)} />;
-  }
-
   return (
     <div className="flex min-h-screen bg-black">
-      {/* Sidebar */}
       <Sidebar activeSection={activeSection} onSectionChange={setActiveSection} />
 
-      {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
-        {/* Header with Logo */}
         <div className="sticky top-0 z-40 border-b border-green-500/20 bg-black/95 backdrop-blur-xl">
-          <div className="px-8 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                {/* Logo */}
-                <div className="relative">
-                  <Image
-                    src="/assets/logo.png"
-                    alt="Riz.Net Official"
-                    width={48}
-                    height={48}
-                    className="rounded-lg"
-                  />
-                  <motion.div
-                    className="absolute inset-0 bg-green-500/20 rounded-lg blur-xl"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
+          <div className="px-6 py-4">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <Image
+                      src="/assets/logo.png"
+                      alt="Riz.Net Official"
+                      width={48}
+                      height={48}
+                      className="rounded-lg"
+                    />
+                    <motion.div
+                      className="absolute inset-0 bg-green-500/20 rounded-lg blur-xl"
+                      animate={{ opacity: [0.3, 0.6, 0.3] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                  </div>
+                  <div>
+                    <h1 className="text-xl font-bold text-green-400 font-mono">
+                      RIZ.NET OFFICIAL
+                    </h1>
+                    <p className="text-xs text-green-500/60 font-mono">
+                      API DOCUMENTATION SYSTEM v2.0.0
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h1 className="text-xl font-bold text-green-400 font-mono">
-                    RIZ.NET OFFICIAL
-                  </h1>
-                  <p className="text-xs text-green-500/60 font-mono">
-                    API DOCUMENTATION SYSTEM v2.0.0
-                  </p>
+
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/5 border border-green-500/20">
+                    <motion.div
+                      className="h-2 w-2 rounded-full bg-green-400"
+                      animate={{ opacity: [1, 0.3, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    />
+                    <span className="text-xs font-mono text-green-400">ONLINE</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Search Bar */}
-              <div className="flex-1 max-w-2xl mx-8">
+              <div className="w-full">
                 <SearchBar results={searchResults} onSelect={(r) => setActiveSection(r.id)} />
-              </div>
-
-              {/* Status */}
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/5 border border-green-500/20">
-                  <motion.div
-                    className="h-2 w-2 rounded-full bg-green-400"
-                    animate={{ opacity: [1, 0.3, 1] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  />
-                  <span className="text-xs font-mono text-green-400">ONLINE</span>
-                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="p-8 max-w-5xl mx-auto">
-          {/* Overview Section */}
+        <div className="p-6 max-w-5xl mx-auto">
           {activeSection === 'overview' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="space-y-8"
             >
-              {/* Hero */}
-              <div className="relative overflow-hidden rounded-lg border border-green-500/20 bg-gradient-to-br from-green-500/5 to-cyan-500/5 p-8">
+              <div className="relative overflow-hidden rounded-lg border border-green-500/20 bg-gradient-to-br from-green-500/5 to-cyan-500/5 p-6">
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
                     <Terminal className="h-8 w-8 text-green-400" />
-                    <h2 className="text-3xl font-bold text-white font-mono">
+                    <h2 className="text-2xl font-bold text-white font-mono">
                       System Overview
                     </h2>
                   </div>
-                  <p className="text-lg text-gray-300 leading-relaxed mb-6">
+                  <p className="text-base text-gray-300 leading-relaxed mb-6">
                     The Riz.Net Official API provides secure, scalable access to our electronic repair services, 
                     tech blog, and customer review system. Built with enterprise-grade security and compliance.
                   </p>
 
-                  {/* Company Info */}
-                  <div className="grid md:grid-cols-2 gap-4 mt-6">
+                  <div className="grid grid-cols-1 gap-4 mt-6">
                     <div className="p-4 rounded-lg bg-black/50 border border-green-500/10">
                       <h3 className="text-sm font-bold text-green-400 font-mono mb-2">BUILT BY</h3>
                       <p className="text-white font-semibold">Rizelwinhaner</p>
@@ -147,8 +131,7 @@ export default function ApiDocsPage() {
                     </div>
                   </div>
 
-                  {/* Features */}
-                  <div className="grid md:grid-cols-3 gap-4 mt-6">
+                  <div className="grid grid-cols-1 gap-4 mt-6">
                     <div className="p-4 rounded-lg bg-black/50 border border-green-500/10">
                       <Shield className="h-6 w-6 text-green-400 mb-2" />
                       <h4 className="font-semibold text-white mb-1">GDPR Compliant</h4>
@@ -167,7 +150,6 @@ export default function ApiDocsPage() {
                   </div>
                 </div>
 
-                {/* Background Effect */}
                 <div className="absolute inset-0 opacity-[0.02]">
                   <div
                     className="absolute inset-0"
@@ -184,7 +166,6 @@ export default function ApiDocsPage() {
                 </div>
               </div>
 
-              {/* Base URL */}
               <div>
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
                   <Globe className="h-5 w-5" />
@@ -198,7 +179,6 @@ export default function ApiDocsPage() {
                 />
               </div>
 
-              {/* Quick Start */}
               <div>
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
                   <Zap className="h-5 w-5" />
@@ -226,7 +206,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* Articles Section */}
           {activeSection === 'articles' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -303,7 +282,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* Interactions Section */}
           {activeSection === 'interactions' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -386,7 +364,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* Services Section */}
           {activeSection === 'services' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -421,7 +398,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* AI Chat Section */}
           {activeSection === 'ai-chat' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -454,7 +430,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* Subscribers Section */}
           {activeSection === 'subscribers' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -486,7 +461,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* Feeds Section */}
           {activeSection === 'feeds' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -529,7 +503,6 @@ curl -X POST https://riznetofficial.com/api/interactions \\
             </motion.div>
           )}
 
-          {/* SEO Section */}
           {activeSection === 'seo' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -564,7 +537,6 @@ Sitemap: https://riznetofficial.com/sitemap.xml`}
             </motion.div>
           )}
 
-          {/* Authentication Section */}
           {activeSection === 'authentication' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -606,7 +578,6 @@ fetch('https://riznetofficial.com/api/interactions', {
             </motion.div>
           )}
 
-          {/* Security Section */}
           {activeSection === 'security' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -648,7 +619,6 @@ fetch('https://riznetofficial.com/api/interactions', {
             </motion.div>
           )}
 
-          {/* Rate Limiting Section */}
           {activeSection === 'rate-limiting' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -692,7 +662,6 @@ fetch('https://riznetofficial.com/api/interactions', {
             </motion.div>
           )}
 
-          {/* Error Codes Section */}
           {activeSection === 'errors' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -756,14 +725,13 @@ fetch('https://riznetofficial.com/api/interactions', {
             </motion.div>
           )}
 
-          {/* Support Section */}
           {activeSection === 'support' && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="space-y-6"
             >
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <a
                   href="https://wa.me/6282257660240"
                   className="p-6 rounded-lg bg-black/50 border border-green-500/20 hover:border-green-500/50 transition-all group"

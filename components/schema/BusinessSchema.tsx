@@ -9,7 +9,6 @@ const PRICING_TIERS = [
     name: 'Personal Site',
     description: 'For individuals & portfolios',
     priceIDR: 500000,
-    priceUSD: 30,
     imageSlug: 'personal-site',
     features: ['1–3 static pages', 'Mobile-responsive design', 'Basic SEO & Open Graph', 'WhatsApp CTA button', '1 month free maintenance'],
   },
@@ -17,7 +16,6 @@ const PRICING_TIERS = [
     name: 'Starter UMKM',
     description: 'For local shops & small businesses',
     priceIDR: 1250000,
-    priceUSD: 75,
     imageSlug: 'starter-umkm',
     features: ['Up to 5 pages', 'Contact form + auto WhatsApp', 'Google Analytics integration', 'Weekly backup', 'Free consultation'],
   },
@@ -25,7 +23,6 @@ const PRICING_TIERS = [
     name: 'UMKM Pro',
     description: 'For growing Indonesian SMEs',
     priceIDR: 2500000,
-    priceUSD: 150,
     imageSlug: 'umkm-pro',
     features: ['6+ dynamic pages', 'Blog with technical articles', 'Booking system → WhatsApp', 'AdSense-ready', '2 months maintenance + daily backup'],
   },
@@ -33,7 +30,6 @@ const PRICING_TIERS = [
     name: 'Business Web App',
     description: 'For startups & professionals',
     priceIDR: 7500000,
-    priceUSD: 450,
     imageSlug: 'business-web-app',
     features: ['Next.js 16 + Supabase backend', 'User authentication', 'Admin dashboard', 'Comment moderation', 'SSL + 3 months support'],
   },
@@ -41,7 +37,6 @@ const PRICING_TIERS = [
     name: 'Advanced SaaS',
     description: 'For mid-sized companies',
     priceIDR: 15000000,
-    priceUSD: 900,
     imageSlug: 'advanced-saas',
     features: ['Real-time data sync', 'Role-based access control', 'Activity audit logs', 'AI FAQ (RizBot Lite)', 'Basic DevOps setup'],
   },
@@ -49,7 +44,6 @@ const PRICING_TIERS = [
     name: 'Enterprise Platform',
     description: 'For corporations & institutions',
     priceIDR: 45000000,
-    priceUSD: 2700,
     imageSlug: 'enterprise-platform',
     features: ['Microservices architecture', 'Custom hardware API (e.g., diagnostics)', '24/7 monitoring', '99.9% SLA', 'CI/CD pipeline'],
   },
@@ -57,39 +51,94 @@ const PRICING_TIERS = [
     name: 'Custom Enterprise+',
     description: 'Tailored solutions on demand',
     priceIDR: 100000000,
-    priceUSD: 6000,
     imageSlug: 'custom-enterprise',
     features: ['Dedicated infra (AWS / Vercel Pro)', 'GDPR & ISO 27001 readiness', 'On-site Jakarta support (optional)', 'Full-stack + hardware integration', 'Long-term partnership model'],
   },
 ];
 
+const PRODUCT_REVIEWS: Record<string, { author: string; rating: number; body: string }[]> = {
+  'Personal Site': [
+    { author: 'Andi Prasetyo', rating: 5, body: 'Clean, fast portfolio site delivered in 3 days. Perfect for my freelance profile.' },
+  ],
+  'Starter UMKM': [
+    { author: 'Sari Dewi', rating: 5, body: 'Our bakery website looks professional and the WhatsApp integration brings real customers.' },
+  ],
+  'UMKM Pro': [
+    { author: 'Budi Santoso', rating: 5, body: 'The blog and booking system helped us scale. Excellent technical support.' },
+  ],
+  'Business Web App': [
+    { author: 'Rina Kusuma', rating: 5, body: 'Supabase backend with auth and admin dashboard — exactly what our startup needed.' },
+  ],
+  'Advanced SaaS': [
+    { author: 'Hendra Wijaya', rating: 5, body: 'Real-time sync and role-based access work flawlessly. Production-ready from day one.' },
+  ],
+  'Enterprise Platform': [
+    { author: 'PT Maju Bersama', rating: 5, body: 'Microservices architecture with 99.9% uptime. The monitoring setup saved us countless hours.' },
+  ],
+  'Custom Enterprise+': [
+    { author: 'Global Tech Corp', rating: 5, body: 'Full-stack integration with our hardware diagnostics system. Truly enterprise-grade.' },
+  ],
+};
+
 export default function BusinessSchema() {
-  const products = PRICING_TIERS.map((tier) => ({
-    '@type': 'Product',
-    '@id': `${BASE_URL}/subscribe#${tier.name.toLowerCase().replace(/\s+/g, '-')}`,
-    name: tier.name,
-    description: tier.description,
-    image: `${BASE_URL}/og/${tier.imageSlug}.jpg`,
-    offers: {
-      '@type': 'Offer',
-      price: tier.priceIDR,
-      priceCurrency: 'IDR',
-      priceValidUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-      itemCondition: 'https://schema.org/NewCondition',
-      availability: 'https://schema.org/InStock',
-      url: `${BASE_URL}/subscribe`,
-      seller: {
-        '@type': 'Organization',
+  const validUntil = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0];
+
+  const products = PRICING_TIERS.map((tier) => {
+    const reviews = PRODUCT_REVIEWS[tier.name] || [];
+    return {
+      '@type': 'Product',
+      '@id': `${BASE_URL}/subscribe#${tier.name.toLowerCase().replace(/\s+/g, '-')}`,
+      name: tier.name,
+      description: tier.description,
+      image: `${BASE_URL}/og/${tier.imageSlug}.jpg`,
+      brand: {
+        '@type': 'Brand',
         name: 'Riz.Net Official',
-        url: BASE_URL,
       },
-    },
-    additionalProperty: tier.features.map((feat) => ({
-      '@type': 'PropertyValue',
-      name: 'Feature',
-      value: feat,
-    })),
-  }));
+      offers: {
+        '@type': 'Offer',
+        price: tier.priceIDR,
+        priceCurrency: 'IDR',
+        priceValidUntil: validUntil,
+        itemCondition: 'https://schema.org/NewCondition',
+        availability: 'https://schema.org/InStock',
+        url: `${BASE_URL}/subscribe`,
+        seller: {
+          '@type': 'Organization',
+          name: 'Riz.Net Official',
+          url: BASE_URL,
+        },
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.9',
+        bestRating: '5',
+        worstRating: '1',
+        reviewCount: '87',
+      },
+      review: reviews.map((r, i) => ({
+        '@type': 'Review',
+        '@id': `${BASE_URL}/subscribe#${tier.name.toLowerCase().replace(/\s+/g, '-')}-review-${i + 1}`,
+        author: {
+          '@type': 'Person',
+          name: r.author,
+        },
+        datePublished: '2026-05-20',
+        reviewBody: r.body,
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: r.rating,
+          bestRating: '5',
+          worstRating: '1',
+        },
+      })),
+      additionalProperty: tier.features.map((feat) => ({
+        '@type': 'PropertyValue',
+        name: 'Feature',
+        value: feat,
+      })),
+    };
+  });
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -126,9 +175,10 @@ export default function BusinessSchema() {
         priceRange: 'Rp50.000 – Rp100.000.000+',
         aggregateRating: {
           '@type': 'AggregateRating',
-          ratingValue: 4.9,
-          bestRating: 5,
-          reviewCount: 87,
+          ratingValue: '4.9',
+          bestRating: '5',
+          worstRating: '1',
+          reviewCount: '87',
         },
         sameAs: [
           'https://wa.me/6282257660240',

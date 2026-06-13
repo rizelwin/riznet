@@ -1,22 +1,26 @@
-// next.config.mjs
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-  // ...images config
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'api.qrserver.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'riznetofficial.com',
+        port: '',
+        pathname: '/**',
+      },
+    ],
+  },
+
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
-
-  experimental: {
-    esmExternals: 'loose',
-  },
-
-  webpack(config, { dev, isServer }) {
-    if (!dev && !isServer) {
-      Object.assign(config.resolve, {
-        alias: {
-          ...config.resolve.alias,
-        },
-      });
-    }
-    return config;
-  },
+  turbopack: {},
 };
+
+export default nextConfig;

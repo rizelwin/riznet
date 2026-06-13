@@ -12,8 +12,7 @@ function buildUrl(routePath = '') {
   if (!routePath || routePath === '/') {
     return `${BASE_URL}/`;
   }
-  
-  // Pastikan path dimulai dengan /
+
   const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
   // Hapus trailing slash dari path
   const normalizedPath = cleanPath.replace(/\/+$/, '');

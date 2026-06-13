@@ -1,4 +1,4 @@
-// app/components/EthicalHackerBootScreen.tsx
+// app/components
 'use client';
 
 import { useEffect } from 'react';

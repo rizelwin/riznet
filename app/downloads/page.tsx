@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,7 +20,6 @@ import {
   Zap,
   FileWarning,
   BadgeCheck,
-  ImageIcon,
   Gavel,
   Database,
   Fingerprint,
@@ -30,28 +29,43 @@ import {
   BookOpen,
   FileText,
   Code2,
+  Grid3x3,
+  List,
+  ChevronLeft,
+  ChevronRight,
+  TrendingUp,
+  Clock,
+  Smartphone,
+  Laptop,
+  Cpu,
+  HardDrive,
 } from 'lucide-react';
 import { softwareDatabase, categories, type SoftwareItem } from './_data/software';
 
+const ITEMS_PER_PAGE = 24;
 
 const getFallbackImage = (category: string): string => {
   const fallbacks: Record<string, string> = {
-    windows: 'https://img.icons8.com/color/96/windows-11.png',
+    'apk-apps': 'https://img.icons8.com/color/96/android-os.png',
+    'windows-tools': 'https://img.icons8.com/color/96/windows-11.png',
     drivers: 'https://img.icons8.com/color/96/electronics.png',
+    'software-editors': 'https://img.icons8.com/color/96/edit.png',
     'laptop-tools': 'https://img.icons8.com/color/96/laptop.png',
     'mobile-tools': 'https://img.icons8.com/color/96/smartphone.png',
     'data-recovery': 'https://img.icons8.com/color/96/hard-drive.png',
     antivirus: 'https://img.icons8.com/color/96/shield.png',
-    network: 'https://img.icons8.com/color/96/globe.png',
-    partition: 'https://img.icons8.com/color/96/optical-disc.png',
-    burning: 'https://img.icons8.com/color/96/cd.png',
-    remote: 'https://img.icons8.com/color/96/remote-desktop.png',
-    monitoring: 'https://img.icons8.com/color/96/cpu.png',
+    'network-tools': 'https://img.icons8.com/color/96/globe.png',
+    'partition-disk': 'https://img.icons8.com/color/96/optical-disc.png',
+    'burning-iso': 'https://img.icons8.com/color/96/cd.png',
+    'remote-desktop': 'https://img.icons8.com/color/96/remote-desktop.png',
+    'hardware-monitoring': 'https://img.icons8.com/color/96/cpu.png',
     development: 'https://img.icons8.com/color/96/code.png',
+    multimedia: 'https://img.icons8.com/color/96/video-editing.png',
+    'office-productivity': 'https://img.icons8.com/color/96/ms-word.png',
+    'system-optimization': 'https://img.icons8.com/color/96/turbo.png',
   };
   return fallbacks[category] || 'https://img.icons8.com/color/96/package.png';
 };
-
 
 const getFaviconUrl = (url: string): string => {
   try {
@@ -62,44 +76,29 @@ const getFaviconUrl = (url: string): string => {
   }
 };
 
-
 export default function DownloadsPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [platformFilter, setPlatformFilter] = useState<string>('all');
   const [licenseFilter, setLicenseFilter] = useState<string>('all');
-  const [bootComplete, setBootComplete] = useState(false);
-  const [bootLines, setBootLines] = useState<string[]>([]);
+  const [sortBy, setSortBy] = useState<'name' | 'popular' | 'date'>('popular');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [currentPage, setCurrentPage] = useState(1);
   const [softwareImages, setSoftwareImages] = useState<Record<string, string>>({});
   const [loadingImages, setLoadingImages] = useState<Set<string>>(new Set());
 
-  // Boot sequence
-  const bootSequence = [
-    '> Initializing RIZ.NET DOWNLOAD CENTER...',
-    '> Loading software database...',
-    '> Verifying official sources... [OK]',
-    '> Checking license compliance... [OK]',
-    '> Scanning for malware-free links... [OK]',
-    '> Loading legal compliance framework... [OK]',
-    '> Verifying GDPR & UU PDP compliance... [OK]',
-    '> Fetching software logos...',
-    '> Loading 60+ verified tools...',
-    '> System ready. Welcome, technician.',
-  ];
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+      setCurrentPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   useEffect(() => {
-    let idx = 0;
-    const interval = setInterval(() => {
-      if (idx < bootSequence.length) {
-        setBootLines((prev) => [...prev, bootSequence[idx]]);
-        idx++;
-      } else {
-        clearInterval(interval);
-        setTimeout(() => setBootComplete(true), 500);
-      }
-    }, 300);
-    return () => clearInterval(interval);
-  }, []);
+    setCurrentPage(1);
+  }, [activeCategory, platformFilter, licenseFilter, debouncedSearch]);
 
   useEffect(() => {
     const loadAllImages = async () => {
@@ -114,8 +113,7 @@ export default function DownloadsPage() {
               newImages[item.id] = data.imageUrl;
             }
           }
-        } catch {
-        }
+        } catch {}
       });
 
       setSoftwareImages(newImages);
@@ -146,8 +144,7 @@ export default function DownloadsPage() {
                     type: data.type,
                   })
                 );
-              } catch {
-              }
+              } catch {}
             }
           }
         } catch (error) {
@@ -166,18 +163,16 @@ export default function DownloadsPage() {
       }
     };
 
-    if (bootComplete) {
-      loadAllImages();
-    }
-  }, [bootComplete]);
+    loadAllImages();
+  }, []);
 
   const filteredSoftware = useMemo(() => {
-    return softwareDatabase.filter((item) => {
+    let filtered = softwareDatabase.filter((item) => {
       const matchesSearch =
-        searchQuery === '' ||
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        debouncedSearch === '' ||
+        item.name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        item.description.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        item.tags.some((tag) => tag.toLowerCase().includes(debouncedSearch.toLowerCase()));
 
       const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
       const matchesPlatform =
@@ -186,7 +181,29 @@ export default function DownloadsPage() {
 
       return matchesSearch && matchesCategory && matchesPlatform && matchesLicense;
     });
-  }, [searchQuery, activeCategory, platformFilter, licenseFilter]);
+
+    if (sortBy === 'name') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'popular') {
+      filtered.sort((a, b) => {
+        if (a.popular && !b.popular) return -1;
+        if (!a.popular && b.popular) return 1;
+        return 0;
+      });
+    } else if (sortBy === 'date') {
+      filtered.sort((a, b) => new Date(b.lastChecked).getTime() - new Date(a.lastChecked).getTime());
+    }
+
+    return filtered;
+  }, [debouncedSearch, activeCategory, platformFilter, licenseFilter, sortBy]);
+
+  const paginatedSoftware = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    return filteredSoftware.slice(startIndex, endIndex);
+  }, [filteredSoftware, currentPage]);
+
+  const totalPages = Math.ceil(filteredSoftware.length / ITEMS_PER_PAGE);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: softwareDatabase.length };
@@ -194,6 +211,14 @@ export default function DownloadsPage() {
       counts[item.category] = (counts[item.category] || 0) + 1;
     });
     return counts;
+  }, []);
+
+  const stats = useMemo(() => {
+    const apkCount = softwareDatabase.filter(i => i.category === 'apk-apps').length;
+    const toolsCount = softwareDatabase.filter(i => i.category !== 'apk-apps' && i.category !== 'drivers').length;
+    const driversCount = softwareDatabase.filter(i => i.category === 'drivers').length;
+    const verifiedCount = softwareDatabase.filter(i => i.verified).length;
+    return { apkCount, toolsCount, driversCount, verifiedCount };
   }, []);
 
   const getLicenseBadge = (license: string) => {
@@ -218,70 +243,10 @@ export default function DownloadsPage() {
     });
   };
 
-
-  if (!bootComplete) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-4">
-        <div className="w-full max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-lg border border-green-500/30 bg-black/95 backdrop-blur-xl overflow-hidden shadow-2xl shadow-green-500/20"
-          >
-            <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-green-500/10 to-transparent border-b border-green-500/20">
-              <div className="flex items-center gap-3">
-                <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                </div>
-                <span className="text-sm font-mono text-green-400">riznet@downloads:~$</span>
-              </div>
-              <Shield className="h-4 w-4 text-green-400" />
-            </div>
-
-            <div className="p-6 font-mono text-sm space-y-1 min-h-[400px]">
-              <pre className="text-green-400 text-xs mb-4 leading-tight">
-{`
- ██████╗ ██╗███████╗███╗   ██╗███████╗████████╗
- ██╔══██╗██║██╔════╝████╗  ██║██╔════╝╚══██╔══╝
- ██████╔╝██║█████╗  ██╔██╗ ██║███████╗   ██║   
- ██╔══██╗██║██╔══╝  ██║╚██╗██║╚════██║   ██║   
- ██║  ██║██║███████╗██║ ╚████║███████║   ██║   
- ╚═╝  ╚═╝╚═╝╚══════╝╚═╝  ╚═══╝╚══════╝   ╚═╝   
-        DOWNLOAD CENTER // LEGAL & VERIFIED
-`}
-              </pre>
-
-              <AnimatePresence>
-                {bootLines.map((line, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className={`flex items-center gap-2 ${
-                      line?.includes('[OK]') ? 'text-green-400' : 'text-cyan-400'
-                    }`}
-                  >
-                    {line?.includes('[OK]') && (
-                      <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-                    )}
-                    <span>{line}</span>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-
-              <motion.div
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
-                className="inline-block w-2 h-4 bg-green-400 mt-2"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    );
-  }
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -326,7 +291,7 @@ export default function DownloadsPage() {
               <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/5 border border-green-500/20">
                 <BadgeCheck className="h-4 w-4 text-green-400" />
                 <span className="text-xs font-mono text-green-400">
-                  {softwareDatabase.length} VERIFIED TOOLS
+                  {stats.verifiedCount} VERIFIED
                 </span>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/5 border border-green-500/20">
@@ -343,7 +308,6 @@ export default function DownloadsPage() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -359,7 +323,7 @@ export default function DownloadsPage() {
                   Official Download Center
                 </h2>
                 <p className="text-sm text-green-400 font-mono mt-1">
-                  // Curated Tools for Professional Technicians
+                  // 1000+ Curated Tools for Professional Technicians
                 </p>
               </div>
             </div>
@@ -372,7 +336,7 @@ export default function DownloadsPage() {
               mirrors, no cracked software, no malware.
             </p>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
               <div className="flex items-center gap-2 p-3 rounded bg-black/50 border border-green-500/10">
                 <Shield className="h-5 w-5 text-green-400 flex-shrink-0" />
                 <div>
@@ -401,6 +365,49 @@ export default function DownloadsPage() {
                   <p className="text-[10px] text-gray-400">Latest versions</p>
                 </div>
               </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1 }}
+                className="p-4 rounded-lg bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-500/20"
+              >
+                <Smartphone className="h-6 w-6 text-green-400 mb-2" />
+                <p className="text-2xl font-bold text-white font-mono">{stats.apkCount}+</p>
+                <p className="text-xs text-gray-400">Android APKs</p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 }}
+                className="p-4 rounded-lg bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 border border-cyan-500/20"
+              >
+                <Laptop className="h-6 w-6 text-cyan-400 mb-2" />
+                <p className="text-2xl font-bold text-white font-mono">{stats.toolsCount}+</p>
+                <p className="text-xs text-gray-400">Tools & Software</p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3 }}
+                className="p-4 rounded-lg bg-gradient-to-br from-blue-500/10 to-blue-500/5 border border-blue-500/20"
+              >
+                <Cpu className="h-6 w-6 text-blue-400 mb-2" />
+                <p className="text-2xl font-bold text-white font-mono">{stats.driversCount}+</p>
+                <p className="text-xs text-gray-400">Official Drivers</p>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.4 }}
+                className="p-4 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-500/5 border border-purple-500/20"
+              >
+                <HardDrive className="h-6 w-6 text-purple-400 mb-2" />
+                <p className="text-2xl font-bold text-white font-mono">{softwareDatabase.length}</p>
+                <p className="text-xs text-gray-400">Total Downloads</p>
+              </motion.div>
             </div>
           </div>
 
@@ -493,11 +500,49 @@ export default function DownloadsPage() {
               </select>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-500/5 border border-green-500/20 ml-auto">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-black/50 border border-green-500/20">
+              <TrendingUp className="h-4 w-4 text-green-400" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="bg-transparent text-sm font-mono text-green-400 focus:outline-none cursor-pointer"
+              >
+                <option value="popular" className="bg-black">
+                  Popular First
+                </option>
+                <option value="name" className="bg-black">
+                  Name A-Z
+                </option>
+                <option value="date" className="bg-black">
+                  Recently Updated
+                </option>
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-500/5 border border-green-500/20">
               <Package className="h-4 w-4 text-green-400" />
               <span className="text-sm font-mono text-green-400">
                 {filteredSoftware.length} RESULT{filteredSoftware.length !== 1 ? 'S' : ''}
               </span>
+            </div>
+
+            <div className="flex items-center gap-1 px-2 py-2 rounded-lg bg-black/50 border border-green-500/20 ml-auto">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-1.5 rounded transition-colors ${
+                  viewMode === 'grid' ? 'bg-green-500/20 text-green-400' : 'text-gray-400 hover:text-green-400'
+                }`}
+              >
+                <Grid3x3 className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-1.5 rounded transition-colors ${
+                  viewMode === 'list' ? 'bg-green-500/20 text-green-400' : 'text-gray-400 hover:text-green-400'
+                }`}
+              >
+                <List className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </motion.div>
@@ -539,21 +584,39 @@ export default function DownloadsPage() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <AnimatePresence mode="popLayout">
-            {filteredSoftware.map((item, idx) => (
-              <SoftwareCard
-                key={item.id}
-                item={item}
-                index={idx}
-                imageUrl={softwareImages[item.id]}
-                isLoading={loadingImages.has(item.id)}
-                getLicenseBadge={getLicenseBadge}
-                getPlatformIcons={getPlatformIcons}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
+        {viewMode === 'grid' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AnimatePresence mode="popLayout">
+              {paginatedSoftware.map((item, idx) => (
+                <SoftwareCard
+                  key={item.id}
+                  item={item}
+                  index={idx}
+                  imageUrl={softwareImages[item.id]}
+                  isLoading={loadingImages.has(item.id)}
+                  getLicenseBadge={getLicenseBadge}
+                  getPlatformIcons={getPlatformIcons}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <AnimatePresence mode="popLayout">
+              {paginatedSoftware.map((item, idx) => (
+                <SoftwareListItem
+                  key={item.id}
+                  item={item}
+                  index={idx}
+                  imageUrl={softwareImages[item.id]}
+                  isLoading={loadingImages.has(item.id)}
+                  getLicenseBadge={getLicenseBadge}
+                  getPlatformIcons={getPlatformIcons}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
 
         {filteredSoftware.length === 0 && (
           <motion.div
@@ -566,6 +629,62 @@ export default function DownloadsPage() {
             </div>
             <p className="text-lg font-mono text-red-400 mb-2">NO RESULTS FOUND</p>
             <p className="text-sm text-gray-500">Try different keywords or filters</p>
+          </motion.div>
+        )}
+
+        {totalPages > 1 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="mt-8 flex items-center justify-center gap-2"
+          >
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/50 border border-green-500/20 text-green-400 font-mono text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-500/10 transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Previous
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
+
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => handlePageChange(pageNum)}
+                    className={`px-4 py-2 rounded-lg font-mono text-sm transition-colors ${
+                      currentPage === pageNum
+                        ? 'bg-green-500/20 border border-green-500/50 text-green-400'
+                        : 'bg-black/50 border border-green-500/10 text-gray-400 hover:text-green-400 hover:border-green-500/30'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/50 border border-green-500/20 text-green-400 font-mono text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-500/10 transition-colors"
+            >
+              Next
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </motion.div>
         )}
 
@@ -676,7 +795,6 @@ export default function DownloadsPage() {
               </div>
             </div>
           </div>
-
 
           <div className="mb-6">
             <h4 className="font-bold text-blue-400 font-mono text-sm mb-3 flex items-center gap-2">
@@ -855,7 +973,6 @@ export default function DownloadsPage() {
           </div>
         </motion.div>
 
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -895,13 +1012,12 @@ export default function DownloadsPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Globe className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
-                  <a href="https://riznetofficial.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
-                    riznetofficial.com
+                  <a href="https://riznet-official.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
+                    riznet-official.vercel.app
                   </a>
                 </li>
               </ul>
             </div>
-
 
             <div className="p-4 rounded bg-black/50 border border-green-500/10">
               <h4 className="text-xs font-bold text-green-400 mb-3 flex items-center gap-2">
@@ -928,7 +1044,6 @@ export default function DownloadsPage() {
                 </li>
               </ul>
             </div>
-
 
             <div className="p-4 rounded bg-black/50 border border-green-500/10">
               <h4 className="text-xs font-bold text-green-400 mb-3 flex items-center gap-2">
@@ -958,50 +1073,48 @@ export default function DownloadsPage() {
           </div>
         </motion.div>
 
-        {/* Footer */}
-<footer className="mt-12 pt-8 border-t border-green-500/10">
-  <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-green-500/60">
-    <Link 
-      href="/copyright" 
-      className="hover:text-green-400 transition-colors flex items-center gap-2 group"
-    >
-      <span className="group-hover:scale-110 transition-transform">©</span>
-      <span>2021-2026 CV Rizelwinhaner Teknologi. All rights reserved.</span>
-    </Link>
-    <div className="flex items-center gap-4">
-      <Link href="/terms" className="hover:text-green-400 transition-colors">
-        Terms
-      </Link>
-      <Link href="/privacy" className="hover:text-green-400 transition-colors">
-        Privacy
-      </Link>
-      <Link href="/cookie" className="hover:text-green-400 transition-colors">
-        Cookies
-      </Link>
-      <Link href="/disclaimer" className="hover:text-green-400 transition-colors">
-        Disclaimer
-      </Link>
-      <Link href="/copyright" className="hover:text-green-400 transition-colors font-semibold">
-        Copyright
-      </Link>
-      <Link href="/contact" className="hover:text-green-400 transition-colors">
-        Contact
-      </Link>
-    </div>
-  </div>
-  <div className="text-center mt-4">
-    <p className="text-[10px] text-green-500/40 font-mono italic">
-      <Link href="/copyright" className="hover:text-green-400 transition-colors underline decoration-dotted">
-        View Full Copyright Declaration →
-      </Link>
-    </p>
-  </div>
-</footer>
+        <footer className="mt-12 pt-8 border-t border-green-500/10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-green-500/60">
+            <Link 
+              href="/copyright" 
+              className="hover:text-green-400 transition-colors flex items-center gap-2 group"
+            >
+              <span className="group-hover:scale-110 transition-transform">©</span>
+              <span>2021-2026 CV Rizelwinhaner Teknologi. All rights reserved.</span>
+            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/terms" className="hover:text-green-400 transition-colors">
+                Terms
+              </Link>
+              <Link href="/privacy" className="hover:text-green-400 transition-colors">
+                Privacy
+              </Link>
+              <Link href="/cookie" className="hover:text-green-400 transition-colors">
+                Cookies
+              </Link>
+              <Link href="/disclaimer" className="hover:text-green-400 transition-colors">
+                Disclaimer
+              </Link>
+              <Link href="/copyright" className="hover:text-green-400 transition-colors font-semibold">
+                Copyright
+              </Link>
+              <Link href="/contact" className="hover:text-green-400 transition-colors">
+                Contact
+              </Link>
+            </div>
+          </div>
+          <div className="text-center mt-4">
+            <p className="text-[10px] text-green-500/40 font-mono italic">
+              <Link href="/copyright" className="hover:text-green-400 transition-colors underline decoration-dotted">
+                View Full Copyright Declaration →
+              </Link>
+            </p>
+          </div>
+        </footer>
       </div>
     </div>
   );
 }
-
 
 interface SoftwareCardProps {
   item: SoftwareItem;
@@ -1025,7 +1138,6 @@ function SoftwareCard({
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  // Determine which image to show
   const displayImage = imageUrl && !imageError ? imageUrl : getFaviconUrl(item.officialUrl);
   const finalFallback = getFallbackImage(item.category);
 
@@ -1160,6 +1272,117 @@ function SoftwareCard({
               Official Source
             </span>
           </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function SoftwareListItem({
+  item,
+  index,
+  imageUrl,
+  isLoading,
+  getLicenseBadge,
+  getPlatformIcons,
+}: SoftwareCardProps) {
+  const license = getLicenseBadge(item.license);
+  const platforms = getPlatformIcons(item.platform);
+  const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  const displayImage = imageUrl && !imageError ? imageUrl : getFaviconUrl(item.officialUrl);
+  const finalFallback = getFallbackImage(item.category);
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 20 }}
+      transition={{ delay: index * 0.02 }}
+      className="group relative"
+    >
+      <div className="relative rounded-lg border border-green-500/20 bg-black/95 backdrop-blur-xl overflow-hidden hover:border-green-500/40 transition-colors">
+        <div className="flex items-center gap-4 p-4">
+          <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-green-500/20 to-cyan-500/20 border border-green-500/20 flex items-center justify-center overflow-hidden relative">
+            {isLoading && !imageLoaded && (
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-0 flex items-center justify-center"
+              >
+                <div className="h-4 w-4 border-2 border-green-400/30 border-t-green-400 rounded-full" />
+              </motion.div>
+            )}
+
+            {displayImage && !imageError ? (
+              <Image
+                src={displayImage}
+                alt={`${item.name} logo`}
+                width={48}
+                height={48}
+                className={`object-contain p-1 transition-opacity duration-300 ${
+                  imageLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+                onError={() => setImageError(true)}
+                onLoad={() => setImageLoaded(true)}
+                unoptimized
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <Image
+                  src={finalFallback}
+                  alt={item.category}
+                  width={36}
+                  height={36}
+                  className="object-contain"
+                  unoptimized
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="font-bold text-white group-hover:text-green-400 transition-colors truncate">
+                {item.name}
+              </h3>
+              {item.popular && (
+                <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-yellow-500/10 border border-yellow-500/30">
+                  <Star className="h-3 w-3 text-yellow-400 fill-yellow-400" />
+                  <span className="text-[10px] font-bold text-yellow-400 font-mono">POPULAR</span>
+                </div>
+              )}
+            </div>
+            <p className="text-sm text-gray-400 leading-relaxed line-clamp-1">
+              {item.description}
+            </p>
+          </div>
+
+          <div className="hidden md:flex items-center gap-2">
+            <span
+              className={`px-2 py-0.5 text-[10px] font-bold font-mono rounded border ${license.color}`}
+            >
+              {license.label}
+            </span>
+            {platforms.map((p, idx) => (
+              <span key={idx} className="text-sm" title={p.icon}>
+                {p.icon}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href={item.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-green-500/20 to-cyan-500/20 border border-green-500/30 text-green-400 font-mono text-sm font-semibold hover:from-green-500/30 hover:to-cyan-500/30 hover:border-green-500/50 transition-all group/btn"
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">DOWNLOAD</span>
+            <ExternalLink className="h-3 w-3 opacity-50 group-hover/btn:opacity-100 transition-opacity"/>
+          </a>
         </div>
       </div>
     </motion.div>

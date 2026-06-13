@@ -4,33 +4,97 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { getCurrentUser, logout } from "@/lib/auth";
-import { useRouter } from "next/navigation";
-import { LogOut, UserIcon, Menu, X } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter, usePathname } from "next/navigation";
+import { LogOut, UserIcon, Menu, X, Loader2, Shield } from "lucide-react";
+import { toast } from "sonner";
 
 export function Header() {
-  const [user, setUser] = useState<any>(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    setUser(getCurrentUser());
+    let mounted = true;
+
+    const checkUser = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (!mounted) return;
+        
+        if (error) {
+          console.error("Session check error:", error);
+          setUser(null);
+        } else {
+          setUser(session?.user || null);
+        }
+        
+        setLoading(false);
+      } catch (error) {
+        if (!mounted) return;
+        console.error("User check error:", error);
+        setUser(null);
+        setLoading(false);
+      }
+    };
+
+    checkUser();
+
+    const supabase = createClient();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+      
+      console.log("Auth state changed:", event);
+      setUser(session?.user || null);
+      setLoading(false);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
-  const handleLogout = () => {
-    logout();
-    setUser(null);
-    setIsMenuOpen(false);
-    router.push("/");
-    router.refresh();
+  const handleLogout = async () => {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      
+      console.log("✅ Logout successful");
+      toast.success("Logged out successfully", {
+        description: "Sampai jumpa lagi!",
+      });
+      
+      setUser(null);
+      setIsMenuOpen(false);
+      router.push("/");
+      router.refresh();
+    } catch (error: any) {
+      console.error("❌ Logout error:", error);
+      toast.error("Logout failed", {
+        description: error.message || "Please try again",
+      });
+    }
   };
+
+  const isAdmin = user?.email === 'rizelwinhaner@gmail.com' || 
+                  user?.user_metadata?.role === 'admin';
+
+  const userName = user?.user_metadata?.full_name || 
+                   user?.user_metadata?.name || 
+                   user?.email?.split('@')[0] || 
+                   'User';
 
   const mainNavLinks = [
     { href: "/", label: "Beranda" },
     { href: "/services", label: "Layanan" },
     { href: "/artikel", label: "Artikel" },
     { href: "/testimoni", label: "Testimoni" },
-    { href: "/review", label: "Ulasan" },
+    { href: "/reviews", label: "Ulasan" },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Kontak" },
   ];
@@ -64,7 +128,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className="nav-link"
-                aria-current={item.href === "/" ? "page" : undefined}
+                aria-current={pathname === item.href ? "page" : undefined}
               >
                 {item.label}
               </Link>
@@ -106,7 +170,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {user ? (
+            {loading ? (
+              <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+            ) : user ? (
               <>
                 <Link href="/dashboard" className="hidden md:block">
                   <Button
@@ -114,19 +180,36 @@ export function Header() {
                     size="sm"
                     className="text-white hover:bg-white/10 gap-1.5"
                   >
-                    <UserIcon className="h-4 w-4"/>
+                    <UserIcon className="h-4 w-4" />
                     <span className="hidden sm:inline">
-                      {user.name.split(" ")[0]}
+                      {userName.split(" ")[0]}
                     </span>
+                    {isAdmin && (
+                      <Shield className="h-3 w-3 text-emerald-400 ml-1" />
+                    )}
                   </Button>
                 </Link>
+                
+                {isAdmin && (
+                  <Link href="/admin/dashboard" className="hidden md:block">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-emerald-400 hover:bg-emerald-500/10 gap-1.5"
+                    >
+                      <Shield className="h-4 w-4" />
+                      <span className="hidden sm:inline">Admin</span>
+                    </Button>
+                  </Link>
+                )}
+                
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={handleLogout}
                   className="text-white hover:bg-red-500/15 gap-1.5"
                 >
-                  <LogOut className="h-4 w-4"/>
+                  <LogOut className="h-4 w-4" />
                   <span className="hidden sm:inline">Keluar</span>
                 </Button>
               </>
@@ -141,7 +224,7 @@ export function Header() {
                     Masuk
                   </Button>
                 </Link>
-                <Link href="/register">
+                <Link href="/signup"> {/* ✅ Fix: /register → /signup */}
                   <Button
                     size="sm"
                     className="bg-white text-gray-900 hover:bg-gray-100 font-medium"
@@ -162,7 +245,7 @@ export function Header() {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             >
-              {isMenuOpen ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
@@ -174,14 +257,18 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="nav-link block px-4 py-2.5 rounded-lg font-medium text-white"
+                  className={`nav-link block px-4 py-2.5 rounded-lg font-medium ${
+                    pathname === item.href
+                      ? "text-emerald-400 bg-emerald-500/10"
+                      : "text-white"
+                  }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
                 </Link>
               ))}
 
-              <div className="h-px bg-white/10 my-2"/>
+              <div className="h-px bg-white/10 my-2" />
 
               {extraNavLinks.map((item) => (
                 <Link
@@ -194,26 +281,55 @@ export function Header() {
                 </Link>
               ))}
 
-              {user ? (
+              {loading ? (
+                <div className="flex items-center justify-center py-4">
+                  <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+                </div>
+              ) : user ? (
                 <>
-                  <div className="h-px bg-white/10 my-2"/>
+                  <div className="h-px bg-white/10 my-2" />
+                  
+                  <div className="px-4 py-2 text-sm text-gray-400">
+                    <p className="font-medium text-white">{user.email}</p>
+                    {isAdmin && (
+                      <p className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                        <Shield className="h-3 w-3" />
+                        Admin Access
+                      </p>
+                    )}
+                  </div>
+                  
                   <Link
                     href="/dashboard"
                     className="nav-link block px-4 py-2.5 rounded-lg font-medium text-white"
                     onClick={() => setIsMenuOpen(false)}
                   >
+                    <UserIcon className="inline h-4 w-4 mr-2" />
                     Dashboard
                   </Link>
+                  
+                  {isAdmin && (
+                    <Link
+                      href="/admin/dashboard"
+                      className="nav-link block px-4 py-2.5 rounded-lg font-medium text-emerald-400"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <Shield className="inline h-4 w-4 mr-2" />
+                      Admin Panel
+                    </Link>
+                  )}
+                  
                   <button
                     onClick={handleLogout}
                     className="w-full text-left nav-link block px-4 py-2.5 rounded-lg text-red-400 hover:bg-red-500/10 font-medium"
                   >
+                    <LogOut className="inline h-4 w-4 mr-2" />
                     Keluar
                   </button>
                 </>
               ) : (
                 <>
-                  <div className="h-px bg-white/10 my-2"/>
+                  <div className="h-px bg-white/10 my-2" />
                   <Link
                     href="/login"
                     className="nav-link block px-4 py-2.5 rounded-lg font-medium text-white"
@@ -222,7 +338,7 @@ export function Header() {
                     Masuk
                   </Link>
                   <Link
-                    href="/register"
+                    href="/signup"
                     className="nav-link block px-4 py-2.5 rounded-lg bg-white text-gray-900 font-bold text-center"
                     onClick={() => setIsMenuOpen(false)}
                   >

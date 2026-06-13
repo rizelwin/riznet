@@ -33,6 +33,9 @@ export function Footer() {
                   Free Diagnostic
                 </Link>
               </li>
+              <Link href="/tracking" className="text-muted-foreground hover:text-primary transition-colors">
+                 Track Service
+                </Link>
               <li>
                 <Link href="/garansi" className="text-muted-foreground hover:text-primary transition-colors">
                   30-Day Warranty
@@ -101,6 +104,9 @@ export function Footer() {
                   Disclaimer
                 </Link>
               </li>
+               <Link href="/copyright" className="text-muted-foreground hover:text-primary transition-colors">
+                  Copyright
+                </Link>
               <li>
                 <Link href="/faq" className="text-muted-foreground hover:text-primary transition-colors">
                   FAQ
