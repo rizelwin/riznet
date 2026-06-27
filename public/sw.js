@@ -1,7 +1,7 @@
 /**
  * Service Worker - Riz.Net Official
  * Version: 0.6.4
- * Generated: 2026-06-27T19:58:00.912Z
+ * Generated: 2026-06-27T20:43:22.134Z
  * 
  * Caching Strategies:
  * - Cache-first: Static assets (images, fonts, CSS, JS)

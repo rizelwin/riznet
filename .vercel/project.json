@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_32I0x4AxAErPHV159aBoXiHb0hj0",
+  "orgId": "team_K95uAx4Aqy9LuFZDgrdR84yD",
+  "projectName": "riznet-official",
+  "settings": {
+    "createdAt": 1764791413175,
+    "framework": "nextjs",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}
