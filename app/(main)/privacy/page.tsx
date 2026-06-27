@@ -64,7 +64,7 @@ export default function PrivacyPage() {
             dateModified: '2026-06-11',
           }),
         }}
-      />
+  />
 
       <main className="container mx-auto max-w-5xl px-4 py-12 md:py-16">
         <header className="text-center mb-12">
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
 
         <section className="mb-12 text-center max-w-3xl mx-auto">
           <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-            Riz.Net Official (<strong className="text-foreground">"we"</strong>) respects your privacy. This page explains how we handle personal data, use <em>cookies</em>, and integrate third-party services — particularly <strong className="text-foreground">Google AdSense</strong> — in compliance with Google's latest policies (2025) and Indonesian data protection laws.
+            Riz.Net Official (<strong className="text-foreground">"we"</strong>) respects your privacy. This page explains how we handle personal data, use <em>cookies</em>, and integrate third-party services — particularly <strong className="text-foreground">Google AdSense</strong> — in compliance with Google's latest policies (2026) and Indonesian data protection laws.
           </p>
         </section>
 

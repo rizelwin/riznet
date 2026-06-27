@@ -26,22 +26,22 @@ function getNotificationIcon(type: string) {
   switch (type) {
     case 'article_new':
     case 'article_update':
-      return <Newspaper className="h-4 w-4" />;
+      return <Newspaper className="h-4 w-4"/>;
     case 'comment_new':
     case 'comment_reply':
-      return <MessageCircle className="h-4 w-4" />;
+      return <MessageCircle className="h-4 w-4"/>;
     case 'review_new':
-      return <Star className="h-4 w-4" />;
+      return <Star className="h-4 w-4"/>;
     case 'service_update':
-      return <Wrench className="h-4 w-4" />;
+      return <Wrench className="h-4 w-4"/>;
     case 'system_announcement':
-      return <Megaphone className="h-4 w-4" />;
+      return <Megaphone className="h-4 w-4"/>;
     case 'promo':
-      return <Gift className="h-4 w-4" />;
+      return <Gift className="h-4 w-4"/>;
     case 'maintenance':
-      return <AlertTriangle className="h-4 w-4" />;
+      return <AlertTriangle className="h-4 w-4"/>;
     default:
-      return <Bell className="h-4 w-4" />;
+      return <Bell className="h-4 w-4"/>;
   }
 }
 
@@ -94,7 +94,7 @@ export function NotificationBell({ user, theme }: NotificationBellProps) {
           className="relative w-10 h-10"
           aria-label="Notifications"
         >
-          <Bell className="h-5 w-5" />
+          <Bell className="h-5 w-5"/>
           {unreadCount > 0 && (
             <Badge
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-[10px] bg-red-500 hover:bg-red-600"
@@ -121,7 +121,7 @@ export function NotificationBell({ user, theme }: NotificationBellProps) {
               className="h-6 text-xs text-teal-500 hover:text-teal-400"
               onClick={markAllAsRead}
             >
-              <CheckCheck className="h-3 w-3 mr-1" />
+              <CheckCheck className="h-3 w-3 mr-1"/>
               Tandai semua dibaca
             </Button>
           )}
@@ -130,7 +130,7 @@ export function NotificationBell({ user, theme }: NotificationBellProps) {
         <ScrollArea className="h-80">
           {notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-gray-500">
-              <Bell className="h-8 w-8 mb-2 opacity-50" />
+              <Bell className="h-8 w-8 mb-2 opacity-50"/>
               <p className="text-sm">Tidak ada notifikasi</p>
             </div>
           ) : (
@@ -161,11 +161,11 @@ export function NotificationBell({ user, theme }: NotificationBellProps) {
                         </p>
                       </div>
                       {!notif.is_read && (
-                        <div className="mt-1 h-2 w-2 rounded-full bg-teal-500 flex-shrink-0" />
+                        <div className="mt-1 h-2 w-2 rounded-full bg-teal-500 flex-shrink-0"/>
                       )}
                     </div>
                   </button>
-                  <Separator className="bg-gray-800/50" />
+                  <Separator className="bg-gray-800/50"/>
                 </div>
               ))}
             </div>

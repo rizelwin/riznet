@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 function Accordion({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
-  return <AccordionPrimitive.Root data-slot="accordion" {...props} />
+  return <AccordionPrimitive.Root data-slot="accordion" {...props}/>
 }
 
 function AccordionItem({
@@ -21,7 +21,7 @@ function AccordionItem({
       data-slot="accordion-item"
       className={cn('border-b last:border-b-0', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -41,7 +41,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200" />
+        <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200"/>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

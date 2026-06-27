@@ -72,14 +72,14 @@ export default function CookiePolicyPage() {
               sameAs: [
                 'https://wa.me/6282257660240',
                 'https://www.instagram.com/rizelwinhaner',
-                'https://www.tiktok.com/@rizelwinhaner',
+                'https://www.Riznet.com/@rizelwinhaner',
                 'https://www.youtube.com/@rizelwinhanerjr',
                 'https://www.facebook.com/Mazrizzzzz',
               ],
             },
           }),
         }}
-      />
+  />
 
       <main className="container py-8">
         <header className="hero text-center mb-8">
@@ -104,8 +104,8 @@ export default function CookiePolicyPage() {
           <div className="highlight bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r">
             <h2 className="text-2xl font-bold mb-4">1. What Are Cookies?</h2>
             <p>
-              Cookies are small files stored by your browser to help websites function effectively, remember your preferences, and improve service quality.<br />
-              We only use cookies necessary for functionality, analytics, and advertising — in compliance with Google's 2025 policies and Indonesia's Personal Data Protection Law (PDP Law No. 27/2022).
+              Cookies are small files stored by your browser to help websites function effectively, remember your preferences, and improve service quality.<br/>
+              We only use cookies necessary for functionality, analytics, and advertising — in compliance with Google's 2026 policies and Indonesia's Personal Data Protection Law (PDP Law No. 27/2022).
             </p>
           </div>
         </section>
@@ -165,7 +165,7 @@ export default function CookiePolicyPage() {
                   <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                 </svg>
-                Google's Official Policies (2025)
+                Google's Official Policies (2026)
               </h3>
               <ul className="list-disc pl-6 space-y-2">
                 <li>

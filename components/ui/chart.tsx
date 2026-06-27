@@ -28,7 +28,7 @@ function useChart() {
   const context = React.useContext(ChartContext)
 
   if (!context) {
-    throw new Error('useChart must be used within a <ChartContainer />')
+    throw new Error('useChart must be used within a <ChartContainer/>')
   }
 
   return context
@@ -60,7 +60,7 @@ function ChartContainer({
         )}
         {...props}
       >
-        <ChartStyle id={chartId} config={config} />
+        <ChartStyle id={chartId} config={config}/>
         <RechartsPrimitive.ResponsiveContainer>
           {children}
         </RechartsPrimitive.ResponsiveContainer>
@@ -98,7 +98,7 @@ ${colorConfig
           )
           .join('\n'),
       }}
-    />
+/>
   )
 }
 
@@ -197,7 +197,7 @@ function ChartTooltipContent({
               ) : (
                 <>
                   {itemConfig?.icon ? (
-                    <itemConfig.icon />
+                    <itemConfig.icon/>
                   ) : (
                     !hideIndicator && (
                       <div
@@ -217,7 +217,7 @@ function ChartTooltipContent({
                             '--color-border': indicatorColor,
                           } as React.CSSProperties
                         }
-                      />
+                  />
                     )
                   )}
                   <div
@@ -287,14 +287,14 @@ function ChartLegendContent({
             }
           >
             {itemConfig?.icon && !hideIcon ? (
-              <itemConfig.icon />
+              <itemConfig.icon/>
             ) : (
               <div
                 className="h-2 w-2 shrink-0 rounded-[2px]"
                 style={{
                   backgroundColor: item.color,
                 }}
-              />
+          />
             )}
             {itemConfig?.label}
           </div>

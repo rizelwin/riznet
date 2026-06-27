@@ -36,7 +36,7 @@ export function ScrollToTop() {
       size="icon"
       aria-label="Scroll to top"
     >
-      <ArrowUp className="w-5 h-5" />
+      <ArrowUp className="w-5 h-5"/>
     </Button>
   )
 }

@@ -62,7 +62,7 @@ export default function DisclaimerPage() {
             dateModified: '2026-06-11',
           }),
         }}
-      />
+  />
 
       <main className="container py-8">
         <header className="hero text-center mb-8">

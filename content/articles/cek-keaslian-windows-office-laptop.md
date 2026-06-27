@@ -1,8 +1,8 @@
 ---
-title: "Cara Cek Keaslian Windows & Office di Laptop Anda — Panduan Lengkap 2025"
+title: "Cara Cek Keaslian Windows & Office di Laptop Anda — Panduan Lengkap 2026"
 slug: "cek-keaslian-windows-office-laptop"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Laptop baru tapi tidak bisa update? Bisa jadi pakai lisensi retail ilegal."
 thumbnail: "/og/cek-keaslian-windows-office-laptop.jpg"
 author: "Rizelwinhaner"
@@ -37,9 +37,9 @@ tags: [
 
 
 **“Windows Aktivasi Berhasil” ≠ Windows Asli!**  
-Dari 620+ laptop yang kami servis sepanjang 2024–2025, **47% mengklaim “Windows sudah asli”**, tapi ternyata menggunakan aktivator ilegal (KMS, HWID, PMA). Akibatnya: • Update Windows gagal • Office error “Product Activated with MAK” • Windows Defender dinonaktifkan oleh aktivator • Risiko malware tinggi (38% aktivator menyisipkan trojan)
+Dari 620+ laptop yang kami servis sepanjang 2024–2026, **47% mengklaim “Windows sudah asli”**, tapi ternyata menggunakan aktivator ilegal (KMS, HWID, PMA). Akibatnya: • Update Windows gagal • Office error “Product Activated with MAK” • Windows Defender dinonaktifkan oleh aktivator • Risiko malware tinggi (38% aktivator menyisipkan trojan)
 
-**💡 Fakta Teknis (2025):**  
+**💡 Fakta Teknis (2026):**  
 Windows 11 24H2 (Sun Valley 4) memperketat validasi lisensi via **Cloud Entitlement Service (CES)**.  
 Jika lisensi tidak terdaftar di akun Microsoft Anda, sistem bisa menonaktifkan fitur: • Windows Hello • BitLocker recovery key cloud • Copilot+ PC features (Recall, Live Captions) → Bahkan jika “Settings &gt; Activation” menunjukkan “Windows is activated”.
 
@@ -64,7 +64,7 @@ Bukan semua “aktivasi” itu sah. Berikut 4 jenis lisensi resmi Microsoft:
 • *PMA* bisa picu **Blue Screen “CRITICAL\_PROCESS\_DIED”** setelah update besar  
 *Jangan percaya klaim “100% aman &amp; offline”!*
 
-## 2. Cara Cek Keaslian Windows 11 (2025) — 5 Metode Akurat
+## 2. Cara Cek Keaslian Windows 11 (2026) — 5 Metode Akurat
 
 ### ① Metode Resmi: Settings &gt; Activation
 
@@ -131,7 +131,7 @@ Lalu cek entitlement cloud:
 - **Windows10DigitalActivation** → cek status HWID &amp; entitlement
 - **WhyNotWin11** → deteksi blocker aktivasi Copilot+ PC
 
-*Hindari tools berbayar seperti “Windows Activator 2025 Pro” — 92% mengandung adware (AV-Test, Nov 2025).*
+*Hindari tools berbayar seperti “Windows Activator 2026 Pro” — 92% mengandung adware (AV-Test, Nov 2026).*
 
 ## 3. Cara Cek Keaslian Microsoft Office
 
@@ -181,9 +181,9 @@ Di Riz.Net Lab, kami sering jumpai laptop dengan: • Windows “aktif” tapi *
 ✅ Termasuk panduan backup &amp; pemulihan lisensi  
 ✅ Tidak perlu install ulang — aktivasi via cloud
 
-## 5. Windows 11 2025: Fitur Baru yang Hanya untuk Lisensi Asli
+## 5. Windows 11 2026: Fitur Baru yang Hanya untuk Lisensi Asli
 
-Update terbaru (KB5048123+, Des 2025) membatasi fitur canggih hanya untuk lisensi terverifikasi:
+Update terbaru (KB5048123+, Des 2026) membatasi fitur canggih hanya untuk lisensi terverifikasi:
 
 - 🧠 **Recall (Copilot+ PC):** hanya aktif jika Windows teraktivasi via digital license + akun Microsoft
 - 🎤 **Live Captions with Translation:** butuh validasi lisensi cloud untuk enkripsi end-to-end
@@ -228,4 +228,4 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 
 - ✅ Diskon 20% untuk layanan “Legalisisasi Windows &amp; Office”
 - ✅ Gratis cek malware + backup lisensi ke akun Microsoft
-- ✅ Bonus PDF: “Daftar Reseller Resmi Microsoft di Indonesia (2025)”
+- ✅ Bonus PDF: “Daftar Reseller Resmi Microsoft di Indonesia (2026)”

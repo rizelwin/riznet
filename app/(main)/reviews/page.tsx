@@ -8,6 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, BadgeCheck, Send, Quote } from 'lucide-react';
+import { createClient } from '@/lib/supabase/client';
+import { HelpfulButton } from '@/components/helpful-button';
+import { reviewActions } from '@/lib/api/interactions';
 
 type Review = {
   id: string;
@@ -18,6 +21,7 @@ type Review = {
   is_verified: boolean;
   created_at: string;
   page_path?: string;
+  helpful_count?: number;
 };
 
 const QUICK_EMOJIS = ['😀', '😍', '👍', '🔥', '✨', '🙏', '💯', '😎', '🚀', '❤️'];
@@ -33,14 +37,13 @@ export default function ReviewsPage() {
 
   const loadReviews = async () => {
     try {
-      const res = await fetch('/api/interactions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'get_public_reviews' }),
-      });
+      const result = await reviewActions.getPublicReviews();
+      
+      if (!result.success) {
+        throw new Error('Failed to fetch reviews');
+      }
 
-      if (!res.ok) throw new Error('Failed to fetch reviews');
-      const { data } = await res.json();
+      const data = result.data || [];
       const sortedData = (data || []).sort((a: Review, b: Review) => 
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
       );
@@ -59,16 +62,55 @@ export default function ReviewsPage() {
 
   useEffect(() => {
     loadReviews();
+    
+    // Real-time updates via Supabase Realtime
+    const supabase = createClient();
+    const subscription = supabase
+      .channel('reviews_channel')
+      .on('postgres_changes', 
+        { event: '*', schema: 'public', table: 'reviews' }, 
+        () => {
+          console.log('🔄 Review updated - reloading');
+          loadReviews();
+        }
+      )
+      .on('postgres_changes',
+        { event: '*', schema: 'public', table: 'helpful_votes' },
+        () => {
+          console.log('🔄 Vote updated - reloading');
+          loadReviews();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   const handleEmojiClick = (emoji: string) => {
     setComment((prev) => prev + emoji);
   };
 
+  const handleVoteChange = (reviewId: string, newCount: number) => {
+    setReviews(prev => 
+      prev.map(r => r.id === reviewId ? { ...r, helpful_count: newCount } : r)
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedComment = comment.trim();
     const trimmedName = userName.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      toast({
+        title: 'Nama wajib diisi',
+        description: 'Silakan masukkan nama Anda (minimal 2 karakter).',
+        variant: 'destructive',
+      });
+      return;
+    }
 
     if (trimmedComment.length < 20) {
       toast({
@@ -87,40 +129,42 @@ export default function ReviewsPage() {
           : 'Desktop'
         : 'General Service';
 
-      const res = await fetch('/api/interactions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'create_review',
-          payload: {
-            rating,
-            comment: trimmedComment,
-            user_name: trimmedName || 'Pengguna Anonim',
-            device_type: deviceType,
-            page_path: '/reviews',
-          },
-        }),
+      const result = await reviewActions.createReview({
+        rating,
+        comment: trimmedComment,
+        user_name: trimmedName,
+        device_type: deviceType,
+        page_path: '/reviews',
       });
 
-      const result = await res.json();
-
-      if (!res.ok) {
+      if (!result.success) {
         throw new Error(result.error || 'Gagal mengirim ulasan');
       }
 
       setComment('');
-      setUserName('');
       setRating(5);
+      
       toast({
         title: 'Ulasan Terkirim!',
         description: 'Terima kasih telah membagikan pengalaman Anda.',
       });
-      loadReviews();
+
+      // Reload reviews to show the new one
+      await loadReviews();
+
     } catch (err: any) {
       console.error('Submit error:', err);
+      
+      let errorMessage = 'Coba lagi nanti.';
+      if (err.message?.includes('429') || err.message?.includes('terlalu banyak')) {
+        errorMessage = 'Terlalu banyak review. Silakan tunggu beberapa saat.';
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+
       toast({
         title: 'Gagal mengirim',
-        description: err.message || 'Coba lagi nanti.',
+        description: errorMessage,
         variant: 'destructive',
       });
     } finally {
@@ -132,12 +176,11 @@ export default function ReviewsPage() {
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
     : '0.0';
 
-  const verifiedReviews = reviews.filter((r) => r.is_verified);
+  const displayReviews = reviews;
 
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-indigo-500/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 max-w-4xl">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -145,8 +188,8 @@ export default function ReviewsPage() {
           className="text-center mb-12 sm:mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-indigo-500/20 mb-6">
-            <BadgeCheck size={16} className="text-indigo-400" />
-            <span className="text-xs font-medium text-indigo-400">Ulasan Terverifikasi</span>
+            <BadgeCheck size={16} className="text-indigo-400"/>
+            <span className="text-xs font-medium text-indigo-400">Ulasan Pelanggan</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
             Ulasan Pelanggan
@@ -173,7 +216,6 @@ export default function ReviewsPage() {
           </div>
         </motion.div>
 
-        {/* Form Section */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -192,14 +234,17 @@ export default function ReviewsPage() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <Label htmlFor="userName" className="text-xs font-medium text-muted-foreground mb-2 block">Nama Anda</Label>
+              <Label htmlFor="userName" className="text-xs font-medium text-muted-foreground mb-2 block">
+                Nama Anda <span className="text-red-500">*</span>
+              </Label>
               <Input
                 id="userName"
                 type="text"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-                placeholder="Masukkan nama Anda (opsional)"
+                placeholder="Masukkan nama Anda"
                 maxLength={50}
+                required
                 className="glass border-white/10 rounded-xl px-4 py-3 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:border-indigo-500/50 transition-all placeholder:text-muted-foreground text-foreground"
               />
             </div>
@@ -261,7 +306,7 @@ export default function ReviewsPage() {
             <div className="flex justify-end pt-2">
               <Button
                 type="submit"
-                disabled={submitting || comment.trim().length < 20}
+                disabled={submitting || comment.trim().length < 20 || userName.trim().length < 2}
                 className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold px-8 py-3 h-auto disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105"
               >
                 {submitting ? (
@@ -269,7 +314,7 @@ export default function ReviewsPage() {
                 ) : (
                   <>
                     <span>Kirim Ulasan</span>
-                    <Send size={16} />
+                    <Send size={16}/>
                   </>
                 )}
               </Button>
@@ -287,10 +332,10 @@ export default function ReviewsPage() {
               transition={{ duration: 0.15 }}
               className="flex flex-col items-center justify-center py-16"
             >
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent"/>
               <p className="text-sm text-muted-foreground mt-4">Memuat ulasan...</p>
             </motion.div>
-          ) : verifiedReviews.length === 0 ? (
+          ) : displayReviews.length === 0 ? (
             <motion.div
               key="empty"
               initial={{ opacity: 0, scale: 0.95 }}
@@ -299,7 +344,7 @@ export default function ReviewsPage() {
               transition={{ duration: 0.15 }}
               className="text-center py-20 border border-dashed border-white/20 rounded-3xl glass"
             >
-              <Quote size={48} className="mx-auto mb-4 text-muted-foreground" />
+              <Quote size={48} className="mx-auto mb-4 text-muted-foreground"/>
               <p className="text-foreground font-semibold text-lg">Belum ada ulasan</p>
               <p className="text-muted-foreground text-sm mt-2">Jadilah yang pertama membagikan pengalaman Anda!</p>
             </motion.div>
@@ -310,12 +355,12 @@ export default function ReviewsPage() {
               className="space-y-4"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"/>
                 <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Ulasan Terbaru</h2>
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"/>
               </div>
 
-              {verifiedReviews.map((review, index) => (
+              {displayReviews.map((review, index) => (
                 <motion.div
                   key={review.id}
                   layout
@@ -337,7 +382,7 @@ export default function ReviewsPage() {
                           {review.user_name || 'Pengguna Anonim'}
                         </span>
                         {review.is_verified && (
-                          <BadgeCheck size={16} className="text-indigo-400 fill-indigo-400/10" />
+                          <BadgeCheck size={16} className="text-indigo-400 fill-indigo-400/10"/>
                         )}
                         <span className="text-muted-foreground text-sm">·</span>
                         <span className="text-muted-foreground text-sm">
@@ -361,9 +406,17 @@ export default function ReviewsPage() {
                         ))}
                       </div>
 
-                      <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-medium">
+                      <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-medium mb-4">
                         {review.comment}
                       </p>
+
+                      <div className="flex items-center gap-2">
+                        <HelpfulButton 
+                          reviewId={review.id}
+                          initialCount={review.helpful_count || 0}
+                          onVoteChange={(newCount: number) => handleVoteChange(review.id, newCount)}
+                        />
+                      </div>
                     </div>
                   </div>
                 </motion.div>

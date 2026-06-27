@@ -25,7 +25,7 @@ function Command({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -69,7 +69,7 @@ function CommandInput({
       data-slot="command-input-wrapper"
       className="flex h-9 items-center gap-2 border-b px-3"
     >
-      <SearchIcon className="size-4 shrink-0 opacity-50" />
+      <SearchIcon className="size-4 shrink-0 opacity-50"/>
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
@@ -77,7 +77,7 @@ function CommandInput({
           className,
         )}
         {...props}
-      />
+  />
     </div>
   )
 }
@@ -94,7 +94,7 @@ function CommandList({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -106,7 +106,7 @@ function CommandEmpty({
       data-slot="command-empty"
       className="py-6 text-center text-sm"
       {...props}
-    />
+/>
   )
 }
 
@@ -122,7 +122,7 @@ function CommandGroup({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -135,7 +135,7 @@ function CommandSeparator({
       data-slot="command-separator"
       className={cn('bg-border -mx-1 h-px', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -151,7 +151,7 @@ function CommandItem({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -167,7 +167,7 @@ function CommandShortcut({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 

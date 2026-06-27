@@ -28,7 +28,7 @@ export const StorePromoCard = () => {
             width={192}
             height={192}
             className="w-full h-full object-cover"
-          />
+      />
         </motion.div>
 
         <div className="flex-1">

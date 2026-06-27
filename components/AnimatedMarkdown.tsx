@@ -63,6 +63,6 @@ export function AnimatedMarkdown({ html }: { html: string }) {
     <div
       ref={containerRef}
       className="article-content markdown-content italic text-foreground max-w-none"
-    />
+/>
   );
 }

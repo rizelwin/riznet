@@ -60,7 +60,7 @@ export default function SubscribeSection() {
             width={52}
             height={52}
             className="rounded-full border border-white/20 shadow-sm"
-          />
+      />
           <div className="flex-1 min-w-0">
             <h3 className="font-bold text-foreground text-sm leading-tight mb-1 truncate">
               {data.profile.name}

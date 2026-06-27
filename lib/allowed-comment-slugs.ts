@@ -1,7 +1,7 @@
 // lib/allowed-comment-slugs.ts
 export const allowedCommentSlugs = new Set([
   "7-fitur-tersembunyi-windows-11-perbaiki-jaringan",
-  "apa-itu-room-hp-dan-bahayanya-link-resmi-2025",
+  "apa-itu-room-hp-dan-bahayanya-link-resmi-2026",
   "aplikasi-terblokir-firewall-windows-izinkan",
   "aplikasi-tidak-bisa-akses-internet-wifi-normal",
   "bahaya-software-bajakan-malware-kerusakan",
@@ -21,7 +21,7 @@ export const allowedCommentSlugs = new Set([
   "cek-keaslian-windows-office-laptop",
   "deteksi-wifi-diblokir-isp-router-solusi",
   "dns-tidak-merespons-ganti-google-cloudflare",
-  "emulator-ringan-untuk-pc-low-end-2025-link-resmi",
+  "emulator-ringan-untuk-pc-low-end-2026-link-resmi",
   "ganti-mac-address-jaringan-dibatasi-aman",
   "google-up-beta-resmi-google-fitur-cara-aktivasi",
   "hp-bisa-hotspot-tapi-laptop-tidak-nyambung",
@@ -41,5 +41,6 @@ export const allowedCommentSlugs = new Set([
   "whatsapp-instagram-tidak-bisa-terbuka-solusi",
   "wifi-terhubung-tapi-tidak-ada-internet-windows",
   "windows-11-24h2-fitur-resmi-microsoft",
+  "cara-fix-error-bsod-critical-process-died-windows-10/11",
   "windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton",
 ]);

@@ -50,7 +50,7 @@ export default function TestimoniPage() {
   return (
     <>
       <div className="ads-wrapper top-ads" role="banner" aria-label="Top ad">
-        <AdSlot adSlot="1234567890" format="horizontal" />
+        <AdSlot adSlot="1234567890" format="horizontal"/>
       </div>
 
       <main
@@ -89,7 +89,7 @@ export default function TestimoniPage() {
                 fill={i < Math.round(Number(avgRating)) ? 'currentColor' : 'none'}
                 stroke="currentColor"
                 className={i < Math.round(Number(avgRating)) ? 'text-indigo-400' : 'text-slate-500'}
-              />
+          />
             ))}
           </div>
           <p className="text-sm text-muted-foreground mt-3">
@@ -99,7 +99,7 @@ export default function TestimoniPage() {
 
         <p className="text-center max-w-2xl mx-auto mb-10 text-muted-foreground leading-relaxed">
           Over <strong className="text-foreground">1,200+ customers</strong> have trusted their devices to Riz.Net since 2021.
-          <br />
+          <br/>
           Below are verified, genuine reviews — <em>unedited and authentic</em>.
         </p>
 
@@ -127,7 +127,7 @@ export default function TestimoniPage() {
                         fill={i < review.rating ? 'currentColor' : 'none'}
                         stroke="currentColor"
                         className={i < review.rating ? 'text-indigo-400' : 'text-slate-600'}
-                      />
+                  />
                     ))}
                   </div>
                   

@@ -1,13 +1,12 @@
 // lib/supabase/api.ts
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
-import { type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 export const createApiSupabaseClient = (request: NextRequest) => {
+  let response = NextResponse.next();
+
   const getAll = () => {
-    return request.cookies.getAll().map(cookie => ({
-      name: cookie.name,
-      value: cookie.value,
-    }));
+    return request.cookies.getAll();
   };
 
   const setAll = (
@@ -17,7 +16,15 @@ export const createApiSupabaseClient = (request: NextRequest) => {
       options: CookieOptions;
     }[]
   ) => {
-
+    cookiesToSet.forEach(({ name, value, options }) => {
+      request.cookies.set(name, value);
+      
+      response.cookies.set({
+        name,
+        value,
+        ...options,
+      });
+    });
   };
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -29,10 +36,12 @@ export const createApiSupabaseClient = (request: NextRequest) => {
     );
   }
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll,
       setAll,
     },
   });
+
+  return { supabase, response };
 };

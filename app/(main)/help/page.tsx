@@ -98,7 +98,7 @@ export default function HelpPage() {
                     className={`w-5 h-5 text-[#536471] dark:text-[#71767b] transition-transform duration-200 flex-shrink-0 ${
                       activeFaq === i ? 'rotate-180' : ''
                     }`} 
-                  />
+              />
                 </button>
                 
                 <div 

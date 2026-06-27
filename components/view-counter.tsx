@@ -3,6 +3,7 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
+import { incrementView } from '@/lib/api/views';
 
 const DISABLED_PATHS = [
   '/login',
@@ -29,7 +30,9 @@ export function ViewCounter({ slug }: ViewCounterProps = {}) {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (navigator.userAgent.includes('bot')) return;
+    
+    if (navigator.userAgent.toLowerCase().includes('bot')) return;
+    
     if (DISABLED_PATHS.some((p) => pathname.startsWith(p))) return;
 
     const viewId = slug 
@@ -46,19 +49,8 @@ export function ViewCounter({ slug }: ViewCounterProps = {}) {
       return;
     }
 
-    fetch('/api/views', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        path: pathname,
-        viewId,
-        slug: slug || null,
-        referrer: document.referrer || null,
-        utm_source: searchParams.get('utm_source') || null,
-        utm_medium: searchParams.get('utm_medium') || null,
-      }),
-      credentials: 'same-origin',
-    }).catch((err) => {
+
+    incrementView(viewId).catch((err) => {
       console.warn('Failed to record view', err);
     });
 

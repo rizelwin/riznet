@@ -12,8 +12,8 @@
 - File: `7-fitur-tersembunyi-windows-11-perbaiki-jaringan.md`
 - Sumber: artikel teknis Riz.Net
 
-### Apa Itu Room Hp Dan Bahayanya Link Resmi 2025
-- File: `apa-itu-room-hp-dan-bahayanya-link-resmi-2025.md`
+### Apa Itu Room Hp Dan Bahayanya Link Resmi 2026
+- File: `apa-itu-room-hp-dan-bahayanya-link-resmi-2026.md`
 - Sumber: artikel teknis Riz.Net
 
 ### Aplikasi Terblokir Firewall Windows Izinkan
@@ -100,8 +100,8 @@
 - File: `dns-tidak-merespons-ganti-google-cloudflare.md`
 - Sumber: artikel teknis Riz.Net
 
-### Emulator Ringan Untuk Pc Low End 2025 Link Resmi
-- File: `emulator-ringan-untuk-pc-low-end-2025-link-resmi.md`
+### Emulator Ringan Untuk Pc Low End 2026 Link Resmi
+- File: `emulator-ringan-untuk-pc-low-end-2026-link-resmi.md`
 - Sumber: artikel teknis Riz.Net
 
 ### Ganti Mac Address Jaringan Dibatasi Aman

@@ -66,7 +66,7 @@ export default function SearchPage() {
               sameAs: [
                 "https://wa.me/6282257660240",
                 "https://www.instagram.com/rizelwinhaner",
-                "https://www.tiktok.com/@rizelwinhaner",
+                "https://www.Riznet.com/@rizelwinhaner",
                 "https://www.youtube.com/@rizelwinhanerjr",
               ],
             },
@@ -78,7 +78,7 @@ export default function SearchPage() {
             dateModified: "2026-01-01",
           }),
         }}
-      />
+  />
 
       <main className="min-h-screen">
         <div className="container mx-auto px-4 py-10 sm:py-12 max-w-4xl">

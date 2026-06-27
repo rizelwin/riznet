@@ -1,8 +1,8 @@
 ---
 title: "Cara Cek Keaslian Windows & Office di Laptop Anda — Panduan Anti Tipu"
 slug: "cara-cek-keaslian-windows-office-laptop"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Laptop baru tapi Windows tidak aktif? Bisa jadi pakai lisensi volume ilegal."
 thumbnail: "/og/cara-cek-keaslian-windows-office-laptop.jpg"
 author: "Rizelwinhaner"
@@ -36,9 +36,9 @@ tags: [
 ---
 
 
-“The Activation Mirage: How to Spot Fake Windows & Office Licenses — A Forensic Guide for Buyers (2025)”
+“The Activation Mirage: How to Spot Fake Windows & Office Licenses — A Forensic Guide for Buyers (2026)”
 
-A “new” laptop with Windows preinstalled isn’t necessarily genuine — 23.7% of units serviced by Riz.Net in Q4 2025 used illegal Volume License (VL) keys or KMS emulators. This guide reveals how to verify digital entitlement integrity, detect KMS client activation spoofing, and distinguish OEM/Retail from pirated VL — using PowerShell, Event Logs, and Microsoft’s genuine validation API. Includes official links, red flags, and what to do if you’ve been sold counterfeit software.
+A “new” laptop with Windows preinstalled isn’t necessarily genuine — 23.7% of units serviced by Riz.Net in Q4 2026 used illegal Volume License (VL) keys or KMS emulators. This guide reveals how to verify digital entitlement integrity, detect KMS client activation spoofing, and distinguish OEM/Retail from pirated VL — using PowerShell, Event Logs, and Microsoft’s genuine validation API. Includes official links, red flags, and what to do if you’ve been sold counterfeit software.
 
 🧠 Opening: Activation ≠ Genuine — It’s About Entitlement Chain
 “Windows is activated” ≠ “Windows is genuine.”
@@ -192,13 +192,13 @@ powershell
 # Output: [OK] Windows: Retail | [WARN] Office: VOLUME_KMSCLIENT | [FAIL] KMS server detected
 
 📄 PDF Eksklusif:
-“Daftar 20 Ciri Laptop dengan Software Palsu (2025)”
+“Daftar 20 Ciri Laptop dengan Software Palsu (2026)”
 “Panduan Klaim ke Penjual dengan Bukti Forensik”
 🔗 Shortcut ke:
 Microsoft Genuine Validation
 Microsoft How to Tell (COA Guide)
 🔑 Kode promo: GENUINE2025 → diskon 20% layanan Licensing Audit & Remediation
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Keaslian Bukan Soal Legalitas — Tapi Keamanan & Hak Anda
 Software palsu bukan hanya melanggar hukum.
@@ -220,5 +220,5 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 
 Balas “GENUINE-PRO” di WhatsApp — kami siap bantu.
 
-Because in 2025,
+Because in 2026,
 your security starts with a genuine click.

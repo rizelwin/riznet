@@ -56,32 +56,70 @@ const PRICING_TIERS = [
   },
 ];
 
-const PRODUCT_REVIEWS: Record<string, { author: string; rating: number; body: string }[]> = {
+const PRODUCT_REVIEWS: Record<string, { author: string; rating: number; body: string; datePublished: string }[]> = {
   'Personal Site': [
-    { author: 'Andi Prasetyo', rating: 5, body: 'Clean, fast portfolio site delivered in 3 days. Perfect for my freelance profile.' },
+    { author: 'Andi Prasetyo', rating: 5, body: 'Clean, fast portfolio site delivered in 3 days. Perfect for my freelance profile.', datePublished: '2026-05-20' },
   ],
   'Starter UMKM': [
-    { author: 'Sari Dewi', rating: 5, body: 'Our bakery website looks professional and the WhatsApp integration brings real customers.' },
+    { author: 'Sari Dewi', rating: 5, body: 'Our bakery website looks professional and the WhatsApp integration brings real customers.', datePublished: '2026-05-20' },
   ],
   'UMKM Pro': [
-    { author: 'Budi Santoso', rating: 5, body: 'The blog and booking system helped us scale. Excellent technical support.' },
+    { author: 'Budi Santoso', rating: 5, body: 'The blog and booking system helped us scale. Excellent technical support.', datePublished: '2026-05-20' },
   ],
   'Business Web App': [
-    { author: 'Rina Kusuma', rating: 5, body: 'Supabase backend with auth and admin dashboard — exactly what our startup needed.' },
+    { author: 'Rina Kusuma', rating: 5, body: 'Supabase backend with auth and admin dashboard — exactly what our startup needed.', datePublished: '2026-05-20' },
   ],
   'Advanced SaaS': [
-    { author: 'Hendra Wijaya', rating: 5, body: 'Real-time sync and role-based access work flawlessly. Production-ready from day one.' },
+    { author: 'Hendra Wijaya', rating: 5, body: 'Real-time sync and role-based access work flawlessly. Production-ready from day one.', datePublished: '2026-05-20' },
   ],
   'Enterprise Platform': [
-    { author: 'PT Maju Bersama', rating: 5, body: 'Microservices architecture with 99.9% uptime. The monitoring setup saved us countless hours.' },
+    { author: 'PT Maju Bersama', rating: 5, body: 'Microservices architecture with 99.9% uptime. The monitoring setup saved us countless hours.', datePublished: '2026-05-20' },
   ],
   'Custom Enterprise+': [
-    { author: 'Global Tech Corp', rating: 5, body: 'Full-stack integration with our hardware diagnostics system. Truly enterprise-grade.' },
+    { author: 'Global Tech Corp', rating: 5, body: 'Full-stack integration with our hardware diagnostics system. Truly enterprise-grade.', datePublished: '2026-05-20' },
   ],
 };
 
 export default function BusinessSchema() {
   const validUntil = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0];
+
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'ID',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 60,
+    returnMethod: 'https://schema.org/ReturnAtKiosk',
+    returnFees: 'https://schema.org/FreeReturn',
+    returnPolicySeasonalOverride: [],
+  };
+
+  const shippingDetails = {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: '50000',
+      currency: 'IDR',
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: 'ID',
+    },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: 1,
+        unitCode: 'DAY',
+      },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 1,
+        maxValue: 3,
+        unitCode: 'DAY',
+      },
+    },
+  };
 
   const products = PRICING_TIERS.map((tier) => {
     const reviews = PRODUCT_REVIEWS[tier.name] || [];
@@ -108,6 +146,8 @@ export default function BusinessSchema() {
           name: 'Riz.Net Official',
           url: BASE_URL,
         },
+        hasMerchantReturnPolicy: returnPolicy,
+        shippingDetails: shippingDetails,
       },
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -123,7 +163,7 @@ export default function BusinessSchema() {
           '@type': 'Person',
           name: r.author,
         },
-        datePublished: '2026-05-20',
+        datePublished: r.datePublished,
         reviewBody: r.body,
         reviewRating: {
           '@type': 'Rating',
@@ -183,7 +223,7 @@ export default function BusinessSchema() {
         sameAs: [
           'https://wa.me/6282257660240',
           'https://www.instagram.com/rizelwinhaner',
-          'https://www.tiktok.com/@rizelwinhaner',
+          'https://www.Riznet.com/@rizelwinhaner',
           'https://www.youtube.com/@rizelwinhanerjr',
           'https://www.facebook.com/Mazrizzzzz',
         ],

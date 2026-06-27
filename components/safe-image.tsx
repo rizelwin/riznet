@@ -21,5 +21,5 @@ export function SafeImage({
     }
   };
 
-  return <img src={imgSrc} alt={alt} onError={handleError} {...props} />;
+  return <img src={imgSrc} alt={alt} onError={handleError} {...props}/>;
 }

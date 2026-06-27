@@ -37,7 +37,7 @@ const FormField = <
 }: ControllerProps<TFieldValues, TName>) => {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
-      <Controller {...props} />
+      <Controller {...props}/>
     </FormFieldContext.Provider>
   )
 }
@@ -82,7 +82,7 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
         data-slot="form-item"
         className={cn('grid gap-2', className)}
         {...props}
-      />
+  />
     </FormItemContext.Provider>
   )
 }
@@ -100,7 +100,7 @@ function FormLabel({
       className={cn('data-[error=true]:text-destructive', className)}
       htmlFor={formItemId}
       {...props}
-    />
+/>
   )
 }
 
@@ -118,7 +118,7 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
       }
       aria-invalid={!!error}
       {...props}
-    />
+/>
   )
 }
 
@@ -131,7 +131,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
       id={formDescriptionId}
       className={cn('text-muted-foreground text-sm', className)}
       {...props}
-    />
+/>
   )
 }
 

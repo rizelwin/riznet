@@ -33,7 +33,7 @@ function ButtonGroup({
       data-orientation={orientation}
       className={cn(buttonGroupVariants({ orientation }), className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -53,7 +53,7 @@ function ButtonGroupText({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -71,7 +71,7 @@ function ButtonGroupSeparator({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 

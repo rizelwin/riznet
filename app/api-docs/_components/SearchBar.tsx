@@ -91,14 +91,13 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
         className="relative"
       >
         <div className="relative group">
-          {/* Glow Effect */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-focus-within:opacity-20 transition-opacity duration-500" />
 
-          {/* Input Container */}
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-focus-within:opacity-20 transition-opacity duration-500"/>
+
           <div className="relative flex items-center bg-black/95 backdrop-blur-xl rounded-lg border border-green-500/20 focus-within:border-green-500/50 transition-colors">
-            {/* Search Icon */}
+ 
             <div className="pl-4">
-              <Search className="h-5 w-5 text-green-400" />
+              <Search className="h-5 w-5 text-green-400"/>
             </div>
 
             <input
@@ -112,7 +111,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
               onFocus={() => setIsOpen(true)}
               placeholder="$ search_api --query 'endpoint_name'"
               className="flex-1 bg-transparent px-4 py-3 text-sm font-mono text-green-400 placeholder:text-green-500/30 focus:outline-none"
-            />
+        />
 
             {query && (
               <motion.button
@@ -124,7 +123,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
                 }}
                 className="pr-4 text-green-400/60 hover:text-green-400 transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4"/>
               </motion.button>
             )}
 
@@ -188,7 +187,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
                               {result.method}
                             </span>
                           ) : (
-                            <Terminal className="h-4 w-4 text-green-400" />
+                            <Terminal className="h-4 w-4 text-green-400"/>
                           )}
                         </div>
 
@@ -213,13 +212,12 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
                           </div>
                         </div>
 
-                        {/* Arrow */}
                         {selectedIndex === idx && (
                           <motion.div
                             initial={{ opacity: 0, x: -5 }}
                             animate={{ opacity: 1, x: 0 }}
                           >
-                            <ChevronRight className="h-4 w-4 text-green-400" />
+                            <ChevronRight className="h-4 w-4 text-green-400"/>
                           </motion.div>
                         )}
                       </div>
@@ -229,7 +227,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
               ) : (
                 <div className="p-8 text-center">
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 mb-3">
-                    <X className="h-6 w-6 text-red-400" />
+                    <X className="h-6 w-6 text-red-400"/>
                   </div>
                   <p className="text-sm font-mono text-red-400 mb-1">NO RESULTS FOUND</p>
                   <p className="text-xs text-gray-500">
@@ -242,7 +240,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
             <div className="px-4 py-2 border-t border-green-500/10 bg-green-500/5">
               <div className="flex items-center justify-between text-xs font-mono text-green-500/40">
                 <div className="flex items-center gap-2">
-                  <Zap className="h-3 w-3" />
+                  <Zap className="h-3 w-3"/>
                   <span>POWERED BY RIZNET SEARCH ENGINE</span>
                 </div>
                 <span>ESC to close</span>
@@ -260,7 +258,7 @@ export default function SearchBar({ results, onSelect }: SearchBarProps) {
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
-          />
+      />
         )}
       </AnimatePresence>
     </div>

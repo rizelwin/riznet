@@ -1,8 +1,8 @@
 ---
 title: "WiFi Terhubung Tapi Tidak Ada Internet di Windows? Ini Solusinya!"
 slug: "wifi-terhubung-tapi-tidak-ada-internet-windows"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi connected, tapi browser error — ini 5 solusi teknis."
 thumbnail: "/og/wifi-terhubung-tapi-tidak-ada-internet-windows.jpg"
 author: "Rizelwinhaner"
@@ -94,7 +94,7 @@ WiFi Terhubung Tapi Tidak Ada Internet di Windows 10/11 — Solusi Lengkap | Riz
 
 # WiFi Terhubung Tapi Tidak Ada Internet di Windows 10/11 — Solusi Lengkap
 
-Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Desember 2025
+Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Juni 2026
 
 **“WiFi connected, no internet” adalah masalah paling umum yang kami tangani di Riz.Net — dan 90% kasusnya bisa diperbaiki tanpa ganti hardware!** Gejala ini muncul saat ikon WiFi menunjukkan koneksi, tapi browser, aplikasi, atau Windows Update tidak bisa mengakses internet. Artikel ini menyajikan \*\*solusi bertahap dari yang paling sederhana hingga teknis\*\*, berdasarkan pengalaman servis 500+ kasus serupa.
 

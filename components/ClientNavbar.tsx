@@ -180,16 +180,16 @@ export function ClientNavbar() {
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               className="w-12 h-12 flex items-center justify-center rounded-lg bg-[var(--color-input)] text-[var(--color-foreground)] hover:bg-[var(--color-input)]/80 transition-colors"
             >
-              {isDark ? <Moon size={20} /> : <Sun size={20} />}
+              {isDark ? <Moon size={20}/> : <Sun size={20}/>}
             </button>
 
             {user && (
-              <NotificationBell user={user} theme={isDark ? "dark" : "light"} />
+              <NotificationBell user={user} theme={isDark ? "dark" : "light"}/>
             )}
 
             {user ? (
               <div className="hidden md:block">
-                <UserMenu />
+                <UserMenu/>
               </div>
             ) : (
               <Link

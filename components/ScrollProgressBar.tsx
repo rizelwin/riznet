@@ -14,8 +14,6 @@ export default function ScrollProgressBar() {
       
       const percent = (scrollY / (documentHeight - windowHeight)) * 100;
       setScrollPercent(Math.min(percent, 100));
-      
-      // Show bar when scrolling, hide after delay
       setIsVisible(true);
       const timer = setTimeout(() => setIsVisible(false), 500);
       
@@ -35,6 +33,6 @@ export default function ScrollProgressBar() {
         background: 'linear-gradient(90deg, oklch(var(--color-primary)), oklch(var(--color-chart-5)), oklch(var(--color-accent)))',
         opacity: isVisible ? 1 : 0,
       }}
-    />
+/>
   );
 }

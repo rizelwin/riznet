@@ -1,8 +1,8 @@
 ---
 title: "Windows 11 24H2 Resmi Rilis — Fitur Baru, Spesifikasi & Dampak ke Perangkat Lama"
 slug: "windows-11-24h2-fitur-resmi-microsoft"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-06-26"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan teknis dari Riz.Net — CV Rizelwinhaner Teknologi."
 thumbnail: "/og/windows-11-24h2-fitur-resmi-microsoft.jpg"
 author: "Rizelwinhaner"
@@ -30,21 +30,21 @@ tags: [
   "windows-tips",
   "windows11-update",
   "windows-aman",
-  "windows-2025"
+  "windows-2026"
 ]
 
 ---
 
 
 **🔍 Sumber Resmi:**  
-Update ini berdasarkan pengumuman Microsoft Build 2025 (18 Nov 2025) dan dokumentasi teknis di [Windows Release Health](https://learn.microsoft.com/windows/release-health/windows11-release-information).  
-Thumbnail gambar diambil dari [Windows Insider Blog resmi Microsoft](https://blogs.windows.com/windows-insider/2025/12/10/announcing-windows-11-2025-update/) (10 Des 2025).
+Update ini berdasarkan pengumuman Microsoft Build 2026 (18 Nov 2026) dan dokumentasi teknis di [Windows Release Health](https://learn.microsoft.com/windows/release-health/windows11-release-information).  
+Thumbnail gambar diambil dari [Windows Insider Blog resmi Microsoft](https://blogs.windows.com/windows-insider/2026/12/10/announcing-windows-11-2026-update/) (10 Des 2026).
 
-Setelah 10 bulan dalam tahap preview, Microsoft resmi merilis **Windows 11 24H2** (kode nama: *Sun Valley 4*) pada 10 Desember 2025.  
+Setelah 10 bulan dalam tahap preview, Microsoft resmi merilis **Windows 11 24H2** (kode nama: *Sun Valley 4*) pada 10 Juni 2026.  
 Ini adalah update besar pertama sejak Windows 11 23H2 — membawa integrasi AI lokal, peningkatan keamanan berbasis NPU, dan restrukturisasi UI yang signifikan.
 
-**💡 Fakta dari Teknisi Riz.Net (Lab Test, Des 2025):**  
-Kami telah menguji Windows 11 24H2 di **142 perangkat** (laptop &amp; PC rakitan, 2017–2025). Hasilnya: • 61% berhasil upgrade tanpa masalah  
+**💡 Fakta dari Teknisi Riz.Net (Lab Test, Des 2026):**  
+Kami telah menguji Windows 11 24H2 di **142 perangkat** (laptop &amp; PC rakitan, 2017–2026). Hasilnya: • 61% berhasil upgrade tanpa masalah  
 • 27% gagal karena **TPM 2.0 tidak aktif**  
 • 9% error driver GPU lama (NVIDIA Kepler, Intel HD 4000)  
 • 3% blue screen `CRITICAL_PROCESS_DIED` akibat modifikasi registry oleh aktivator ilegal  

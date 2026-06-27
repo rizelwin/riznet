@@ -225,7 +225,7 @@ function Sidebar({
     ? 'group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]'
     : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
 )}
-      />
+  />
     <div
   data-slot="sidebar-container"
   className={cn(
@@ -272,7 +272,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <PanelLeftIcon/>
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
@@ -299,7 +299,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -313,7 +313,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -327,7 +327,7 @@ function SidebarInput({
       data-sidebar="input"
       className={cn('bg-background h-8 w-full shadow-none', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -338,7 +338,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
       data-sidebar="header"
       className={cn('flex flex-col gap-2 p-2', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -349,7 +349,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
       data-sidebar="footer"
       className={cn('flex flex-col gap-2 p-2', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -363,7 +363,7 @@ function SidebarSeparator({
       data-sidebar="separator"
       className={cn('bg-sidebar-border mx-2 w-auto', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -377,7 +377,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -388,7 +388,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
       data-sidebar="group"
       className={cn('relative flex w-full min-w-0 flex-col p-2', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -409,7 +409,7 @@ function SidebarGroupLabel({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -432,7 +432,7 @@ function SidebarGroupAction({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -446,7 +446,7 @@ function SidebarGroupContent({
       data-sidebar="group-content"
       className={cn('w-full text-sm', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -457,7 +457,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
       data-sidebar="menu"
       className={cn('flex w-full min-w-0 flex-col gap-1', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -468,7 +468,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
       data-sidebar="menu-item"
       className={cn('group/menu-item relative', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -518,7 +518,7 @@ function SidebarMenuButton({
       data-active={isActive}
       className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
       {...props}
-    />
+/>
   )
 
   if (!tooltip) {
@@ -539,7 +539,7 @@ function SidebarMenuButton({
         align="center"
         hidden={state !== 'collapsed' || isMobile}
         {...tooltip}
-      />
+  />
     </Tooltip>
   )
 }
@@ -572,7 +572,7 @@ function SidebarMenuAction({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -594,7 +594,7 @@ function SidebarMenuBadge({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -621,7 +621,7 @@ function SidebarMenuSkeleton({
         <Skeleton
           className="size-4 rounded-md"
           data-sidebar="menu-skeleton-icon"
-        />
+    />
       )}
       <Skeleton
         className="h-4 max-w-(--skeleton-width) flex-1"
@@ -631,7 +631,7 @@ function SidebarMenuSkeleton({
             '--skeleton-width': width,
           } as React.CSSProperties
         }
-      />
+  />
     </div>
   )
 }
@@ -647,7 +647,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -661,7 +661,7 @@ function SidebarMenuSubItem({
       data-sidebar="menu-sub-item"
       className={cn('group/menu-sub-item relative', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -693,7 +693,7 @@ function SidebarMenuSubButton({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 

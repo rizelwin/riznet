@@ -1,8 +1,8 @@
 ---
 title: "Cara Deteksi WiFi yang Diblokir oleh ISP atau Router — dan Solusi Mengatasinya"
 slug: "deteksi-wifi-diblokir-isp-router-solusi"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi terhubung tapi tidak bisa buka situs tertentu? Bisa jadi diblokir."
 thumbnail: "/og/deteksi-wifi-diblokir-isp-router-solusi.jpg"
 author: "Rizelwinhaner"
@@ -36,67 +36,554 @@ tags: [
 ---
 
 
-**Bisa buka Google, tapi tidak bisa akses WhatsApp, Netflix, atau situs tertentu? Padahal WiFi normal?** Ini tanda khas bahwa \*\*akses internet Anda dibatasi\** — entah oleh ISP (Telkomsel, IndiHome, Biznet), router kantor, atau admin jaringan kost. Pemblokiran bisa berupa \*\*DNS filtering, firewall berbasis port, atau deep packet inspection (DPI)\*\*. Di Riz.Net, kami sering membantu pelanggan yang terjebak di jaringan terbatas — tanpa melanggar aturan hukum. Panduan ini akan bantu Anda \*\*deteksi sumber pemblokiran\** dan temukan solusi aman &amp; legal.
+# Cara Mengatasi Internet Diblokir, Situs Tidak Bisa Dibuka, WhatsApp Error, dan DNS Bermasalah: Panduan Lengkap Analisis Jaringan 2026
 
-**💡 Fakta Teknis:** ISP di Indonesia sering memblokir situs menggunakan *DNS hijacking*. Saat Anda ketik alamat, permintaan diarahkan ke server pemblokiran (biasanya menampilkan “Internet Sehat” atau “Blokir Kominfo”).
+# Pendahuluan
 
-## 1. Tanda-Tanda Akses Internet Diblokir
+Banyak pengguna mengira bahwa ketika internet masih bisa membuka Google atau YouTube, maka koneksi mereka sepenuhnya normal.
 
-- 🌐 Bisa buka sebagian situs, tapi situs lain error “tidak bisa dijangkau”
-- ⚠️ Muncul halaman “Internet Sehat” atau “Diblokir oleh Kominfo”
-- 📱 Aplikasi seperti WhatsApp, Instagram, atau Zoom tidak bisa kirim pesan
-- 🔒 Koneksi HTTPS gagal untuk domain tertentu (error SSL)
-- 📶 Semua perangkat di jaringan yang sama mengalami masalah yang identik
+Padahal kenyataannya tidak demikian.
 
-## 2. Cara Deteksi Sumber Pemblokiran
+Dalam dunia networking modern, sebuah koneksi dapat terlihat aktif tetapi sebenarnya mengalami pembatasan akses pada layer tertentu.
 
-### A. Uji dengan Jaringan Lain
+Akibatnya muncul berbagai gejala seperti:
 
-- Pindah ke hotspot HP (4G)
-- Jika situs bisa dibuka → masalah ada di \*\*router atau ISP\**
-- Jika tetap error → masalah ada di \*\*aplikasi atau perangkat Anda\**
+- WhatsApp tidak bisa mengirim pesan
+- Telegram stuck "Connecting"
+- Netflix gagal memutar video
+- Game online tidak bisa login
+- Situs tertentu menampilkan halaman blokir
+- Zoom gagal terhubung
+- VPN tidak dapat terkoneksi
+- DNS Error
+- SSL Certificate Error
+- Website hanya bisa dibuka menggunakan data seluler
 
-### B. Cek dengan DNS Publik
+Kasus seperti ini sangat umum terjadi pada:
 
-1. Ganti DNS ke Google (8.8.8.8) atau Cloudflare (1.1.1.1) — lihat Artikel 5 &amp; 6
-2. Coba akses situs yang diblokir
-3. Jika berhasil → ISP Anda memblokir via DNS lokal
+- Jaringan kantor
+- Kampus
+- Sekolah
+- Hotel
+- Apartemen
+- WiFi publik
+- ISP tertentu
+- Router yang salah konfigurasi
 
-### C. Uji dengan Aplikasi Pihak Ketiga
+Dalam artikel ini kita akan membahas bagaimana teknisi jaringan profesional melakukan analisis, identifikasi sumber masalah, hingga menentukan solusi yang tepat tanpa melanggar kebijakan jaringan maupun regulasi yang berlaku.
 
-- Gunakan **Cloudflare 1.1.1.1 app\** atau NextDNS** **Jika situs bisa diakses → konfirmasi pemblokiran DNS**
+---
 
-**⚠️ Jangan Gunakan VPN Gratis Sembarangan!**  
-**Banyak VPN gratis mengandung malware, mencuri data, atau menjual bandwidth Anda. Untuk keperluan legal (kerja/edukasi), gunakan VPN berbayar tepercaya atau konsultasi ke teknisi.**
+# Memahami Cara Kerja Akses Internet
 
-****3. Solusi Legal &amp; Aman****  
-****A. Ganti DNS (Solusi Termudah)****
+Sebelum melakukan troubleshooting, penting memahami alur koneksi internet.
 
-**Langkah ini melewati pemblokiran DNS ISP:**
+## Diagram Sederhana
 
-**HP Android/iOS: Settings &gt; WiFi &gt; ubah DNS ke `1.1.1.1` atau `8.8.8.8` Windows: Control Panel &gt; Network &gt; Properties &gt; IPv4 &gt; Manual DNS **B. Gunakan DoT/DoH (DNS over HTTPS/TLS)****
+Perangkat
+↓
+Router
+↓
+DNS
+↓
+ISP
+↓
+Internet
 
-**Enkripsi permintaan DNS agar tidak bisa diintersepsi:**
+Ketika Anda mengetik:
 
-**Di Windows 11: Settings &gt; Network &gt; \[Koneksi] &gt; DNS over HTTPS &gt; On Di Android 12+: Settings &gt; Network &gt; Private DNS &gt; isi `dns.google` **C. Hubungi Admin Jaringan****
+www.example.com
 
-**Jika di kantor/kampus/kost:**
+Yang terjadi sebenarnya adalah:
 
-**Minta izin akses ke situs yang dibutuhkan (misal: untuk kerja atau kuliah) Sebutkan alasan profesional — banyak admin bersedia membuka pengecualian**
+1. Browser meminta alamat IP ke DNS
+2. DNS mengembalikan alamat IP
+3. Browser membuat koneksi TCP/UDP
+4. SSL/TLS melakukan enkripsi
+5. Data ditransmisikan
 
-**Perangkat Pendukung Akses Aman (Shopee): [Router TP-Link Archer AX55 (Support Custom DNS &amp; DoH)](https://shopee.co.id/product/404016323/18193169294) — Rp 899.000 [Antivirus ESET Internet Security 1 Tahun (3 PC, termasuk firewall)](https://shopee.co.id/product/234567890/12345678901) — Rp 249.000 [Kabel LAN Cat6 10 Meter (Koneksi Stabil untuk Remote Work)](https://shopee.co.id/product/48880352/20579245149) — Rp 85.000**
+Jika salah satu tahap gagal, situs tidak dapat diakses.
 
-****Kapan Harus ke Teknisi?****
+---
 
-**Segera servis ke Riz.Net jika:**
+# Jenis Pemblokiran yang Paling Sering Ditemukan
 
-**📶 Semua solusi gagal dan Anda butuh akses untuk kerja/edukasi ⚠️ Butuh setup jaringan aman tanpa melanggar kebijakan perusahaan 💻 Ingin konfigurasi permanen untuk multi-perangkat**
+## Tabel Perbandingan Metode Pemblokiran
 
-**Layanan Konfigurasi Jaringan di Riz.Net (Jakarta): Diagnosa &amp; Bypass Pemblokiran Legal: Rp125.000 Setup DNS Aman + DoH: Rp100.000 Paket Komplit (Router + DNS + Firewall): Rp200.000**
+| Metode | Cara Kerja | Tingkat Kesulitan | Gejala |
+|----------|----------|----------|----------|
+| DNS Filtering | Mengubah hasil DNS | Rendah | Situs tertentu tidak terbuka |
+| DNS Hijacking | Memaksa DNS ISP | Sedang | Muncul Internet Sehat |
+| URL Filtering | Memblokir alamat web | Sedang | Halaman ditolak |
+| IP Blocking | Memblokir alamat server | Tinggi | Timeout |
+| Port Blocking | Menutup port tertentu | Tinggi | Aplikasi gagal login |
+| Firewall Rules | Menyaring trafik | Tinggi | Sebagian layanan mati |
+| DPI (Deep Packet Inspection) | Analisis paket data | Sangat Tinggi | VPN tertentu gagal |
+| Geo Restriction | Berdasarkan negara | Sedang | Konten tidak tersedia |
 
-**✅ Garansi 30 hari**  
-**✅ 100% legal &amp; aman**  
-**✅ Panduan penggunaan disertakan**
+---
 
-**💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan konfigurasi jaringan ✅ Gratis konsultasi kebijakan akses jaringan ✅ Panduan PDF “Daftar DNS Aman untuk Indonesia” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***
+# Mengenali Gejala Berdasarkan Penyebab
+
+## Tabel Analisis Gejala
+
+| Gejala | Kemungkinan Penyebab |
+|----------|----------|
+| Google bisa, WhatsApp tidak | DNS atau Firewall |
+| Website HTTPS gagal | Sertifikat atau DNS |
+| Semua situs gagal | Internet putus |
+| Hanya Netflix gagal | Geo Restriction |
+| Hanya Game Online gagal | Port Blocking |
+| Zoom tidak bisa meeting | UDP diblokir |
+| Telegram Connecting terus | DPI atau Firewall |
+| VPN tidak bisa connect | Port VPN dibatasi |
+| WhatsApp Call gagal | UDP diblokir |
+| Instagram tidak bisa refresh | DNS bermasalah |
+
+---
+
+# Analisis DNS Profesional
+
+## Apa Itu DNS?
+
+DNS adalah buku telepon internet.
+
+Tanpa DNS, pengguna harus menghafal IP seperti:
+
+142.250.4.100
+
+daripada:
+
+google.com
+
+---
+
+# DNS yang Umum Digunakan
+
+## Tabel DNS Publik
+
+| Provider | Primary DNS | Secondary DNS |
+|-----------|------------|------------|
+| Google DNS | 8.8.8.8 | 8.8.4.4 |
+| Cloudflare | 1.1.1.1 | 1.0.0.1 |
+| Quad9 | 9.9.9.9 | 149.112.112.112 |
+| OpenDNS | 208.67.222.222 | 208.67.220.220 |
+| AdGuard DNS | 94.140.14.14 | 94.140.15.15 |
+
+---
+
+# Cara Mendeteksi DNS Bermasalah
+
+## Windows CMD
+
+```cmd
+nslookup google.com
+```
+
+Output normal:
+
+```text
+Server: dns.google
+Address: 8.8.8.8
+
+Name: google.com
+Address: 142.250.4.100
+```
+
+Jika muncul:
+
+```text
+Request timed out
+```
+
+berarti DNS bermasalah.
+
+---
+
+# Analisis Menggunakan PowerShell
+
+## Cek DNS
+
+```powershell
+Resolve-DnsName google.com
+```
+
+## Cek Detail DNS
+
+```powershell
+Get-DnsClientServerAddress
+```
+
+## Flush Cache DNS
+
+```powershell
+Clear-DnsClientCache
+```
+
+---
+
+# Perbandingan CMD vs PowerShell untuk Analisis Jaringan
+
+| Fitur | CMD | PowerShell |
+|---------|---------|---------|
+| Ping | Ya | Ya |
+| Traceroute | Ya | Ya |
+| DNS Query | Terbatas | Lengkap |
+| Monitoring Adapter | Terbatas | Lengkap |
+| Export CSV | Tidak | Ya |
+| Parsing Data | Sulit | Mudah |
+| Script Otomatis | Terbatas | Sangat Lengkap |
+| Troubleshooting Modern | Sedang | Sangat Baik |
+
+---
+
+# Analisis Koneksi Menggunakan CMD
+
+## Cek Koneksi
+
+```cmd
+ping 8.8.8.8
+```
+
+Normal:
+
+```text
+Reply from 8.8.8.8
+time=18ms
+TTL=116
+```
+
+---
+
+# Analisis Routing
+
+```cmd
+tracert google.com
+```
+
+Menampilkan jalur koneksi.
+
+---
+
+# Analisis Menggunakan PowerShell
+
+## Cek Semua Adapter
+
+```powershell
+Get-NetAdapter
+```
+
+## Melihat Status
+
+```powershell
+Get-NetAdapter | Format-Table
+```
+
+## Cek Gateway
+
+```powershell
+Get-NetRoute
+```
+
+## Cek Koneksi Internet
+
+```powershell
+Test-NetConnection google.com
+```
+
+---
+
+# DNS Over HTTPS (DoH)
+
+DNS tradisional tidak terenkripsi.
+
+ISP dapat melihat seluruh permintaan DNS pengguna.
+
+DoH mengenkripsi permintaan tersebut.
+
+---
+
+# Perbandingan DNS Biasa vs DoH
+
+| Faktor | DNS Biasa | DoH |
+|----------|----------|----------|
+| Enkripsi | Tidak | Ya |
+| Keamanan | Sedang | Tinggi |
+| Privasi | Rendah | Tinggi |
+| Intersepsi ISP | Mudah | Sulit |
+| Dukungan Browser | Ya | Ya |
+
+---
+
+# DNS Over TLS (DoT)
+
+Alternatif lain selain DoH.
+
+Menggunakan port:
+
+```text
+853
+```
+
+lebih aman dibanding DNS tradisional.
+
+---
+
+# Analisis Firewall
+
+Firewall dapat memblokir:
+
+- Situs
+- Port
+- Aplikasi
+- VPN
+- Game
+- Streaming
+
+---
+
+# Port yang Sering Diblokir
+
+| Port | Fungsi |
+|---------|---------|
+| 53 | DNS |
+| 80 | HTTP |
+| 443 | HTTPS |
+| 1194 | OpenVPN |
+| 1701 | L2TP |
+| 500 | IPSec |
+| 3478 | VoIP |
+| 5222 | WhatsApp |
+| 27015 | Game Steam |
+
+---
+
+# Analisis Dengan PowerShell
+
+## Cek Firewall
+
+```powershell
+Get-NetFirewallProfile
+```
+
+## Cek Rules
+
+```powershell
+Get-NetFirewallRule
+```
+
+---
+
+# Analisis Router
+
+Kadang masalah bukan ISP.
+
+Melainkan konfigurasi router.
+
+---
+
+# Tabel Kesalahan Router yang Paling Umum
+
+| Kesalahan | Dampak |
+|------------|------------|
+| DNS Salah | Website gagal |
+| MTU Salah | VPN gagal |
+| Firewall Ketat | WhatsApp gagal |
+| QoS Berlebihan | Video buffering |
+| NAT Bermasalah | Game error |
+| DHCP Konflik | Internet putus |
+
+---
+
+# Analisis MikroTik
+
+MikroTik merupakan salah satu perangkat jaringan paling banyak digunakan ISP.
+
+---
+
+# Melihat DNS MikroTik
+
+```bash
+/ip dns print
+```
+
+---
+
+# Mengubah DNS MikroTik
+
+```bash
+/ip dns set servers=1.1.1.1,8.8.8.8
+```
+
+---
+
+# Mengaktifkan Cache DNS
+
+```bash
+/ip dns set allow-remote-requests=yes
+```
+
+---
+
+# Melihat Firewall
+
+```bash
+/ip firewall filter print
+```
+
+---
+
+# Melihat NAT
+
+```bash
+/ip firewall nat print
+```
+
+---
+
+# Melihat Trafik
+
+```bash
+/interface monitor-traffic ether1
+```
+
+---
+
+# Melihat Koneksi Aktif
+
+```bash
+/ip firewall connection print
+```
+
+---
+
+# Monitoring Ping
+
+```bash
+/tool ping 8.8.8.8
+```
+
+---
+
+# Monitoring Packet Loss
+
+```bash
+/tool flood-ping 8.8.8.8
+```
+
+---
+
+# Analisis Lapangan Teknisi Jaringan
+
+## Metode Pengguna Umum
+
+| Langkah |
+|----------|
+| Restart HP |
+| Ganti Browser |
+| Matikan WiFi |
+| Nyalakan Lagi |
+| Menyalahkan ISP |
+
+---
+
+## Metode Network Analyst
+
+| Langkah |
+|----------|
+| Cek DNS |
+| Cek Gateway |
+| Cek Packet Loss |
+| Cek Firewall |
+| Cek Routing |
+| Cek NAT |
+| Cek DPI |
+| Cek Bandwidth |
+| Cek ISP Upstream |
+
+---
+
+# Studi Kasus Nyata
+
+## Kasus 1
+
+Gejala:
+
+- Google bisa
+- WhatsApp gagal
+- Telegram gagal
+
+Analisis:
+
+DNS ISP rusak.
+
+Solusi:
+
+Ganti DNS ke Cloudflare.
+
+Hasil:
+
+Normal dalam 2 menit.
+
+---
+
+## Kasus 2
+
+Gejala:
+
+- Netflix tidak bisa
+- YouTube normal
+
+Analisis:
+
+Firewall kantor memblokir domain streaming.
+
+Solusi:
+
+Minta whitelist ke administrator.
+
+---
+
+## Kasus 3
+
+Gejala:
+
+- VPN kantor gagal
+- Internet normal
+
+Analisis:
+
+Port IPSec diblokir router.
+
+Solusi:
+
+Konfigurasi firewall diperbaiki.
+
+---
+
+# Checklist Troubleshooting Profesional
+
+| Pemeriksaan | Status |
+|------------|------------|
+| Ping Gateway | ✓ |
+| Ping DNS | ✓ |
+| Ping Internet | ✓ |
+| DNS Resolve | ✓ |
+| Traceroute | ✓ |
+| Firewall Check | ✓ |
+| NAT Check | ✓ |
+| MTU Check | ✓ |
+| Packet Loss Check | ✓ |
+| Router Log Check | ✓ |
+| MikroTik Log Check | ✓ |
+| ISP Routing Check | ✓ |
+
+---
+
+# Kesimpulan
+
+Masalah internet yang hanya bisa membuka sebagian situs atau aplikasi hampir selalu berkaitan dengan DNS, firewall, routing, NAT, atau kebijakan jaringan tertentu. Solusi terbaik bukan langsung memasang VPN atau mengganti ISP, melainkan melakukan analisis sistematis mulai dari DNS, gateway, firewall, hingga konfigurasi router.
+
+Pendekatan profesional selalu menggunakan data dan pengujian nyata. Dengan memanfaatkan alat seperti CMD, PowerShell, MikroTik, traceroute, ping, DNS analyzer, serta monitoring jaringan yang tepat, sebagian besar masalah akses internet dapat ditemukan dan diselesaikan tanpa perlu mengganti perangkat atau berlangganan layanan tambahan.
+
+Dalam dunia jaringan modern, koneksi internet yang sehat bukan hanya soal kecepatan tinggi, tetapi juga kestabilan, keterjangkauan layanan, keamanan DNS, dan kualitas routing yang baik dari perangkat hingga ke server tujuan.

@@ -1,66 +1,53 @@
-/* ======================================================
-   COMMENT TYPES — FINAL (page_path based)
-   Matches Supabase table: article_comments
-====================================================== */
-
-/**
- * 📤 Represents a comment as read from the database.
- */
 export interface Comment {
-  /** Unique identifier */
   id: string;
-
-  /** Target path or article */
-  page_path: string | null;
+  page_path: string;
   article_id: string | null;
-
-  /** Nesting structure */
   parent_id: string | null;
-
-  /** Author & content */
-  name: string;
-  comment: string;
-
-  /** Optional metadata */
-  rating: number | null;
+  user_id: string | null;
+  user_name: string;
   user_email: string | null;
-  media_url: string | null;
+  user_avatar: string | null;
+  content: string;
+  mentions: string[];
+  likes_count: number;
+  replies_count: number;
+  is_edited: boolean;
+  is_pinned: boolean;
+  is_highlighted: boolean;
+  is_spam: boolean;
+  is_deleted: boolean;
+  deleted_at: string | null;
+  edited_at: string | null;
+  created_at: string;
+  updated_at: string;
+  user_has_liked?: boolean;
+  replies?: Comment[];
+}
 
-  /** Moderation flags */
-  is_approved: boolean;
-  is_admin: boolean;
-
-  /** Engagement */
-  likes: number;
-  liked_by_user?: boolean;
-
-  /** Timestamp (ISO string) */
+export interface CommentLike {
+  id: string;
+  comment_id: string;
+  user_id: string | null;
+  ip_hash: string | null;
   created_at: string;
 }
 
-/* ======================================================
-   INSERT TYPE — for creating new comments or replies
-====================================================== */
+export interface CommentReport {
+  id: string;
+  comment_id: string;
+  user_id: string | null;
+  reason: string;
+  status: 'pending' | 'reviewed' | 'resolved';
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+}
 
-/**
- * 📥 Payload for inserting a new comment or reply via API.
- */
-export interface CommentInsert {
-  /** Target — at least one must be provided */
-  page_path?: string;
-  article_id?: string;
+export type CommentSortOption = 'newest' | 'oldest' | 'most_liked';
 
-  /** Required content */
-  name: string;
-  comment: string;
-
-  /** Optional fields */
-  parent_id?: string | null;
-  rating?: number | null;
-  user_email?: string | null;
-  media_url?: string | null;
-
-  /** System flags (usually set by server) */
-  is_approved?: boolean;
-  is_admin?: boolean;
+export interface CommentFilters {
+  sort: CommentSortOption;
+  showDeleted?: boolean;
+  showSpam?: boolean;
+  pinnedOnly?: boolean;
 }

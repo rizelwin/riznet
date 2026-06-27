@@ -27,7 +27,7 @@ const topArticles = [
     image: '/og/cara-percepat-koneksi-wifi-di-rumah.jpg',
   },
   {
-    title: 'Phone Lagging in Mobile Games? Optimized PUBG & MLBB Settings (2025)',
+    title: 'Phone Lagging in Mobile Games? Optimized PUBG & MLBB Settings (2026)',
     slug: 'cara-atasi-hp-nge-lag-saat-main-game',
     excerpt: 'Non-root performance tweaks: thermal control, background process limits, and RAM prioritization for up to 2x FPS.',
     image: '/og/cara-atasi-hp-nge-lag-saat-main-game.jpg',
@@ -36,19 +36,19 @@ const topArticles = [
 
 const latestNews = [
   {
-    date: 'Dec 20, 2025',
+    date: 'Dec 20, 2026',
     title: 'Why Your Phone Restarts by Itself',
     slug: 'penyebab-hp-restart-sendiri-dan-solusinya',
     ogImage: '/og/penyebab-hp-restart-sendiri-dan-solusinya.jpg',
   },
   {
-    date: 'Dec 18, 2025',
+    date: 'Dec 18, 2026',
     title: 'Fixing Laptop Overheating',
     slug: 'cara-atasi-laptop-cepat-panas-overheating',
     ogImage: '/og/cara-atasi-laptop-cepat-panas-overheating.jpg',
   },
   {
-    date: 'Dec 15, 2025',
+    date: 'Dec 15, 2026',
     title: 'Windows 11 24H2 Officially Released',
     slug: 'windows-11-24h2-fitur-resmi-microsoft',
     ogImage: '/og/windows-11-24h2-fitur-resmi-microsoft.jpg',
@@ -104,7 +104,7 @@ export default function HomeClient() {
                 transition={{ type: 'spring', stiffness: 300 }}
               >
                <FallbackImage
-               src="/og/foto-teknisi.webp"
+               src="/foto-teknisi.jpg"
                alt="Rizelwinhaner — ATEI-Certified Electronics Technician"
                width={192}
                height={192}
@@ -112,7 +112,7 @@ export default function HomeClient() {
                fallbackType="avatar"
                nameInitial="R"
                priority
-             />
+         />
                 <motion.span
                   className="absolute -bottom-2 right-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 font-semibold px-3 py-1 rounded-full text-xs shadow-md"
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -206,7 +206,7 @@ export default function HomeClient() {
         </motion.section>
 
         <motion.div className="my-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }}>
-          <AdSlot adSlot="5780382954" format="rectangle" />
+          <AdSlot adSlot="5780382954" format="rectangle"/>
         </motion.div>
 
         <motion.section className="mb-16" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0 }}>
@@ -228,7 +228,7 @@ export default function HomeClient() {
                       alt={article.title}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading={i < 2 ? 'eager' : 'lazy'}
-                    />
+                />
                   </div>
                   <div className="p-5 bg-card border border-border">
                     <h3 className="font-semibold text-lg mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400">

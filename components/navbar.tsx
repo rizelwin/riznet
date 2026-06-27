@@ -1,59 +1,33 @@
-'use client';
+"use client";
 
-import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { getSupabaseBrowserClient } from '@/lib/supabase/client';
-import { Search, Moon, Sun, Menu, X } from 'lucide-react';
+import { Search, Moon, Sun, Menu, X, Smartphone } from 'lucide-react';
 import UserMenu from '@/app/login/components/UserMenu';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { toast } from 'sonner';
+import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { useAuth } from '@/app/providers/AuthProvider';
+import { useTheme } from 'next-themes';
 
 export function Navbar() {
+  const { user } = useAuth();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [searchQuery, setSearchQuery] = useState('');
-  const [user, setUser] = useState<User | null>(null);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme ?? (systemPrefersDark ? 'dark' : 'light');
-    setTheme(initialTheme);
-    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
-
-    let subscription: { unsubscribe: () => void } | null = null;
-
-    try {
-      const supabase = getSupabaseBrowserClient();
-      const fetchUser = async () => {
-        const { data } = await supabase.auth.getUser();
-        setUser(data.user ?? null);
-      };
-      fetchUser();
-
-      const { data } = supabase.auth.onAuthStateChange(
-        (_event: AuthChangeEvent, session: Session | null) => {
-          setUser(session?.user ?? null);
-        }
-      );
-
-      subscription = data?.subscription ? { unsubscribe: () => data.subscription.unsubscribe() } : null;
-    } catch (error) {
-      console.error('Auth setup error:', error);
-    }
-
-    return () => {
-      subscription?.unsubscribe();
-    };
+    setMounted(true);
   }, []);
+
+  const currentTheme = (resolvedTheme || 'light') as 'light' | 'dark';
 
   useEffect(() => {
     if (!user) return;
@@ -85,15 +59,9 @@ export function Navbar() {
     };
   }, [user, router]);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
-
   const toggleTheme = useCallback(() => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-  }, [theme]);
+    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  }, [currentTheme, setTheme]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,11 +99,7 @@ export function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 z-50 ${
-        theme === 'dark'
-          ? 'bg-black/80 backdrop-blur-xl border-b border-gray-800/60'
-          : 'bg-white/80 backdrop-blur-xl border-b border-gray-200/60'
-      } transition-all duration-500`}
+      className="sticky top-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-800/60 transition-all duration-500"
       aria-label="Main navigation"
     >
       <div className="container mx-auto px-2 sm:px-4">
@@ -148,11 +112,7 @@ export function Navbar() {
             <div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-md flex items-center justify-center shadow-lg transform transition-transform group-hover:scale-105">
               <span className="text-white font-bold text-sm tracking-tight">RN</span>
             </div>
-            <span
-              className={`font-bold text-lg transition-all duration-300 ${
-                theme === 'dark' ? 'text-white group-hover:text-teal-300' : 'text-gray-900 group-hover:text-teal-600'
-              }`}
-            >
+            <span className="font-bold text-lg transition-all duration-300 text-gray-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-300">
               RizNet
             </span>
           </Link>
@@ -164,23 +124,15 @@ export function Navbar() {
                 href={link.href}
                 className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center min-w-[60px] ${
                   pathname === link.href
-                    ? theme === 'dark'
-                      ? 'text-teal-300 bg-teal-500/10'
-                      : 'text-teal-600 bg-teal-100'
-                    : theme === 'dark'
-                    ? 'text-gray-200 hover:text-teal-300 hover:bg-white/5'
-                    : 'text-gray-700 hover:text-teal-600 hover:bg-gray-100'
+                    ? 'text-teal-600 dark:text-teal-300 bg-teal-100 dark:bg-teal-500/10'
+                    : 'text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-gray-100 dark:hover:bg-white/5'
                 }`}
                 aria-current={pathname === link.href ? 'page' : undefined}
                 onClick={closeMenu}
               >
                 {link.label}
                 {pathname === link.href && (
-                  <span
-                    className={`absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full ${
-                      theme === 'dark' ? 'bg-teal-400' : 'bg-teal-500'
-                    }`}
-                  />
+                  <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-teal-500 dark:bg-teal-400" />
                 )}
               </Link>
             ))}
@@ -190,12 +142,8 @@ export function Navbar() {
                 onClick={() => setIsMoreOpen(!isMoreOpen)}
                 className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 flex items-center gap-1 min-w-[72px] ${
                   isMoreOpen
-                    ? theme === 'dark'
-                      ? 'text-teal-300 bg-teal-500/10'
-                      : 'text-teal-600 bg-teal-100'
-                    : theme === 'dark'
-                    ? 'text-gray-200 hover:text-teal-300 hover:bg-white/5'
-                    : 'text-gray-700 hover:text-teal-600 hover:bg-gray-100'
+                    ? 'text-teal-600 dark:text-teal-300 bg-teal-100 dark:bg-teal-500/10'
+                    : 'text-gray-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-gray-100 dark:hover:bg-white/5'
                 }`}
                 aria-haspopup="true"
                 aria-expanded={isMoreOpen}
@@ -220,11 +168,7 @@ export function Navbar() {
 
               {isMoreOpen && (
                 <div
-                  className={`absolute left-0 mt-2 w-48 rounded-xl shadow-xl z-50 overflow-hidden ${
-                    theme === 'dark'
-                      ? 'bg-gray-900/95 border border-gray-700'
-                      : 'bg-white border border-gray-200'
-                  } transition-all duration-300 ease-out`}
+                  className="absolute left-0 mt-2 w-48 rounded-xl shadow-xl z-50 overflow-hidden bg-white dark:bg-gray-900/95 border border-gray-200 dark:border-gray-700 transition-all duration-300 ease-out"
                   role="menu"
                   style={{ animation: 'fadeInUp 0.3s ease-out' }}
                 >
@@ -235,11 +179,7 @@ export function Navbar() {
                         href={item.href}
                         target={item.external ? '_blank' : '_self'}
                         rel={item.external ? 'noopener noreferrer nofollow' : ''}
-                        className={`block px-4 py-2.5 text-sm transition-colors ${
-                          theme === 'dark'
-                            ? 'text-gray-200 hover:bg-gray-800/70 hover:text-white'
-                            : 'text-gray-700 hover:bg-gray-100'
-                        }`}
+                        className="block px-4 py-2.5 text-sm transition-colors text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800/70 hover:text-white"
                         role="menuitem"
                         onClick={() => {
                           setIsMoreOpen(false);
@@ -255,53 +195,55 @@ export function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 min-w-[220px] justify-end">
+            
+  
+            <a
+              href="/RiznetV1.0.apk"
+              download
+              className="hidden lg:flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-black/5 dark:bg-white/10 text-gray-900 dark:text-white hover:bg-black/10 dark:hover:bg-white/20 border border-black/10 dark:border-white/20 backdrop-blur-sm hover:scale-105"
+              aria-label="Download Riznet App"
+            >
+              <Smartphone className="h-4 w-4"/>
+              <span>Get App</span>
+            </a>
+
             <button
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-                theme === 'dark'
-                  ? 'text-gray-300 hover:text-white hover:bg-white/10'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
+              aria-label={`Switch to ${currentTheme === 'dark' ? 'light' : 'dark'} mode`}
+              className="w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10"
             >
-              {theme === 'dark' ? (
-                 <Moon className="h-5 w-5" aria-hidden="true"/>
+              {mounted && currentTheme === 'dark' ? (
+                <Moon className="h-5 w-5" aria-hidden="true"/>
               ) : (
                 <Sun className="h-5 w-5" aria-hidden="true"/>
               )}
             </button>
 
-            {user && (
-              <NotificationBell user={user} theme={theme} />
-            )}
+            <div className="w-10 h-10 flex items-center justify-center">
+              {user && <NotificationBell user={user} theme={currentTheme}/>}
+            </div>
 
-            {user ? (
-              <UserMenu />
-            ) : (
-              <Link
-                href="/login"
-                className={`hidden sm:block px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 min-w-[80px] flex items-center justify-center ${
-                  theme === 'dark'
-                    ? 'bg-teal-600 hover:bg-teal-500 text-white'
-                    : 'bg-teal-600 hover:bg-teal-700 text-white'
-                }`}
-                aria-label="Sign in"
-                onClick={closeMenu}
-              >
-                Sign In
-              </Link>
-            )}
+            <div className="min-w-[80px] flex items-center justify-center">
+              {user ? (
+                <UserMenu/>
+              ) : (
+                <Link
+                  href="/login"
+                  className="hidden sm:block px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 min-w-[80px] flex items-center justify-center bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white"
+                  aria-label="Sign in"
+                  onClick={closeMenu}
+                >
+                  Sign In
+                </Link>
+              )}
+            </div>
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close menu' : 'Open navigation menu'}
               aria-expanded={isMenuOpen}
-              className={`md:hidden w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-                theme === 'dark'
-                  ? 'text-gray-300 hover:text-white hover:bg-white/10'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10"
             >
               {isMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true"/>
@@ -312,11 +254,10 @@ export function Navbar() {
           </div>
         </div>
 
+        {/* Mobile Menu */}
         {isMenuOpen && (
           <div
-            className={`md:hidden rounded-b-2xl overflow-hidden ${
-              theme === 'dark' ? 'bg-black/95 border-t border-gray-800' : 'bg-white/95 border-t border-gray-200'
-            }`}
+            className="md:hidden rounded-b-2xl overflow-hidden bg-white/95 dark:bg-black/95 border-t border-gray-200 dark:border-gray-800"
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation menu"
@@ -333,11 +274,7 @@ export function Navbar() {
                   placeholder="Search articles..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className={`flex-1 py-2.5 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                    theme === 'dark'
-                      ? 'bg-white/10 text-white placeholder-gray-400'
-                      : 'bg-gray-100 text-gray-900 placeholder-gray-500'
-                  }`}
+                  className="flex-1 py-2.5 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                 />
                 <button
                   type="submit"
@@ -356,12 +293,8 @@ export function Navbar() {
                   href={link.href}
                   className={`block px-4 py-3 font-medium rounded-lg transition-all duration-300 ${
                     pathname === link.href
-                      ? theme === 'dark'
-                        ? 'text-teal-300 bg-teal-500/10'
-                        : 'text-teal-600 bg-teal-100'
-                      : theme === 'dark'
-                      ? 'text-gray-200 hover:bg-white/5'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'text-teal-600 dark:text-teal-300 bg-teal-100 dark:bg-teal-500/10'
+                      : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5'
                   }`}
                   role="menuitem"
                   onClick={closeMenu}
@@ -370,12 +303,7 @@ export function Navbar() {
                 </Link>
               ))}
 
-              <div
-                className={`h-px my-2 mx-4 ${
-                  theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'
-                }`}
-                role="separator"
-              />
+              <div className="h-px my-2 mx-4 bg-gray-200 dark:bg-gray-800" role="separator" />
 
               {extraNavLinks.map((link) => (
                 <Link
@@ -383,11 +311,7 @@ export function Navbar() {
                   href={link.href}
                   target={link.external ? '_blank' : '_self'}
                   rel={link.external ? 'noopener noreferrer nofollow' : ''}
-                  className={`block px-4 py-3 rounded-lg transition-colors ${
-                    theme === 'dark'
-                      ? 'text-gray-300 hover:bg-gray-800/70 hover:text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
-                  }`}
+                  className="block px-4 py-3 rounded-lg transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800/70"
                   role="menuitem"
                   onClick={closeMenu}
                 >
@@ -395,21 +319,12 @@ export function Navbar() {
                 </Link>
               ))}
 
-              <div
-                className={`h-px my-2 mx-4 ${
-                  theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'
-                }`}
-                role="separator"
-              />
+              <div className="h-px my-2 mx-4 bg-gray-200 dark:bg-gray-800" role="separator" />
 
               {user ? (
                 <Link
                   href="/dashboard"
-                  className={`block px-4 py-3 text-center font-medium rounded-lg transition-colors ${
-                    theme === 'dark'
-                      ? 'bg-teal-600 hover:bg-teal-500 text-white'
-                      : 'bg-teal-600 hover:bg-teal-700 text-white'
-                  }`}
+                  className="block px-4 py-3 text-center font-medium rounded-lg transition-colors bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white"
                   role="menuitem"
                   onClick={closeMenu}
                 >
@@ -418,17 +333,25 @@ export function Navbar() {
               ) : (
                 <Link
                   href="/login"
-                  className={`block px-4 py-3 text-center font-medium rounded-lg transition-colors ${
-                    theme === 'dark'
-                      ? 'bg-teal-600 hover:bg-teal-500 text-white'
-                      : 'bg-teal-600 hover:bg-teal-700 text-white'
-                  }`}
+                  className="block px-4 py-3 text-center font-medium rounded-lg transition-colors bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white"
                   role="menuitem"
                   onClick={closeMenu}
                 >
                   Sign In
                 </Link>
               )}
+
+ 
+              <a
+                href="/RiznetV1.0.apk"
+                download
+                className="flex items-center justify-center gap-2 px-4 py-3.5 font-semibold rounded-xl transition-all duration-300 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg shadow-teal-500/20 transform hover:-translate-y-0.5 mt-2"
+                role="menuitem"
+                onClick={closeMenu}
+              >
+                <Smartphone className="h-5 w-5"/>
+                Download Android App (v1.0)
+              </a>
             </div>
           </div>
         )}
@@ -436,24 +359,12 @@ export function Navbar() {
 
       <style jsx global>{`
         @keyframes slideInUp {
-          from {
-            transform: translateY(20px);
-            opacity: 0;
-          }
-          to {
-            transform: translateY(0);
-            opacity: 1;
-          }
+          from { transform: translateY(20px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
         }
         @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(10px) scale(0.98);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
+          from { opacity: 0; transform: translateY(10px) scale(0.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
         }
       `}</style>
     </nav>

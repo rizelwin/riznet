@@ -1,28 +1,300 @@
 {
-  "name": "Riz.Net Professional Tech Repair & Web Dev in Jakarta",
+  "name": "Riz.Net — International Full-Stack Web Developer & Professional Tech Repair",
   "short_name": "Riz.Net",
-  "description": "Certified electronics repair (phones, laptops, PCs), 24/7 WhatsApp support, and full-stack web development. Serving Jakarta & Depok with warranty, free diagnostics, and transparent pricing.",
-  "start_url": "/?utm_source=pwa&utm_medium=home_screen",
+  "description": "International Full-Stack Web Developer providing enterprise-grade solutions using Next.js 16, TypeScript, and Supabase for global clients. Also offering ATEI-certified electronics repair for smartphones, laptops, and PCs with 24/7 WhatsApp support, 2-month warranty, and transparent pricing in Jakarta & Depok.",
+  "i18n": {
+    "id": {
+      "name": "Riz.Net — Web Developer Internasional & Servis Elektronik Profesional",
+      "short_name": "Riz.Net",
+      "description": "Web Developer Full-Stack Internasional yang menyediakan solusi enterprise menggunakan Next.js 16, TypeScript, dan Supabase untuk klien global. Juga menyediakan layanan servis elektronik bersertifikat ATEI untuk smartphone, laptop, dan PC dengan dukungan WhatsApp 24/7, garansi 2 bulan, dan harga transparan di Jakarta & Depok."
+    }
+  },
+  "start_url": "/?utm_source=pwa&utm_medium=home_screen&utm_campaign=install",
   "scope": "/",
+  "id": "riznet-official-pwa",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "minimal-ui"],
-  "background_color": "#ffffff",
-  "theme_color": "#1e88e5",
-  "orientation": "portrait",
+  "display_override": [
+    "window-controls-overlay",
+    "tabbed",
+    "minimal-ui",
+    "browser"
+  ],
+  "background_color": "#0a0a0f",
+  "theme_color": "#667eea",
+  "theme_color_dark": "#0a0a0f",
+  "theme_color_light": "#ffffff",
+  "orientation": "portrait-primary",
   "lang": "en-US",
+  "alt_lang": "id-ID",
   "dir": "ltr",
-  "iarc_rating_id": "none",
-  "categories": ["utilities", "technology", "business", "repair"],
+  "iarc_rating_id": "e84b0000-0000-0000-0000-000000000000",
+  "categories": [
+    "utilities",
+    "technology",
+    "business",
+    "productivity",
+    "developer tools",
+    "repair",
+    "electronics",
+    "web development"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "handle_links": "preferred",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://riznetofficial.com/RiznetV1.0.apk",
+      "id": "com.riznetofficial.app"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+riznet",
+      "url": "/handle-protocol?action=%s"
+    },
+    {
+      "protocol": "web+whatsapp",
+      "url": "/contact?method=whatsapp&msg=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/tracking",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ],
+        "image/*": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ]
+      },
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": [
+            "image/*",
+            "video/*",
+            "application/pdf"
+          ]
+        }
+      ]
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Book Repair Service",
+      "short_name": "Book Service",
+      "description": "Order professional repair via WhatsApp 24/7 — Fast response, average 8 minutes",
+      "url": "/contact?source=pwa_shortcut_book&utm_source=pwa&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "/icons/whatsapp.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Check Warranty Status",
+      "short_name": "Warranty",
+      "description": "Verify your 2-month hardware repair warranty status",
+      "url": "/garansi?source=pwa_shortcut_warranty",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Tech Blog & Articles",
+      "short_name": "Tech Blog",
+      "description": "Honest, ad-free tech guides, troubleshooting tips, and tutorials",
+      "url": "/blog?source=pwa_shortcut_blog",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Track Service Order",
+      "short_name": "Track Order",
+      "description": "Real-time tracking of your repair service order",
+      "url": "/tracking?source=pwa_shortcut_track",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "AI Tech Support",
+      "short_name": "AI Support",
+      "description": "24/7 AI-powered technical support chat",
+      "url": "/?ai_chat=open&source=pwa_shortcut_ai",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Software Downloads",
+      "short_name": "Downloads",
+      "description": "Free verified software, drivers, and tools",
+      "url": "/downloads?source=pwa_shortcut_downloads",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Customer Reviews",
+      "short_name": "Reviews",
+      "description": "Read 87+ verified customer reviews (4.9/5 rating)",
+      "url": "/reviews?source=pwa_shortcut_reviews",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Subscribe & Updates",
+      "short_name": "Subscribe",
+      "description": "Get latest tech news and service updates",
+      "url": "/subscribe?source=pwa_shortcut_subscribe",
+      "icons": [
+        {
+          "src": "/favicon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ],
   "screenshots": [
     {
       "src": "/og/default.jpg",
       "sizes": "1280x720",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "Riz.Net Homepage Services, Reviews & Tech Tips"
+      "label": "Riz.Net Homepage — Professional Repair Services, Reviews & Tech Tips"
+    },
+    {
+      "src": "/og/business-web-app.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Business Services Overview — Smartphone, Laptop & PC Repair"
+    },
+    {
+      "src": "/og/enterprise-platform.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Admin Dashboard — Service Tracking & Customer Management"
+    },
+    {
+      "src": "/og/advanced-saas.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tech Blog — Honest Guides & Troubleshooting Articles"
+    },
+    {
+      "src": "/og/custom-enterprise.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "24/7 WhatsApp Support & AI-Powered Tech Assistance"
+    },
+    {
+      "src": "/og/personal-site.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Mobile View — Riz.Net Repair Services"
+    },
+    {
+      "src": "/og/starter-umkm.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Mobile Service Booking via WhatsApp"
+    },
+    {
+      "src": "/og/umkm-pro.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Warranty Tracking & Service History"
     }
   ],
   "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/icon-light-32x32.png",
       "sizes": "32x32",
@@ -48,54 +320,331 @@
       "purpose": "any"
     },
     {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/icon-dark-32x32.png",
       "sizes": "32x32",
       "type": "image/png",
-      "purpose": "any monochrome"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Book Service",
-      "short_name": "Book",
-      "description": "Order repair via WhatsApp 24/7",
-      "url": "/contact?source=pwa_shortcut",
-      "icons": [
-        {
-          "src": "/icons/whatsapp.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "purpose": "monochrome"
     },
     {
-      "name": "Check Warranty",
-      "short_name": "Warranty",
-      "description": "Verify your 2-month hardware repair warranty",
-      "url": "/garansi",
-      "icons": [
-        {
-          "src": "/favicon-96x96.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "monochrome"
     },
     {
-      "name": "Tech Blog",
-      "short_name": "Blog",
-      "description": "Honest, ad-free tech guides & troubleshooting tips",
-      "url": "/blog",
-      "icons": [
-        {
-          "src": "/favicon-96x96.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "monochrome"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-57x57.png",
+      "sizes": "57x57",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-60x60.png",
+      "sizes": "60x60",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-76x76.png",
+      "sizes": "76x76",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-114x114.png",
+      "sizes": "114x114",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-120x120.png",
+      "sizes": "120x120",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon-precomposed.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ms-icon-70x70.png",
+      "sizes": "70x70",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ms-icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ms-icon-150x150.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ms-icon-310x310.png",
+      "sizes": "310x310",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-icon-36x36.png",
+      "sizes": "36x36",
+      "type": "image/png",
+      "density": "0.75"
+    },
+    {
+      "src": "/android-icon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "density": "1.0"
+    },
+    {
+      "src": "/android-icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "density": "1.5"
+    },
+    {
+      "src": "/android-icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "density": "2.0"
+    },
+    {
+      "src": "/android-icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "density": "3.0"
+    },
+    {
+      "src": "/android-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "density": "4.0"
     }
   ],
-  "related_applications": [],
-  "prefer_related_applications": false,
-  "handle_links": "preferred"
+  "serviceworker": {
+    "src": "/sw.js",
+    "scope": "/",
+    "update_via_cache": "none"
+  },
+  "shortcuts_update_frequency": 86400,
+  "metadata": {
+    "business": {
+      "name": "CV Rizelwinhaner Teknologi",
+      "trade_name": "Riz.Net Official",
+      "founded": "2021",
+      "certification": "ATEI-Certified Electronics Technician & International Web Developer",
+      "rating": {
+        "value": "4.9",
+        "count": 87,
+        "source": "Google Reviews"
+      }
+    },
+    "services": {
+      "primary": [
+        "International Web Development",
+        "Full-Stack Engineering",
+        "Smartphone Repair",
+        "Laptop Repair",
+        "PC Repair",
+        "Data Recovery"
+      ],
+      "warranty": "2 months hardware warranty",
+      "consultation": "24/7 WhatsApp consultation",
+      "response_time": "Average 8 minutes",
+      "service_area": {
+        "cities": [
+          "Jakarta",
+          "Depok"
+        ],
+        "radius_km": 15,
+        "on_site_available": true
+      },
+      "price_range": "Rp 50,000 – Rp 1,000,000"
+    },
+    "contact": {
+      "whatsapp": "+6282257660240",
+      "whatsapp_link": "https://wa.me/6282257660240",
+      "email": "rizal@rizelwinhaner@gmail.com",
+      "address": "Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia"
+    },
+    "social": {
+      "instagram": "@rizelwinhaner",
+      "Riznet": "@rizelwinhaner",
+      "youtube": "@rizelwinhaner",
+      "facebook": "@rizelwinhaner",
+      "github": "@rizelwinhaner",
+      "linkedin": "riznet-official"
+    },
+    "tech_stack": [
+      "Next.js 16",
+      "TypeScript",
+      "React 18",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Vercel",
+      "AWS",
+      "Groq AI"
+    ],
+    "features": [
+      "Global Remote Web Development",
+      "Enterprise SaaS Architecture",
+      "Free data backup during repairs",
+      "Encrypted data storage",
+      "7-day data retention policy",
+      "Transparent pricing",
+      "Free initial consultation",
+      "On-site service available (Local)",
+      "AI-powered tech support",
+      "Real-time service tracking",
+      "Service history management"
+    ]
+  },
+  "categories_detailed": {
+    "primary": "Utilities",
+    "secondary": [
+      "Technology",
+      "Business",
+      "Productivity",
+      "Developer Tools"
+    ],
+    "keywords": [
+      "international web developer",
+      "global web development",
+      "full-stack developer",
+      "Next.js 16",
+      "TypeScript",
+      "React",
+      "Supabase",
+      "enterprise web solutions",
+      "remote developer",
+      "freelance web dev",
+      "SaaS architecture",
+      "repair",
+      "electronics",
+      "smartphone",
+      "laptop",
+      "PC",
+      "data recovery",
+      "Jakarta",
+      "Depok",
+      "ATEI certified",
+      "24/7 support",
+      "WhatsApp service",
+      "tech repair",
+      "computer repair",
+      "phone repair"
+    ]
+  },
+  "accessibility": {
+    "supports_screen_reader": true,
+    "high_contrast_mode": true,
+    "reduced_motion_support": true,
+    "keyboard_navigation": true,
+    "aria_labels": true,
+    "focus_indicators": true
+  },
+  "privacy": {
+    "gdpr_compliant": true,
+    "data_encryption": true,
+    "cookie_consent": true,
+    "privacy_policy_url": "/privacy",
+    "terms_of_service_url": "/terms"
+  },
+  "seo": {
+    "canonical_url": "https://riznetofficial.com",
+    "robots": "index, follow",
+    "sitemap": "/sitemap.xml",
+    "rss_feed": "/rss.xml",
+    "atom_feed": "/atom.xml"
+  },
+  "analytics": {
+    "provider": "Vercel Analytics",
+    "tracking_id": "riznet-official"
+  },
+  "pwa_badge": {
+    "enabled": true,
+    "show_install_prompt": true,
+    "update_notification": true
+  }
 }

@@ -47,7 +47,7 @@ export default function ApiDocsPage() {
 
   return (
     <div className="flex min-h-screen bg-black">
-      <Sidebar activeSection={activeSection} onSectionChange={setActiveSection} />
+      <Sidebar activeSection={activeSection} onSectionChange={setActiveSection}/>
 
       <main className="flex-1 overflow-y-auto">
         <div className="sticky top-0 z-40 border-b border-green-500/20 bg-black/95 backdrop-blur-xl">
@@ -62,12 +62,12 @@ export default function ApiDocsPage() {
                       width={48}
                       height={48}
                       className="rounded-lg"
-                    />
+                />
                     <motion.div
                       className="absolute inset-0 bg-green-500/20 rounded-lg blur-xl"
                       animate={{ opacity: [0.3, 0.6, 0.3] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                    />
+                />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold text-green-400 font-mono">
@@ -85,14 +85,14 @@ export default function ApiDocsPage() {
                       className="h-2 w-2 rounded-full bg-green-400"
                       animate={{ opacity: [1, 0.3, 1] }}
                       transition={{ duration: 1.5, repeat: Infinity }}
-                    />
+                />
                     <span className="text-xs font-mono text-green-400">ONLINE</span>
                   </div>
                 </div>
               </div>
 
               <div className="w-full">
-                <SearchBar results={searchResults} onSelect={(r) => setActiveSection(r.id)} />
+                <SearchBar results={searchResults} onSelect={(r) => setActiveSection(r.id)}/>
               </div>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function ApiDocsPage() {
               <div className="relative overflow-hidden rounded-lg border border-green-500/20 bg-gradient-to-br from-green-500/5 to-cyan-500/5 p-6">
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
-                    <Terminal className="h-8 w-8 text-green-400" />
+                    <Terminal className="h-8 w-8 text-green-400"/>
                     <h2 className="text-2xl font-bold text-white font-mono">
                       System Overview
                     </h2>
@@ -133,17 +133,17 @@ export default function ApiDocsPage() {
 
                   <div className="grid grid-cols-1 gap-4 mt-6">
                     <div className="p-4 rounded-lg bg-black/50 border border-green-500/10">
-                      <Shield className="h-6 w-6 text-green-400 mb-2" />
+                      <Shield className="h-6 w-6 text-green-400 mb-2"/>
                       <h4 className="font-semibold text-white mb-1">GDPR Compliant</h4>
                       <p className="text-xs text-gray-400">UU PDP & GDPR data protection</p>
                     </div>
                     <div className="p-4 rounded-lg bg-black/50 border border-green-500/10">
-                      <Lock className="h-6 w-6 text-green-400 mb-2" />
+                      <Lock className="h-6 w-6 text-green-400 mb-2"/>
                       <h4 className="font-semibold text-white mb-1">Encrypted</h4>
                       <p className="text-xs text-gray-400">AES-256-GCM encryption</p>
                     </div>
                     <div className="p-4 rounded-lg bg-black/50 border border-green-500/10">
-                      <Zap className="h-6 w-6 text-green-400 mb-2" />
+                      <Zap className="h-6 w-6 text-green-400 mb-2"/>
                       <h4 className="font-semibold text-white mb-1">Fast & Reliable</h4>
                       <p className="text-xs text-gray-400">99.9% uptime SLA</p>
                     </div>
@@ -162,13 +162,13 @@ export default function ApiDocsPage() {
                         transparent 2px
                       )`,
                     }}
-                  />
+              />
                 </div>
               </div>
 
               <div>
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                  <Globe className="h-5 w-5" />
+                  <Globe className="h-5 w-5"/>
                   BASE URL
                 </h3>
                 <CodeBlock
@@ -176,12 +176,12 @@ export default function ApiDocsPage() {
                   language="bash"
                   title="api-endpoint"
                   animate={false}
-                />
+            />
               </div>
 
               <div>
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                  <Zap className="h-5 w-5" />
+                  <Zap className="h-5 w-5"/>
                   QUICK START
                 </h3>
                 <CodeBlock
@@ -201,7 +201,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
                   language="bash"
                   title="terminal"
                   animate={false}
-                />
+            />
               </div>
             </motion.div>
           )}
@@ -246,7 +246,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
     "total_pages": 5
   }
 }`}
-              />
+          />
 
               <EndpointCard
                 method="GET"
@@ -278,7 +278,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
   "comments_count": 12,
   "published_at": "2026-01-15T10:30:00Z"
 }`}
-              />
+          />
             </motion.div>
           )}
 
@@ -326,11 +326,11 @@ curl -X POST https://riznetofficial.com/api/interactions \\
     "created_at": "2026-06-11T10:30:00Z"
   }
 }`}
-              />
+          />
 
               <div className="p-6 rounded-lg bg-yellow-500/5 border border-yellow-500/20">
                 <h4 className="text-sm font-bold text-yellow-400 font-mono mb-3 flex items-center gap-2">
-                  <Zap className="h-4 w-4" />
+                  <Zap className="h-4 w-4"/>
                   AVAILABLE ACTIONS
                 </h4>
                 <div className="space-y-2 text-sm font-mono">
@@ -394,7 +394,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
     }
   ]
 }`}
-              />
+          />
             </motion.div>
           )}
 
@@ -426,7 +426,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
   "conversationId": "conv-uuid-here",
   "timestamp": "2026-06-11T10:30:00Z"
 }`}
-              />
+          />
             </motion.div>
           )}
 
@@ -457,7 +457,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
   "success": true,
   "message": "Successfully subscribed to newsletter"
 }`}
-              />
+          />
             </motion.div>
           )}
 
@@ -489,7 +489,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
     </item>
   </channel>
 </rss>`}
-              />
+          />
 
               <EndpointCard
                 method="GET"
@@ -499,7 +499,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
                 auth="none"
                 rateLimit="100 req/min"
                 exampleRequest={`curl https://riznetofficial.com/atom.xml`}
-              />
+          />
             </motion.div>
           )}
 
@@ -517,7 +517,7 @@ curl -X POST https://riznetofficial.com/api/interactions \\
                 auth="none"
                 rateLimit="100 req/min"
                 exampleRequest={`curl https://riznetofficial.com/sitemap.xml`}
-              />
+          />
 
               <EndpointCard
                 method="GET"
@@ -533,7 +533,7 @@ Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://riznetofficial.com/sitemap.xml`}
-              />
+          />
             </motion.div>
           )}
 
@@ -545,7 +545,7 @@ Sitemap: https://riznetofficial.com/sitemap.xml`}
             >
               <div className="p-6 rounded-lg bg-black/50 border border-green-500/20">
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-4 flex items-center gap-2">
-                  <Key className="h-5 w-5" />
+                  <Key className="h-5 w-5"/>
                   AUTHENTICATION PROTOCOL
                 </h3>
                 <p className="text-gray-300 mb-4">
@@ -573,7 +573,7 @@ fetch('https://riznetofficial.com/api/interactions', {
                   language="javascript"
                   title="auth-example.js"
                   animate={false}
-                />
+            />
               </div>
             </motion.div>
           )}
@@ -586,7 +586,7 @@ fetch('https://riznetofficial.com/api/interactions', {
             >
               <div className="p-6 rounded-lg bg-black/50 border border-green-500/20">
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-4 flex items-center gap-2">
-                  <Shield className="h-5 w-5" />
+                  <Shield className="h-5 w-5"/>
                   SECURITY MODEL
                 </h3>
                 <div className="space-y-4 text-gray-300">
@@ -627,7 +627,7 @@ fetch('https://riznetofficial.com/api/interactions', {
             >
               <div className="p-6 rounded-lg bg-black/50 border border-green-500/20">
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-4 flex items-center gap-2">
-                  <Activity className="h-5 w-5" />
+                  <Activity className="h-5 w-5"/>
                   RATE LIMITS
                 </h3>
                 <div className="overflow-x-auto">
@@ -670,7 +670,7 @@ fetch('https://riznetofficial.com/api/interactions', {
             >
               <div className="p-6 rounded-lg bg-black/50 border border-green-500/20">
                 <h3 className="text-lg font-bold text-green-400 font-mono mb-4 flex items-center gap-2">
-                  <Shield className="h-5 w-5" />
+                  <Shield className="h-5 w-5"/>
                   ERROR CODES
                 </h3>
                 <div className="overflow-x-auto">
@@ -738,7 +738,7 @@ fetch('https://riznetofficial.com/api/interactions', {
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <div className="p-2 rounded-lg bg-green-500/10">
-                      <MessageSquare className="h-5 w-5 text-green-400" />
+                      <MessageSquare className="h-5 w-5 text-green-400"/>
                     </div>
                     <h3 className="font-bold text-white group-hover:text-green-400 transition-colors">
                       WhatsApp Support
@@ -754,7 +754,7 @@ fetch('https://riznetofficial.com/api/interactions', {
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <div className="p-2 rounded-lg bg-blue-500/10">
-                      <Users className="h-5 w-5 text-blue-400" />
+                      <Users className="h-5 w-5 text-blue-400"/>
                     </div>
                     <h3 className="font-bold text-white group-hover:text-blue-400 transition-colors">
                       Email Support

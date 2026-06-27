@@ -387,61 +387,114 @@ export function AISupportChat() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if ((!input.trim() && !selectedImage) || loading) return;
+  
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if ((!input.trim() && !selectedImage) || loading) return;
 
-    if (isRecording) {
-      recognitionRef.current?.stop();
-    }
+  if (isRecording) {
+    recognitionRef.current?.stop();
+  }
 
-    stopSpeaking();
+  stopSpeaking();
+  setShowEmojiPicker(false);
 
-    setShowEmojiPicker(false);
-
-    const userMsg = {
-      role: 'user' as const,
-      content: input || 'Sending image...',
-      image: selectedImage || undefined,
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setInput('');
-    setSelectedImage(null);
-    setLoading(true);
-    setWhatsappLink('');
-
-    try {
-      const res = await fetch('/api/support/ai-chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: [...messages, userMsg],
-          image: selectedImage,
-        }),
-      });
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const aiResponse = await res.text();
-      const newAiMsg = { role: 'ai' as const, content: aiResponse };
-      setMessages((prev) => [...prev, newAiMsg]);
-      setWhatsappLink(OFFICIAL_WHATSAPP_LINK);
-
-      if (autoSpeak && ttsSupported) {
-        setTimeout(() => {
-          speakText(aiResponse, messages.length + 1);
-        }, 300);
-      }
-    } catch (err) {
-      const errorMsg =
-        'Temporarily unavailable. Please contact us directly via WhatsApp for immediate assistance.';
-      setMessages((prev) => [...prev, { role: 'ai', content: errorMsg }]);
-      setWhatsappLink(OFFICIAL_WHATSAPP_LINK);
-    } finally {
-      setLoading(false);
-    }
+  const userMsg = {
+    role: 'user' as const,
+    content: input || 'Sending image...',
+    image: selectedImage || undefined,
   };
+
+  setMessages((prev) => [...prev, userMsg]);
+  setInput('');
+  setSelectedImage(null);
+  setLoading(true);
+  setWhatsappLink('');
+
+  try {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!supabaseUrl) {
+      throw new Error('NEXT_PUBLIC_SUPABASE_URL is not configured');
+    }
+
+    console.log('[AI Chat] Calling Edge Function with gemini-2.5-flash...');
+
+    const res = await fetch(`${supabaseUrl}/functions/v1/ai-chat`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        messages: [...messages, userMsg],
+        image: selectedImage,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('[AI Chat] Edge Function error:', res.status, errorText);
+      throw new Error(`HTTP ${res.status}: ${errorText}`);
+    }
+
+    // ✅ Handle SSE streaming response
+    const reader = res.body?.getReader();
+    const decoder = new TextDecoder();
+    
+    if (!reader) {
+      throw new Error('No response body');
+    }
+
+    let aiResponse = '';
+    const newAiMsg = { role: 'ai' as const, content: '' };
+    setMessages((prev) => [...prev, newAiMsg]);
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n');
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') continue;
+
+          try {
+            const parsed = JSON.parse(data);
+            const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (text) {
+              aiResponse += text;
+              setMessages((prev) => {
+                const updated = [...prev];
+                updated[updated.length - 1] = { ...updated[updated.length - 1], content: aiResponse };
+                return updated;
+              });
+            }
+          } catch (e) {
+            // Ignore parse errors
+          }
+        }
+      }
+    }
+
+    setWhatsappLink(OFFICIAL_WHATSAPP_LINK);
+
+    if (autoSpeak && ttsSupported && aiResponse) {
+      setTimeout(() => {
+        speakText(aiResponse, messages.length + 1);
+      }, 300);
+    }
+
+  } catch (err: any) {
+    console.error('[AI Chat] Error:', err);
+    const errorMsg = `Maaf, AI sedang tidak tersedia. Error: ${err.message}. Silakan hubungi kami langsung via WhatsApp.`;
+    setMessages((prev) => [...prev, { role: 'ai', content: errorMsg }]);
+    setWhatsappLink(OFFICIAL_WHATSAPP_LINK);
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -503,7 +556,7 @@ export function AISupportChat() {
               </div>
             ) : (
               <div className="flex items-center gap-1.5">
-                <Volume2 className="w-3.5 h-3.5 text-[#536471] dark:text-[#71767b]" />
+                <Volume2 className="w-3.5 h-3.5 text-[#536471] dark:text-[#71767b]"/>
                 <span className="text-[12px] text-[#536471] dark:text-[#71767b]">
                   Voice output
                 </span>
@@ -533,12 +586,12 @@ export function AISupportChat() {
             >
               {autoSpeak ? (
                 <>
-                  <Volume2 className="w-3 h-3" />
+                  <Volume2 className="w-3 h-3"/>
                   Auto
                 </>
               ) : (
                 <>
-                  <VolumeX className="w-3 h-3" />
+                  <VolumeX className="w-3 h-3"/>
                   Muted
                 </>
               )}
@@ -628,9 +681,9 @@ export function AISupportChat() {
                     aria-label={speakingMessageId === i ? 'Stop speaking' : 'Read aloud'}
                   >
                     {speakingMessageId === i ? (
-                      <Square className="w-3 h-3 fill-current" />
+                      <Square className="w-3 h-3 fill-current"/>
                     ) : (
-                      <Volume2 className="w-3 h-3" />
+                      <Volume2 className="w-3 h-3"/>
                     )}
                   </button>
                 )}
@@ -691,31 +744,32 @@ export function AISupportChat() {
         </div>
       )}
 
-{showEmojiPicker && (
-  <div 
-    ref={emojiPickerRef}
-    className="absolute bottom-[140px] left-1/2 transform -translate-x-1/2 z-50 shadow-2xl rounded-2xl overflow-hidden"
-    style={{ 
-      maxWidth: '95vw',
-      width: '350px'
-    }}
-  >
-    <EmojiPicker
-      onEmojiClick={handleEmojiClick}
-      theme={isDarkMode ? Theme.DARK : Theme.LIGHT}
-      skinTonesDisabled={false}
-      searchDisabled={false}
-      emojiStyle={EmojiStyle.APPLE}
-      width={350}
-      height={450}
-      previewConfig={{
-        showPreview: true,
-      }}
-      reactionsDefaultOpen={false}
-      lazyLoadEmojis={true}
-    />
-  </div>
-)}
+      {showEmojiPicker && (
+        <div 
+          ref={emojiPickerRef}
+          className="absolute bottom-[140px] left-1/2 transform -translate-x-1/2 z-50 shadow-2xl rounded-2xl overflow-hidden"
+          style={{ 
+            maxWidth: '95vw',
+            width: '350px'
+          }}
+        >
+          <EmojiPicker
+            onEmojiClick={handleEmojiClick}
+            theme={isDarkMode ? Theme.DARK : Theme.LIGHT}
+            skinTonesDisabled={false}
+            searchDisabled={false}
+            emojiStyle={EmojiStyle.APPLE}
+            width={350}
+            height={450}
+            previewConfig={{
+              showPreview: true,
+            }}
+            reactionsDefaultOpen={false}
+            lazyLoadEmojis={true}
+          />
+        </div>
+      )}
+
       <div className="border-t border-[#eff3f4] dark:border-[#2f3336] p-3 bg-white dark:bg-black">
         <form onSubmit={handleSubmit}>
           <div
@@ -749,7 +803,7 @@ export function AISupportChat() {
                   aria-label="Choose from gallery"
                   title="Choose from gallery"
                 >
-                  <ImageIcon className="w-5 h-5" />
+                  <ImageIcon className="w-5 h-5"/>
                 </button>
                 <button
                   type="button"
@@ -784,11 +838,11 @@ export function AISupportChat() {
                   }
                 >
                   {isRecording ? (
-                    <Square className="w-5 h-5 fill-current" />
+                    <Square className="w-5 h-5 fill-current"/>
                   ) : micPermission === 'denied' ? (
-                    <MicOff className="w-5 h-5" />
+                    <MicOff className="w-5 h-5"/>
                   ) : (
-                    <Mic className="w-5 h-5" />
+                    <Mic className="w-5 h-5"/>
                   )}
                 </button>
 
@@ -803,7 +857,7 @@ export function AISupportChat() {
                   aria-label="Emoji"
                   title="Emoji"
                 >
-                  <Smile className="w-5 h-5" />
+                  <Smile className="w-5 h-5"/>
                 </button>
               </div>
 

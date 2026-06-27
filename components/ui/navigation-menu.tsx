@@ -24,7 +24,7 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      {viewport && <NavigationMenuViewport />}
+      {viewport && <NavigationMenuViewport/>}
     </NavigationMenuPrimitive.Root>
   )
 }
@@ -41,7 +41,7 @@ function NavigationMenuList({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -54,7 +54,7 @@ function NavigationMenuItem({
       data-slot="navigation-menu-item"
       className={cn('relative', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -77,7 +77,7 @@ function NavigationMenuTrigger({
       <ChevronDownIcon
         className="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
         aria-hidden="true"
-      />
+  />
     </NavigationMenuPrimitive.Trigger>
   )
 }
@@ -95,7 +95,7 @@ function NavigationMenuContent({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -114,7 +114,7 @@ function NavigationMenuViewport({
           className,
         )}
         {...props}
-      />
+  />
     </div>
   )
 }
@@ -131,7 +131,7 @@ function NavigationMenuLink({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -148,7 +148,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md" />
+      <div className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md"/>
     </NavigationMenuPrimitive.Indicator>
   )
 }

@@ -36,7 +36,7 @@ function useCarousel() {
   const context = React.useContext(CarouselContext)
 
   if (!context) {
-    throw new Error('useCarousel must be used within a <Carousel />')
+    throw new Error('useCarousel must be used within a <Carousel/>')
   }
 
   return context
@@ -148,7 +148,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
           className,
         )}
         {...props}
-      />
+  />
     </div>
   )
 }
@@ -167,7 +167,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -195,7 +195,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft />
+      <ArrowLeft/>
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -225,7 +225,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight />
+      <ArrowRight/>
       <span className="sr-only">Next slide</span>
     </Button>
   )

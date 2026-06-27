@@ -82,7 +82,7 @@ export default function ServicesPage() {
             },
           }),
         }}
-      />
+  />
 
       <main className="container py-8">
         <header className="hero text-center mb-8">

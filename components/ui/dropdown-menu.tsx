@@ -9,14 +9,14 @@ import { cn } from '@/lib/utils'
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props}/>
 }
 
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
   return (
-    <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
+    <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props}/>
   )
 }
 
@@ -27,7 +27,7 @@ function DropdownMenuTrigger({
     <DropdownMenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
       {...props}
-    />
+/>
   )
 }
 
@@ -46,7 +46,7 @@ function DropdownMenuContent({
           className,
         )}
         {...props}
-      />
+  />
     </DropdownMenuPrimitive.Portal>
   )
 }
@@ -55,7 +55,7 @@ function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
   return (
-    <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
+    <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props}/>
   )
 }
 
@@ -78,7 +78,7 @@ function DropdownMenuItem({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -100,7 +100,7 @@ function DropdownMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon className="size-4" />
+          <CheckIcon className="size-4"/>
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -115,7 +115,7 @@ function DropdownMenuRadioGroup({
     <DropdownMenuPrimitive.RadioGroup
       data-slot="dropdown-menu-radio-group"
       {...props}
-    />
+/>
   )
 }
 
@@ -135,7 +135,7 @@ function DropdownMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
+          <CircleIcon className="size-2 fill-current"/>
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -159,7 +159,7 @@ function DropdownMenuLabel({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -172,7 +172,7 @@ function DropdownMenuSeparator({
       data-slot="dropdown-menu-separator"
       className={cn('bg-border -mx-1 my-1 h-px', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -188,14 +188,14 @@ function DropdownMenuShortcut({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
 function DropdownMenuSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
+  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props}/>
 }
 
 function DropdownMenuSubTrigger({
@@ -217,7 +217,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto size-4" />
+      <ChevronRightIcon className="ml-auto size-4"/>
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
@@ -234,7 +234,7 @@ function DropdownMenuSubContent({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 

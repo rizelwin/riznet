@@ -171,7 +171,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             {loading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+              <Loader2 className="h-5 w-5 animate-spin text-gray-400"/>
             ) : user ? (
               <>
                 <Link href="/dashboard" className="hidden md:block">
@@ -180,12 +180,12 @@ export function Header() {
                     size="sm"
                     className="text-white hover:bg-white/10 gap-1.5"
                   >
-                    <UserIcon className="h-4 w-4" />
+                    <UserIcon className="h-4 w-4"/>
                     <span className="hidden sm:inline">
                       {userName.split(" ")[0]}
                     </span>
                     {isAdmin && (
-                      <Shield className="h-3 w-3 text-emerald-400 ml-1" />
+                      <Shield className="h-3 w-3 text-emerald-400 ml-1"/>
                     )}
                   </Button>
                 </Link>
@@ -197,7 +197,7 @@ export function Header() {
                       size="sm"
                       className="text-emerald-400 hover:bg-emerald-500/10 gap-1.5"
                     >
-                      <Shield className="h-4 w-4" />
+                      <Shield className="h-4 w-4"/>
                       <span className="hidden sm:inline">Admin</span>
                     </Button>
                   </Link>
@@ -209,7 +209,7 @@ export function Header() {
                   onClick={handleLogout}
                   className="text-white hover:bg-red-500/15 gap-1.5"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-4 w-4"/>
                   <span className="hidden sm:inline">Keluar</span>
                 </Button>
               </>
@@ -224,7 +224,7 @@ export function Header() {
                     Masuk
                   </Button>
                 </Link>
-                <Link href="/signup"> {/* ✅ Fix: /register → /signup */}
+                <Link href="/signup">
                   <Button
                     size="sm"
                     className="bg-white text-gray-900 hover:bg-gray-100 font-medium"
@@ -245,7 +245,7 @@ export function Header() {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {isMenuOpen ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
             </Button>
           </div>
         </div>
@@ -268,7 +268,7 @@ export function Header() {
                 </Link>
               ))}
 
-              <div className="h-px bg-white/10 my-2" />
+              <div className="h-px bg-white/10 my-2"/>
 
               {extraNavLinks.map((item) => (
                 <Link
@@ -283,17 +283,17 @@ export function Header() {
 
               {loading ? (
                 <div className="flex items-center justify-center py-4">
-                  <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+                  <Loader2 className="h-5 w-5 animate-spin text-gray-400"/>
                 </div>
               ) : user ? (
                 <>
-                  <div className="h-px bg-white/10 my-2" />
+                  <div className="h-px bg-white/10 my-2"/>
                   
                   <div className="px-4 py-2 text-sm text-gray-400">
                     <p className="font-medium text-white">{user.email}</p>
                     {isAdmin && (
                       <p className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
-                        <Shield className="h-3 w-3" />
+                        <Shield className="h-3 w-3"/>
                         Admin Access
                       </p>
                     )}
@@ -304,7 +304,7 @@ export function Header() {
                     className="nav-link block px-4 py-2.5 rounded-lg font-medium text-white"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    <UserIcon className="inline h-4 w-4 mr-2" />
+                    <UserIcon className="inline h-4 w-4 mr-2"/>
                     Dashboard
                   </Link>
                   
@@ -314,7 +314,7 @@ export function Header() {
                       className="nav-link block px-4 py-2.5 rounded-lg font-medium text-emerald-400"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <Shield className="inline h-4 w-4 mr-2" />
+                      <Shield className="inline h-4 w-4 mr-2"/>
                       Admin Panel
                     </Link>
                   )}
@@ -323,13 +323,13 @@ export function Header() {
                     onClick={handleLogout}
                     className="w-full text-left nav-link block px-4 py-2.5 rounded-lg text-red-400 hover:bg-red-500/10 font-medium"
                   >
-                    <LogOut className="inline h-4 w-4 mr-2" />
+                    <LogOut className="inline h-4 w-4 mr-2"/>
                     Keluar
                   </button>
                 </>
               ) : (
                 <>
-                  <div className="h-px bg-white/10 my-2" />
+                  <div className="h-px bg-white/10 my-2"/>
                   <Link
                     href="/login"
                     className="nav-link block px-4 py-2.5 rounded-lg font-medium text-white"

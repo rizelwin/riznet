@@ -1,8 +1,8 @@
 ---
 title: "Penyebab HP Restart Sendiri & Cara Mengatasinya — Panduan Teknis oleh Riz.Net"
 slug: "penyebab-hp-restart-sendiri-dan-solusinya"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP restart sendiri saat gaming? Ini 4 penyebab utama."
 thumbnail: "/og/penyebab-hp-restart-sendiri-dan-solusinya.jpg"
 author: "Rizelwinhaner"
@@ -37,7 +37,7 @@ tags: [
 
 
 **HP restart/mati sendiri bukan “kebetulan” — ini tanda darurat hardware atau firmware!**  
-Dari 480+ kasus “HP restart otomatis” yang kami tangani sepanjang 2024–2025, hanya **12% disebabkan oleh aplikasi**. Sisanya: • Baterai rusak/bengkak (41%) • Overheating ekstrem (24%) • Kerusakan IC Power / PMIC (18%) • Firmware korup (5%)
+Dari 480+ kasus “HP restart otomatis” yang kami tangani sepanjang 2024–2026, hanya **12% disebabkan oleh aplikasi**. Sisanya: • Baterai rusak/bengkak (41%) • Overheating ekstrem (24%) • Kerusakan IC Power / PMIC (18%) • Firmware korup (5%)
 
 **💡 Fakta Teknis:** HP modern memiliki **proteksi thermal &amp; voltage** bawaan.  
 Jika tegangan baterai turun **di bawah 3.2V** atau suhu &gt; **95°C**, sistem akan *force shutdown* — terlihat seperti “restart sendiri”, padahal sedang menyelamatkan diri dari kerusakan permanen.

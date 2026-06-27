@@ -1,24 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+interface TermsCheckboxProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}
 
-export default function TermsCheckbox() {
-  const [agreed, setAgreed] = useState(false);
-
+export default function TermsCheckbox({ checked, onChange }: TermsCheckboxProps) {
   return (
-    <label className="auth-terms">
+    <div className="terms-checkbox">
       <input
         type="checkbox"
-        checked={agreed}
-        onChange={(e) => setAgreed(e.target.checked)}
-      />
-      <span>
-        I agree to the{" "}
-        <Link href="/terms">Terms of Service</Link>
-        {" "}and acknowledge that I have read the{" "}
-        <Link href="/privacy">Privacy Policy</Link>.
-      </span>
-    </label>
+        id="terms-checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+  />
+      <label htmlFor="terms-checkbox" className="terms-text">
+        By continuing, you agree to our{" "}
+        <a href="/terms" target="_blank" rel="noopener noreferrer">
+          Terms of Service
+        </a>{" "}
+        and acknowledge that you have read our{" "}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">
+          Privacy Policy
+        </a>
+        .
+      </label>
+    </div>
   );
 }

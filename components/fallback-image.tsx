@@ -84,6 +84,6 @@ export default function FallbackImage({
       priority={priority}
       decoding="async"
       {...rest}
-    />
+/>
   );
 }

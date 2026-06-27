@@ -95,7 +95,7 @@ Coba kita lihat evolusi penggunaan RAM dalam satu dekade terakhir. Ini bukan dat
 *   **Aktivitas:** Zoom Meeting (wajib), Word, Spotify, Chrome (5 tab).
 *   **Status:** *Masih bisa bernapas, walau kipas mulai bunyi.*
 
-### Era 2025–2026 (The Chaos Era)
+### Era 2026–2026 (The Chaos Era)
 *   **RAM:** 8GB - 16GB.
 *   **Aktivitas Kamu:** Render video capcut, main game kompetitif, meeting Google Meet, screen recording, Chrome 20 tab, background updater, wallpaper engine, RGB control panel...
 *   **Hardware:** Masih pakai Laptop Core i3 beli tahun 2019.
@@ -142,7 +142,7 @@ Di titik ini, kami sering dituduh malas atau mau jualan laptop baru. Padahal, **
 
 ## 🧪 Data Lapangan: Seberapa Boros Aplikasi Kita?
 
-Kami tidak hanya bicara kosong. Tim Riz.Net melakukan audit kecil-kecilan terhadap 50 laptop pelanggan (Periode Jan–Des 2025) untuk melihat konsumsi memori *real-time*.
+Kami tidak hanya bicara kosong. Tim Riz.Net melakukan audit kecil-kecilan terhadap 50 laptop pelanggan (Periode Jan–Des 2026) untuk melihat konsumsi memori *real-time*.
 
 | Aktivitas | Rata-rata Konsumsi RAM | Status RAM 8GB |
 | :--- | :--- | :--- |

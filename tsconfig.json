@@ -34,8 +34,9 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
-, "components/schema/ArticleSchema.tsx.bak", "lib/mdx.ts.bak", "app/api/admin/services.bak/[id]/page.tsx", "app/signup/_components/.RizNetSignupWrapper.tsx"  ],
+, "middleware.ts"  ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "supabase/functions"
   ]
 }

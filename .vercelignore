@@ -1,0 +1,81 @@
+# Android & iOS builds
+android/
+ios/
+
+# Capacitor
+capacitor.config.ts
+capacitor.config.json
+
+# Build outputs
+out/
+.next/
+build/
+dist/
+
+# Dependencies
+node_modules/
+.pnpm/
+.pnpm-store/
+pnpm-lock.yaml
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env*.local
+.env.development
+.env.test
+
+# Backup files
+*.backup
+*.bak
+backups/
+
+# Scripts
+scripts/
+
+# Knowledge base
+knowledge/
+
+# Supabase local
+supabase/.temp/
+supabase.exe
+
+# Resources
+resources/
+
+# APK/AAB files
+*.apk
+*.aab
+*.jks
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Java/Gradle build artifacts
+.gradle/
+*.class
+*.jar
+
+# Capacitor build artifacts
+capacitor-cordova-android-plugins/
+
+# Deno files
+deno.json
+
+# Misc
+*.tsbuildinfo
+force-rebuild.txt
+rn.ps1

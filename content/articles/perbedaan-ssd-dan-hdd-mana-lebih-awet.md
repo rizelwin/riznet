@@ -1,8 +1,8 @@
 ---
 title: "Perbedaan SSD dan HDD: Mana yang Lebih Tahan Lama untuk PC/Laptop?"
 slug: "perbedaan-ssd-dan-hdd-mana-lebih-awet"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "SSD lebih cepat, tapi apakah lebih awet? Ini data lifetime sebenarnya."
 thumbnail: "/og/perbedaan-ssd-dan-hdd-mana-lebih-awet.jpg"
 author: "Rizelwinhaner"
@@ -123,4 +123,4 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis backup data (maks. 200GB)
 - ✅ Konsultasi gratis pemilihan SSD sesuai budget
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*

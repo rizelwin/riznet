@@ -62,7 +62,7 @@ export default function QRCodeLogin({ onBack }: Props) {
             <div
               className="auth-spinner"
               style={{ width: "2rem", height: "2rem" }}
-            />
+        />
           </div>
         ) : (
           <Image
@@ -75,7 +75,7 @@ export default function QRCodeLogin({ onBack }: Props) {
               height: "100%",
               objectFit: "contain",
             }}
-          />
+      />
         )}
       </div>
 
@@ -191,7 +191,7 @@ export default function QRCodeLogin({ onBack }: Props) {
             animation: isLoading ? "spin 1s linear infinite" : "none",
           }}
         >
-          <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16" />
+          <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>
         </svg>
         Refresh QR code
       </button>

@@ -44,9 +44,7 @@ export const categories = [
 export const softwareDatabase: SoftwareItem[] = [
 
 
-  // ========================================
-  // WINDOWS UTILITIES
-  // ========================================
+  
   {
     id: 'rufus',
     name: 'Rufus',
@@ -192,9 +190,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // OFFICIAL DRIVERS
-  // ========================================
+  
   {
     id: 'intel-drivers',
     name: 'Intel Driver & Support Assistant',
@@ -283,9 +279,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // LAPTOP SERVICE TOOLS
-  // ========================================
+  
   {
     id: 'hp-support',
     name: 'HP Support Assistant',
@@ -388,9 +382,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // MOBILE REPAIR TOOLS
-  // ========================================
+  
   {
     id: 'adb-fastboot',
     name: 'Android SDK Platform Tools (ADB)',
@@ -509,9 +501,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // DATA RECOVERY
-  // ========================================
+ 
   {
     id: 'recuva',
     name: 'Recuva',
@@ -585,9 +575,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // SECURITY & ANTIVIRUS
-  // ========================================
+ 
   {
     id: 'malwarebytes',
     name: 'Malwarebytes',
@@ -675,9 +663,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // NETWORK TOOLS
-  // ========================================
+  
   {
     id: 'wireshark',
     name: 'Wireshark',
@@ -750,9 +736,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // PARTITION & DISK
-  // ========================================
+  
   {
     id: 'gparted',
     name: 'GParted Live',
@@ -811,9 +795,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // BURNING & ISO
-  // ========================================
+  
   {
     id: 'imgburn',
     name: 'ImgBurn',
@@ -858,9 +840,7 @@ export const softwareDatabase: SoftwareItem[] = [
     popular: true,
   },
 
-  // ========================================
-  // REMOTE DESKTOP
-  // ========================================
+
   {
     id: 'teamviewer',
     name: 'TeamViewer',
@@ -920,9 +900,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // HARDWARE MONITORING
-  // ========================================
+
   {
     id: 'hwinfo',
     name: 'HWiNFO',
@@ -1055,9 +1033,7 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-11',
   },
 
-  // ========================================
-  // DEVELOPER TOOLS
-  // ========================================
+ 
   {
     id: 'vscode',
     name: 'Visual Studio Code',
@@ -1215,7 +1191,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Communication APKs
+
   {
     id: 'apk-whatsapp',
     name: 'WhatsApp Messenger',
@@ -1285,7 +1261,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Social Media APKs
+
   {
     id: 'apk-instagram',
     name: 'Instagram',
@@ -1321,11 +1297,11 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
   {
-    id: 'apk-tiktok',
-    name: 'TikTok',
+    id: 'apk-Riznet',
+    name: 'Riznet',
     category: 'apk-apps',
     subcategory: 'social',
-    description: 'Official TikTok short-form video app.',
+    description: 'Official Riznet short-form video app.',
     officialUrl: 'https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically',
     version: '34.x',
     size: '150 MB',
@@ -1355,7 +1331,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Tools & Utilities APKs
+
   {
     id: 'apk-file-manager',
     name: 'Files by Google',
@@ -1406,7 +1382,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Security APKs
+ 
   {
     id: 'apk-avast',
     name: 'Avast Antivirus',
@@ -1441,7 +1417,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Entertainment APKs
+
   {
     id: 'apk-spotify',
     name: 'Spotify',
@@ -1494,7 +1470,6 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Photography APKs
   {
     id: 'apk-snapseed',
     name: 'Snapseed',
@@ -1530,7 +1505,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Shopping APKs
+  
   {
     id: 'apk-amazon',
     name: 'Amazon Shopping',
@@ -1583,7 +1558,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Finance APKs
+ 
   {
     id: 'apk-gopay',
     name: 'GoPay (GoJek)',
@@ -1636,7 +1611,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Travel APKs
+  
   {
     id: 'apk-google-maps',
     name: 'Google Maps',
@@ -1689,7 +1664,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Education APKs
+ 
   {
     id: 'apk-duolingo',
     name: 'Duolingo',
@@ -1724,7 +1699,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Health & Fitness APKs
+ 
   {
     id: 'apk-google-fit',
     name: 'Google Fit',
@@ -1758,7 +1733,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // News APKs
+ 
   {
     id: 'apk-google-news',
     name: 'Google News',
@@ -1792,7 +1767,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Weather APKs
+ 
   {
     id: 'apk-weather',
     name: 'Google Weather',
@@ -1826,7 +1801,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Browser APKs
+ 
   {
     id: 'apk-chrome',
     name: 'Google Chrome',
@@ -1877,7 +1852,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Email APKs
+  
   {
     id: 'apk-gmail',
     name: 'Gmail',
@@ -1913,7 +1888,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Cloud Storage APKs
+ 
   {
     id: 'apk-onedrive',
     name: 'Microsoft OneDrive',
@@ -1948,7 +1923,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Video Player APKs
+ 
   {
     id: 'apk-vlc',
     name: 'VLC for Android',
@@ -1984,7 +1959,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Music Player APKs
+ 
   {
     id: 'apk-poweramp',
     name: 'Poweramp Music Player',
@@ -2002,7 +1977,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Calculator APKs
+ 
   {
     id: 'apk-calculator',
     name: 'Google Calculator',
@@ -2020,7 +1995,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Calendar APKs
+ 
   {
     id: 'apk-google-calendar',
     name: 'Google Calendar',
@@ -2039,7 +2014,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Contacts APKs
+ 
   {
     id: 'apk-google-contacts',
     name: 'Google Contacts',
@@ -2057,7 +2032,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Gallery APKs
+
   {
     id: 'apk-google-photos',
     name: 'Google Photos',
@@ -2076,7 +2051,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // VPN APKs
+ 
   {
     id: 'apk-expressvpn',
     name: 'ExpressVPN',
@@ -2110,7 +2085,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Password Manager APKs
+ 
   {
     id: 'apk-lastpass',
     name: 'LastPass Password Manager',
@@ -2144,7 +2119,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Launcher APKs
+ 
   {
     id: 'apk-nova-launcher',
     name: 'Nova Launcher',
@@ -2163,7 +2138,6 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Keyboard APKs
   {
     id: 'apk-gboard',
     name: 'Gboard - Google Keyboard',
@@ -2182,7 +2156,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // System Tools APKs
+ 
   {
     id: 'apk-cpu-z',
     name: 'CPU-Z',
@@ -2200,7 +2174,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Backup APKs
+
   {
     id: 'apk-helium',
     name: 'Helium Backup',
@@ -2218,7 +2192,6 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Cleaner APKs
   {
     id: 'apk-ccleaner',
     name: 'CCleaner',
@@ -2236,7 +2209,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Battery APKs
+  
   {
     id: 'apk-accubattery',
     name: 'AccuBattery',
@@ -2254,7 +2227,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Flashlight APKs
+  
   {
     id: 'apk-flashlight',
     name: 'Flashlight - LED Torch',
@@ -2272,7 +2245,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // QR Scanner APKs
+  
   {
     id: 'apk-qr-scanner',
     name: 'QR & Barcode Scanner',
@@ -2290,7 +2263,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Translator APKs
+ 
   {
     id: 'apk-google-translate',
     name: 'Google Translate',
@@ -2309,7 +2282,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Note Taking APKs
+  
   {
     id: 'apk-google-keep',
     name: 'Google Keep',
@@ -2328,7 +2301,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Task Manager APKs
+ 
   {
     id: 'apk-microsoft-to-do',
     name: 'Microsoft To Do',
@@ -2346,7 +2319,6 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Scanner APKs
   {
     id: 'apk-microsoft-lens',
     name: 'Microsoft Lens',
@@ -2364,7 +2336,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Voice Recorder APKs
+  
   {
     id: 'apk-google-recorder',
     name: 'Google Recorder',
@@ -2382,7 +2354,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Clock APKs
+  
   {
     id: 'apk-google-clock',
     name: 'Google Clock',
@@ -2400,7 +2372,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Music Production APKs
+  
   {
     id: 'apk-bandlab',
     name: 'BandLab',
@@ -2418,7 +2390,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Podcast APKs
+  
   {
     id: 'apk-google-podcasts',
     name: 'Google Podcasts',
@@ -2436,7 +2408,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Audiobook APKs
+ 
   {
     id: 'apk-audible',
     name: 'Audible',
@@ -2454,7 +2426,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // E-book Reader APKs
+  
   {
     id: 'apk-kindle',
     name: 'Amazon Kindle',
@@ -2473,7 +2445,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Comic Reader APKs
+ 
   {
     id: 'apk-cdisplay',
     name: 'CDisplayEx',
@@ -2491,7 +2463,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Radio APKs
+
   {
     id: 'apk-tunein',
     name: 'TuneIn Radio',
@@ -2509,7 +2481,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Gaming APKs
+
   {
     id: 'apk-steam',
     name: 'Steam',
@@ -2545,7 +2517,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Emulator APKs
+ 
   {
     id: 'apk-limbo',
     name: 'Limbo PC Emulator',
@@ -2563,7 +2535,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Terminal APKs
+  
   {
     id: 'apk-termux',
     name: 'Termux',
@@ -2582,7 +2554,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'F-Droid', date: '2026-06-12' }
   },
 
-  // Code Editor APKs
+  
   {
     id: 'apk-spck',
     name: 'Spck Editor',
@@ -2600,7 +2572,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Database APKs
+  
   {
     id: 'apk-sqlite',
     name: 'SQLite Editor',
@@ -2618,7 +2590,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // FTP APKs
+ 
   {
     id: 'apk-fx-ftp',
     name: 'FX File Explorer',
@@ -2636,7 +2608,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Torrent APKs
+ 
   {
     id: 'apk-flud',
     name: 'Flud Torrent Client',
@@ -2654,7 +2626,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Download Manager APKs
+ 
   {
     id: 'apk-1dm',
     name: '1DM (Internet Download Manager)',
@@ -2673,7 +2645,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Ad Blocker APKs
+
   {
     id: 'apk-adguard',
     name: 'AdGuard',
@@ -2691,7 +2663,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Root Tools APKs
+ 
   {
     id: 'apk-magisk',
     name: 'Magisk',
@@ -2710,7 +2682,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'GitHub', date: '2026-06-12' }
   },
 
-  // Recovery APKs
+
   {
     id: 'apk-twrp',
     name: 'TWRP Manager',
@@ -2728,7 +2700,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // ROM Manager APKs
+ 
   {
     id: 'apk-rom-manager',
     name: 'ROM Manager',
@@ -2746,7 +2718,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Widget APKs
+  
   {
     id: 'apk-kustom',
     name: 'KWGT Kustom Widget Maker',
@@ -2764,7 +2736,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Icon Pack APKs
+ 
   {
     id: 'apk-linebit',
     name: 'Linebit Icon Pack',
@@ -2782,7 +2754,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Wallpaper APKs
+
   {
     id: 'apk-backdrops',
     name: 'Backdrops Wallpapers',
@@ -2801,14 +2773,14 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Font APKs
+ 
   {
     id: 'apk-ifont',
     name: 'iFont',
     category: 'apk-apps',
     subcategory: 'customization',
     description: 'Custom fonts installer for Android.',
-    officialUrl: 'https://play.google.com/store/apps/details?id=com.rezvorard.tiktok',
+    officialUrl: 'https://play.google.com/store/apps/details?id=com.rezvorard.Riznet',
     version: '8.x',
     size: '25 MB',
     platform: ['android'],
@@ -2819,7 +2791,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Screen Recorder APKs
+ 
   {
     id: 'apk-az-screen',
     name: 'AZ Screen Recorder',
@@ -2838,7 +2810,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Screenshot APKs
+  
   {
     id: 'apk-screenshot-easy',
     name: 'Screenshot Easy',
@@ -2856,7 +2828,6 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Automation APKs
   {
     id: 'apk-tasker',
     name: 'Tasker',
@@ -2875,7 +2846,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Macro APKs
+  
   {
     id: 'apk-macro-droid',
     name: 'MacroDroid',
@@ -2893,7 +2864,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Accessibility APKs
+  
   {
     id: 'apk-talkback',
     name: 'Android Accessibility Suite',
@@ -2911,7 +2882,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Parental Control APKs
+
   {
     id: 'apk-family-link',
     name: 'Google Family Link',
@@ -2929,7 +2900,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Find My Device APKs
+ 
   {
     id: 'apk-find-device',
     name: 'Find My Device',
@@ -2947,7 +2918,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Authenticator APKs
+ 
   {
     id: 'apk-google-authenticator',
     name: 'Google Authenticator',
@@ -2983,7 +2954,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // DNS Changer APKs
+ 
   {
     id: 'apk-dns-changer',
     name: 'DNS Changer',
@@ -3001,7 +2972,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Network Scanner APKs
+ 
   {
     id: 'apk-fing',
     name: 'Fing - Network Scanner',
@@ -3019,7 +2990,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // WiFi Analyzer APKs
+ 
   {
     id: 'apk-wifi-analyzer',
     name: 'WiFi Analyzer',
@@ -3037,7 +3008,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Speed Test APKs
+ 
   {
     id: 'apk-speedtest',
     name: 'Speedtest by Ookla',
@@ -3056,7 +3027,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Hotspot APKs
+ 
   {
     id: 'apk-portable-wifi',
     name: 'Portable Wi-Fi Hotspot',
@@ -3074,7 +3045,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Bluetooth Tools APKs
+  
   {
     id: 'apk-bluetooth-scanner',
     name: 'Bluetooth Scanner',
@@ -3092,7 +3063,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // NFC Tools APKs
+  
   {
     id: 'apk-nfc-tools',
     name: 'NFC Tools',
@@ -3110,7 +3081,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Compass APKs
+ 
   {
     id: 'apk-compass',
     name: 'GPS Status & Toolbox',
@@ -3128,7 +3099,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Altimeter APKs
+
   {
     id: 'apk-altimeter',
     name: 'Altimeter',
@@ -3146,7 +3117,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Barometer APKs
+ 
   {
     id: 'apk-barometer',
     name: 'Barometer & Altimeter',
@@ -3164,7 +3135,7 @@ export const softwareDatabase: SoftwareItem[] = [
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
 
-  // Light Meter APKs
+ 
   {
     id: 'apk-light-meter',
     name: 'Light Meter',
@@ -3181,6 +3152,10 @@ export const softwareDatabase: SoftwareItem[] = [
     lastChecked: '2026-06-12',
     securityScan: { scanned: true, malwareFree: true, scanner: 'Google Play Protect', date: '2026-06-12' }
   },
+
+
+
+
 
   // Decibel Meter APKs
   {
@@ -6496,13 +6471,13 @@ export const softwareDatabase: SoftwareItem[] = [
     name: 'CapCut',
     category: 'apk-apps',
     subcategory: 'multimedia',
-    description: 'Video editing app by TikTok.',
+    description: 'Video editing app by Riznet.',
     officialUrl: 'https://play.google.com/store/apps/details?id=com.lemon.lvover',
     version: '11.x',
     size: '125 MB',
     platform: ['android'],
     license: 'free',
-    tags: ['video', 'editor', 'tiktok', 'movie'],
+    tags: ['video', 'editor', 'Riznet', 'movie'],
     verified: true,
     lastChecked: '2026-06-12',
     popular: true,

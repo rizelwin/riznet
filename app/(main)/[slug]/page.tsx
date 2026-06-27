@@ -6,28 +6,40 @@ import { Suspense } from 'react';
 import { AdSlot } from '@/components/ad-slot';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { getArticleBySlug, getRelatedArticles } from '@/lib/articles';
+import { getArticleBySlug, getRelatedArticles, getAllArticles } from '@/lib/articles';
 import { markdownToHtml } from '@/lib/markdown-to-html';
 import { generateFAQFromTitle } from '@/lib/utils/generateFAQFromTitle';
-import { CommentSectionWrapper } from '@/components/comment-section-wrapper';
+import { CommentSectionWrapper } from '@/components/comment-section/comment-section-wrapper';
 import RelatedArticleCard from '@/components/RelatedArticleCard';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = false;
+const BASE_URL = 'https://riznetofficial.com';
 
-const BASE_URL = 'https://riznetofficial.com/';
+// ✅ Generate static params untuk SEMUA slug (untuk static export)
+export function generateStaticParams() {
+  const articles = getAllArticles();
+  
+  return articles.map((article) => ({
+    slug: article.slug,
+  }));
+}
 
+// ✅ generateMetadata untuk SEO per artikel
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const article = getArticleBySlug(slug); // ✅ SYNC (tanpa await)
+  
   if (!article) notFound();
 
   const title = `${article.title} — Service HP & Laptop Profesional di Jakarta | Riz.Net`;
   const description = `${article.excerpt || 'Solusi teknis berdasarkan 1.200+ kasus nyata di Jakarta.'} Konsultasi gratis, garansi 2 bulan.`;
+  
+  const imageUrl = article.thumbnail?.startsWith('http')
+    ? article.thumbnail
+    : `${BASE_URL}${article.thumbnail || '/og/default.jpg'}`;
 
   return {
     title,
@@ -52,9 +64,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/${slug}`,
       images: [
         {
-          url: article.thumbnail?.startsWith('http')
-            ? article.thumbnail
-            : `${BASE_URL}${article.thumbnail || '/og/default.jpg'}`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: `Ilustrasi: ${article.title} — Riz.Net`,
@@ -70,11 +80,7 @@ export async function generateMetadata({
       creator: '@rizelwinhaner',
       title,
       description,
-      images: [
-        article.thumbnail?.startsWith('http')
-          ? article.thumbnail
-          : `${BASE_URL}${article.thumbnail || '/og/default.jpg'}`,
-      ],
+      images: [imageUrl],
     },
   };
 }
@@ -85,9 +91,11 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const article = getArticleBySlug(slug); // ✅ SYNC (tanpa await)
+  
   if (!article) notFound();
 
+  // ✅ Render markdown ke HTML
   let contentHtml = '';
   try {
     const raw = await markdownToHtml(article.content || '');
@@ -104,6 +112,7 @@ export default async function ArticlePage({
   const waText = `Saya baca artikel: ${article.title}, butuh bantuan`;
   const waUrl = `https://wa.me/6282257660240?text=${encodeURIComponent(waText)}`;
 
+  // ✅ Generate FAQ
   let faqs = generateFAQFromTitle(article.title, 'Perbaikan Elektronika');
   if (faqs.length === 0) {
     faqs = [
@@ -122,6 +131,7 @@ export default async function ArticlePage({
     ];
   }
 
+  // ✅ Schema.org: TechArticle
   const techArticle = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -156,6 +166,7 @@ export default async function ArticlePage({
     dependencies: 'Smartphone, laptop, atau PC',
   };
 
+  // ✅ Schema.org: FAQPage
   const faqPage = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -169,17 +180,19 @@ export default async function ArticlePage({
     })),
   };
 
-
+  // ✅ Related articles (deterministic - no random)
   const relatedArticles = getRelatedArticles(slug, 2);
 
   return (
     <div className="container py-6">
+      {/* Ad: Top */}
       <div className="ads-wrapper mb-6">
-        <Suspense fallback={<div className="h-24 bg-muted animate-pulse rounded" />}>
+        <Suspense fallback={<div className="h-24 bg-muted animate-pulse rounded"/>}>
           <AdSlot adSlot="5780382954" format="horizontal"/>
         </Suspense>
       </div>
 
+      {/* Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -194,6 +207,7 @@ export default async function ArticlePage({
         }}
       />
 
+      {/* Article Content */}
       <article
         id={`article-${slug}`}
         className="max-w-4xl mx-auto"
@@ -237,6 +251,7 @@ export default async function ArticlePage({
           dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
+        {/* WhatsApp CTA */}
         <Card className="mt-10 p-6 text-center bg-green-50 dark:bg-green-900/20 border-l-4 border-green-600">
           <p className="mb-3 font-medium text-green-800 dark:text-green-200">
             💡 Butuh bantuan teknis terkait topik ini?  
@@ -253,6 +268,7 @@ export default async function ArticlePage({
           </Link>
         </Card>
 
+        {/* Related Articles */}
         <section className="mt-12">
           <h2 className="text-2xl font-bold mb-4 text-center text-primary dark:text-blue-200">
             Artikel Terkait
@@ -270,11 +286,13 @@ export default async function ArticlePage({
           </div>
         </section>
 
+        {/* Comments */}
         <div className="mt-12">
           <CommentSectionWrapper slug={slug}/>
         </div>
       </article>
 
+      {/* Ad: Bottom */}
       <div className="ads-wrapper mt-10">
         <Suspense fallback={<div className="h-64 bg-muted animate-pulse rounded"/>}>
           <AdSlot adSlot="2270417956" format="multiplex"/>

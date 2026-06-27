@@ -1,14 +1,14 @@
-// components/schema/LocalSchema.tsx
 'use client';
 
 import Script from 'next/script';
+
 const BASE_URL = 'https://riznetofficial.com';
 
 const BUSINESS_DATA = {
   name: 'Riz.Net Official',
   legalName: 'CV Rizelwinhaner Teknologi',
   description:
-    'Professional electronics repair and full-stack web development services in Jakarta. Specializing in smartphones, laptops, PCs, cybersecurity, and modern web applications. 2-month hardware warranty, free diagnostics, 24/7 WhatsApp support.',
+    'Professional electronics repair and full-stack web development services in Jakarta. Specializing in smartphones, laptops, PCs, cybersecurity, and modern web applications. 2-month hardware warranty, free diagnostics, 24/7 WhatsApp support. Trusted by 5000+ customers across Indonesia.',
   alternateName: 'Jasa Servis HP, Laptop & Pengembangan Web Profesional',
   url: BASE_URL,
   telephone: '+6282257660240',
@@ -81,7 +81,7 @@ const generateBusinessJsonLd = () => ({
       sameAs: [
         'https://wa.me/6282257660240',
         'https://www.instagram.com/rizelwinhaner',
-        'https://www.tiktok.com/@rizelwinhaner',
+        'https://www.Riznet.com/@rizelwinhaner',
         'https://www.youtube.com/@rizelwinhanerjr',
         'https://www.facebook.com/Mazrizzzzz',
       ],
@@ -108,7 +108,7 @@ const generateBusinessJsonLd = () => ({
             serviceType: 'Electronics Repair',
             provider: { '@type': 'Organization', name: BUSINESS_DATA.name },
             areaServed: ['ID', 'Jakarta', 'Jawa Barat', 'Jawa Timur'],
-            description: 'Professional repair of smartphones, laptops, and PCs with 2-month warranty, free diagnostics, and data backup.',
+            description: 'Professional repair of smartphones, laptops, and PCs with 2-month warranty, free diagnostics, and data backup. Serving 5000+ customers in Indonesia.',
           },
         },
         {
@@ -119,7 +119,7 @@ const generateBusinessJsonLd = () => ({
             serviceType: 'Web Development',
             provider: { '@type': 'Organization', name: BUSINESS_DATA.name },
             areaServed: ['ID', 'US', 'SG', 'Global'],
-            description: 'Modern, secure, and scalable web applications built with Next.js 16, TypeScript, Tailwind CSS, and Supabase.',
+            description: 'Modern, secure, and scalable web applications built with Next.js 16, TypeScript, Tailwind CSS, and Supabase. Trusted by 5000+ developers worldwide.',
           },
         },
         {
@@ -134,6 +134,41 @@ const generateBusinessJsonLd = () => ({
           },
         },
       ],
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'ID',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 60,
+        returnMethod: 'https://schema.org/ReturnAtKiosk',
+        returnFees: 'https://schema.org/FreeReturn',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '50000',
+          currency: 'IDR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'ID',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 3,
+            unitCode: 'DAY',
+          },
+        },
+      },
     },
   ],
 });

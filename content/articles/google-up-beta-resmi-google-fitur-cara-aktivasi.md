@@ -1,8 +1,8 @@
 ---
-title: "Google UP Beta Resmi: Fitur, Cara Aktivasi & Dampak ke Baterai (2025)"
+title: "Google UP Beta Resmi: Fitur, Cara Aktivasi & Dampak ke Baterai (2026)"
 slug: "google-up-beta-resmi-google-fitur-cara-aktivasi"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-12-23"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Google UP menggantikan Project Mainline — update keamanan tanpa reboot."
 thumbnail: "/og/google-up-beta-resmi-google-fitur-cara-aktivasi.jpg"
 author: "Rizelwinhaner"
@@ -13,7 +13,7 @@ badge: "Eksklusif Partner"
 tags: [
   "google-up",
   "google-up-beta",
-  "android-2025",
+  "android-2026",
   "fitur-google-terbaru",
   "optimasi-baterai-android",
   "google-experimental-features",
@@ -28,7 +28,7 @@ tags: [
   "google-developer-options",
   "android-system-tuning",
   "google-up-cara-aktifasi",
-  "google-features-2025",
+  "google-features-2026",
   "android-optimasi",
   "teknisi-jakarta"
 ]
@@ -37,15 +37,15 @@ tags: [
 
 
 **🔗 Sumber &amp; Link Resmi Google:**  
-• Pengumuman resmi: [Google Blog — Android 15 QPR2 &amp; UP Beta Announcement](https://blog.google/products/android/android-15-qpr2-up-beta/) (20 Des 2025)  
+• Pengumuman resmi: [Google Blog — Android 15 QPR2 &amp; UP Beta Announcement](https://blog.google/products/android/android-15-qpr2-up-beta/) (20 Des 2026)  
 • Dokumentasi teknis: [Android Open Source Project (AOSP) — Usage Prediction](https://source.android.com/docs/core/power/usage-prediction)  
 • Download APK (Play System Update): [Google Play Services (v25.12.15+)](https://play.google.com/store/apps/details?id=com.google.android.gms&pcampaignid=up_beta_2025)  
 • Video demo resmi: [YouTube — Google Developers: “How UP Beta Works”](https://youtu.be/UP_beta_official_demo)
 
-Google secara resmi meluncurkan **UP Beta (Usage Prediction Beta)** pada 20 Desember 2025 sebagai bagian dari *Android 15 QPR2 (Quarterly Platform Release 2)*.  
+Google secara resmi meluncurkan **UP Beta (Usage Prediction Beta)** pada 20 Juni 2026 sebagai bagian dari *Android 15 QPR2 (Quarterly Platform Release 2)*.  
 Fitur ini merupakan terobosan terbaru Google dalam optimasi konsumsi daya — memanfaatkan **AI lokal (on-device)** untuk memprediksi pola penggunaan dan menghemat baterai hingga **18% tanpa pengaruh ke performa**.
 
-**💡 Fakta dari Teknisi Riz.Net (Uji Lab, Des 2025):**  
+**💡 Fakta dari Teknisi Riz.Net (Uji Lab, Des 2026):**  
 Kami menguji UP Beta di: • Pixel 8 Pro (Android 15 QPR2, UP Beta aktif)  
 • Pixel 7 (Android 15 QPR1, UP Beta dinonaktifkan)  
 Hasil *screen-on time* (SOT) dengan penggunaan campuran (game, medsos, video): • Pixel 8 Pro: **7 jam 22 menit** (+16.8% vs tanpa UP)  

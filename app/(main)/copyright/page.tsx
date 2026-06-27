@@ -86,15 +86,13 @@ export default function CopyrightPage() {
             },
           }),
         }}
-      />
+  />
 
       <main className="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/30 to-slate-50 dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-950">
-        {/* Decorative Top Border - Diplomatic Style */}
-        <div className="h-2 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900" />
+        <div className="h-2 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900"/>
 
         <div className="container mx-auto px-4 py-8 max-w-5xl">
           <header className="text-center mb-12 pt-8 relative">
-            {/* Official Seal */}
             <div className="flex justify-center mb-6">
               <div className="relative">
                 <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 border-4 border-amber-500 flex items-center justify-center shadow-2xl shadow-blue-900/50">
@@ -127,9 +125,9 @@ export default function CopyrightPage() {
                 Pernyataan Hak Cipta Resmi
               </p>
               <div className="flex items-center justify-center gap-3 pt-2">
-                <div className="h-px w-16 bg-amber-500" />
+                <div className="h-px w-16 bg-amber-500"/>
                 <span className="text-amber-600 dark:text-amber-400 text-xl">⚜</span>
-                <div className="h-px w-16 bg-amber-500" />
+                <div className="h-px w-16 bg-amber-500"/>
               </div>
             </div>
 
@@ -158,7 +156,7 @@ export default function CopyrightPage() {
           </header>
 
           <div className="ads-wrapper mb-10">
-            <AdSlot adSlot="5780382954" format="horizontal" />
+            <AdSlot adSlot="5780382954" format="horizontal"/>
           </div>
 
           <section className="mb-12">
@@ -627,9 +625,9 @@ export default function CopyrightPage() {
             <Card className="p-8 bg-gradient-to-br from-slate-50 to-blue-50/50 dark:from-slate-900/50 dark:to-blue-950/30 border-2 border-amber-500/30 shadow-2xl">
               <div className="text-center mb-8">
                 <div className="flex items-center justify-center gap-3 mb-4">
-                  <div className="h-px w-20 bg-amber-500" />
+                  <div className="h-px w-20 bg-amber-500"/>
                   <span className="text-amber-600 dark:text-amber-400 text-xl">⚜</span>
-                  <div className="h-px w-20 bg-amber-500" />
+                  <div className="h-px w-20 bg-amber-500"/>
                 </div>
                 <h2 className="font-serif text-2xl font-bold text-blue-900 dark:text-blue-300 tracking-wider">
                   SIGNATURE AND ATTESTATION
@@ -666,7 +664,6 @@ export default function CopyrightPage() {
                   </p>
                 </div>
 
-                {/* Signature 2 */}
                 <div className="text-center">
                   <div className="border-b-2 border-slate-900 dark:border-slate-100 mb-2 h-16 flex items-end justify-center">
                     <span className="font-serif italic text-2xl text-blue-900 dark:text-blue-300 mb-2">
@@ -798,7 +795,7 @@ export default function CopyrightPage() {
           <AdSlot adSlot="5780382954" format="responsive"/>
         </div>
 
-        <div className="h-2 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900" />
+        <div className="h-2 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900"/>
       </main>
     </>
   );

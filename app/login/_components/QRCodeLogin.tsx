@@ -12,15 +12,13 @@ export default function QRCodeLogin({ onBack }: Props) {
   const [isLoading, setIsLoading] = useState(true);
   const [timestamp, setTimestamp] = useState(Date.now());
 
-  // Generate QR code URL
   useEffect(() => {
     setIsLoading(true);
     const qrData = encodeURIComponent(
       `${window.location.origin}/login?method=qr&ts=${timestamp}`
     );
     const url = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${qrData}&bgcolor=ffffff&color=000000`;
-    
-    // Preload image
+  
     const img = new window.Image();
     img.onload = () => {
       setQrCodeUrl(url);
@@ -38,7 +36,6 @@ export default function QRCodeLogin({ onBack }: Props) {
 
   return (
     <div style={{ textAlign: "center", padding: "1.5rem 0" }}>
-      {/* QR Code Container */}
       <div
         style={{
           width: "15rem",
@@ -62,7 +59,7 @@ export default function QRCodeLogin({ onBack }: Props) {
               justifyContent: "center",
             }}
           >
-            <div className="auth-spinner" style={{ width: "2rem", height: "2rem" }} />
+            <div className="auth-spinner" style={{ width: "2rem", height: "2rem" }}/>
           </div>
         ) : (
           <Image
@@ -75,11 +72,10 @@ export default function QRCodeLogin({ onBack }: Props) {
               height: "100%",
               objectFit: "contain",
             }}
-          />
+      />
         )}
       </div>
 
-      {/* Description */}
       <p
         style={{
           color: "var(--auth-muted)",
@@ -91,7 +87,6 @@ export default function QRCodeLogin({ onBack }: Props) {
         Scan this QR code with the Riz.Net mobile app to log in instantly.
       </p>
 
-      {/* Instructions */}
       <div
         style={{
           background: "var(--auth-input-bg)",
@@ -151,7 +146,6 @@ export default function QRCodeLogin({ onBack }: Props) {
         </ol>
       </div>
 
-      {/* Refresh Button */}
       <button
         onClick={handleRefresh}
         disabled={isLoading}
@@ -179,7 +173,6 @@ export default function QRCodeLogin({ onBack }: Props) {
         🔄 Refresh QR code
       </button>
 
-      {/* Back Button */}
       <button onClick={onBack} className="auth-forgot">
         ← Back to login form
       </button>

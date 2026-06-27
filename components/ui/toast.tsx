@@ -20,7 +20,7 @@ const ToastViewport = React.forwardRef<
       className,
     )}
     {...props}
-  />
+ />
 ))
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName
 
@@ -50,7 +50,7 @@ const Toast = React.forwardRef<
       ref={ref}
       className={cn(toastVariants({ variant }), className)}
       {...props}
-    />
+/>
   )
 })
 Toast.displayName = ToastPrimitives.Root.displayName
@@ -66,7 +66,7 @@ const ToastAction = React.forwardRef<
       className,
     )}
     {...props}
-  />
+ />
 ))
 ToastAction.displayName = ToastPrimitives.Action.displayName
 
@@ -83,7 +83,7 @@ const ToastClose = React.forwardRef<
     toast-close=""
     {...props}
   >
-    <X className="h-4 w-4" />
+    <X className="h-4 w-4"/>
   </ToastPrimitives.Close>
 ))
 ToastClose.displayName = ToastPrimitives.Close.displayName
@@ -96,7 +96,7 @@ const ToastTitle = React.forwardRef<
     ref={ref}
     className={cn('text-sm font-semibold', className)}
     {...props}
-  />
+ />
 ))
 ToastTitle.displayName = ToastPrimitives.Title.displayName
 
@@ -108,7 +108,7 @@ const ToastDescription = React.forwardRef<
     ref={ref}
     className={cn('text-sm opacity-90', className)}
     {...props}
-  />
+ />
 ))
 ToastDescription.displayName = ToastPrimitives.Description.displayName
 

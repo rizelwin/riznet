@@ -26,7 +26,7 @@ export default function RelatedArticleCard({
             const target = e.target as HTMLImageElement;
             target.src = '/og/default.jpg';
           }}
-        />
+    />
       </div>
 
       <div className="p-4">

@@ -2,9 +2,6 @@
 import { createClient } from '@/lib/supabase/client';
 import type { User } from '@supabase/supabase-js';
 
-/**
- * ✅ Get current user dari Supabase
- */
 export async function getCurrentUser(): Promise<User | null> {
   const supabase = createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
@@ -17,17 +14,11 @@ export async function getCurrentUser(): Promise<User | null> {
   return user;
 }
 
-/**
- * ✅ Check if user is authenticated
- */
 export async function isAuthenticated(): Promise<boolean> {
   const user = await getCurrentUser();
   return user !== null;
 }
 
-/**
- * ✅ Check if user is admin
- */
 export async function isAdmin(): Promise<boolean> {
   const user = await getCurrentUser();
   
@@ -40,17 +31,11 @@ export async function isAdmin(): Promise<boolean> {
   return adminEmails.includes(userEmail) || userRole === 'admin';
 }
 
-/**
- * ✅ Logout user
- */
 export async function logout(): Promise<void> {
   const supabase = createClient();
   await supabase.auth.signOut();
 }
 
-/**
- * ✅ Get user profile dengan metadata
- */
 export interface UserProfile {
   id: string;
   email: string;
@@ -79,9 +64,6 @@ export async function getUserProfile(): Promise<UserProfile | null> {
   };
 }
 
-/**
- * ✅ Update user profile
- */
 export async function updateUserProfile(updates: {
   name?: string;
   avatar?: string;
@@ -103,23 +85,18 @@ export async function updateUserProfile(updates: {
   return true;
 }
 
-/**
- * ✅ Change password
- */
 export async function changePassword(
   currentPassword: string,
   newPassword: string
 ): Promise<{ success: boolean; error?: string }> {
   const supabase = createClient();
-  
-  // Verify current password
+
   const { data: { user } } = await supabase.auth.getUser();
   
   if (!user?.email) {
     return { success: false, error: 'User not found' };
   }
-  
-  // Sign in with current password to verify
+
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email: user.email,
     password: currentPassword,
@@ -128,8 +105,7 @@ export async function changePassword(
   if (signInError) {
     return { success: false, error: 'Current password is incorrect' };
   }
-  
-  // Update password
+
   const { error: updateError } = await supabase.auth.updateUser({
     password: newPassword,
   });

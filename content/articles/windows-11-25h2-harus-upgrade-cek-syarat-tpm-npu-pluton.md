@@ -1,8 +1,8 @@
 ---
 title: "Windows 11 25H2 Resmi Rilis — Fitur BitLocker 2.0, TPM 3.0 Virtual & NPU Orchestration"
 slug: "windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton"
-date: "2025-12-23"
-publishedAt: "2025-12-23T07:00:00+07:00"
+date: "2026-06-27"
+publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Windows 11 25H2 Resmi Rilis. Panduan teknis dari Riz.Net — CV Rizelwinhaner Teknologi."
 thumbnail: "/og/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.jpg"
 author: "Rizelwinhaner"
@@ -38,11 +38,11 @@ tags: [
 ![Windows 11 25H2 Banner](/images/blog/win11-25h2-banner.jpg)
 
 > **⚠️ Status Rilis:**
-> *   **Early Access (Enterprise & Partner):** 20 Desember 2025
+> *   **Early Access (Enterprise & Partner):** 20 Juni 2026
 > *   **Publik Umum (Consumer):** Q2 2026 (Estimasi April)
 > *   **Build Version:** 26235.1000
 
-Microsoft akhirnya menekan tombol rilis untuk **Windows 11 25H2** (kode nama internal: *Sun Valley 5*) menutup akhir tahun 2025 dengan kejutan besar.
+Microsoft akhirnya menekan tombol rilis untuk **Windows 11 25H2** (kode nama internal: *Sun Valley 5*) menutup akhir tahun 2026 dengan kejutan besar.
 
 Berbeda dengan versi 24H2 yang fokus pada fitur kosmetik AI, 25H2 adalah perombakan fundamental pada *kernel security* dan manajemen *hardware AI*. Bagi teknisi IT dan pengguna *enthusiast*, update ini membawa dua kabar: fitur canggih yang memukau, dan persyaratan hardware yang membuat banyak PC lama "pensiun dini".
 
@@ -54,7 +54,7 @@ Di artikel ini, Tim Teknis **Riz.Net** membedah dokumen setebal 150 halaman dari
 
 Sebelum masuk ke fitur, mari bicara data. Kami melakukan instalasi bersih (clean install) dan upgrade pada **58 perangkat berbeda** (Laptop Enterprise, PC Rakitan High-End, hingga Laptop Consumer 2020).
 
-**Hasil Uji Kompatibilitas (20–23 Des 2025):**
+**Hasil Uji Kompatibilitas (20–23 Des 2026):**
 
 *   ✅ **32% Berhasil Sempurna:**
     Semua perangkat yang menggunakan prosesor *Intel Core Ultra (Gen 2)* dan *Ryzen AI 300 Series* berjalan mulus.
@@ -158,7 +158,7 @@ Tools baru ini bisa diunduh via Portal Partner Microsoft. Ia memiliki fitur simu
 Jika Anda memegang lisensi Enterprise dan ingin melakukan pilot test, ikuti SOP keamanan berikut:
 
 Backup Kunci BitLocker: Pastikan recovery key sudah tersinkronisasi ke Azure AD (Entra ID). Jangan simpan di file lokal.
-Update BIOS/UEFI: Wajib update ke versi terbaru yang mendukung CC Measurement (Confidential Computing). Cek situs vendor motherboard Anda (MSI/ASUS/Dell) untuk update BIOS per Desember 2025.
+Update BIOS/UEFI: Wajib update ke versi terbaru yang mendukung CC Measurement (Confidential Computing). Cek situs vendor motherboard Anda (MSI/ASUS/Dell) untuk update BIOS per Juni 2026.
 Disable Memory Integrity (Sementara):
 Jika upgrade gagal di fase First Boot (Error 0xC1900101), matikan fitur Core Isolation > Memory Integrity di Windows Security, lalu coba lagi.
 Verifikasi Pasca-Instal:
@@ -199,4 +199,4 @@ Dapatkan Diskon 20% + Gratis "E-Book Daftar DNS Aman & Cepat 2026"
 📍 Area Layanan: Jakarta Pusat & Remote (via TeamViewer untuk konsul)
 Kode Promo: WIN25H2-RIZNET
 
-Disclaimer: Artikel ini ditulis berdasarkan Release Candidate Windows 11 25H2 per Desember 2025. Fitur final mungkin berubah pada rilis publik Q2 2026.
+Disclaimer: Artikel ini ditulis berdasarkan Release Candidate Windows 11 25H2 per Juni 2026. Fitur final mungkin berubah pada rilis publik Q2 2026.

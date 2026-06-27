@@ -171,6 +171,17 @@ pnpm run updater
 pnpm exec tsx scripts/simple-updater.mjs
 node scripts/generate-sw.mjs
 node scripts/generate-readme.mjs
+vercel --archive=tgz
+vercel --prod --archive=tgz
+vercel --prod --archive=tgz
+
+pnpm build
+npx cap sync android
+npx cap open android
+
+.\gradlew.bat clean
+.\gradlew.bat assembleDebug
+.\gradlew.bat assembleRelease
 \`\`\`
 
 ---

@@ -75,12 +75,12 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
           className="flex items-center gap-3 mb-3"
         >
           <div className="relative">
-            <Terminal className="h-6 w-6 text-green-400" />
+            <Terminal className="h-6 w-6 text-green-400"/>
             <motion.div
               className="absolute inset-0 bg-green-400/20 rounded-full blur-xl"
               animate={{ opacity: [0.3, 0.6, 0.3] }}
               transition={{ duration: 2, repeat: Infinity }}
-            />
+        />
           </div>
           <div>
             <h2 className="text-sm font-bold text-green-400 font-mono tracking-wider">
@@ -95,7 +95,7 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
             className="h-2 w-2 rounded-full bg-green-400"
             animate={{ opacity: [1, 0.3, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
-          />
+      />
           <span className="text-xs text-green-400 font-mono">SYSTEM ONLINE</span>
         </div>
       </div>
@@ -115,7 +115,7 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
                 <span className={`text-xs font-bold font-mono ${category.color} tracking-wider`}>
                   {category.label}
                 </span>
-                <div className="flex-1 h-px bg-gradient-to-r from-green-500/20 to-transparent" />
+                <div className="flex-1 h-px bg-gradient-to-r from-green-500/20 to-transparent"/>
               </div>
 
               <div className="space-y-1">
@@ -144,17 +144,17 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
                           layoutId="activeIndicator"
                           className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-green-400 rounded-r"
                           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        />
+                    />
                       )}
 
                       <div className={`relative ${isActive ? 'text-green-400' : 'text-gray-500 group-hover:text-green-400'}`}>
-                        <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+                        <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"/>
                         {isActive && (
                           <motion.div
                             className="absolute inset-0 bg-green-400/20 rounded-full blur-sm"
                             animate={{ opacity: [0.3, 0.6, 0.3] }}
                             transition={{ duration: 2, repeat: Infinity }}
-                          />
+                      />
                         )}
                       </div>
 
@@ -169,7 +169,7 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -5 }}
                           >
-                            <ChevronRight className="h-3 w-3 text-green-400" />
+                            <ChevronRight className="h-3 w-3 text-green-400"/>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -180,7 +180,7 @@ export default function Sidebar({ activeSection, onSectionChange }: SidebarProps
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                        />
+                    />
                       )}
                     </motion.button>
                   );

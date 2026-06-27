@@ -64,7 +64,7 @@ export default function TermsPage() {
             dateModified: '2026-06-11',
           }),
         }}
-      />
+  />
 
       <main className="container py-8">
         <header className="hero text-center mb-8">
@@ -135,7 +135,7 @@ export default function TermsPage() {
             </h2>
             <p className="mb-4">
               This site displays third-party ads, including <strong>Google AdSense</strong>.<br/>
-              Google may use cookies to serve relevant ads in compliance with its 2025 policies.
+              Google may use cookies to serve relevant ads in compliance with its 2026 policies.
             </p>
 
             <Card className="bg-blue-50 dark:bg-blue-900/30 border-l-4 border-blue-600 p-5 mt-4">

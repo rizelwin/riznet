@@ -14,7 +14,7 @@ function Table({ className, ...props }: React.ComponentProps<'table'>) {
         data-slot="table"
         className={cn('w-full caption-bottom text-sm', className)}
         {...props}
-      />
+  />
     </div>
   )
 }
@@ -25,7 +25,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
       data-slot="table-header"
       className={cn('[&_tr]:border-b', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -35,7 +35,7 @@ function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
       data-slot="table-body"
       className={cn('[&_tr:last-child]:border-0', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -48,7 +48,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -61,7 +61,7 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -74,7 +74,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -87,7 +87,7 @@ function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -100,7 +100,7 @@ function TableCaption({
       data-slot="table-caption"
       className={cn('text-muted-foreground mt-4 text-sm', className)}
       {...props}
-    />
+/>
   )
 }
 

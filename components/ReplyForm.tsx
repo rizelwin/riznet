@@ -25,7 +25,6 @@ export default function ReplyForm({
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const supabase = createClient();
 
-  // Cek apakah user adalah admin
   useEffect(() => {
     const checkAdmin = async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -63,8 +62,7 @@ export default function ReplyForm({
 
     let ipHash = 'anonymous-ip-hash';
     try {
-      // Di production, ganti dengan IP asli via middleware
-      ipHash = hashIP('127.0.0.1');
+      ipHash = hashIP('125.164.233.213');
     } catch (err) {
       console.warn('Could not hash IP, using fallback');
     }
@@ -106,10 +104,10 @@ export default function ReplyForm({
   if (isAdmin === null) {
     return (
       <div className="mt-3 ml-4 p-3 border rounded-lg bg-background/60 animate-pulse">
-        <div className="h-4 bg-muted rounded w-1/3 mb-2" />
+        <div className="h-4 bg-muted rounded w-1/3 mb-2"/>
         <div className="space-y-2">
-          <div className="h-6 bg-muted rounded" />
-          <div className="h-10 bg-muted rounded" />
+          <div className="h-6 bg-muted rounded"/>
+          <div className="h-10 bg-muted rounded"/>
         </div>
       </div>
     );
@@ -122,7 +120,7 @@ export default function ReplyForm({
           Replying to {parentName}
         </span>
         <button onClick={onSubmitted} className="text-muted-foreground hover:text-foreground">
-          <X size={14} />
+          <X size={14}/>
         </button>
       </div>
 
@@ -134,7 +132,7 @@ export default function ReplyForm({
             placeholder="Your name"
             className="w-full px-3 py-1.5 text-sm border rounded-md bg-background border-border/50 focus:outline-none focus:ring-1 focus:ring-primary"
             required
-          />
+      />
         )}
 
         {isAdmin && (
@@ -150,7 +148,7 @@ export default function ReplyForm({
           rows={2}
           className="w-full px-3 py-1.5 text-sm border rounded-md bg-background border-border/50 focus:outline-none focus:ring-1 focus:ring-primary"
           required
-        />
+    />
 
         {error && <p className="text-xs text-red-500">{error}</p>}
 

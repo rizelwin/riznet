@@ -1,46 +1,62 @@
-// types/global.d.ts
+// CSS Modules
+declare module "*.module.css" {
+  const classes: { [key: string]: string };
+  export default classes;
+}
 
-declare module '*.css' {
-  const content: { [className: string]: string };
+
+declare module "*.css" {
+  const content: any;
   export default content;
 }
 
-declare module '*.svg' {
+declare module "*.svg" {
   const content: string;
   export default content;
 }
 
-declare module '*.png' {
+declare module "*.png" {
   const content: string;
   export default content;
 }
 
-declare module '*.jpg' {
+declare module "*.jpg" {
   const content: string;
   export default content;
 }
 
-declare module '*.jpeg' {
+declare module "*.jpeg" {
   const content: string;
   export default content;
 }
 
-declare module '*.gif' {
+declare module "*.gif" {
   const content: string;
   export default content;
 }
 
-declare module '*.webp' {
+declare module "*.webp" {
   const content: string;
   export default content;
 }
 
-declare module '*.woff' {
+
+declare module "*.woff" {
   const content: string;
   export default content;
 }
 
-declare module '*.woff2' {
+declare module "*.woff2" {
+  const content: string;
+  export default content;
+}
+
+declare module "*.ttf" {
+  const content: string;
+  export default content;
+}
+
+declare module "*.otf" {
   const content: string;
   export default content;
 }

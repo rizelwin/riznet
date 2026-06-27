@@ -27,7 +27,7 @@ export function ReviewCard({
         <div>
           <div className="flex items-baseline gap-2">
             <span className="font-medium">{name}</span>
-            {isAdmin && <AdminBadge />}
+            {isAdmin && <AdminBadge/>}
           </div>
           <p className="text-sm text-muted-foreground">{device} • {date}</p>
         </div>
@@ -38,7 +38,7 @@ export function ReviewCard({
               size={16}
               fill={i < rating ? "currentColor" : "none"}
               className={i < rating ? "text-yellow-500" : "text-muted-foreground"}
-            />
+        />
           ))}
         </div>
       </div>

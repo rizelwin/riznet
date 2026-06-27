@@ -1,4 +1,3 @@
-// components/ad-slot.tsx
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -22,10 +21,54 @@ interface AdSlotProps {
   style?: React.CSSProperties;
 }
 
+interface SubscriptionStatus {
+  plan: "free" | "pro" | "enterprise";
+  is_ad_free: boolean;
+  days_remaining: number | null;
+}
+
 export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: AdSlotProps) {
   const [shouldRender, setShouldRender] = useState(false);
+  const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    async function checkSubscription() {
+      try {
+        const res = await fetch("/api/settings/verify-subscription");
+        if (res.ok) {
+          const data = await res.json();
+          setSubscriptionStatus(data);
+        } else {
+          setSubscriptionStatus({
+            plan: "free",
+            is_ad_free: false,
+            days_remaining: null,
+          });
+        }
+      } catch (error) {
+        console.error("[AdSlot] Failed to check subscription:", error);
+        setSubscriptionStatus({
+          plan: "free",
+          is_ad_free: false,
+          days_remaining: null,
+        });
+      } finally {
+        setLoading(false);
+      }
+    }
+    checkSubscription();
+  }, []);
+
+  useEffect(() => {
+    if (loading || !subscriptionStatus) return;
+
+    if (subscriptionStatus.is_ad_free) {
+      console.debug('[AdSlot] User is ad-free (plan:', subscriptionStatus.plan + ')');
+      setShouldRender(false);
+      return;
+    }
+
     if (typeof window === 'undefined') return;
 
     const isLocalhost = 
@@ -59,7 +102,7 @@ export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: 
     }
 
     setShouldRender(true);
-  }, []);
+  }, [loading, subscriptionStatus]);
 
   useEffect(() => {
     if (!shouldRender) return;
@@ -79,8 +122,28 @@ export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: 
     }
   }, [shouldRender]);
 
+  if (loading) {
+    return (
+      <div 
+        className={`bg-zinc-100 dark:bg-zinc-900/30 animate-pulse rounded-lg border border-zinc-200 dark:border-zinc-800 ${getPlaceholderSize(format)} ${className}`}
+        style={style}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (subscriptionStatus?.is_ad_free) {
+    return null;
+  }
+
   if (!shouldRender) {
-    return <div className={className} style={{ ...style, minHeight: '100px' }} aria-hidden="true"/>;
+    return (
+      <div 
+        className={`${getPlaceholderSize(format)} ${className}`}
+        style={style}
+        aria-hidden="true"
+      />
+    );
   }
 
   const getAdAttributes = () => {
@@ -140,4 +203,26 @@ export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: 
       />
     </div>
   );
+}
+
+function getPlaceholderSize(format: AdFormat): string {
+  switch (format) {
+    case "horizontal":
+      return "w-full h-24";
+    case "vertical":
+      return "w-full h-64 max-w-[160px]";
+    case "rectangle":
+      return "w-full h-64 max-w-[336px]";
+    case "fluid":
+    case "in-feed":
+    case "in-article":
+      return "w-full min-h-[120px]";
+    case "multiplex":
+      return "w-full min-h-[200px]";
+    case "responsive":
+    case "auto":
+    case "display":
+    default:
+      return "w-full min-h-[100px]";
+  }
 }

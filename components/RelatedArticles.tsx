@@ -37,7 +37,7 @@ export default function RelatedArticles({
                   const target = e.target as HTMLImageElement;
                   target.src = '/og/default.jpg';
                 }}
-              />
+          />
             </div>
 
             <div className="p-4">

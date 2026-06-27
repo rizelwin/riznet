@@ -107,19 +107,14 @@ export default function EndpointCard({
       whileHover={{ y: -2 }}
       className="group relative"
     >
-      {/* Glow Effect */}
-      <div className={`absolute -inset-0.5 bg-gradient-to-r ${config.color} rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
-
-      {/* Card */}
+      <div className={`absolute -inset-0.5 bg-gradient-to-r ${config.color} rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-500`}/>
       <div className={`relative rounded-lg border ${config.borderColor} bg-black/95 backdrop-blur-xl overflow-hidden`}>
-        {/* Header */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="w-full p-6 text-left hover:bg-white/[0.02] transition-colors"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 space-y-3">
-              {/* Method & Path */}
               <div className="flex items-center gap-3 flex-wrap">
                 <motion.span
                   whileHover={{ scale: 1.05 }}
@@ -127,22 +122,19 @@ export default function EndpointCard({
                 >
                   {method}
                 </motion.span>
-
                 <code className="text-sm font-mono text-gray-300 bg-black/50 px-3 py-1 rounded border border-green-500/10">
                   {path}
                 </code>
 
-                {/* Auth Badge */}
                 <div className={`flex items-center gap-1.5 px-2 py-1 rounded text-xs font-mono ${authInfo.bgColor} ${authInfo.color}`}>
-                  <AuthIcon className="h-3 w-3" />
+                  <AuthIcon className="h-3 w-3"/>
                   <span>{authInfo.label}</span>
                 </div>
               </div>
 
-              {/* Title & Description */}
               <div>
                 <h3 className="text-lg font-semibold text-white mb-1 flex items-center gap-2">
-                  <MethodIcon className={`h-5 w-5 ${config.textColor}`} />
+                  <MethodIcon className={`h-5 w-5 ${config.textColor}`}/>
                   {title}
                 </h3>
                 <p className="text-sm text-gray-400 leading-relaxed">
@@ -150,22 +142,20 @@ export default function EndpointCard({
                 </p>
               </div>
 
-              {/* Rate Limit */}
               {rateLimit && (
                 <div className="flex items-center gap-2 text-xs font-mono text-yellow-400/80">
-                  <Zap className="h-3 w-3" />
+                  <Zap className="h-3 w-3"/>
                   <span>Rate Limit: {rateLimit}</span>
                 </div>
               )}
             </div>
 
-            {/* Expand Icon */}
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}
               className="flex-shrink-0"
             >
-              <ChevronDown className={`h-5 w-5 ${config.textColor}`} />
+              <ChevronDown className={`h-5 w-5 ${config.textColor}`}/>
             </motion.div>
           </div>
         </button>
@@ -185,7 +175,7 @@ export default function EndpointCard({
                 {parameters.length > 0 && (
                   <div>
                     <h4 className="text-sm font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                      <Terminal className="h-4 w-4" />
+                      <Terminal className="h-4 w-4"/>
                       PARAMETERS
                     </h4>
                     <div className="space-y-2">
@@ -220,36 +210,36 @@ export default function EndpointCard({
                   </div>
                 )}
 
-                {/* Request Body */}
+ 
                 {requestBody && (
                   <div>
                     <h4 className="text-sm font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                      <Terminal className="h-4 w-4" />
+                      <Terminal className="h-4 w-4"/>
                       REQUEST BODY
                     </h4>
-                    <CodeBlock code={requestBody} language="json" title="request.json" />
+                    <CodeBlock code={requestBody} language="json" title="request.json"/>
                   </div>
                 )}
 
-                {/* Example Request */}
+ 
                 {exampleRequest && (
                   <div>
                     <h4 className="text-sm font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                      <Terminal className="h-4 w-4" />
+                      <Terminal className="h-4 w-4"/>
                       EXAMPLE REQUEST
                     </h4>
-                    <CodeBlock code={exampleRequest} language="bash" title="terminal" />
+                    <CodeBlock code={exampleRequest} language="bash" title="terminal"/>
                   </div>
                 )}
 
-                {/* Response Body */}
+
                 {responseBody && (
                   <div>
                     <h4 className="text-sm font-bold text-green-400 font-mono mb-3 flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4" />
+                      <CheckCircle2 className="h-4 w-4"/>
                       RESPONSE (200 OK)
                     </h4>
-                    <CodeBlock code={responseBody} language="json" title="response.json" />
+                    <CodeBlock code={responseBody} language="json" title="response.json"/>
                   </div>
                 )}
               </div>
@@ -257,7 +247,6 @@ export default function EndpointCard({
           )}
         </AnimatePresence>
 
-        {/* Scanline Effect */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
           <div
             className="absolute inset-0"
@@ -270,7 +259,7 @@ export default function EndpointCard({
                 transparent 2px
               )`,
             }}
-          />
+      />
         </div>
       </div>
     </motion.div>

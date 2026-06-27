@@ -9,14 +9,14 @@ import { buttonVariants } from '@/components/ui/button'
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
-  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
+  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props}/>
 }
 
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
   return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
+    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props}/>
   )
 }
 
@@ -24,7 +24,7 @@ function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
   return (
-    <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
+    <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props}/>
   )
 }
 
@@ -40,7 +40,7 @@ function AlertDialogOverlay({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -50,7 +50,7 @@ function AlertDialogContent({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
     <AlertDialogPortal>
-      <AlertDialogOverlay />
+      <AlertDialogOverlay/>
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
@@ -58,7 +58,7 @@ function AlertDialogContent({
           className,
         )}
         {...props}
-      />
+  />
     </AlertDialogPortal>
   )
 }
@@ -72,7 +72,7 @@ function AlertDialogHeader({
       data-slot="alert-dialog-header"
       className={cn('flex flex-col gap-2 text-center sm:text-left', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -88,7 +88,7 @@ function AlertDialogFooter({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -101,7 +101,7 @@ function AlertDialogTitle({
       data-slot="alert-dialog-title"
       className={cn('text-lg font-semibold', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -114,7 +114,7 @@ function AlertDialogDescription({
       data-slot="alert-dialog-description"
       className={cn('text-muted-foreground text-sm', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -126,7 +126,7 @@ function AlertDialogAction({
     <AlertDialogPrimitive.Action
       className={cn(buttonVariants(), className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -138,7 +138,7 @@ function AlertDialogCancel({
     <AlertDialogPrimitive.Cancel
       className={cn(buttonVariants({ variant: 'outline' }), className)}
       {...props}
-    />
+/>
   )
 }
 

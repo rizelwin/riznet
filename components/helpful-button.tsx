@@ -1,166 +1,114 @@
-// components/helpful-button.tsx
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { ThumbsUp } from 'lucide-react';
 
 interface HelpfulButtonProps {
   reviewId: string;
-  userId?: string | null;
+  initialCount: number;
+  onVoteChange?: (newCount: number) => void;
 }
 
-export function HelpfulButton({ reviewId, userId }: HelpfulButtonProps) {
+export function HelpfulButton({ reviewId, initialCount, onVoteChange }: HelpfulButtonProps) {
   const [loading, setLoading] = useState(false);
   const [hasVoted, setHasVoted] = useState(false);
+  const [helpfulCount, setHelpfulCount] = useState(initialCount);
   const [hasMounted, setHasMounted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
     setHasMounted(true);
-    if (!userId) {
-      setHasVoted(false);
-      setShowSuccess(false);
-      return;
-    }
+    const votedReviews = JSON.parse(localStorage.getItem('votedReviews') || '[]');
+    setHasVoted(votedReviews.includes(reviewId));
+  }, [reviewId]);
 
-    let isMounted = true;
+  useEffect(() => {
+    setHelpfulCount(initialCount);
+  }, [initialCount]);
 
-    const fetchVote = async () => {
-      try {
-        const supabase = getSupabaseBrowserClient();
-        const { data, error } = await supabase
-          .from('review_votes')
-          .select('id')
-          .eq('review_id', reviewId)
-          .eq('user_id', userId)
-          .single();
-
-        if (isMounted) {
-          setHasVoted(!!data && !error);
-        }
-      } catch (err) {
-        if (isMounted) {
-          console.warn('Failed to fetch vote status:', err);
-        }
-      }
-    };
-
-    fetchVote();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [reviewId, userId]);
-
-  const toggleHelpful = useCallback(async () => {
-    if (!userId) {
-      setError('Login diperlukan untuk memberi tanggapan.');
-      setTimeout(() => setError(null), 3000);
-      return;
-    }
+  const toggleVote = useCallback(async () => {
+    if (loading) return;
 
     setLoading(true);
-    const prevState = hasVoted;
-    setHasVoted(!prevState);
+    const previousState = hasVoted;
+    const previousCount = helpfulCount;
+
+
+    setHasVoted(!previousState);
+    setHelpfulCount(previousState ? helpfulCount - 1 : helpfulCount + 1);
 
     try {
-      const supabase = getSupabaseBrowserClient();
-      if (prevState) {
-        const { error } = await supabase
-          .from('review_votes')
-          .delete()
-          .eq('review_id', reviewId)
-          .eq('user_id', userId);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from('review_votes')
-          .insert({ review_id: reviewId, user_id: userId });
-        if (error) throw error;
+      const res = await fetch('/api/interactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'vote_review',
+          payload: {
+            review_id: reviewId,
+            value: !previousState,
+          },
+        }),
+      });
+
+      const result = await res.json();
+
+      if (!res.ok) {
+        throw new Error(result.error || 'Failed to vote');
       }
 
+      setHelpfulCount(result.helpful_count);
 
-      setShowSuccess(true);
-      setTimeout(() => setShowSuccess(false), 3000);
+      const votedReviews = JSON.parse(localStorage.getItem('votedReviews') || '[]');
+      if (!previousState) {
+        votedReviews.push(reviewId);
+      } else {
+        const index = votedReviews.indexOf(reviewId);
+        if (index > -1) votedReviews.splice(index, 1);
+      }
+      localStorage.setItem('votedReviews', JSON.stringify(votedReviews));
+
+      onVoteChange?.(result.helpful_count);
     } catch (err: any) {
-      setHasVoted(prevState);
-      setError('Gagal menyimpan tanggapan. Coba lagi.');
-      setTimeout(() => setError(null), 3000);
-      console.error('HelpfulButton error:', err.message);
+      console.error('HelpfulButton error:', err);
+      setHasVoted(previousState);
+      setHelpfulCount(previousCount);
     } finally {
       setLoading(false);
     }
-  }, [reviewId, userId, hasVoted]);
+  }, [reviewId, hasVoted, helpfulCount, loading, onVoteChange]);
 
   if (!hasMounted) {
     return (
       <button
         disabled
-        aria-hidden="true"
-        className="px-3 py-1.5 text-sm rounded bg-gray-200 text-gray-500 cursor-default"
+        className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md bg-gray-100 text-gray-400 cursor-wait"
       >
-        ...
+        <ThumbsUp size={14}/>
+        <span>{initialCount}</span>
       </button>
     );
   }
 
   return (
-    <div className="flex flex-col items-start">
-      <button
-        onClick={toggleHelpful}
-        disabled={loading}
-        aria-busy={loading}
-        aria-label={
+    <button
+      onClick={toggleVote}
+      disabled={loading}
+      className={`
+        flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md font-medium transition-all
+        disabled:opacity-50 disabled:cursor-not-allowed
+        ${
           hasVoted
-            ? 'Batalkan tanggapan: sudah membantu'
-            : 'Beri tanggapan: apakah ulasan ini membantu?'
+            ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/30'
+            : 'bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-gray-300'
         }
-        className={`
-          flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md font-medium transition-colors
-          disabled:opacity-80 disabled:cursor-not-allowed
-          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-          ${
-            hasVoted
-              ? 'bg-gray-100 text-gray-700 hover:bg-gray-200 focus-visible:outline-blue-500'
-              : 'bg-gray-50 text-gray-600 hover:bg-gray-100 focus-visible:outline-gray-400'
-          }
-        `}
-      >
-        {loading ? (
-          <span aria-hidden="true"></span>
-        ) : hasVoted ? (
-          <>
-            <span aria-hidden="true">✓</span>
-            Sudah membantu
-          </>
-        ) : (
-          <>
-            <span aria-hidden="true">✓</span>
-            Membantu?
-          </>
-        )}
-      </button>
-
-      {error && (
-        <div
-          role="alert"
-          aria-live="polite"
-          className="mt-1.5 text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded"
-        >
-          {error}
-        </div>
-      )}
-
-      {showSuccess && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="mt-1.5 text-xs text-green-600"
-        >
-          Terima kasih atas tanggapan Anda.
-        </div>
-      )}
-    </div>
+      `}
+      aria-label={hasVoted ? 'Batalkan vote membantu' : 'Vote membantu'}
+    >
+      <ThumbsUp 
+        size={14} 
+        className={hasVoted ? 'fill-indigo-400' : ''} 
+      />
+      <span>{helpfulCount}</span>
+      <span className="hidden sm:inline">Membantu</span>
+    </button>
   );
 }

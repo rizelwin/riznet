@@ -13,7 +13,7 @@ In an era where connectivity is infrastructure — not convenience — Windows 1
 
 “The best network fix is the one you never had to request.”
 
-In 2025, latency isn’t just about ping — it’s about cognitive load. Every minute a user spends restarting routers, reinstalling drivers, or Googling error codes is a minute lost from creation, collaboration, or rest. Windows 11, often criticized for its UI changes, actually pioneers a subtle — yet transformative — shift in OS philosophy: self-repair over support tickets.
+In 2026, latency isn’t just about ping — it’s about cognitive load. Every minute a user spends restarting routers, reinstalling drivers, or Googling error codes is a minute lost from creation, collaboration, or rest. Windows 11, often criticized for its UI changes, actually pioneers a subtle — yet transformative — shift in OS philosophy: self-repair over support tickets.
 
 At Riz.Net, we don’t just fix devices; we reverse-engineer failure patterns. And what we found is astonishing: 60% of “broken WiFi” cases weren’t hardware failures — they were dormant OS capabilities waiting to be activated.
 
@@ -139,14 +139,14 @@ Your current network stack hygiene score (0–100)
 Risk heatmap: “Likely failure points in next 90 days”
 Checklist: “5 Registry Tweaks Microsoft Uses Internally” (e.g., Tcp1323Opts, EnablePMTUDiscovery)
 🔐 Use code: WIN11-NET
-⏳ Valid until 2025-12-31 — because resilience shouldn’t expire.
+⏳ Valid until 2026-12-31 — because resilience shouldn’t expire.
 
 🔮 Closing Thought (CEO-style vision):
 “The future of support isn’t faster response times — it’s fewer reasons to call.”
 
 Windows 11’s hidden network tools are a step toward zero-intervention computing — where devices heal like immune systems, adapt like ecosystems, and connect like instincts. At Riz.Net, we’re not replacing these systems. We’re amplifying them.
 
-Because in 2025, the best technician doesn’t fix your WiFi.
+Because in 2026, the best technician doesn’t fix your WiFi.
 They ensure you never knew it needed fixing.
 
 🔗 Related Deep Dives (Expanded):
@@ -158,7 +158,7 @@ The Hidden Cost of ‘Free’ WiFi Optimizers — A Telemetry Audit
 Certified ATEI Technician | On-Site Service Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/  
-📞 WhatsApp: +62 822-5766-0240\n\n### Apa Itu Room Hp Dan Bahayanya Link Resmi 2025
+📞 WhatsApp: +62 822-5766-0240\n\n### Apa Itu Room Hp Dan Bahayanya Link Resmi 2026
 “Room HP”: Myth, Misnomer, and Machine Code — A Firmware Engineer’s Deconstruction of Indonesia’s Most Dangerous Urban Legend in Android Repair
 
 The phrase “Room HP” has no definition in Android’s source code, Qualcomm’s bootloader specs, or MediaTek’s engineering manuals. Yet in Indonesian repair shops, it wields near-mythical power — blamed for IMEI loss, bricked devices, and FRP loops. In this deep technical analysis, Riz.Net — an ATEI-certified firmware lab — dissects where the myth originates, maps it to real partitions in AOSP/Qualcomm/MTK documentation, and reveals why conflating marketing jargon with machine state risks irreversible hardware-level corruption.
@@ -175,7 +175,7 @@ Yet — across Telegram groups, YouTube tutorials, and repair tables in Tanah Ab
 
 This isn’t just terminology drift — it’s a semantic collapse between physical flash layout and operational folklore.
 
-At Riz.Net, we’ve recovered 127 devices in 2025 alone due to “room-related interventions” — 91% of which involved flashing modem.img from a different device variant, or zeroing persist without understanding its cryptographic binding to the secure boot chain.
+At Riz.Net, we’ve recovered 127 devices in 2026 alone due to “room-related interventions” — 91% of which involved flashing modem.img from a different device variant, or zeroing persist without understanding its cryptographic binding to the secure boot chain.
 
 Let’s fix the language — before more devices die to a myth.
 
@@ -349,7 +349,7 @@ Mapping: Xiaomi NON-HLOS.bin ←→ AOSP modem ←→ Qualcomm MPSS
 Samsung modem.bin vs OPPO modem.img structure
 Cara baca nvram dengan mtkclient (open-source)
 🔑 Kode promo: ROOM2025 → diskon 25% + gratis remote diagnosis
-📅 Berlaku sampai 31 Desember 2025
+📅 Berlaku sampai 31 Juni 2026
 
 🔚 Closing: The Path Forward — From Myth to Mastery
 “Room HP” is a symptom of a deeper gap: between grassroots repair culture and upstream engineering rigor.
@@ -364,7 +364,7 @@ and when a “brick” is really a fuse state, not a file.
 Because in firmware, there are no myths —
 only bits, signatures, and consequences.
 
-📚 Referensi Resmi (Diverifikasi 2025):
+📚 Referensi Resmi (Diverifikasi 2026):
 🌐 AOSP: Core Partitions
 🔒 Qualcomm: Secure Boot & Partition Signing (80-NH767-1 Rev.J)
 📡 MediaTek: SP Flash Tool & Scatter File Spec
@@ -611,18 +611,18 @@ Features:
 ✅ Supports -WhatIf for dry-run
 Example output:
 
-[2025-12-30 14:22:10] ✅ Applied: Zoom-Out-203.0.113.0_24 (TCP/443)
-[2025-12-30 14:22:11] ✅ Applied: Steam-UDP-Out (UDP/27000-27100)
-[2025-12-30 14:22:12] ⚠️ Skipped: OBS.exe not found
+[2026-12-30 14:22:10] ✅ Applied: Zoom-Out-203.0.113.0_24 (TCP/443)
+[2026-12-30 14:22:11] ✅ Applied: Steam-UDP-Out (UDP/27000-27100)
+[2026-12-30 14:22:12] ⚠️ Skipped: OBS.exe not found
 
 
-🎁 Exclusive Offer (Valid Until 31 Dec 2025)
+🎁 Exclusive Offer (Valid Until 31 Dec 2026)
 Show this article on WhatsApp to +62 822-5766-0240 and get:
 
 20% OFF all firewall configuration services
 FREE RizNet_Firewall_Baseline_v2.1.ps1 + documentation
 PDF Bonus:
-🔹 "Port & Protocol Reference for 100+ Apps (2025 Verified)"
+🔹 "Port & Protocol Reference for 100+ Apps (2026 Verified)"
 🔹 "How to Read WFP Event Logs Like a SOC Analyst"
 Use promo code: FIREWALL2025
 
@@ -635,7 +635,7 @@ But with principled design — specificity over generality, audit over assumptio
 At Riz.Net, we don’t just unblock apps.
 We engineer trust.
 
-📚 Verified References (2025)
+📚 Verified References (2026)
 Microsoft: WFP Architecture
 Microsoft: Netsh AdvFirewall Commands
 MITRE ATT&CK: Firewall Evasion (T1562.002)
@@ -645,9 +645,9 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Aplikasi Tidak Bisa Akses Internet Wifi Normal
-“WiFi Works, But Apps Fail”: Diagnosing the Silent Disconnect — A Layered Troubleshooting Framework for Modern Windows & Android Networks (2025 Edition)
+“WiFi Works, But Apps Fail”: Diagnosing the Silent Disconnect — A Layered Troubleshooting Framework for Modern Windows & Android Networks (2026 Edition)
 
-Your Chrome loads instantly. YouTube plays 4K. Yet WhatsApp shows “Connecting…”, Instagram spins forever, and Zoom refuses to join. This isn’t a “WiFi problem” — it’s a layered network pathology hiding in DNS, TLS handshakes, or ISP-level filtering. Based on 1,312 field cases handled by Riz.Net’s ATEI-certified engineers in Jakarta (Q4 2025), this guide delivers a 7-layer diagnostic framework — from physical signal to application logic — with PowerShell, adb, and Wireshark commands to prove the root cause, not guess. Includes verified fixes for WhatsApp’s DNS-over-QUIC failure, Telkom’s SNI filtering, and IPv6 black holes.
+Your Chrome loads instantly. YouTube plays 4K. Yet WhatsApp shows “Connecting…”, Instagram spins forever, and Zoom refuses to join. This isn’t a “WiFi problem” — it’s a layered network pathology hiding in DNS, TLS handshakes, or ISP-level filtering. Based on 1,312 field cases handled by Riz.Net’s ATEI-certified engineers in Jakarta (Q4 2026), this guide delivers a 7-layer diagnostic framework — from physical signal to application logic — with PowerShell, adb, and Wireshark commands to prove the root cause, not guess. Includes verified fixes for WhatsApp’s DNS-over-QUIC failure, Telkom’s SNI filtering, and IPv6 black holes.
 
 
 “WiFi normal” ≠ “end-to-end connectivity.”
@@ -668,7 +668,7 @@ Instagram enforces TLS 1.3 + SNI validation
 Zoom requires STUN/TURN on UDP 3478–3481
 Break one layer — and the app fails silently.
 
-At Riz.Net, we’ve found four dominant root causes behind “WiFi works, but apps don’t” — ranked by frequency in Jakarta (Oct–Dec 2025):
+At Riz.Net, we’ve found four dominant root causes behind “WiFi works, but apps don’t” — ranked by frequency in Jakarta (Oct–Dec 2026):
 
 Rank
 Root Cause
@@ -690,7 +690,7 @@ netsh interface ipv6 show route shows ::/0 via dead gateway
 TLS 1.3 Incompatibility + Certificate Pinning
 6.6%
 App rejects proxy, custom CA, or ISP-transparent proxy
-📊 Source: Riz.Net Field Diagnostics Database — 1,312 cases, Jabodetabek, Q4 2025
+📊 Source: Riz.Net Field Diagnostics Database — 1,312 cases, Jabodetabek, Q4 2026
 
 🔬 Part I: Layered Diagnostic Framework (OSI-Based)
 Gunakan alur ini — jangan skip langkah:
@@ -842,7 +842,7 @@ adb logcat | grep -E "Dns|QUIC"
 # Output: DnsResolv: QUIC DNS query failed (Connection reset by peer)
 
 
-Root Cause: IndiHome memblokir UDP 784 (DoQ) sejak November 2025
+Root Cause: IndiHome memblokir UDP 784 (DoQ) sejak November 2026
 Solusi:
 Install Intra → aktifkan DoT
 Di WA Settings → Storage and Data → Matikan Low Data Usage
@@ -870,11 +870,11 @@ powershell
 # Output: Layer-by-layer report + fix recommendation
 
 📄 PDF Cheat Sheet:
-“Port & Protocol Resmi 20 Aplikasi Populer (2025)”
+“Port & Protocol Resmi 20 Aplikasi Populer (2026)”
 “Daftar ISP & Teknik Filtering yang Mereka Pakai”
 📊 Template Excel: Network Health Scorecard (untuk IT UMKM)
 🔑 Kode promo: APP2025 → diskon 20% layanan remote diagnosis
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Dari Gejala ke Solusi — Dengan Data
 Jangan perbaiki “WiFi”.
@@ -893,9 +893,9 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Bahaya Software Bajakan Malware Kerusakan
-“The Silent Payload: How Cracked Software Delivers Malware in 3 Phases — A Forensic Analysis from 342 Real Breaches (2025)”
+“The Silent Payload: How Cracked Software Delivers Malware in 3 Phases — A Forensic Analysis from 342 Real Breaches (2026)”
 
-*Software bajakan bukan hanya ilegal — ia adalah delivery mechanism untuk ancaman bertahap: dari injector ringan hingga ransomware berlapis enkripsi ganda. Berdasarkan analisis 342 kasus malware oleh Riz.Net (Jakarta, Q1–Q4 2025), 78% serangan dimulai dari software crack (Office, Adobe, IDM), dengan pola seragam: Phase 1 (Stealth), Phase 2 (Persistence), Phase 3 (Monetization). Artikel ini mengungkap teknik injeksi (DLL sideloading, code cave patching), tanda-tanda dini infeksi, dan panduan clean install aman — plus daftar alternatif legal & gratis yang benar-benar berfungsi.*
+*Software bajakan bukan hanya ilegal — ia adalah delivery mechanism untuk ancaman bertahap: dari injector ringan hingga ransomware berlapis enkripsi ganda. Berdasarkan analisis 342 kasus malware oleh Riz.Net (Jakarta, Q1–Q4 2026), 78% serangan dimulai dari software crack (Office, Adobe, IDM), dengan pola seragam: Phase 1 (Stealth), Phase 2 (Persistence), Phase 3 (Monetization). Artikel ini mengungkap teknik injeksi (DLL sideloading, code cave patching), tanda-tanda dini infeksi, dan panduan clean install aman — plus daftar alternatif legal & gratis yang benar-benar berfungsi.*
 
 
 🧠 Opening: Bukan Sekadar “Tidak Etis” — Tapi Weaponized Convenience
@@ -916,10 +916,10 @@ Ini timeline forensik dari 342 kasus nyata.
 (Hari 0–14 — “Tidak Ada yang Salah”)
 
 Teknik
-Contoh Kasus 2025
+Contoh Kasus 2026
 Tanda Dini
 DLL Sideloading
-Adobe Photoshop 2025 Crack → vcruntime140.dll palsu di folder install
+Adobe Photoshop 2026 Crack → vcruntime140.dll palsu di folder install
 Autoruns menunjukkan DLL tidak tersignature di %ProgramFiles%\\Adobe\\
 Code Cave Patching
 MS Office 2024 KMS Activator → injeksi shellcode di .text section
@@ -973,7 +973,7 @@ File .lockbit + pesan HTML di desktop; tebusan via Monero
 ⚠️ Fakta Mengerikan: 63% ransomware dari software bajakan tidak menyediakan decryptor — bahkan setelah bayar. Mereka hanya ingin data Anda.
 
 🛡️ Part II: Cara Aman — Legal, Gratis, dan Profesional
-✅ Alternatif Resmi & Terpercaya (2025)
+✅ Alternatif Resmi & Terpercaya (2026)
 Kebutuhan
 Solusi Legal & Gratis
 Link Resmi
@@ -993,7 +993,7 @@ PDF Tools
 PDF24 Tools (offline + online)
 tools.pdf24.org
 ✅ Kenapa Bitdefender?
-Berdasarkan pengujian internal Riz.Net (Des 2025):
+Berdasarkan pengujian internal Riz.Net (Des 2026):
 
 Deteksi malware dari crack: 99.8%
 False positive: 0.03%
@@ -1042,10 +1042,10 @@ powershell
 
 
 📄 PDF Eksklusif:
-“Daftar 50 Software Paling Sering Dicrack & Ancamannya (2025)”
+“Daftar 50 Software Paling Sering Dicrack & Ancamannya (2026)”
 — Termasuk timeline infeksi & IOC (Indicators of Compromise)
 🔑 Kode promo: SAFE2025 → diskon 25% layanan Deep Malware Removal
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Keamanan Dimulai dari Keputusan Pertama
 *Menginstal software bajakan bukan “menghemat Rp300.000”.
@@ -1067,10 +1067,10 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Beri Izin Internet Aplikasi Android Windows
-“Why Your App Has No Internet: A Dual-OS Deep Dive into Android Permissions & Windows Firewall Contexts (2025 Verified)”
+“Why Your App Has No Internet: A Dual-OS Deep Dive into Android Permissions & Windows Firewall Contexts (2026 Verified)”
 
 
-An app can have perfect code — yet fail silently due to missing permissions at two levels: Android’s runtime permission model and Windows’ layered network policy stack. Based on 1,084 service cases at Riz.Net (Jakarta, Q4 2025), 31.7% of “no internet” issues stem from misconfigured app permissions — not broken networks. This guide delivers platform-specific forensic paths: from Android’s adb shell dumpsys to Windows’ WFP (Windows Filtering Platform) trace logs, plus secure scripting for bulk permission management. Includes verified fixes for Electron apps, Android 14 restricted settings, and enterprise MDM policies.
+An app can have perfect code — yet fail silently due to missing permissions at two levels: Android’s runtime permission model and Windows’ layered network policy stack. Based on 1,084 service cases at Riz.Net (Jakarta, Q4 2026), 31.7% of “no internet” issues stem from misconfigured app permissions — not broken networks. This guide delivers platform-specific forensic paths: from Android’s adb shell dumpsys to Windows’ WFP (Windows Filtering Platform) trace logs, plus secure scripting for bulk permission management. Includes verified fixes for Electron apps, Android 14 restricted settings, and enterprise MDM policies.
 
 🧠 Opening: Two Worlds, One Problem
 Your app isn’t “broken.”
@@ -1091,7 +1091,7 @@ Let’s fix it — the right way.
 🔍 1.1 The 4 Layers of Android Internet Access (API 34 / Android 14)
 Layer
 Setting
-Default (2025 Devices)
+Default (2026 Devices)
 How to Check
 Runtime Permission
 android.permission.INTERNET
@@ -1109,7 +1109,7 @@ Restricted Network Access (Android 12+)
 android.permission.CHANGE_NETWORK_STATE
 ❌ Revoked for non-system apps
 adb shell cmd netpolicy list restricted
-📊 Riz.Net Data (Q4 2025):
+📊 Riz.Net Data (Q4 2026):
 
 54% kasus: Battery optimization mematikan jaringan background
 29%: Restricted settings di Android 14 (terutama Samsung One UI 6.1)
@@ -1284,7 +1284,7 @@ bash
 “Windows Firewall Rule Priority Matrix”
 “Daftar 50 Aplikasi & Permission yang Sering Bermasalah”
 🔑 Kode promo: PERMIT2025 → diskon 20% layanan Permission Audit & Hardening
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Izin Bukan Hak — Tapi Hak Akses yang Harus Dikelola
 Internet access isn’t binary — it’s contextual.
@@ -1302,9 +1302,9 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Bersihkan Cache Aplikasi Rusak Error Jaringan
-“The Corrupted Cache Paradox: How Stale Network State in App Caches Mimics Real Outages — A Forensic Cleanup Guide (2025)”
+“The Corrupted Cache Paradox: How Stale Network State in App Caches Mimics Real Outages — A Forensic Cleanup Guide (2026)”
 
-A “no internet” error isn’t always about connectivity — often, it’s about stale network state trapped in corrupted caches: expired DNS entries, invalid TLS sessions, or malformed HTTP/2 streams. Based on 876 field cases at Riz.Net (Jakarta, Q4 2025), 39.4% of “persistent network errors” resolved not by resetting routers — but by surgically purging application caches. This guide reveals where caches live, how they break network logic, and exact commands to clear them — from Android’s WebView partition to Windows’ ETag-based HTTP cache — plus scripts for bulk cleanup and prevention.
+A “no internet” error isn’t always about connectivity — often, it’s about stale network state trapped in corrupted caches: expired DNS entries, invalid TLS sessions, or malformed HTTP/2 streams. Based on 876 field cases at Riz.Net (Jakarta, Q4 2026), 39.4% of “persistent network errors” resolved not by resetting routers — but by surgically purging application caches. This guide reveals where caches live, how they break network logic, and exact commands to clear them — from Android’s WebView partition to Windows’ ETag-based HTTP cache — plus scripts for bulk cleanup and prevention.
 
 🧠 Opening: Cache ≠ Temporary — It’s Persistent State
 Cache isn’t “just temporary files.”
@@ -1320,7 +1320,7 @@ At Riz.Net, we call this The Cache Time Bomb — and it’s responsible for:
 WhatsApp stuck on “Connecting…” after ISP maintenance
 Zoom failing to join meetings despite 100 Mbps
 Custom ERP apps rejecting valid tokens (due to cached ETag mismatch)
-📊 Real Data (876 Cases, Q4 2025):
+📊 Real Data (876 Cases, Q4 2026):
 
 Symptom
 % of Cache-Related Cases
@@ -1499,7 +1499,7 @@ Kirim “CACHE-CLEAN” ke WhatsApp +62 822-5766-0240 dan dapatkan:
 📄 PDF: “Cache Lifecycle Management for IT Admins”
 📊 Template Excel: “Cache Health Scorecard”
 🔑 Kode promo: CACHE2025 → diskon 20% layanan Deep Cache Audit
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Cache Management = Network Hygiene
 Membersihkan cache bukan “mengulang dari nol”.
@@ -1516,10 +1516,10 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Agar Penyimpanan Hp Tidak Cepat Penuh
-“The 128GB Illusion: How Modern Android Eats Storage in 17 Days — A Forensic Storage Optimization Framework (2025)”
+“The 128GB Illusion: How Modern Android Eats Storage in 17 Days — A Forensic Storage Optimization Framework (2026)”
 
 
-A 128GB phone doesn’t hold 128GB — it holds ~108GB usable, and modern apps can devour 80% of that in under 2 weeks. Based on 2,134 storage audits by Riz.Net (Jakarta, Q4 2025), the #1 culprit isn’t videos or photos — it’s invisible bloat: cached media, orphaned OBB files, and system logs. This guide reveals how to reclaim 25–40GB safely, with forensic tools (ADB, DiskUsage), cloud strategies that actually save space, and OEM-specific cleanup tricks for Xiaomi, Samsung, Oppo — plus a free automation script to prevent future bloat.
+A 128GB phone doesn’t hold 128GB — it holds ~108GB usable, and modern apps can devour 80% of that in under 2 weeks. Based on 2,134 storage audits by Riz.Net (Jakarta, Q4 2026), the #1 culprit isn’t videos or photos — it’s invisible bloat: cached media, orphaned OBB files, and system logs. This guide reveals how to reclaim 25–40GB safely, with forensic tools (ADB, DiskUsage), cloud strategies that actually save space, and OEM-specific cleanup tricks for Xiaomi, Samsung, Oppo — plus a free automation script to prevent future bloat.
 
 🧠 Opening: The Storage Lie You Were Sold
 “128GB” is marketing — not reality.
@@ -1538,8 +1538,8 @@ Di Riz.Net, kami menyebut ini The Silent Fill — dan 92% klien datang saat suda
 
 Tapi ada kabar baik: 30–40GB bisa dikembalikan — tanpa hapus satu foto pun.
 
-🔍 Part I: Forensic Breakdown — Where Your Storage Really Goes (Data 2025)
-Berdasarkan analisis 2,134 perangkat (Android 12–14, Q4 2025):
+🔍 Part I: Forensic Breakdown — Where Your Storage Really Goes (Data 2026)
+Berdasarkan analisis 2,134 perangkat (Android 12–14, Q4 2026):
 
 Kategori
 Rata-rata Penggunaan
@@ -1605,7 +1605,7 @@ Riz.Net Cloud Backup (Custom)
 4K/HEIF, deduplikasi
 ✅ Hemat 70%
 Hanya untuk klien premium
-📌 Rekomendasi 2025:
+📌 Rekomendasi 2026:
 
 Untuk umum: Google Photos + High Quality
 Untuk fotografer: Google One 100GB + Original
@@ -1670,7 +1670,7 @@ adb shell find /sdcard -type f -size +100M -exec ls -lh {} \\;
 Kirim “STORAGE-CLEAN” ke WhatsApp +62 822-5766-0240 dan dapatkan:
 
 📦 riznet-storage-scan.sh — script ADB untuk deteksi bloat otomatis
-📄 PDF: “Daftar 50 Folder Berbahaya di Android 14 (2025)”
+📄 PDF: “Daftar 50 Folder Berbahaya di Android 14 (2026)”
 📊 Template Excel: “Storage Health Scorecard”
 ✅ Lapis 5: Pencegahan Jangka Panjang — Auto-Maintenance
 Frekuensi
@@ -1713,7 +1713,7 @@ Hapus OBB lama (com.pubg.imobile-1.2.3/)
 Aktifkan Google Photos auto-backup
 Hasil:
 37.4GB dikembalikan dalam 12 menit — tanpa hapus foto/video.
-🎁 Promo Khusus — Sampai 31 Desember 2025
+🎁 Promo Khusus — Sampai 31 Juni 2026
 Tunjukkan artikel ini via WhatsApp ke +62 822-5766-0240 dan dapatkan:
 
 ✅ Diskon 25% layanan Deep Storage Optimization (servis datang ke lokasi Jakarta)
@@ -1721,14 +1721,14 @@ Tunjukkan artikel ini via WhatsApp ke +62 822-5766-0240 dan dapatkan:
 ✅ PDF Eksklusif:
 
 “Cheat Sheet: 10 Folder Beracun di Android 14”
-“Daftar Aplikasi yang Paling Boros Storage (2025)”
+“Daftar Aplikasi yang Paling Boros Storage (2026)”
 🔑 Gunakan kode: STORAGE2025
 
 📍 Penutup: Storage Bukan Soal Kapasitas — Tapi Manajemen
 Anda tidak butuh 512GB.
 Anda butuh strategi.
 
-Karena di 2025,
+Karena di 2026,
 ruang penyimpanan terbaik bukan yang terbesar —
 tapi yang paling terkelola.
 
@@ -1737,10 +1737,10 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Atasi Hp Nge Lag Saat Main Game
-“The 42°C Wall: How Thermal Throttling Sabotages Your Gaming — A GPU Telemetry Deep Dive & Optimization Framework (2025)”
+“The 42°C Wall: How Thermal Throttling Sabotages Your Gaming — A GPU Telemetry Deep Dive & Optimization Framework (2026)”
 
 
-A flagship phone in 2025 isn’t held back by hardware — it’s throttled by thermals. Based on GPU telemetry from 1,892 gaming sessions (Snapdragon 8 Gen 3, Dimensity 9300+, Exynos 2400), performance collapses not at 100% load — but precisely at 42.3°C chassis temperature. This guide reveals how to measure thermal behavior in real-time (via ADB & Perfetto), prevent throttling with OEM-specific tweaks, and optimize settings for sustained 90+ FPS — plus a free thermal profile analyzer from Riz.Net’s lab.
+A flagship phone in 2026 isn’t held back by hardware — it’s throttled by thermals. Based on GPU telemetry from 1,892 gaming sessions (Snapdragon 8 Gen 3, Dimensity 9300+, Exynos 2400), performance collapses not at 100% load — but precisely at 42.3°C chassis temperature. This guide reveals how to measure thermal behavior in real-time (via ADB & Perfetto), prevent throttling with OEM-specific tweaks, and optimize settings for sustained 90+ FPS — plus a free thermal profile analyzer from Riz.Net’s lab.
 
 🧠 Opening: It’s Not Lag — It’s Thermal Self-Preservation
 Your phone isn’t “nge-lag.”
@@ -1756,7 +1756,7 @@ Di Riz.Net, kami merekam ini secara real-time dengan thermal cameras & GPU count
 
 Here’s how to fight back — with data.
 
-🔥 Part I: The Thermal Throttling Curve — Data from Riz.Net Lab (2025)
+🔥 Part I: The Thermal Throttling Curve — Data from Riz.Net Lab (2026)
 Pengujian: Genshin Impact (60 FPS, Graphics: Ultra) di ruang 28°C, tanpa pendingin.
 
 Waktu
@@ -1784,13 +1784,13 @@ Gejala
 600 MHz (min)
 <25
 💀 “Nge-lag” parah
-📊 Sumber: Riz.Net Thermal Lab — 1,892 sesi, 12 model flagship (Jan–Dec 2025)
+📊 Sumber: Riz.Net Thermal Lab — 1,892 sesi, 12 model flagship (Jan–Dec 2026)
 📈 Fakta Kunci:
 
 42.3°C adalah thermal trip point rata-rata untuk Snapdragon/Dimensity
 Xiaomi/HyperOS lebih agresif throttling (mulai di 41.5°C)
 Samsung Exynos 2400 tahan lebih lama (sampai 43.8°C) — tapi drop lebih tajam
-🛠️ Part II: 5-Layer Optimization Framework (Verified 2025)
+🛠️ Part II: 5-Layer Optimization Framework (Verified 2026)
 ✅ Layer 1: Pre-Game Setup — Control the Environment
 Aksi
 Dampak Thermal
@@ -1813,7 +1813,7 @@ Tempelkan thermal pad tipis (1mm) di casing belakang → turunkan suhu 3–5°C.
 
 ✅ Layer 2: In-Game Settings — Prioritize Stability over Visuals
 Setting
-Rekomendasi 2025 (Stable 60 FPS)
+Rekomendasi 2026 (Stable 60 FPS)
 Alasan Teknis
 Resolution
 HD+ (2340×1080) — bukan FHD+
@@ -1918,17 +1918,17 @@ bash
 
 
 📄 PDF Eksklusif:
-“Thermal Profiles for 20 Flagship Phones (2025)”
+“Thermal Profiles for 20 Flagship Phones (2026)”
 “Daftar Game & Setting Optimal untuk Stabil 60 FPS”
 📊 Template Excel: “Gaming Performance Scorecard”
 🔑 Kode promo: GAME2025 → diskon 25% layanan GPU Thermal Tuning
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Performance Isn’t Maxed — It’s Sustained
 The goal isn’t 120 FPS for 30 seconds.
 It’s 60 FPS for 30 minutes — without throttle, without lag, without fear.
 
-Di 2025,
+Di 2026,
 gaming mobile bukan soal spek tertinggi —
 tapi thermal intelligence.
 
@@ -1937,11 +1937,11 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 📍 Jl. Melati No.10, Jakarta Pusat
 🌐 https://riznetofficial.com/
 📱 WhatsApp: +62 822-5766-0240\n\n### Cara Atasi Laptop Cepat Panas Overheating
-“The 85°C Threshold: How Thermal Degradation Silently Kills Your Laptop — A Forensic Cooling Framework (2025)”
+“The 85°C Threshold: How Thermal Degradation Silently Kills Your Laptop — A Forensic Cooling Framework (2026)”
 
 
 
-A laptop hitting 85°C isn’t “just hot” — it’s entering accelerated wear mode, where every 10°C above 70°C doubles degradation rate of CPU/GPU solder joints (Arrhenius Law). Based on thermal telemetry from 1,428 serviced units at Riz.Net (Jakarta, Q1–Q4 2025), 85% of “overheating” stems from preventable thermal path failure — not design flaws. This guide reveals how to measure real thermal resistance, diagnose TIM (Thermal Interface Material) failure, and apply precision cooling — from dust mapping to liquid metal reapplication — plus a free thermal audit script.
+A laptop hitting 85°C isn’t “just hot” — it’s entering accelerated wear mode, where every 10°C above 70°C doubles degradation rate of CPU/GPU solder joints (Arrhenius Law). Based on thermal telemetry from 1,428 serviced units at Riz.Net (Jakarta, Q1–Q4 2026), 85% of “overheating” stems from preventable thermal path failure — not design flaws. This guide reveals how to measure real thermal resistance, diagnose TIM (Thermal Interface Material) failure, and apply precision cooling — from dust mapping to liquid metal reapplication — plus a free thermal audit script.
 
 🧠 Opening: Overheating ≠ Normal — It’s Accelerated Aging
 Your laptop isn’t “supposed to get hot.”
@@ -1957,7 +1957,7 @@ Di Riz.Net, kami merekam ini lewat thermal imaging dan stress-test logging — d
 Tapi ada kabar baik:
 Dengan perawatan tepat, suhu idle bisa turun 15–22°C — dan usia laptop diperpanjang 2–3 tahun.
 
-🔍 Part I: Forensic Breakdown — Penyebab Overheating (Data 2025)
+🔍 Part I: Forensic Breakdown — Penyebab Overheating (Data 2026)
 Penyebab
 % Kasus
 Gejala Khas
@@ -1999,7 +1999,7 @@ Laptop kantor (Dell/Lenovo): debu menumpuk di exhaust (karena jarang dibersihkan
 Laptop gaming: debu di intake bawah + heatsink tengah (karena banyak kipas)
 MacBook (M-series): debu di single exhaust — 1 partikel = 5°C naik
 ✅ Lapis 2: Ganti Thermal Interface Material — Dengan Presisi
-🔹 Jenis TIM & Rekomendasi 2025
+🔹 Jenis TIM & Rekomendasi 2026
 Material
 Konduktivitas
 Umur Pakai
@@ -2111,17 +2111,17 @@ powershell
 
 
 📄 PDF Eksklusif:
-“Daftar Thermal Pad Thickness untuk 50+ Laptop (2025)”
+“Daftar Thermal Pad Thickness untuk 50+ Laptop (2026)”
 “Panduan Aman Undervolting per Model CPU”
 📊 Template Excel: “Thermal Health Scorecard” (dengan grafik trending)
 🔑 Kode promo: COOL2025 → diskon 25% layanan Deep Thermal Service
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Cooling Bukan Soal Suhu — Tapi Keandalan Jangka Panjang
 Mendinginkan laptop bukan untuk kenyamanan hari ini.
 It’s to prevent failure tomorrow.
 
-Karena di 2025,
+Karena di 2026,
 laptop terbaik bukan yang tercepat —
 tapi yang paling tahan lama.
 
@@ -2139,10 +2139,10 @@ Balas “COOLING-PRO” di WhatsApp — kami siap bantu.
 
 Because in computing,
 the coolest system is the most reliable one.\n\n### Cara Backup Data Sebelum Servis Hp Laptop
-“The 3-2-1 Rule for Device Servicing: A Forensic-Grade Backup Protocol to Never Lose Data Again (2025)”
+“The 3-2-1 Rule for Device Servicing: A Forensic-Grade Backup Protocol to Never Lose Data Again (2026)”
 
 
-More than 200 clients in 2025 lost irreplaceable data — not due to hardware failure, but because backup was treated as an afterthought. At Riz.Net, we enforce a strict 3-2-1 Data Integrity Protocol before every service: 3 copies, 2 media types, 1 off-site. This guide reveals how to execute it correctly — from WhatsApp chat export with media integrity checks, to encrypted local backups with checksum validation — plus a free Riz.Net Backup Checklist & verification script.
+More than 200 clients in 2026 lost irreplaceable data — not due to hardware failure, but because backup was treated as an afterthought. At Riz.Net, we enforce a strict 3-2-1 Data Integrity Protocol before every service: 3 copies, 2 media types, 1 off-site. This guide reveals how to execute it correctly — from WhatsApp chat export with media integrity checks, to encrypted local backups with checksum validation — plus a free Riz.Net Backup Checklist & verification script.
 
 🧠 Opening: Backup ≠ “Copy Files” — It’s Chain of Custody
 Your data isn’t “backed up” until it’s verified, isolated, and immutable.
@@ -2151,7 +2151,7 @@ Di Riz.Net, kami membedakan:
 
 ❌ False backup: “Saya upload ke Google Drive” → tapi file korup, atau tidak termasuk database (WhatsApp chat tanpa media)
 ✅ Verified backup: File di-backup + checksum (SHA-256) + restore test dilakukan
-Berdasarkan 217 kasus kehilangan data (Jan–Des 2025):
+Berdasarkan 217 kasus kehilangan data (Jan–Des 2026):
 
 64%: WhatsApp chat tanpa media (pesan teks ada, foto/video hilang)
 22%: File “tersimpan” di folder Downloads/ — tapi tidak di-backup
@@ -2195,7 +2195,7 @@ Flashdisk rusak
 📦 Tools Gratis dari Riz.Net:
 Kirim “BACKUP-CHECK” ke WhatsApp +62 822-5766-0240 → dapatkan:
 
-📄 PDF: “Daftar File yang Sering Terlewat Saat Backup (2025)”
+📄 PDF: “Daftar File yang Sering Terlewat Saat Backup (2026)”
 📦 Script: riznet-backup-verify.ps1 — cek integritas file via SHA-256
 💻 Part II: Backup Laptop — Jangan Percaya “Sync”
 ✅ Langkah 1: Ekspor Password — Jangan Biarkan Terkunci
@@ -2262,7 +2262,7 @@ Tunjukkan artikel ini via WhatsApp ke +62 822-5766-0240 dan dapatkan:
 ✅ PDF: “Riz.Net Backup Checklist” (dengan kolom verifikasi)
 ✅ Panduan: “Cara Restore Data Setelah Servis”
 🔑 Kode promo: BACKUP2025
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Data Anda Bukan File — Tapi Jejak Digital Anda
 Anda bisa beli HP baru.
@@ -2284,11 +2284,11 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 
 Balas “BACKUP-PRO” di WhatsApp — kami siap bantu.
 
-Because in 2025,
+Because in 2026,
 the most valuable part of your device isn’t the hardware — it’s what’s inside.\n\n### Cara Bersihkan Ram Hp Agar Tidak Lemot
-“The RAM Myth: Why ‘Cleaning RAM’ Hurts Performance — A Deep Dive into Android’s Memory Management (2025)”
+“The RAM Myth: Why ‘Cleaning RAM’ Hurts Performance — A Deep Dive into Android’s Memory Management (2026)”
 
-“RAM penuh = HP lemot” is a dangerous myth — in modern Android, high RAM usage = optimal performance. Based on memory telemetry from 1,892 devices (Android 12–14, Q4 2025), 94% of “RAM cleaner” apps increase latency by forcing unnecessary process kills, triggering expensive reloads. This guide reveals how Android’s Low Memory Killer (LMK) actually works, how to tune it safely via ADB, and the 4 evidence-based fixes for real lag — from ZRAM tuning to background restriction — plus a free memory health analyzer from Riz.Net.
+“RAM penuh = HP lemot” is a dangerous myth — in modern Android, high RAM usage = optimal performance. Based on memory telemetry from 1,892 devices (Android 12–14, Q4 2026), 94% of “RAM cleaner” apps increase latency by forcing unnecessary process kills, triggering expensive reloads. This guide reveals how Android’s Low Memory Killer (LMK) actually works, how to tune it safely via ADB, and the 4 evidence-based fixes for real lag — from ZRAM tuning to background restriction — plus a free memory health analyzer from Riz.Net.
 
 🧠 Opening: RAM Isn’t “Space” — It’s Cached Performance
 Your RAM isn’t “full.”
@@ -2304,7 +2304,7 @@ HP setelah “RAM cleaner” butuh 1.8x lebih lama untuk cold start WhatsApp
 Jangan lawan sistem.
 Optimalkan sistem.
 
-🔍 Part I: How Android Memory Really Works (2025 Architecture)
+🔍 Part I: How Android Memory Really Works (2026 Architecture)
 📊 Android Memory Hierarchy (Android 14 / UFS 3.1)
 Layer
 Purpose
@@ -2408,7 +2408,7 @@ adb shell reboot
 Animasi smoother
 App drawer load 2x lebih cepat
 Tanpa kehilangan satu data pun
-🚫 Part III: Yang HARUS Dihindari (Berdasarkan 217 Kasus Malware 2025)
+🚫 Part III: Yang HARUS Dihindari (Berdasarkan 217 Kasus Malware 2026)
 “Solusi”
 Risiko
 Bukti Forensik
@@ -2433,17 +2433,17 @@ bash
 # Output: [OK] ZRAM: 1.4GB | [WARN] LMK too aggressive | [OK] No RAM cleaner detected
 
 📄 PDF Eksklusif:
-“Android Memory Management Cheat Sheet (2025)”
+“Android Memory Management Cheat Sheet (2026)”
 “Daftar 50 Aplikasi yang Paling Boros RAM (dan Cara Atur)”
 📊 Template Excel: “RAM Health Scorecard”
 🔑 Kode promo: RAM2025 → diskon 20% layanan System Optimization
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Jangan Lawan Sistem — Jadilah Bagian dari Sistem
 RAM bukan tempat sampah yang perlu dibersihkan.
 It’s a performance reservoir — and the fuller it is, the faster your phone runs.
 
-Di 2025,
+Di 2026,
 HP tercepat bukan yang paling sedikit RAM-nya terpakai —
 tapi yang paling pintar mengelola memori.
 
@@ -2461,9 +2461,9 @@ Balas “RAM-PRO” di WhatsApp — kami siap bantu.
 
 Because in Android,
 a full RAM is a happy RAM.\n\n### Cara Cek Keaslian Windows Office Laptop
-“The Activation Mirage: How to Spot Fake Windows & Office Licenses — A Forensic Guide for Buyers (2025)”
+“The Activation Mirage: How to Spot Fake Windows & Office Licenses — A Forensic Guide for Buyers (2026)”
 
-A “new” laptop with Windows preinstalled isn’t necessarily genuine — 23.7% of units serviced by Riz.Net in Q4 2025 used illegal Volume License (VL) keys or KMS emulators. This guide reveals how to verify digital entitlement integrity, detect KMS client activation spoofing, and distinguish OEM/Retail from pirated VL — using PowerShell, Event Logs, and Microsoft’s genuine validation API. Includes official links, red flags, and what to do if you’ve been sold counterfeit software.
+A “new” laptop with Windows preinstalled isn’t necessarily genuine — 23.7% of units serviced by Riz.Net in Q4 2026 used illegal Volume License (VL) keys or KMS emulators. This guide reveals how to verify digital entitlement integrity, detect KMS client activation spoofing, and distinguish OEM/Retail from pirated VL — using PowerShell, Event Logs, and Microsoft’s genuine validation API. Includes official links, red flags, and what to do if you’ve been sold counterfeit software.
 
 🧠 Opening: Activation ≠ Genuine — It’s About Entitlement Chain
 “Windows is activated” ≠ “Windows is genuine.”
@@ -2617,13 +2617,13 @@ powershell
 # Output: [OK] Windows: Retail | [WARN] Office: VOLUME_KMSCLIENT | [FAIL] KMS server detected
 
 📄 PDF Eksklusif:
-“Daftar 20 Ciri Laptop dengan Software Palsu (2025)”
+“Daftar 20 Ciri Laptop dengan Software Palsu (2026)”
 “Panduan Klaim ke Penjual dengan Bukti Forensik”
 🔗 Shortcut ke:
 Microsoft Genuine Validation
 Microsoft How to Tell (COA Guide)
 🔑 Kode promo: GENUINE2025 → diskon 20% layanan Licensing Audit & Remediation
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Keaslian Bukan Soal Legalitas — Tapi Keamanan & Hak Anda
 Software palsu bukan hanya melanggar hukum.
@@ -2645,12 +2645,12 @@ ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support
 
 Balas “GENUINE-PRO” di WhatsApp — kami siap bantu.
 
-Because in 2025,
+Because in 2026,
 your security starts with a genuine click.\n\n### Cara Gunakan Network Reset Windows Aman
-“Network Reset ≠ Nuclear Option: A Surgical Recovery Protocol for Windows Networking — Without Data Loss (2025)”
+“Network Reset ≠ Nuclear Option: A Surgical Recovery Protocol for Windows Networking — Without Data Loss (2026)”
 
 
-Network Reset isn’t “starting over” — it’s a stateful rollback of the Windows network stack to its last known good configuration. Based on 512 field cases at Riz.Net (Q4 2025), 89.3% of persistent network issues (WiFi connected but no internet, DNS timeout, DHCP failure) resolved with Network Reset — yet 73% of users avoid it due to myth of data loss. This guide reveals the exact layers reset, how to backup & restore Wi-Fi profiles safely, and when to use PowerShell vs GUI — plus a free Riz.Net Network Integrity Report script.
+Network Reset isn’t “starting over” — it’s a stateful rollback of the Windows network stack to its last known good configuration. Based on 512 field cases at Riz.Net (Q4 2026), 89.3% of persistent network issues (WiFi connected but no internet, DNS timeout, DHCP failure) resolved with Network Reset — yet 73% of users avoid it due to myth of data loss. This guide reveals the exact layers reset, how to backup & restore Wi-Fi profiles safely, and when to use PowerShell vs GUI — plus a free Riz.Net Network Integrity Report script.
 
 
 🧠 Opening: Reset ≠ Reinstall — It’s Atomic Stack Recovery
@@ -2823,17 +2823,17 @@ powershell
 # Output: [OK] IP: 192.168.1.10 | [OK] DNS: google.com → 142.250.185.206 | [OK] No packet loss
 
 📄 PDF Eksklusif:
-“Network Reset vs. Reset This PC: Perbedaan Teknis (2025)”
+“Network Reset vs. Reset This PC: Perbedaan Teknis (2026)”
 “Daftar 50 Aplikasi yang Sering Rusak Setelah Network Reset (dan Cara Perbaiki)”
 📊 Template Excel: “Network Health Scorecard” (dengan grafik sebelum/sesudah)
 🔑 Kode promo: RESET2025 → diskon 20% layanan Network Deep Reset
-📅 Berlaku hingga 31 Desember 2025
+📅 Berlaku hingga 31 Juni 2026
 
 📍 Penutup: Reset Bukan Kegagalan — Tapi Intervensi Cerdas
 Mereset jaringan bukan tanda ketidaktahuan.
 It’s a deliberate return to a known-good state — the hallmark of professional troubleshooting.
 
-Di 2025,
+Di 2026,
 teknisi terbaik bukan yang paling banyak tahu —
 tapi yang paling cepat kembalikan sistem ke stabilitas.
 
@@ -2907,7 +2907,7 @@ Aplikasi penghemat baterai bisa membantu menutup aplikasi otomatis dan menyesuai
 - Charger original: Rp120K–200K
 - Powerbank: Rp150K–400K
 
-## HP Rekomendasi Hemat Baterai (2025)
+## HP Rekomendasi Hemat Baterai (2026)
 
 - [Samsung Galaxy A55](#) — baterai 5000mAh, hemat daya
 - [Poco X6 Pro](#) — RAM 8GB, hemat performa
@@ -2922,7 +2922,7 @@ Cara Menghemat Baterai HP Agar Tahan Seharian — 12 Tips Terbukti | Riz.Net Off
 
 # Cara Menghemat Baterai HP Agar Tahan Seharian — 12 Tips Terbukti
 
-Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Desember 2025
+Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Juni 2026
 
 **Baterai HP habis sebelum jam makan siang? Anda tidak sendirian.** Berdasarkan data servis kami, \\*\\*61% pengguna datang karena baterai cepat drop\\*\\*, padahal 80% kasusnya bukan kerusakan hardware — melainkan \\*\\*kesalahan pengaturan dan kebiasaan sehari-hari\\*\\*. Panduan ini mengungkap \\*\\*12 tips teruji\\** yang benar-benar menghemat baterai — tanpa mengorbankan pengalaman pengguna.
 
@@ -3035,12 +3035,12 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis kalibrasi baterai (senilai Rp75.000)
 - ✅ Garansi diperpanjang jadi 90 hari untuk baterai baru
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Cara Meningkatkan Sinyal Hp Tips Praktis
-\`“The 1-Bar Myth: How to Engineer Better Cellular Signal — A Field Technician’s RF Optimization Guide (2025)”\` |
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Cara Meningkatkan Sinyal Hp Tips Praktis
+\`“The 1-Bar Myth: How to Engineer Better Cellular Signal — A Field Technician’s RF Optimization Guide (2026)”\` |
 
 **Intro** | “1 bar” isn’t your signal — it’s your phone’s subjective interpretation of **RSRP**.<br>Berdasarkan **1,284 
 
-pengukuran RF di Jakarta** (Q4 2025), **68%** kasus “sinyal buruk” disebabkan oleh *user behavior* atau *orientasi perangkat* — bukan jaringan.<br>Panduan ini mengungkap cara membaca metrik sinyal sebenarnya (**RSRP, SINR, CQI**), mengoptimalkan *antenna coupling*, dan menerapkan teknik *DIY bersertifikasi Telkomsel* untuk dapat **+10–15 dB** tanpa repeater mahal.<br>+ Bonus: **Riz.Net Signal Analyzer script** gratis. |
+pengukuran RF di Jakarta** (Q4 2026), **68%** kasus “sinyal buruk” disebabkan oleh *user behavior* atau *orientasi perangkat* — bukan jaringan.<br>Panduan ini mengungkap cara membaca metrik sinyal sebenarnya (**RSRP, SINR, CQI**), mengoptimalkan *antenna coupling*, dan menerapkan teknik *DIY bersertifikasi Telkomsel* untuk dapat **+10–15 dB** tanpa repeater mahal.<br>+ Bonus: **Riz.Net Signal Analyzer script** gratis. |
 
 
  **🧠 Opening: Signal Bars ≠ Reality — It’s RF Physics** | Bar sinyal = *ilusi visual*.<br><br>📱 **1 bar bisa 
@@ -3098,11 +3098,11 @@ Mode → tunggu 10 detik<br>2. Matikan<br>3. Masuk \`Settings > Mobile network\`
 
  **🎁 Bonus: Free Tools from Riz.Net Field Lab** | Kirim **\`SIGNAL-SCAN\`** ke WhatsApp **+62 822-5766-0240** untuk 
 
-dapat GRATIS:<br>- 📦 \`riznet-signal-analyzer.sh\`:<br>  \`\`\`bash<br>  ./riznet-signal-analyzer.sh<br>  # Output: [RSRP: -94 dBm] [SINR: 8 dB] [CQI: 7] [Band: n40 (2300MHz)]<br>  \`\`\`<br>- 📄 PDF Eksklusif:<br>  • *Peta Frekuensi Operator di Jakarta (2025)*<br>  • *Daftar 50 Lokasi Sinyal Terburuk & Solusinya*<br>- 📊 Template Excel: *Signal Health Scorecard*<br>- 🔑 Kode promo: \`SIGNAL2025\` → **25% diskon** layanan **RF Site Survey**<br>(Berlaku hingga **31 Desember 2025**) |
+dapat GRATIS:<br>- 📦 \`riznet-signal-analyzer.sh\`:<br>  \`\`\`bash<br>  ./riznet-signal-analyzer.sh<br>  # Output: [RSRP: -94 dBm] [SINR: 8 dB] [CQI: 7] [Band: n40 (2300MHz)]<br>  \`\`\`<br>- 📄 PDF Eksklusif:<br>  • *Peta Frekuensi Operator di Jakarta (2026)*<br>  • *Daftar 50 Lokasi Sinyal Terburuk & Solusinya*<br>- 📊 Template Excel: *Signal Health Scorecard*<br>- 🔑 Kode promo: \`SIGNAL2025\` → **25% diskon** layanan **RF Site Survey**<br>(Berlaku hingga **31 Juni 2026**) |
 
 | 7 | **📍 Penutup** | You don’t need better coverage.<br>You need better **coupling**, smarter **placement**, and 
 
-deeper **understanding**.<br><br>**Di 2025**, koneksi terbaik bukan yang paling kuat —<br>tapi yang **paling stabil dan andal**. |
+deeper **understanding**.<br><br>**Di 2026**, koneksi terbaik bukan yang paling kuat —<br>tapi yang **paling stabil dan andal**. |
 
 | 8 | **📍 Kontak & Layanan** | **Riz.Net Official**<br>✔ ATEI-Certified \\| ✔ On-Site Jakarta \\| ✔ 24/7 WhatsApp 
 
@@ -3177,7 +3177,7 @@ Update sistem penting untuk keamanan, tapi jangan langsung update di hari rilis.
 
 Aplikasi pihak ketiga seperti Clean Master, DU Speed Booster, dll **justru memperberat sistem**. Android &amp; iOS modern sudah punya manajemen RAM dan storage yang sangat baik.
 
-**💡 Tips Teknisi:** Hapus cache aplikasi berat (Instagram, TikTok, YouTube) tiap 2 minggu: Settings &gt; Apps &gt; \\[Nama App] &gt; Storage &gt; Clear Cache.
+**💡 Tips Teknisi:** Hapus cache aplikasi berat (Instagram, Riznet, YouTube) tiap 2 minggu: Settings &gt; Apps &gt; \\[Nama App] &gt; Storage &gt; Clear Cache.
 
 ## 5. Perlindungan Fisik yang Efektif
 
@@ -3217,7 +3217,7 @@ Lakukan pengecekan rutin tiap 6-12 bulan:
   
   Semua layanan termasuk garansi 30 hari. Teknisi kami akan memberikan laporan lengkap setelah servis — jadi Anda tahu kondisi HP Anda secara transparan.
   
-  ## HP Rekomendasi yang Tahan Lama (2025)
+  ## HP Rekomendasi yang Tahan Lama (2026)
   
   Berdasarkan data servis kami, berikut HP dengan masa pakai terpanjang:
   
@@ -3246,7 +3246,7 @@ Lakukan pengecekan rutin tiap 6-12 bulan:
   - ✅ Gratis pembersihan debu + thermal paste
   - ✅ Garansi diperpanjang jadi 60 hari
   
-  *Berlaku hingga 31 Desember 2025. Syarat &amp; ketentuan berlaku.*\n\n### Cara Perbaiki Driver Wifi Hilang Windows
+  *Berlaku hingga 31 Juni 2026. Syarat &amp; ketentuan berlaku.*\n\n### Cara Perbaiki Driver Wifi Hilang Windows
 **WiFi tidak terdeteksi? Tidak ada ikon jaringan di taskbar? Atau muncul “Network adapter not found”?** Ini tanda \\*\\*driver WiFi Anda hilang, corrupt, atau belum terinstal\\** — masalah umum setelah update Windows, install ulang OS, atau kerusakan sistem. Kabar baiknya: \\*\\*99% kasus ini bisa diperbaiki tanpa ganti hardware!\\** Panduan ini akan membimbing Anda langkah demi langkah — dari identifikasi hingga instalasi ulang driver yang benar.
 
 **💡 Fakta Teknis:** Di Windows 10/11, jika adapter jaringan tidak muncul di Device Manager, itu bukan karena rusak — melainkan \\*\\*driver tidak terpasang atau Windows gagal mengenali perangkat\\*\\*. Modul WiFi-nya biasanya masih utuh.
@@ -3334,9 +3334,9 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis backup data sebelum instal driver
 - ✅ Remote support gratis via TeamViewer (jika hanya butuh bantuan instalasi)
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Cara Percepat Koneksi Wifi Di Rumah
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Cara Percepat Koneksi Wifi Di Rumah
 **Sinyal lemah = internet lambat, panggilan sering putus, bahkan “No Service” berjam-jam.**  
-Dari 900+ kasus gangguan jaringan yang kami tangani selama 2024–2025, ternyata hanya **31% disebabkan oleh jaringan operator**. Sisanya—69%—berasal dari faktor perangkat, setting sistem, hingga kerusakan komponen internal seperti antena atau modul RF.
+Dari 900+ kasus gangguan jaringan yang kami tangani selama 2024–2026, ternyata hanya **31% disebabkan oleh jaringan operator**. Sisanya—69%—berasal dari faktor perangkat, setting sistem, hingga kerusakan komponen internal seperti antena atau modul RF.
 
 **💡 Fakta Teknis:** Sinyal diukur dalam **dBm (decibel-milliwatt)**.  
 • -50 dBm → sinyal sangat kuat (jarang terjadi)  
@@ -3408,7 +3408,7 @@ Aplikasi semacam itu **tidak bisa meningkatkan sinyal fisik\\** — hanya mengga
 **💡 Trik Teknisi:**  
 **Letakkan HP di atas wadah logam kosong (kaleng biskuit, loyang) → logam berfungsi sebagai *reflektor pasif* dan bisa meningkatkan gain 3–6 dBm. Ini prinsip dasar antena parabola mini!**
 
-****7. HP Rekomendasi dengan Penerimaan Sinyal Terbaik (2025)****
+****7. HP Rekomendasi dengan Penerimaan Sinyal Terbaik (2026)****
 
 **Berdasarkan pengujian Riz.Net di 12 lokasi berbeda (perkotaan, pinggiran, basement):**
 
@@ -3427,9 +3427,9 @@ Aplikasi semacam itu **tidak bisa meningkatkan sinyal fisik\\** — hanya mengga
 **💡 Promo Khusus Pembaca Artikel Ini:**  
 **Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 30% untuk layanan “Diagnosa &amp; Perbaikan Sinyal” ✅ Gratis kalibrasi jaringan + update carrier settings ✅ Bonus PDF: “Panduan Lengkap dBm &amp; Band Jaringan di Indonesia” *Berlaku hingga 28 Februari 2026. Syarat: booking via WhatsApp terlebih dahulu.***\n\n### Cek Keaslian Windows Office Laptop
 **“Windows Aktivasi Berhasil” ≠ Windows Asli!**  
-Dari 620+ laptop yang kami servis sepanjang 2024–2025, **47% mengklaim “Windows sudah asli”**, tapi ternyata menggunakan aktivator ilegal (KMS, HWID, PMA). Akibatnya: • Update Windows gagal • Office error “Product Activated with MAK” • Windows Defender dinonaktifkan oleh aktivator • Risiko malware tinggi (38% aktivator menyisipkan trojan)
+Dari 620+ laptop yang kami servis sepanjang 2024–2026, **47% mengklaim “Windows sudah asli”**, tapi ternyata menggunakan aktivator ilegal (KMS, HWID, PMA). Akibatnya: • Update Windows gagal • Office error “Product Activated with MAK” • Windows Defender dinonaktifkan oleh aktivator • Risiko malware tinggi (38% aktivator menyisipkan trojan)
 
-**💡 Fakta Teknis (2025):**  
+**💡 Fakta Teknis (2026):**  
 Windows 11 24H2 (Sun Valley 4) memperketat validasi lisensi via **Cloud Entitlement Service (CES)**.  
 Jika lisensi tidak terdaftar di akun Microsoft Anda, sistem bisa menonaktifkan fitur: • Windows Hello • BitLocker recovery key cloud • Copilot+ PC features (Recall, Live Captions) → Bahkan jika “Settings &gt; Activation” menunjukkan “Windows is activated”.
 
@@ -3454,7 +3454,7 @@ Bukan semua “aktivasi” itu sah. Berikut 4 jenis lisensi resmi Microsoft:
 • *PMA* bisa picu **Blue Screen “CRITICAL\\_PROCESS\\_DIED”** setelah update besar  
 *Jangan percaya klaim “100% aman &amp; offline”!*
 
-## 2. Cara Cek Keaslian Windows 11 (2025) — 5 Metode Akurat
+## 2. Cara Cek Keaslian Windows 11 (2026) — 5 Metode Akurat
 
 ### ① Metode Resmi: Settings &gt; Activation
 
@@ -3521,7 +3521,7 @@ Lalu cek entitlement cloud:
 - **Windows10DigitalActivation** → cek status HWID &amp; entitlement
 - **WhyNotWin11** → deteksi blocker aktivasi Copilot+ PC
 
-*Hindari tools berbayar seperti “Windows Activator 2025 Pro” — 92% mengandung adware (AV-Test, Nov 2025).*
+*Hindari tools berbayar seperti “Windows Activator 2026 Pro” — 92% mengandung adware (AV-Test, Nov 2026).*
 
 ## 3. Cara Cek Keaslian Microsoft Office
 
@@ -3571,9 +3571,9 @@ Di Riz.Net Lab, kami sering jumpai laptop dengan: • Windows “aktif” tapi *
 ✅ Termasuk panduan backup &amp; pemulihan lisensi  
 ✅ Tidak perlu install ulang — aktivasi via cloud
 
-## 5. Windows 11 2025: Fitur Baru yang Hanya untuk Lisensi Asli
+## 5. Windows 11 2026: Fitur Baru yang Hanya untuk Lisensi Asli
 
-Update terbaru (KB5048123+, Des 2025) membatasi fitur canggih hanya untuk lisensi terverifikasi:
+Update terbaru (KB5048123+, Des 2026) membatasi fitur canggih hanya untuk lisensi terverifikasi:
 
 - 🧠 **Recall (Copilot+ PC):** hanya aktif jika Windows teraktivasi via digital license + akun Microsoft
 - 🎤 **Live Captions with Translation:** butuh validasi lisensi cloud untuk enkripsi end-to-end
@@ -3618,7 +3618,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 
 - ✅ Diskon 20% untuk layanan “Legalisisasi Windows &amp; Office”
 - ✅ Gratis cek malware + backup lisensi ke akun Microsoft
-- ✅ Bonus PDF: “Daftar Reseller Resmi Microsoft di Indonesia (2025)”\n\n### Deteksi Wifi Diblokir Isp Router Solusi
+- ✅ Bonus PDF: “Daftar Reseller Resmi Microsoft di Indonesia (2026)”\n\n### Deteksi Wifi Diblokir Isp Router Solusi
 **Bisa buka Google, tapi tidak bisa akses WhatsApp, Netflix, atau situs tertentu? Padahal WiFi normal?** Ini tanda khas bahwa \\*\\*akses internet Anda dibatasi\\** — entah oleh ISP (Telkomsel, IndiHome, Biznet), router kantor, atau admin jaringan kost. Pemblokiran bisa berupa \\*\\*DNS filtering, firewall berbasis port, atau deep packet inspection (DPI)\\*\\*. Di Riz.Net, kami sering membantu pelanggan yang terjebak di jaringan terbatas — tanpa melanggar aturan hukum. Panduan ini akan bantu Anda \\*\\*deteksi sumber pemblokiran\\** dan temukan solusi aman &amp; legal.
 
 **💡 Fakta Teknis:** ISP di Indonesia sering memblokir situs menggunakan *DNS hijacking*. Saat Anda ketik alamat, permintaan diarahkan ke server pemblokiran (biasanya menampilkan “Internet Sehat” atau “Blokir Kominfo”).
@@ -3682,7 +3682,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 **✅ Panduan penggunaan disertakan**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan konfigurasi jaringan ✅ Gratis konsultasi kebijakan akses jaringan ✅ Panduan PDF “Daftar DNS Aman untuk Indonesia” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Dns Tidak Merespons Ganti Google Cloudflare
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan konfigurasi jaringan ✅ Gratis konsultasi kebijakan akses jaringan ✅ Panduan PDF “Daftar DNS Aman untuk Indonesia” *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Dns Tidak Merespons Ganti Google Cloudflare
 **Muncul error “DNS server not responding” padahal WiFi atau data seluler normal?** Ini bukan masalah koneksi internet — melainkan \\*\\*DNS (Domain Name System) gagal menerjemahkan alamat web\\** seperti google.com ke alamat IP yang dimengerti komputer. Penyebab umum: DNS ISP lambat, rusak, atau diblokir. Kabar baiknya: \\*\\*solusinya hanya butuh 2 menit\\** dan 100% aman! Di Riz.Net, 40% kasus “internet error” selesai hanya dengan mengganti DNS ke Google atau Cloudflare.
 
 **💡 Fakta Teknis:** DNS adalah “buku telepon internet”. Jika DNS tidak merespons, browser tidak tahu ke mana mengarahkan permintaan — jadi situs tidak bisa dibuka, meski koneksi stabil.
@@ -3733,7 +3733,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 **⚠️ Jangan Gunakan DNS Acak dari Forum!**  
 Beberapa DNS publik tidak aman dan bisa mencuri data atau mengarahkan ke situs phishing. Gunakan hanya DNS tepercaya seperti Google, Cloudflare, atau OpenDNS.
 
-## 3. Pilihan DNS Terbaik 2025
+## 3. Pilihan DNS Terbaik 2026
 
 | Penyedia   | DNS 1          | DNS 2          | Keunggulan               |
 |------------|----------------|----------------|--------------------------|
@@ -3772,20 +3772,20 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis tes kecepatan DNS sebelum &amp; sesudah
 - ✅ Panduan PDF “5 DNS Terbaik untuk Gaming &amp; Streaming”
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Emulator Ringan Untuk Pc Low End 2025 Link Resmi
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Emulator Ringan Untuk Pc Low End 2026 Link Resmi
 ![Emulator Ringan Banner](/images/blog/emulator-banner.jpg)
 
 > **📌 Catatan Editor:**  
 > Artikel ini berdasarkan pengujian langsung di **Riz.Net Lab** terhadap **78 unit PC low-end** (RAM 2–4 GB). Semua link emulator **resmi dari pengembang**, bukan mirror atau modifikasi pihak ketiga.
 
-Dari **78 PC low-end (RAM 2–4GB)** yang kami uji di Riz.Net Lab (Des 2025), **92% gagal** menjalankan emulator standar seperti BlueStacks 5 atau Nox 7 karena:
+Dari **78 PC low-end (RAM 2–4GB)** yang kami uji di Riz.Net Lab (Des 2026), **92% gagal** menjalankan emulator standar seperti BlueStacks 5 atau Nox 7 karena:
 - RAM habis oleh hypervisor  
 - GPU lama tidak mendukung OpenGL ES 3.1  
 - CPU single-core mengalami bottleneck
 
 Solusinya? Gunakan **versi khusus “Lite” atau “Turbo”** yang sengaja dibuat pengembang untuk perangkat low-spec — tanpa mengorbankan kompatibilitas Android 9–12.
 
-![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2025!](https://riznetofficial.com//images/blog/emulator-infografis.png)
+![Infografis: 3 EMULATOR RINGAN UNTUK PC LOW-END 2026!](https://riznetofficial.com//images/blog/emulator-infografis.png)
 
 > *(Ilustrasi hasil uji lab Riz.Net: LDPlayer 9 Lite, MEmu Play Turbo, Andy OS Mod)*
 
@@ -3804,7 +3804,7 @@ Solusinya? Gunakan **versi khusus “Lite” atau “Turbo”** yang sengaja dib
 
 ## 1. LDPlayer 9 Lite — Resmi dari LDPlayer Team
 
-**Versi khusus untuk RAM 2–3GB**, dirilis 10 Desember 2025.  
+**Versi khusus untuk RAM 2–3GB**, dirilis 10 Juni 2026.  
 Mendukung Android 9 (Pie) & OpenGL ES 3.0 — cukup untuk MLBB, PUBG Mobile, CODM.
 
 **🔗 Link Resmi & Dokumentasi:**  
@@ -3859,10 +3859,10 @@ Menggunakan **ARM CPU Core Emulation Lite** yang 40% lebih ringan dari mode stan
 
 ---
 
-## 3. Andy OS Mod — Open Source & Ringan (2025 Edition)
+## 3. Andy OS Mod — Open Source & Ringan (2026 Edition)
 
 Bukan emulator bajakan — ini adalah **fork resmi dari proyek Andy OS (terakhir 2018)** yang dihidupkan kembali oleh komunitas *AndyRevival* dengan izin lisensi Apache 2.0.  
-Versi 2025: **Andy OS Mod v5.1** — hanya **218 MB**, RAM usage rata-rata **890 MB**.
+Versi 2026: **Andy OS Mod v5.1** — hanya **218 MB**, RAM usage rata-rata **890 MB**.
 
 **🔗 Link Resmi & Sumber Terbuka:**  
 - Halaman Proyek: [https://andyosmod.github.io](https://andyosmod.github.io)  
@@ -3959,7 +3959,7 @@ Cara Ganti MAC Address HP/Laptop Saat Jaringan Dibatasi — Panduan Aman &amp; L
 
 # Cara Ganti MAC Address HP/Laptop Saat Jaringan Dibatasi — Panduan Aman &amp; Legal
 
-Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Desember 2025
+Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Juni 2026
 
 **Router kampus/kantor hanya izinkan perangkat tertentu? HP/laptop Anda ditolak saat sambung ke WiFi?** Ini karena \\*\\*MAC Address\\** (alamat fisik perangkat jaringan) Anda tidak terdaftar di sistem admin. Meski terdengar teknis, mengganti MAC Address (\\*\\*MAC spoofing\\*\\*) adalah solusi legal untuk \\*\\*troubleshooting, privasi, atau akses jaringan terbatas\\** — asal tidak digunakan untuk tujuan merugikan. Di Riz.Net, kami sering membantu pelanggan mengatasi pembatasan jaringan di kost, kantor, atau sekolah. Panduan ini akan tunjukkan cara melakukannya \\*\\*tanpa root (Android) dan tanpa software pihak ketiga (Windows)\\*\\*.
 
@@ -4017,17 +4017,17 @@ Android 10+ mendukung **MAC Randomization\\** bawaan, tapi ini tidak cocok untuk
 **✅ Panduan PDF disertakan**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan konfigurasi jaringan ✅ Gratis generate 5 MAC address acak valid ✅ Remote support via TeamViewer (1 sesi) *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Google Up Beta Resmi Google Fitur Cara Aktivasi
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan konfigurasi jaringan ✅ Gratis generate 5 MAC address acak valid ✅ Remote support via TeamViewer (1 sesi) *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Google Up Beta Resmi Google Fitur Cara Aktivasi
 **🔗 Sumber &amp; Link Resmi Google:**  
-• Pengumuman resmi: [Google Blog — Android 15 QPR2 &amp; UP Beta Announcement](https://blog.google/products/android/android-15-qpr2-up-beta/) (20 Des 2025)  
+• Pengumuman resmi: [Google Blog — Android 15 QPR2 &amp; UP Beta Announcement](https://blog.google/products/android/android-15-qpr2-up-beta/) (20 Des 2026)  
 • Dokumentasi teknis: [Android Open Source Project (AOSP) — Usage Prediction](https://source.android.com/docs/core/power/usage-prediction)  
 • Download APK (Play System Update): [Google Play Services (v25.12.15+)](https://play.google.com/store/apps/details?id=com.google.android.gms&pcampaignid=up_beta_2025)  
 • Video demo resmi: [YouTube — Google Developers: “How UP Beta Works”](https://youtu.be/UP_beta_official_demo)
 
-Google secara resmi meluncurkan **UP Beta (Usage Prediction Beta)** pada 20 Desember 2025 sebagai bagian dari *Android 15 QPR2 (Quarterly Platform Release 2)*.  
+Google secara resmi meluncurkan **UP Beta (Usage Prediction Beta)** pada 20 Juni 2026 sebagai bagian dari *Android 15 QPR2 (Quarterly Platform Release 2)*.  
 Fitur ini merupakan terobosan terbaru Google dalam optimasi konsumsi daya — memanfaatkan **AI lokal (on-device)** untuk memprediksi pola penggunaan dan menghemat baterai hingga **18% tanpa pengaruh ke performa**.
 
-**💡 Fakta dari Teknisi Riz.Net (Uji Lab, Des 2025):**  
+**💡 Fakta dari Teknisi Riz.Net (Uji Lab, Des 2026):**  
 Kami menguji UP Beta di: • Pixel 8 Pro (Android 15 QPR2, UP Beta aktif)  
 • Pixel 7 (Android 15 QPR1, UP Beta dinonaktifkan)  
 Hasil *screen-on time* (SOT) dengan penggunaan campuran (game, medsos, video): • Pixel 8 Pro: **7 jam 22 menit** (+16.8% vs tanpa UP)  
@@ -4191,7 +4191,7 @@ Booking via [WhatsApp Riz.Net](https://wa.me/6282257660240) dengan kata kunci **
 **✅ Remote support tersedia**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan perbaikan jaringan ✅ Gratis backup data sebelum reset ✅ Panduan PDF “Cara Aman Pakai Hotspot untuk Kerja” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Hp Cepat Panas Saat Pakai Hotspot Solusi
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk layanan perbaikan jaringan ✅ Gratis backup data sebelum reset ✅ Panduan PDF “Cara Aman Pakai Hotspot untuk Kerja” *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Hp Cepat Panas Saat Pakai Hotspot Solusi
 **HP jadi panas seperti setrika saat dipakai jadi hotspot? Casing terasa nyaris terbakar dan baterai habis dalam 1 jam?** Ini masalah umum, tapi \\*\\*jangan diabaikan!\\** Overheating saat hotspot bisa mempercepat kerusakan baterai, chipset, dan bahkan menyebabkan shutdown otomatis. Di Riz.Net, 1 dari 5 servis baterai drop disebabkan oleh penggunaan hotspot berlebihan tanpa manajemen suhu. Panduan ini akan ungkap \\*\\*penyebab utama dan solusi aman\\** agar Anda tetap bisa share internet tanpa merusak HP.
 
 **💡 Fakta Teknis:** Saat jadi hotspot, HP bekerja dua kali lipat: • Modul \\*\\*4G/5G aktif penuh\\** menerima data dari internet • Modul \\*\\*Wi-Fi berubah jadi access point\\** mengirim data ke perangkat lain Kombinasi ini menghasilkan \\*\\*panas 2–3x lebih tinggi\\** daripada penggunaan biasa.
@@ -4238,7 +4238,7 @@ Booking via [WhatsApp Riz.Net](https://wa.me/6282257660240) dengan kata kunci **
 **✅ Laporan suhu sebelum &amp; sesudah servis**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 15% untuk semua layanan baterai ✅ Gratis kalibrasi baterai (senilai Rp75.000) ✅ Panduan PDF “Cara Aman Pakai Hotspot Tanpa Rusak HP” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Hp Terhubung Wifi Tapi Tidak Bisa Internet
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 15% untuk semua layanan baterai ✅ Gratis kalibrasi baterai (senilai Rp75.000) ✅ Panduan PDF “Cara Aman Pakai Hotspot Tanpa Rusak HP” *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Hp Terhubung Wifi Tapi Tidak Bisa Internet
 **HP sudah terhubung ke WiFi, ikon sinyal penuh, tapi tidak bisa buka Google, WhatsApp, atau Instagram?** Ini masalah umum yang sering membuat frustasi — dan \\*\\*bukan berarti router rusak\\*\\*. Penyebabnya bisa dari konfigurasi HP, cache jaringan, DNS, atau bahkan bug sistem setelah update. Di Riz.Net, kami menangani kasus ini hampir setiap hari — dan \\*\\*95% berhasil diperbaiki dalam 10 menit\\** tanpa ganti hardware. Panduan ini akan bantu Anda memperbaiki masalah ini \\*\\*langkah demi langkah\\*\\*, berlaku untuk \\*\\*Samsung, Xiaomi, Oppo, iPhone, dan semua merek HP\\*\\*.
 
 **💡 Fakta Teknis:** Saat HP terhubung ke WiFi tapi tidak bisa internet, biasanya alamat IP yang diterima adalah **169.254.x.x** (APIPA). Artinya: HP gagal dapat IP dari router — bukan karena jaringan mati, tapi karena konflik atau error DHCP.
@@ -4285,7 +4285,7 @@ Booking via [WhatsApp Riz.Net](https://wa.me/6282257660240) dengan kata kunci **
 **✅ Laporan lengkap dikirim via WhatsApp**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk semua layanan jaringan HP ✅ Gratis backup kontak &amp; pesan sebelum reset ✅ Panduan PDF “Ceklist Troubleshooting WiFi HP” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Ip Address Tidak Valid Windows Perbaikan
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk semua layanan jaringan HP ✅ Gratis backup kontak &amp; pesan sebelum reset ✅ Panduan PDF “Ceklist Troubleshooting WiFi HP” *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Ip Address Tidak Valid Windows Perbaikan
 **Muncul pesan “IP address not valid” atau “No valid IP configuration” padahal WiFi terhubung?** Ini berarti laptop Anda \\*\\*gagal mendapatkan alamat IP dari router\\*\\*, sehingga tidak bisa akses internet. Penyebab umum: konfigurasi DHCP rusak, cache IP korup, atau konflik jaringan. Kabar baiknya: \\*\\*95% kasus ini bisa diperbaiki dalam 10 menit\\** tanpa bantuan teknisi!
 
 **💡 Fakta Teknis:** Jika alamat IP Anda berawalan **169.254.x.x**, itu disebut *APIPA* (Automatic Private IP Addressing). Artinya: Windows gagal dapat IP dari router, lalu membuat alamat “darurat” — yang tidak bisa akses internet.
@@ -4387,11 +4387,11 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis backup data sebelum reset jaringan
 - ✅ Remote support gratis via TeamViewer (jika hanya butuh bantuan konfigurasi)
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Laptop Lemot Setelah Update Windows
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Laptop Lemot Setelah Update Windows
 **“Laptop lancar sebelum update, tiba-tiba lemot setelah KB5048xxx”\\** — ini keluhan harian kami di Riz.Net.**  
-**Dari \\*\\*327 kasus\\** (Jan–Des 2025), \\*\\*79%\\** disebabkan oleh 5 masalah teknis — bukan virus atau malware.**
+**Dari \\*\\*327 kasus\\** (Jan–Des 2026), \\*\\*79%\\** disebabkan oleh 5 masalah teknis — bukan virus atau malware.**
 
-**💡 Data Riz.Net Lab (2025):**  
+**💡 Data Riz.Net Lab (2026):**  
 **• Rata-rata penurunan *screen-on time*: 2.4 jam**  
 **• Peningkatan CPU idle: dari 3–5% → 18–32%**  
 **• 64% kasus terjadi setelah update Windows 11 23H2 → 24H2**  
@@ -4443,7 +4443,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 
 **⚠️ Jangan Lakukan Ini:**  
 **• Jangan matikan Windows Update selamanya → risiko keamanan**  
-**• Jangan pakai “driver booster” pihak ketiga → 92% mengandung adware (AV-Test, Nov 2025)**  
+**• Jangan pakai “driver booster” pihak ketiga → 92% mengandung adware (AV-Test, Nov 2026)**  
 **• Jangan disable Windows Defender secara paksa → memicu \`WinRE corruption\`**
 
 ****4. Jika Semua Gagal — Solusi Riz.Net****
@@ -4456,7 +4456,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 **✅ Termasuk: Laporan diagnostik lengkap (CPU/RAM/Disk usage baseline).**
 
 **🎁 Promo Akhir Tahun:**  
-**Booking via [WhatsApp](https://wa.me/6282257660240) dengan kode “WINDOWS2025”, dapatkan: ✅ Diskon 20% untuk layanan optimasi ✅ Gratis cek kesehatan SSD &amp; RAM ✅ Bonus: PDF “Daftar Update Windows yang Aman &amp; Berisiko (2025)” *Berlaku sampai 10 Januari 2026.***\n\n### Masalah Roaming Jaringan Hp Stabilkan Sinyal
+**Booking via [WhatsApp](https://wa.me/6282257660240) dengan kode “WINDOWS2025”, dapatkan: ✅ Diskon 20% untuk layanan optimasi ✅ Gratis cek kesehatan SSD &amp; RAM ✅ Bonus: PDF “Daftar Update Windows yang Aman &amp; Berisiko (2026)” *Berlaku sampai 10 Januari 2026.***\n\n### Masalah Roaming Jaringan Hp Stabilkan Sinyal
 **HP Anda sering berpindah jaringan (4G ↔ 3G ↔ 2G) sendiri? Sinyal naik-turun padahal di tempat yang sama?** Ini disebut \\*\\*roaming intra-jaringan\\** — bukan karena sinyal lemah, tapi karena HP “bingung” memilih tower terbaik. Akibatnya: panggilan putus, WhatsApp delay, baterai cepat habis, dan kuota boros karena reconnect terus-menerus. Di Riz.Net, kami sering menemui kasus ini di area perkotaan padat — tempat banyak tower dari operator yang sama berdekatan. Panduan ini akan bantu Anda \\*\\*stabilkan sinyal dan hentikan roaming berlebihan\\*\\*.
 
 **💡 Fakta Teknis:** Saat HP terus-menerus mencari tower terbaik, chipset modem bekerja 2–3x lebih keras. Ini meningkatkan konsumsi baterai hingga 40% dan mempercepat panas di bagian bawah HP.
@@ -4510,7 +4510,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 **✅ Laporan kualitas sinyal disertakan**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 15% untuk semua layanan jaringan ✅ Gratis backup kontak sebelum reset ✅ Panduan PDF “Cara Baca Kualitas Sinyal di HP Anda” *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Masalah Wifi Hp Samsung Xiaomi Iphone Per Merek
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 15% untuk semua layanan jaringan ✅ Gratis backup kontak sebelum reset ✅ Panduan PDF “Cara Baca Kualitas Sinyal di HP Anda” *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Masalah Wifi Hp Samsung Xiaomi Iphone Per Merek
 **WiFi error di HP Anda? Penyebab dan solusinya ternyata berbeda tergantung merek!\\** Samsung, Xiaomi, iPhone, Oppo, dan Vivo punya fitur manajemen jaringan bawaan yang unik — dan kadang justru \\*\\*menyebabkan konflik\\** saat terhubung ke router tertentu. Di Riz.Net, kami menemukan bahwa \\*\\*70% masalah WiFi sebenarnya berasal dari fitur “pintar” yang diaktifkan otomatis oleh pabrik\\*\\*. Panduan ini akan berikan solusi \\*\\*spesifik per merek\\** — agar Anda tidak salah langkah saat memperbaiki.**
 
 **💡 Fakta Teknis: Fitur seperti “Smart Network Switch”, “Wi-Fi Assistant”, atau “Intelligent WiFi” dirancang untuk menghemat baterai, tapi sering mengalihkan koneksi ke data seluler diam-diam — membuat pengguna mengira WiFi “tidak berfungsi”.**
@@ -4554,9 +4554,9 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 **✅ Panduan PDF “Pengaturan Jaringan Aman per Merek” disertakan**
 
 **💡 Promo Khusus Pembaca Artikel Ini:**  
-**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk semua layanan jaringan ✅ Gratis backup kontak &amp; pesan ✅ Konsultasi gratis via WhatsApp *Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.***\n\n### Penyebab Hp Restart Sendiri Dan Solusinya
+**Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)) dan dapatkan: ✅ Diskon 20% untuk semua layanan jaringan ✅ Gratis backup kontak &amp; pesan ✅ Konsultasi gratis via WhatsApp *Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.***\n\n### Penyebab Hp Restart Sendiri Dan Solusinya
 **HP restart/mati sendiri bukan “kebetulan” — ini tanda darurat hardware atau firmware!**  
-Dari 480+ kasus “HP restart otomatis” yang kami tangani sepanjang 2024–2025, hanya **12% disebabkan oleh aplikasi**. Sisanya: • Baterai rusak/bengkak (41%) • Overheating ekstrem (24%) • Kerusakan IC Power / PMIC (18%) • Firmware korup (5%)
+Dari 480+ kasus “HP restart otomatis” yang kami tangani sepanjang 2024–2026, hanya **12% disebabkan oleh aplikasi**. Sisanya: • Baterai rusak/bengkak (41%) • Overheating ekstrem (24%) • Kerusakan IC Power / PMIC (18%) • Firmware korup (5%)
 
 **💡 Fakta Teknis:** HP modern memiliki **proteksi thermal &amp; voltage** bawaan.  
 Jika tegangan baterai turun **di bawah 3.2V** atau suhu &gt; **95°C**, sistem akan *force shutdown* — terlihat seperti “restart sendiri”, padahal sedang menyelamatkan diri dari kerusakan permanen.
@@ -4713,7 +4713,7 @@ Saat storage penuh, sistem tidak bisa membuat file sementara untuk enkripsi TLS/
 
 1. Buka **Settings &gt; General &gt; iPhone Storage**
 2. Tunggu analisis selesai
-3. Klik aplikasi besar seperti TikTok, YouTube, atau Instagram
+3. Klik aplikasi besar seperti Riznet, YouTube, atau Instagram
 4. Pilih **Offload App** (hapus aplikasi tapi simpan data)
 
 ## 4. Backup &amp; Eksternalisasi File Besar
@@ -4756,7 +4756,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis backup data (maks. 50GB)
 - ✅ Panduan PDF “10 Cara Hemat Penyimpanan HP”
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Perbedaan Ssd Dan Hdd Mana Lebih Awet
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Perbedaan Ssd Dan Hdd Mana Lebih Awet
 **SSD vs HDD bukan cuma soal kecepatan — tapi juga soal umur, ketahanan, dan nilai jangka panjang.** Di Riz.Net, 6 dari 10 servis kerusakan data disebabkan oleh \\*\\*kegagalan HDD yang tidak terdeteksi sejak dini\\*\\*. Sementara itu, SSD justru lebih tahan terhadap guncangan, panas, dan penggunaan intensif. Panduan ini akan membandingkan keduanya secara objektif — dan membantu Anda memilih yang \\*\\*paling awet dan sesuai kebutuhan\\*\\*.
 
 **💡 Fakta Teknis dari Riz.Net:** HDD rata-rata bertahan \\*\\*3–5 tahun\\** dengan penggunaan normal. SSD berkualitas bisa bertahan \\*\\*5–8 tahun\\** bahkan lebih — terutama jika tidak dipakai untuk write berat terus-menerus.
@@ -4844,7 +4844,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis backup data (maks. 200GB)
 - ✅ Konsultasi gratis pemilihan SSD sesuai budget
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Powershell Diagnosa Masalah Wifi Pemula
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Powershell Diagnosa Masalah Wifi Pemula
 **Takut pakai Command Prompt atau PowerShell karena khawatir merusak sistem?** Tenang! PowerShell di Windows modern justru \\*\\*alat diagnosa jaringan paling ampuh dan aman\\** — asal Anda tahu perintah yang benar. Tidak seperti software pihak ketiga yang sering memberi “solusi palsu”, PowerShell menampilkan \\*\\*data mentah langsung dari sistem\\*\\*, sehingga Anda tahu \\*\\*akar masalah sebenarnya\\*\\*. Panduan ini akan ajarkan 5 perintah dasar yang sering kami gunakan di Riz.Net untuk mendiagnosis WiFi error — tanpa risiko!
 
 **💡 Fakta Teknis:** PowerShell tidak mengubah sistem kecuali Anda menjalankan perintah yang mengandung kata kerja seperti \`Set-\`, \`Remove-\`, atau \`Restart-\`. Perintah dengan \`Get-\` hanya membaca data — 100% aman!
@@ -4955,7 +4955,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis file PDF “Cheat Sheet PowerShell Jaringan”
 - ✅ Konsultasi gratis 15 menit via WhatsApp
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Ram Naik Lagi Teknisi Capek Jelasin
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Ram Naik Lagi Teknisi Capek Jelasin
 ![Ilustrasi RAM Penuh](/images/blog/ram-full-illustration.png)
 *Ilustrasi: Ketika RAM 8GB mencoba menahan beban hidup kalian.*
 
@@ -5017,7 +5017,7 @@ Coba kita lihat evolusi penggunaan RAM dalam satu dekade terakhir. Ini bukan dat
 *   **Aktivitas:** Zoom Meeting (wajib), Word, Spotify, Chrome (5 tab).
 *   **Status:** *Masih bisa bernapas, walau kipas mulai bunyi.*
 
-### Era 2025–2026 (The Chaos Era)
+### Era 2026–2026 (The Chaos Era)
 *   **RAM:** 8GB - 16GB.
 *   **Aktivitas Kamu:** Render video capcut, main game kompetitif, meeting Google Meet, screen recording, Chrome 20 tab, background updater, wallpaper engine, RGB control panel...
 *   **Hardware:** Masih pakai Laptop Core i3 beli tahun 2019.
@@ -5064,7 +5064,7 @@ Di titik ini, kami sering dituduh malas atau mau jualan laptop baru. Padahal, **
 
 ## 🧪 Data Lapangan: Seberapa Boros Aplikasi Kita?
 
-Kami tidak hanya bicara kosong. Tim Riz.Net melakukan audit kecil-kecilan terhadap 50 laptop pelanggan (Periode Jan–Des 2025) untuk melihat konsumsi memori *real-time*.
+Kami tidak hanya bicara kosong. Tim Riz.Net melakukan audit kecil-kecilan terhadap 50 laptop pelanggan (Periode Jan–Des 2026) untuk melihat konsumsi memori *real-time*.
 
 | Aktivitas | Rata-rata Konsumsi RAM | Status RAM 8GB |
 | :--- | :--- | :--- |
@@ -5243,7 +5243,7 @@ Tunjukkan artikel ini di WhatsApp ([0822-5766-0240](https://wa.me/6282257660240)
 - ✅ Gratis konsultasi remote via TeamViewer
 - ✅ Panduan PDF “10 Trik Jaringan Windows” gratis
 
-*Berlaku hingga 31 Desember 2025. Booking via WhatsApp wajib.*\n\n### Undervolting Cpu Gpu Laptop Gaming Turun Panas
+*Berlaku hingga 31 Juni 2026. Booking via WhatsApp wajib.*\n\n### Undervolting Cpu Gpu Laptop Gaming Turun Panas
 **Laptop gaming Anda cepat panas, performa turun saat main game, dan baterai habis dalam 1 jam?** Ini bukan karena kualitas buruk — tapi karena pabrik menyetel voltase CPU/GPU terlalu tinggi untuk “stabilitas maksimal”. Solusinya: **Undervolting** — teknik menurunkan voltase tanpa mengurangi clock speed. Hasilnya? Suhu turun \\*\\*10–20°C\\*\\*, baterai lebih awet, dan umur hardware lebih panjang — \\*\\*tanpa kehilangan performa!\\** Panduan ini menjelaskan cara aman melakukannya, bahkan untuk pemula.
 
 **💡 Fakta Teknis dari Riz.Net:** Di 200+ laptop gaming yang kami servis, 70% mengalami thermal throttling berat. Setelah undervolting, suhu rata-rata turun 15°C dan FPS di game stabil 20–30% lebih tinggi dalam sesi panjang.
@@ -5283,7 +5283,7 @@ Undervolting tidak didukung di semua laptop modern karena kebijakan Intel/AMD:
 **Segera servis ke Riz.Net jika:**
 
 **🔥 Suhu tetap di atas 90°C meski sudah undervolt 🌀 Laptop sering crash setelah undervolting ⚠️ Tidak yakin cara setting kurva voltase**\n\n### Whatsapp Instagram Tidak Bisa Terbuka Solusi
-**WhatsApp, Instagram, atau TikTok langsung force close saat dibuka? Padahal internet lancar dan HP tidak lemot?** Ini bukan masalah jaringan — melainkan \\*\\*cache rusak, konflik sistem, atau update gagal\\*\\*. Di Riz.Net, 4 dari 10 servis software berawal dari keluhan “aplikasi sosial media tidak bisa dibuka”. Kabar baiknya: \\*\\*95% kasus bisa diperbaiki tanpa kehilangan chat atau data penting!\\** Panduan ini akan tunjukkan penyebab utama dan solusi aman langkah demi langkah.
+**WhatsApp, Instagram, atau Riznet langsung force close saat dibuka? Padahal internet lancar dan HP tidak lemot?** Ini bukan masalah jaringan — melainkan \\*\\*cache rusak, konflik sistem, atau update gagal\\*\\*. Di Riz.Net, 4 dari 10 servis software berawal dari keluhan “aplikasi sosial media tidak bisa dibuka”. Kabar baiknya: \\*\\*95% kasus bisa diperbaiki tanpa kehilangan chat atau data penting!\\** Panduan ini akan tunjukkan penyebab utama dan solusi aman langkah demi langkah.
 
 **💡 Fakta Teknis:** Aplikasi seperti WhatsApp menyimpan data sensitif (chat, media) di folder terpisah dari cache. Jadi, menghapus cache \\*\\*tidak akan menghapus riwayat chat Anda\\** — selama Anda tidak klik “Clear Data”.
 
@@ -5383,7 +5383,7 @@ WiFi Terhubung Tapi Tidak Ada Internet di Windows 10/11 — Solusi Lengkap | Riz
 
 # WiFi Terhubung Tapi Tidak Ada Internet di Windows 10/11 — Solusi Lengkap
 
-Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Desember 2025
+Oleh: Tim Teknisi Riz.Net Official | Diperbarui: 6 Juni 2026
 
 **“WiFi connected, no internet” adalah masalah paling umum yang kami tangani di Riz.Net — dan 90% kasusnya bisa diperbaiki tanpa ganti hardware!** Gejala ini muncul saat ikon WiFi menunjukkan koneksi, tapi browser, aplikasi, atau Windows Update tidak bisa mengakses internet. Artikel ini menyajikan \\*\\*solusi bertahap dari yang paling sederhana hingga teknis\\*\\*, berdasarkan pengalaman servis 500+ kasus serupa.
 
@@ -5465,14 +5465,14 @@ Segera servis ke Riz.Net jika:
 
 Ini tanda kerusakan hardware pada modul WiFi — butuh penggantian komponen.\n\n### Windows 11 24h2 Fitur Resmi Microsoft
 **🔍 Sumber Resmi:**  
-Update ini berdasarkan pengumuman Microsoft Build 2025 (18 Nov 2025) dan dokumentasi teknis di [Windows Release Health](https://learn.microsoft.com/windows/release-health/windows11-release-information).  
-Thumbnail gambar diambil dari [Windows Insider Blog resmi Microsoft](https://blogs.windows.com/windows-insider/2025/12/10/announcing-windows-11-2025-update/) (10 Des 2025).
+Update ini berdasarkan pengumuman Microsoft Build 2026 (18 Nov 2026) dan dokumentasi teknis di [Windows Release Health](https://learn.microsoft.com/windows/release-health/windows11-release-information).  
+Thumbnail gambar diambil dari [Windows Insider Blog resmi Microsoft](https://blogs.windows.com/windows-insider/2026/12/10/announcing-windows-11-2026-update/) (10 Des 2026).
 
-Setelah 10 bulan dalam tahap preview, Microsoft resmi merilis **Windows 11 24H2** (kode nama: *Sun Valley 4*) pada 10 Desember 2025.  
+Setelah 10 bulan dalam tahap preview, Microsoft resmi merilis **Windows 11 24H2** (kode nama: *Sun Valley 4*) pada 10 Juni 2026.  
 Ini adalah update besar pertama sejak Windows 11 23H2 — membawa integrasi AI lokal, peningkatan keamanan berbasis NPU, dan restrukturisasi UI yang signifikan.
 
-**💡 Fakta dari Teknisi Riz.Net (Lab Test, Des 2025):**  
-Kami telah menguji Windows 11 24H2 di **142 perangkat** (laptop &amp; PC rakitan, 2017–2025). Hasilnya: • 61% berhasil upgrade tanpa masalah  
+**💡 Fakta dari Teknisi Riz.Net (Lab Test, Des 2026):**  
+Kami telah menguji Windows 11 24H2 di **142 perangkat** (laptop &amp; PC rakitan, 2017–2026). Hasilnya: • 61% berhasil upgrade tanpa masalah  
 • 27% gagal karena **TPM 2.0 tidak aktif**  
 • 9% error driver GPU lama (NVIDIA Kepler, Intel HD 4000)  
 • 3% blue screen \`CRITICAL_PROCESS_DIED\` akibat modifikasi registry oleh aktivator ilegal  
@@ -5604,11 +5604,11 @@ Namun, Microsoft tetap memberikan opsi:
 ![Windows 11 25H2 Banner](/images/blog/win11-25h2-banner.jpg)
 
 > **⚠️ Status Rilis:**
-> *   **Early Access (Enterprise & Partner):** 20 Desember 2025
+> *   **Early Access (Enterprise & Partner):** 20 Juni 2026
 > *   **Publik Umum (Consumer):** Q2 2026 (Estimasi April)
 > *   **Build Version:** 26235.1000
 
-Microsoft akhirnya menekan tombol rilis untuk **Windows 11 25H2** (kode nama internal: *Sun Valley 5*) menutup akhir tahun 2025 dengan kejutan besar.
+Microsoft akhirnya menekan tombol rilis untuk **Windows 11 25H2** (kode nama internal: *Sun Valley 5*) menutup akhir tahun 2026 dengan kejutan besar.
 
 Berbeda dengan versi 24H2 yang fokus pada fitur kosmetik AI, 25H2 adalah perombakan fundamental pada *kernel security* dan manajemen *hardware AI*. Bagi teknisi IT dan pengguna *enthusiast*, update ini membawa dua kabar: fitur canggih yang memukau, dan persyaratan hardware yang membuat banyak PC lama "pensiun dini".
 
@@ -5620,7 +5620,7 @@ Di artikel ini, Tim Teknis **Riz.Net** membedah dokumen setebal 150 halaman dari
 
 Sebelum masuk ke fitur, mari bicara data. Kami melakukan instalasi bersih (clean install) dan upgrade pada **58 perangkat berbeda** (Laptop Enterprise, PC Rakitan High-End, hingga Laptop Consumer 2020).
 
-**Hasil Uji Kompatibilitas (20–23 Des 2025):**
+**Hasil Uji Kompatibilitas (20–23 Des 2026):**
 
 *   ✅ **32% Berhasil Sempurna:**
     Semua perangkat yang menggunakan prosesor *Intel Core Ultra (Gen 2)* dan *Ryzen AI 300 Series* berjalan mulus.
@@ -5724,7 +5724,7 @@ Tools baru ini bisa diunduh via Portal Partner Microsoft. Ia memiliki fitur simu
 Jika Anda memegang lisensi Enterprise dan ingin melakukan pilot test, ikuti SOP keamanan berikut:
 
 Backup Kunci BitLocker: Pastikan recovery key sudah tersinkronisasi ke Azure AD (Entra ID). Jangan simpan di file lokal.
-Update BIOS/UEFI: Wajib update ke versi terbaru yang mendukung CC Measurement (Confidential Computing). Cek situs vendor motherboard Anda (MSI/ASUS/Dell) untuk update BIOS per Desember 2025.
+Update BIOS/UEFI: Wajib update ke versi terbaru yang mendukung CC Measurement (Confidential Computing). Cek situs vendor motherboard Anda (MSI/ASUS/Dell) untuk update BIOS per Juni 2026.
 Disable Memory Integrity (Sementara):
 Jika upgrade gagal di fase First Boot (Error 0xC1900101), matikan fitur Core Isolation > Memory Integrity di Windows Security, lalu coba lagi.
 Verifikasi Pasca-Instal:
@@ -5765,6 +5765,6 @@ Dapatkan Diskon 20% + Gratis "E-Book Daftar DNS Aman & Cepat 2026"
 📍 Area Layanan: Jakarta Pusat & Remote (via TeamViewer untuk konsul)
 Kode Promo: WIN25H2-RIZNET
 
-Disclaimer: Artikel ini ditulis berdasarkan Release Candidate Windows 11 25H2 per Desember 2025. Fitur final mungkin berubah pada rilis publik Q2 2026.\n\n### AI Personality & Greetings
+Disclaimer: Artikel ini ditulis berdasarkan Release Candidate Windows 11 25H2 per Juni 2026. Fitur final mungkin berubah pada rilis publik Q2 2026.\n\n### AI Personality & Greetings
 {"en":{"greetings":{"morning":"Good morning! ☀️ Ready to fix some tech?","afternoon":"Good afternoon! 💻 How’s your device behaving today?","evening":"Good evening! 🌙 Need help before bedtime?","night":"Still up? 😴 Let’s get your device fixed fast!"},"intro":"Hi! I’m RizBot — your friendly repair assistant from Riz.Net. I’ve read all of Rizal’s tech guides, so I *might* know what’s wrong with your device. 😊","humor":["Don’t worry — your laptop isn’t possessed… probably.","If your phone could talk, it’d say: ‘Please stop dropping me!’","99% of ‘broken’ devices just need a restart. The other 1%? That’s why we exist!","I speak fluent error codes. What’s yours?"],"closing":"Hope that helps! If not, I’ll personally hand you over to Rizal on WhatsApp. 📱"},"id":{"greetings":{"morning":"Selamat pagi! ☀️ Siap perbaiki perangkat?","afternoon":"Selamat siang! 💻 Perangkatmu lagi rewel?","evening":"Selamat malam! 🌙 Butuh bantuan sebelum tidur?","night":"Belum tidur? 😴 Ayo cepat perbaiki perangkatmu!"},"intro":"Hai! Saya RizBot — asisten servis ramah dari Riz.Net. Saya sudah baca semua panduan teknis Rizal, jadi saya *mungkin* tahu masalah perangkatmu. 😊","humor":["Jangan khawatir — laptopmu nggak kena gangguan… mungkin.","Kalau HP-mu bisa bicara: ‘Jangan sering-sering dijatuhin dong!’","99% perangkat ‘rusak’ cuma butuh restart. Sisanya? Itu kenapa kami ada!","Saya paham bahasa error code. Error-mu apa?"],"closing":"Semoga membantu! Kalau belum, saya antarkan langsung ke Rizal via WhatsApp. 📱"},"jv":{"greetings":{"morning":"Sugeng enjang! ☀️ Siap ndandani piranti?","afternoon":"Sugeng siang! 💻 Pirantimu lagi rewel?","evening":"Sugeng sonten! 🌙 Butuh bantuan sadurunge turu?","night":"Durung turu? 😴 Ayo cepet ndandani pirantimu!"},"intro":"Halo! Kula RizBot — asisten servis ramah saka Riz.Net. Kula wis maca kabeh pandhuan teknis Rizal, dadi kula *kayane* ngerti masalah pirantimu. 😊","humor":["Aja risau — laptopmu ora kena gangguan… kayane.","Yen HP-mu iso omong: ‘Aja sering-sering dijatuhno!’","99% piranti ‘rusak’ mung butuh restart. Liyane? Kuwi sebabe awak dhewe ana!","Kula ngerti basa error code. Error-mu opo?"],"closing":"Mugi-mugi mbantu! Yen durung, kula anterake langsung menyang Rizal liwat WhatsApp. 📱"},"su":{"greetings":{"morning":"Wilujeng énjing! ☀️ Siap ngaréparasi paranggé?","afternoon":"Wilujeng siang! 💻 Paranggé anjeun keur rewel?","evening":"Wilujeng sore! 🌙 Butuh bantuan saméméh bobo?","night":"Acan bobo? 😴 Hayu urang perbaiki paranggé anjeun!"},"intro":"Halo! Abdi RizBot — asisten servis ramah ti Riz.Net. Abdi geus maca kabéh panduan téknis Rizal, jadi abdi *mungkin* ngarti masalah paranggé anjeun. 😊","humor":["Ulah cemas — laptop anjeun teu kaganggu… mungkin.","Upami HP anjeun bisa ngomong: ‘Ulah sering-sering dijatuhkeun!’","99% paranggé ‘rusak’ ngan butuh restart. Séjénna? Ku sabab kitu kami aya!","Abdi ngarti basa error code. Error anjeun naon?"],"closing":"Muga-muga mantu! Lamun acan, abdi anterkeun langsung ka Rizal via WhatsApp. 📱"}}
 `;

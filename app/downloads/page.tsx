@@ -259,7 +259,7 @@ export default function DownloadsPage() {
           `,
           backgroundSize: '50px 50px',
         }}
-      />
+  />
 
       <header className="sticky top-0 z-40 border-b border-green-500/20 bg-black/95 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 py-4">
@@ -272,12 +272,12 @@ export default function DownloadsPage() {
                   width={40}
                   height={40}
                   className="rounded-lg"
-                />
+            />
                 <motion.div
                   className="absolute inset-0 bg-green-500/20 rounded-lg blur-xl"
                   animate={{ opacity: [0.3, 0.6, 0.3] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                />
+            />
               </div>
               <div>
                 <h1 className="text-lg font-bold text-green-400 font-mono group-hover:text-green-300 transition-colors">
@@ -289,7 +289,7 @@ export default function DownloadsPage() {
 
             <div className="flex items-center gap-3">
               <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/5 border border-green-500/20">
-                <BadgeCheck className="h-4 w-4 text-green-400" />
+                <BadgeCheck className="h-4 w-4 text-green-400"/>
                 <span className="text-xs font-mono text-green-400">
                   {stats.verifiedCount} VERIFIED
                 </span>
@@ -299,7 +299,7 @@ export default function DownloadsPage() {
                   className="h-2 w-2 rounded-full bg-green-400"
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
-                />
+            />
                 <span className="text-xs font-mono text-green-400">ONLINE</span>
               </div>
             </div>
@@ -316,7 +316,7 @@ export default function DownloadsPage() {
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-                <Download className="h-8 w-8 text-green-400" />
+                <Download className="h-8 w-8 text-green-400"/>
               </div>
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-white font-mono">
@@ -338,28 +338,28 @@ export default function DownloadsPage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
               <div className="flex items-center gap-2 p-3 rounded bg-black/50 border border-green-500/10">
-                <Shield className="h-5 w-5 text-green-400 flex-shrink-0" />
+                <Shield className="h-5 w-5 text-green-400 flex-shrink-0"/>
                 <div>
                   <p className="text-xs font-bold text-white">100% Official</p>
                   <p className="text-[10px] text-gray-400">Direct from vendors</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 p-3 rounded bg-black/50 border border-green-500/10">
-                <Lock className="h-5 w-5 text-green-400 flex-shrink-0" />
+                <Lock className="h-5 w-5 text-green-400 flex-shrink-0"/>
                 <div>
                   <p className="text-xs font-bold text-white">Malware-Free</p>
                   <p className="text-[10px] text-gray-400">Verified & scanned</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 p-3 rounded bg-black/50 border border-green-500/10">
-                <Scale className="h-5 w-5 text-green-400 flex-shrink-0" />
+                <Scale className="h-5 w-5 text-green-400 flex-shrink-0"/>
                 <div>
                   <p className="text-xs font-bold text-white">Legal & Licensed</p>
                   <p className="text-[10px] text-gray-400">DMCA compliant</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 p-3 rounded bg-black/50 border border-green-500/10">
-                <Zap className="h-5 w-5 text-green-400 flex-shrink-0" />
+                <Zap className="h-5 w-5 text-green-400 flex-shrink-0"/>
                 <div>
                   <p className="text-xs font-bold text-white">Updated Daily</p>
                   <p className="text-[10px] text-gray-400">Latest versions</p>
@@ -374,7 +374,7 @@ export default function DownloadsPage() {
                 transition={{ delay: 0.1 }}
                 className="p-4 rounded-lg bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-500/20"
               >
-                <Smartphone className="h-6 w-6 text-green-400 mb-2" />
+                <Smartphone className="h-6 w-6 text-green-400 mb-2"/>
                 <p className="text-2xl font-bold text-white font-mono">{stats.apkCount}+</p>
                 <p className="text-xs text-gray-400">Android APKs</p>
               </motion.div>
@@ -384,7 +384,7 @@ export default function DownloadsPage() {
                 transition={{ delay: 0.2 }}
                 className="p-4 rounded-lg bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 border border-cyan-500/20"
               >
-                <Laptop className="h-6 w-6 text-cyan-400 mb-2" />
+                <Laptop className="h-6 w-6 text-cyan-400 mb-2"/>
                 <p className="text-2xl font-bold text-white font-mono">{stats.toolsCount}+</p>
                 <p className="text-xs text-gray-400">Tools & Software</p>
               </motion.div>
@@ -394,7 +394,7 @@ export default function DownloadsPage() {
                 transition={{ delay: 0.3 }}
                 className="p-4 rounded-lg bg-gradient-to-br from-blue-500/10 to-blue-500/5 border border-blue-500/20"
               >
-                <Cpu className="h-6 w-6 text-blue-400 mb-2" />
+                <Cpu className="h-6 w-6 text-blue-400 mb-2"/>
                 <p className="text-2xl font-bold text-white font-mono">{stats.driversCount}+</p>
                 <p className="text-xs text-gray-400">Official Drivers</p>
               </motion.div>
@@ -404,7 +404,7 @@ export default function DownloadsPage() {
                 transition={{ delay: 0.4 }}
                 className="p-4 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-500/5 border border-purple-500/20"
               >
-                <HardDrive className="h-6 w-6 text-purple-400 mb-2" />
+                <HardDrive className="h-6 w-6 text-purple-400 mb-2"/>
                 <p className="text-2xl font-bold text-white font-mono">{softwareDatabase.length}</p>
                 <p className="text-xs text-gray-400">Total Downloads</p>
               </motion.div>
@@ -417,7 +417,7 @@ export default function DownloadsPage() {
               style={{
                 backgroundImage: `repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.1), rgba(0, 255, 0, 0.1) 1px, transparent 1px, transparent 2px)`,
               }}
-            />
+        />
           </div>
         </motion.div>
 
@@ -428,22 +428,22 @@ export default function DownloadsPage() {
           className="mb-6 space-y-4"
         >
           <div className="relative group">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-focus-within:opacity-20 transition-opacity duration-500" />
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-focus-within:opacity-20 transition-opacity duration-500"/>
             <div className="relative flex items-center bg-black/95 backdrop-blur-xl rounded-lg border border-green-500/20 focus-within:border-green-500/50 transition-colors">
-              <Search className="h-5 w-5 text-green-400 ml-4" />
+              <Search className="h-5 w-5 text-green-400 ml-4"/>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="$ search --tool 'software_name' --category 'any'"
                 className="flex-1 bg-transparent px-4 py-3 text-sm font-mono text-green-400 placeholder:text-green-500/30 focus:outline-none"
-              />
+          />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
                   className="mr-4 text-green-400/60 hover:text-green-400 transition-colors"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4"/>
                 </button>
               )}
             </div>
@@ -451,7 +451,7 @@ export default function DownloadsPage() {
 
           <div className="flex flex-wrap gap-3">
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-black/50 border border-green-500/20">
-              <Filter className="h-4 w-4 text-green-400" />
+              <Filter className="h-4 w-4 text-green-400"/>
               <select
                 value={platformFilter}
                 onChange={(e) => setPlatformFilter(e.target.value)}
@@ -476,7 +476,7 @@ export default function DownloadsPage() {
             </div>
 
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-black/50 border border-green-500/20">
-              <Scale className="h-4 w-4 text-green-400" />
+              <Scale className="h-4 w-4 text-green-400"/>
               <select
                 value={licenseFilter}
                 onChange={(e) => setLicenseFilter(e.target.value)}
@@ -501,7 +501,7 @@ export default function DownloadsPage() {
             </div>
 
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-black/50 border border-green-500/20">
-              <TrendingUp className="h-4 w-4 text-green-400" />
+              <TrendingUp className="h-4 w-4 text-green-400"/>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
@@ -520,7 +520,7 @@ export default function DownloadsPage() {
             </div>
 
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-500/5 border border-green-500/20">
-              <Package className="h-4 w-4 text-green-400" />
+              <Package className="h-4 w-4 text-green-400"/>
               <span className="text-sm font-mono text-green-400">
                 {filteredSoftware.length} RESULT{filteredSoftware.length !== 1 ? 'S' : ''}
               </span>
@@ -533,7 +533,7 @@ export default function DownloadsPage() {
                   viewMode === 'grid' ? 'bg-green-500/20 text-green-400' : 'text-gray-400 hover:text-green-400'
                 }`}
               >
-                <Grid3x3 className="h-4 w-4" />
+                <Grid3x3 className="h-4 w-4"/>
               </button>
               <button
                 onClick={() => setViewMode('list')}
@@ -541,7 +541,7 @@ export default function DownloadsPage() {
                   viewMode === 'list' ? 'bg-green-500/20 text-green-400' : 'text-gray-400 hover:text-green-400'
                 }`}
               >
-                <List className="h-4 w-4" />
+                <List className="h-4 w-4"/>
               </button>
             </div>
           </div>
@@ -596,7 +596,7 @@ export default function DownloadsPage() {
                   isLoading={loadingImages.has(item.id)}
                   getLicenseBadge={getLicenseBadge}
                   getPlatformIcons={getPlatformIcons}
-                />
+            />
               ))}
             </AnimatePresence>
           </div>
@@ -612,7 +612,7 @@ export default function DownloadsPage() {
                   isLoading={loadingImages.has(item.id)}
                   getLicenseBadge={getLicenseBadge}
                   getPlatformIcons={getPlatformIcons}
-                />
+            />
               ))}
             </AnimatePresence>
           </div>
@@ -625,7 +625,7 @@ export default function DownloadsPage() {
             className="text-center py-16"
           >
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 border border-red-500/20 mb-4">
-              <FileWarning className="h-8 w-8 text-red-400" />
+              <FileWarning className="h-8 w-8 text-red-400"/>
             </div>
             <p className="text-lg font-mono text-red-400 mb-2">NO RESULTS FOUND</p>
             <p className="text-sm text-gray-500">Try different keywords or filters</p>
@@ -644,7 +644,7 @@ export default function DownloadsPage() {
               disabled={currentPage === 1}
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/50 border border-green-500/20 text-green-400 font-mono text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-500/10 transition-colors"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4"/>
               Previous
             </button>
 
@@ -683,7 +683,7 @@ export default function DownloadsPage() {
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/50 border border-green-500/20 text-green-400 font-mono text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-500/10 transition-colors"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4"/>
             </button>
           </motion.div>
         )}
@@ -695,10 +695,10 @@ export default function DownloadsPage() {
           className="mt-12 p-6 rounded-lg bg-yellow-500/5 border border-yellow-500/20"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1" />
+            <AlertTriangle className="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1"/>
             <div className="space-y-3 flex-1">
               <h3 className="font-bold text-yellow-400 font-mono flex items-center gap-2">
-                <Scale className="h-4 w-4" />
+                <Scale className="h-4 w-4"/>
                 LEGAL DISCLAIMER & COPYRIGHT NOTICE
               </h3>
               <div className="text-sm text-gray-300 space-y-2 leading-relaxed">
@@ -755,10 +755,10 @@ export default function DownloadsPage() {
           className="mt-8 p-6 rounded-lg bg-gradient-to-br from-cyan-500/5 via-black to-blue-500/5 border border-cyan-500/20"
         >
           <div className="flex items-start gap-3 mb-6">
-            <Gavel className="h-6 w-6 text-cyan-400 flex-shrink-0 mt-1" />
+            <Gavel className="h-6 w-6 text-cyan-400 flex-shrink-0 mt-1"/>
             <div>
               <h3 className="font-bold text-cyan-400 font-mono text-lg flex items-center gap-2">
-                <Scale className="h-5 w-5" />
+                <Scale className="h-5 w-5"/>
                 LEGAL COMPLIANCE & DATA PROTECTION
               </h3>
               <p className="text-xs text-gray-400 font-mono mt-1">
@@ -824,7 +824,7 @@ export default function DownloadsPage() {
 
           <div className="mb-6">
             <h4 className="font-bold text-purple-400 font-mono text-sm mb-3 flex items-center gap-2">
-              <Lock className="h-4 w-4" /> SECURITY STANDARDS
+              <Lock className="h-4 w-4"/> SECURITY STANDARDS
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="p-3 rounded bg-black/50 border border-purple-500/10 text-center">
@@ -854,10 +854,10 @@ export default function DownloadsPage() {
           className="mt-8 p-6 rounded-lg bg-gradient-to-br from-blue-500/5 via-black to-indigo-500/5 border border-blue-500/20"
         >
           <div className="flex items-start gap-3 mb-6">
-            <Database className="h-6 w-6 text-blue-400 flex-shrink-0 mt-1" />
+            <Database className="h-6 w-6 text-blue-400 flex-shrink-0 mt-1"/>
             <div>
               <h3 className="font-bold text-blue-400 font-mono text-lg flex items-center gap-2">
-                <Database className="h-5 w-5" />
+                <Database className="h-5 w-5"/>
                 DATA RETENTION POLICY
               </h3>
               <p className="text-xs text-gray-400 font-mono mt-1">
@@ -918,10 +918,10 @@ export default function DownloadsPage() {
           className="mt-8 p-6 rounded-lg bg-gradient-to-br from-emerald-500/5 via-black to-teal-500/5 border border-emerald-500/20"
         >
           <div className="flex items-start gap-3 mb-6">
-            <Fingerprint className="h-6 w-6 text-emerald-400 flex-shrink-0 mt-1" />
+            <Fingerprint className="h-6 w-6 text-emerald-400 flex-shrink-0 mt-1"/>
             <div>
               <h3 className="font-bold text-emerald-400 font-mono text-lg flex items-center gap-2">
-                <Shield className="h-5 w-5" />
+                <Shield className="h-5 w-5"/>
                 PRIVACY BY DESIGN
               </h3>
               <p className="text-xs text-gray-400 font-mono mt-1">
@@ -933,19 +933,19 @@ export default function DownloadsPage() {
           <div className="grid md:grid-cols-2 gap-4">
             <div className="p-4 rounded bg-black/50 border border-emerald-500/10">
               <h4 className="text-xs font-bold text-emerald-400 mb-3 flex items-center gap-2">
-                <Lock className="h-3 w-3" /> DATA ENCRYPTION
+                <Lock className="h-3 w-3"/> DATA ENCRYPTION
               </h4>
               <ul className="text-xs text-gray-400 space-y-2">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>All IP addresses hashed using SHA-256 with salt</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>Personal data encrypted at rest (pgcrypto)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>Column-level encryption for sensitive fields</span>
                 </li>
               </ul>
@@ -953,19 +953,19 @@ export default function DownloadsPage() {
 
             <div className="p-4 rounded bg-black/50 border border-emerald-500/10">
               <h4 className="text-xs font-bold text-emerald-400 mb-3 flex items-center gap-2">
-                <Shield className="h-3 w-3" /> AUTOMATIC PROTECTION
+                <Shield className="h-3 w-3"/> AUTOMATIC PROTECTION
               </h4>
               <ul className="text-xs text-gray-400 space-y-2">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>Automatic data anonymization after retention period</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>User consent tracking for all data processing</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-3 w-3 text-emerald-400 flex-shrink-0 mt-0.5"/>
                   <span>Data portability support (GDPR Article 20)</span>
                 </li>
               </ul>
@@ -980,10 +980,10 @@ export default function DownloadsPage() {
           className="mt-8 p-6 rounded-lg bg-gradient-to-br from-green-500/5 via-black to-emerald-500/5 border border-green-500/20"
         >
           <div className="flex items-start gap-3 mb-6">
-            <Phone className="h-6 w-6 text-green-400 flex-shrink-0 mt-1" />
+            <Phone className="h-6 w-6 text-green-400 flex-shrink-0 mt-1"/>
             <div>
               <h3 className="font-bold text-green-400 font-mono text-lg flex items-center gap-2">
-                <Mail className="h-5 w-5" />
+                <Mail className="h-5 w-5"/>
                 SUPPORT & DOCUMENTATION
               </h3>
               <p className="text-xs text-gray-400 font-mono mt-1">
@@ -995,23 +995,23 @@ export default function DownloadsPage() {
           <div className="grid md:grid-cols-3 gap-4 mb-6">
             <div className="p-4 rounded bg-black/50 border border-green-500/10">
               <h4 className="text-xs font-bold text-green-400 mb-3 flex items-center gap-2">
-                <Phone className="h-3 w-3" /> CONTACT SUPPORT
+                <Phone className="h-3 w-3"/> CONTACT SUPPORT
               </h4>
               <ul className="text-xs text-gray-400 space-y-2">
                 <li className="flex items-start gap-2">
-                  <Mail className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Mail className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="mailto:rizelwinhaner@gmail.com" className="hover:text-green-400 transition-colors break-all">
                     rizelwinhaner@gmail.com
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Phone className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Phone className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="https://wa.me/6282257660240" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
                     +62 822-5766-0240
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Globe className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Globe className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="https://riznet-official.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
                     riznet-official.vercel.app
                   </a>
@@ -1021,23 +1021,23 @@ export default function DownloadsPage() {
 
             <div className="p-4 rounded bg-black/50 border border-green-500/10">
               <h4 className="text-xs font-bold text-green-400 mb-3 flex items-center gap-2">
-                <BookOpen className="h-3 w-3" /> DOCUMENTATION
+                <BookOpen className="h-3 w-3"/> DOCUMENTATION
               </h4>
               <ul className="text-xs text-gray-400 space-y-2">
                 <li className="flex items-start gap-2">
-                  <Code2 className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Code2 className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <Link href="/api-docs" className="hover:text-green-400 transition-colors">
                     API Documentation
                   </Link>
                 </li>
                 <li className="flex items-start gap-2">
-                  <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <Link href="/privacy" className="hover:text-green-400 transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li className="flex items-start gap-2">
-                  <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <Link href="/terms" className="hover:text-green-400 transition-colors">
                     Terms of Service
                   </Link>
@@ -1047,23 +1047,23 @@ export default function DownloadsPage() {
 
             <div className="p-4 rounded bg-black/50 border border-green-500/10">
               <h4 className="text-xs font-bold text-green-400 mb-3 flex items-center gap-2">
-                <Scale className="h-3 w-3" /> LEGAL REFERENCES
+                <Scale className="h-3 w-3"/> LEGAL REFERENCES
               </h4>
               <ul className="text-xs text-gray-400 space-y-2">
                 <li className="flex items-start gap-2">
-                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
                     UU PDP (UU No. 27/2022)
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
                     UU ITE (UU No. 11/2008)
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5" />
+                  <Gavel className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
                   <a href="https://gdpr-info.eu/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
                     GDPR (EU Regulation)
                   </a>
@@ -1151,11 +1151,11 @@ function SoftwareCard({
       whileHover={{ y: -4 }}
       className="group relative"
     >
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg blur opacity-0 group-hover:opacity-20 transition-opacity duration-500"/>
       <div className="relative h-full rounded-lg border border-green-500/20 bg-black/95 backdrop-blur-xl overflow-hidden hover:border-green-500/40 transition-colors">
         {item.popular && (
           <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded bg-yellow-500/10 border border-yellow-500/30 z-10">
-            <Star className="h-3 w-3 text-yellow-400 fill-yellow-400" />
+            <Star className="h-3 w-3 text-yellow-400 fill-yellow-400"/>
             <span className="text-[10px] font-bold text-yellow-400 font-mono">POPULAR</span>
           </div>
         )}
@@ -1169,7 +1169,7 @@ function SoftwareCard({
                   transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                   className="absolute inset-0 flex items-center justify-center"
                 >
-                  <div className="h-4 w-4 border-2 border-green-400/30 border-t-green-400 rounded-full" />
+                  <div className="h-4 w-4 border-2 border-green-400/30 border-t-green-400 rounded-full"/>
                 </motion.div>
               )}
 
@@ -1185,7 +1185,7 @@ function SoftwareCard({
                   onError={() => setImageError(true)}
                   onLoad={() => setImageLoaded(true)}
                   unoptimized
-                />
+            />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
                   <Image
@@ -1195,7 +1195,7 @@ function SoftwareCard({
                     height={36}
                     className="object-contain"
                     unoptimized
-                  />
+              />
                 </div>
               )}
             </div>
@@ -1207,7 +1207,7 @@ function SoftwareCard({
               <div className="flex items-center gap-2 mt-1">
                 {item.verified && (
                   <div className="flex items-center gap-1 text-[10px] text-green-400">
-                    <BadgeCheck className="h-3 w-3" />
+                    <BadgeCheck className="h-3 w-3"/>
                     <span className="font-mono">VERIFIED</span>
                   </div>
                 )}
@@ -1260,7 +1260,7 @@ function SoftwareCard({
             rel="noopener noreferrer nofollow"
             className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-gradient-to-r from-green-500/20 to-cyan-500/20 border border-green-500/30 text-green-400 font-mono text-sm font-semibold hover:from-green-500/30 hover:to-cyan-500/30 hover:border-green-500/50 transition-all group/btn"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4"/>
             <span>DOWNLOAD FROM OFFICIAL</span>
             <ExternalLink className="h-3 w-3 opacity-50 group-hover/btn:opacity-100 transition-opacity"/>
           </a>
@@ -1312,7 +1312,7 @@ function SoftwareListItem({
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 className="absolute inset-0 flex items-center justify-center"
               >
-                <div className="h-4 w-4 border-2 border-green-400/30 border-t-green-400 rounded-full" />
+                <div className="h-4 w-4 border-2 border-green-400/30 border-t-green-400 rounded-full"/>
               </motion.div>
             )}
 
@@ -1328,7 +1328,7 @@ function SoftwareListItem({
                 onError={() => setImageError(true)}
                 onLoad={() => setImageLoaded(true)}
                 unoptimized
-              />
+          />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <Image
@@ -1338,7 +1338,7 @@ function SoftwareListItem({
                   height={36}
                   className="object-contain"
                   unoptimized
-                />
+            />
               </div>
             )}
           </div>
@@ -1350,7 +1350,7 @@ function SoftwareListItem({
               </h3>
               {item.popular && (
                 <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-yellow-500/10 border border-yellow-500/30">
-                  <Star className="h-3 w-3 text-yellow-400 fill-yellow-400" />
+                  <Star className="h-3 w-3 text-yellow-400 fill-yellow-400"/>
                   <span className="text-[10px] font-bold text-yellow-400 font-mono">POPULAR</span>
                 </div>
               )}
@@ -1379,7 +1379,7 @@ function SoftwareListItem({
             rel="noopener noreferrer nofollow"
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-green-500/20 to-cyan-500/20 border border-green-500/30 text-green-400 font-mono text-sm font-semibold hover:from-green-500/30 hover:to-cyan-500/30 hover:border-green-500/50 transition-all group/btn"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4"/>
             <span className="hidden sm:inline">DOWNLOAD</span>
             <ExternalLink className="h-3 w-3 opacity-50 group-hover/btn:opacity-100 transition-opacity"/>
           </a>

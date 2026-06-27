@@ -5,11 +5,10 @@ import { Footer } from '@/components/footer';
 import { CookieConsent } from '@/components/cookie-consent';
 import { Toaster } from '@/components/ui/sonner';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
-import { CommentSectionWrapper } from '@/components/comment-section-wrapper';
 import { ViewCounter } from '@/components/view-counter';
 import { Suspense } from 'react';
 import { AnimatedContentWrapper } from '@/components/AnimatedContentWrapper';
-import { StorePromoCard } from '@/components/StorePromoCard';
+//import { StorePromoCard } from '@/components/StorePromoCard';
 
 export const metadata: Metadata = {
   other: {
@@ -37,7 +36,7 @@ export default function MainLayout({
               radial-gradient(circle at 80% 70%, oklch(var(--color-accent)/0.08), transparent 50%)
             `,
           }}
-        />
+    />
 
         <AnimatedContentWrapper>
           {children}
@@ -55,8 +54,7 @@ export default function MainLayout({
               <div className="h-48 animate-pulse rounded-xl border bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 dark:border-gray-700"/>
             }
           >
-            <StorePromoCard/>
-            <CommentSectionWrapper/>
+           
           </Suspense>
         </div>
       </main>

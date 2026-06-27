@@ -9,14 +9,14 @@ import { cn } from '@/lib/utils'
 function ContextMenu({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
+  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props}/>
 }
 
 function ContextMenuTrigger({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
   return (
-    <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />
+    <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props}/>
   )
 }
 
@@ -24,7 +24,7 @@ function ContextMenuGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
   return (
-    <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
+    <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props}/>
   )
 }
 
@@ -32,14 +32,14 @@ function ContextMenuPortal({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Portal>) {
   return (
-    <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
+    <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props}/>
   )
 }
 
 function ContextMenuSub({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
-  return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
+  return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props}/>
 }
 
 function ContextMenuRadioGroup({
@@ -49,7 +49,7 @@ function ContextMenuRadioGroup({
     <ContextMenuPrimitive.RadioGroup
       data-slot="context-menu-radio-group"
       {...props}
-    />
+/>
   )
 }
 
@@ -72,7 +72,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ml-auto"/>
     </ContextMenuPrimitive.SubTrigger>
   )
 }
@@ -89,7 +89,7 @@ function ContextMenuSubContent({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -106,7 +106,7 @@ function ContextMenuContent({
           className,
         )}
         {...props}
-      />
+  />
     </ContextMenuPrimitive.Portal>
   )
 }
@@ -130,7 +130,7 @@ function ContextMenuItem({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -152,7 +152,7 @@ function ContextMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CheckIcon className="size-4" />
+          <CheckIcon className="size-4"/>
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -176,7 +176,7 @@ function ContextMenuRadioItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
+          <CircleIcon className="size-2 fill-current"/>
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -200,7 +200,7 @@ function ContextMenuLabel({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 
@@ -213,7 +213,7 @@ function ContextMenuSeparator({
       data-slot="context-menu-separator"
       className={cn('bg-border -mx-1 my-1 h-px', className)}
       {...props}
-    />
+/>
   )
 }
 
@@ -229,7 +229,7 @@ function ContextMenuShortcut({
         className,
       )}
       {...props}
-    />
+/>
   )
 }
 

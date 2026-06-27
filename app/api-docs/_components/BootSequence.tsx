@@ -52,7 +52,6 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
       timers.push(timer);
     });
 
-    // Complete animation
     const completeTimer = setTimeout(() => {
       setIsComplete(true);
       setTimeout(onComplete, 800);
@@ -96,39 +95,37 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
               `,
               backgroundSize: '50px 50px',
             }}
-          />
+      />
 
-          {/* Terminal Window */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3 }}
             className="relative w-full max-w-3xl mx-4 rounded-lg border border-green-500/30 bg-black/95 backdrop-blur-xl shadow-2xl shadow-green-500/20 overflow-hidden"
           >
-            {/* Terminal Header */}
+
             <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-green-500/10 to-transparent border-b border-green-500/20">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/80" />
+                  <div className="h-3 w-3 rounded-full bg-red-500/80"/>
+                  <div className="h-3 w-3 rounded-full bg-yellow-500/80"/>
+                  <div className="h-3 w-3 rounded-full bg-green-500/80"/>
                 </div>
                 <div className="flex items-center gap-2 ml-2">
-                  <Terminal className="h-4 w-4 text-green-400" />
+                  <Terminal className="h-4 w-4 text-green-400"/>
                   <span className="text-sm font-mono text-green-400">
                     riznet@api-docs:~$
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-green-500/60">
-                <Shield className="h-3 w-3" />
+                <Shield className="h-3 w-3"/>
                 <span>SECURE SESSION</span>
               </div>
             </div>
 
-            {/* Terminal Content */}
+
             <div className="p-6 font-mono text-sm leading-relaxed min-h-[500px]">
-              {/* ASCII Art Logo */}
               <motion.pre
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -145,9 +142,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
           API DOCUMENTATION SYSTEM v2.0.0
 `}
               </motion.pre>
-
-              {/* Boot Lines */}
-              <div className="space-y-1">
+             <div className="space-y-1">
                 {bootLines.slice(0, visibleLines).map((line, idx) => (
                   <motion.div
                     key={idx}
@@ -160,13 +155,13 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                       [{String(idx).padStart(2, '0')}]
                     </span>
                     {line.type === 'success' && (
-                      <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0 mt-0.5"/>
                     )}
                     {line.type === 'info' && (
                       <span className="text-cyan-400 flex-shrink-0 mt-0.5">→</span>
                     )}
                     {line.type === 'endpoint' && (
-                      <Lock className="h-4 w-4 text-purple-400 flex-shrink-0 mt-0.5" />
+                      <Lock className="h-4 w-4 text-purple-400 flex-shrink-0 mt-0.5"/>
                     )}
                     <span className={getLineColor(line.type)}>
                       {line.text}
@@ -174,17 +169,15 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                   </motion.div>
                 ))}
 
-                {/* Blinking Cursor */}
                 {visibleLines < bootLines.length && (
                   <motion.div
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{ duration: 0.8, repeat: Infinity }}
                     className="inline-block w-2 h-4 bg-green-400 ml-1"
-                  />
+              />
                 )}
               </div>
 
-              {/* Progress Bar */}
               <div className="mt-6 pt-4 border-t border-green-500/10">
                 <div className="flex items-center justify-between text-xs font-mono text-green-500/60 mb-2">
                   <span>BOOT PROGRESS</span>
@@ -196,12 +189,11 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                     initial={{ width: 0 }}
                     animate={{ width: `${(visibleLines / bootLines.length) * 100}%` }}
                     transition={{ duration: 0.3 }}
-                  />
+              />
                 </div>
               </div>
             </div>
 
-            {/* Scanline Effect */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
               <div
                 className="absolute inset-0"
@@ -214,7 +206,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                     transparent 2px
                   )`,
                 }}
-              />
+          />
             </div>
           </motion.div>
         </motion.div>

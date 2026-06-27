@@ -64,7 +64,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
             <NotificationToast
               notification={notification}
               onDismiss={() => dismissNotification(notification.id)}
-            />
+        />
           </div>
         ))}
       </div>
