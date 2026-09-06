@@ -1,1 +1,0 @@
-# Author: Riz.Net Official

@@ -1,10 +1,10 @@
----
+﻿---
 title: "WiFi Terhubung Tapi Tidak Ada Internet di Windows? Ini Solusinya!"
 slug: "wifi-terhubung-tapi-tidak-ada-internet-windows"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi connected, tapi browser error — ini 5 solusi teknis."
-thumbnail: "/og/wifi-terhubung-tapi-tidak-ada-internet-windows.jpg"
+thumbnail: "/og/wifi-terhubung-tapi-tidak-ada-internet-windows.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//wifi-terhubung-tapi-tidak-ada-internet-windows."

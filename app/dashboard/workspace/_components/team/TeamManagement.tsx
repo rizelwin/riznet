@@ -13,7 +13,6 @@ export default function TeamManagement({ workspaceId }: TeamManagementProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

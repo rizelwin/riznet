@@ -1,694 +1,1113 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useCallback, useMemo } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
-import { useAuth } from "@/app/providers/AuthProvider";
-import { GlassCard } from "./_components/cards/GlassCard";
-import { EmptyState } from "./_components/cards/EmptyState";
-import { RecentReviews } from "./_components/tables/RecentReviews";
-import { ActiveServices } from "./_components/tables/ActiveServices";
-import { EngagementChart } from "./_components/charts/EngagementChart";
-import { ActivityFeed } from "./_components/widgets/ActivityFeed";
-import { SystemStatus } from "./_components/widgets/SystemStatus";
-import { PageHeader } from "./_components/layout/PageHeader";
+import { motion } from 'framer-motion';
+import { useAuth } from '@/hooks/useAuth';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import {
-  BarChart3, TrendingUp, Calendar, Clock, Zap, Activity, ArrowUpRight, 
-  ArrowDownRight, Star, LucideIcon, DollarSign, Wrench, User,
-  LayoutDashboard, Loader2, RefreshCw,
-} from "lucide-react";
+  TrendingUp,
+  TrendingDown,
+  Users,
+  DollarSign,
+  ShoppingCart,
+  CreditCard,
+  Package,
+  Zap,
+  Download,
+  Settings,
+  Bell,
+  Shield,
+  Activity,
+  Code2,
+  Bug,
+  Sparkles,
+  Crown,
+  ShieldCheck,
+  BarChart3,
+  MessageSquare,
+  Star,
+  Wrench,
+  Megaphone,
+  Database,
+  RefreshCw,
+  ArrowUpRight,
+  ArrowDownRight,
+  Minus,
+  Clock,
+  Wallet,
+  Send,
+  ArrowLeftRight,
+  Repeat,
+  MoreHorizontal,
+  Search,
+  Filter,
+  Calendar,
+  Eye,
+  ExternalLink,
+  FileText,
+  Receipt,
+  CheckCircle2,
+  XCircle,
+  Loader2,
+  AlertCircle,
+  ChevronRight,
+} from 'lucide-react';
+import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { SubscriptionList } from '@/components/dashboard/subscriptions/SubscriptionList';
+import { InvoiceList } from '@/components/dashboard/billing/InvoiceList';
+import { BillingHistory } from '@/components/dashboard/billing/BillingHistory';
+import { TaxInfo } from '@/components/dashboard/billing/TaxInfo';
+import { PageHeader } from './_components/layout/PageHeader';
+import { getUserDisplayName } from '@/types/profile';
+import { articleActions } from '@/lib/actions/articles';
 
-
-interface Review { 
-  id: string; 
-  userName: string; 
-  rating: number; 
-  comment: string; 
-  service: string; 
-  timeAgo: string; 
-  status: "approved" | "pending" | "rejected"; 
+interface MonthlyRevenue {
+  month: string;
+  revenue: number;
+  orders: number;
+  year: number;
+  monthIndex: number;
 }
 
-interface Service { 
-  id: string; 
-  customer: string; 
-  device: string; 
-  issue: string; 
-  technician: string; 
-  location: string; 
-  status: "pending" | "in-progress" | "completed" | "cancelled"; 
-  priority: "low" | "medium" | "high" | "urgent"; 
-  startedAt: string; 
-  eta: string; 
+interface Subscription {
+  id: string;
+  plan_name: string;
+  plan_slug: string;
+  status: string;
+  current_period_end: string;
+  price_idr: number;
+  billing_cycle: string;
+  auto_renew: boolean;
 }
 
-interface EngagementPoint { 
-  label: string; 
-  value: number; 
-  secondary?: number; 
+interface Order {
+  id: string;
+  order_number: string;
+  total_amount_idr: number;
+  status: string;
+  payment_method: string | null;
+  created_at: string;
 }
 
-interface QuickStats { 
-  todayVisitors: number; 
-  weekVisitors: number; 
-  avgResponseTime: string; 
-  completionRate: number; 
-  totalRevenue: number; 
+interface Invoice {
+  id: string;
+  invoice_number: string;
+  amount: number;
+  status: string;
+  issued_at: string;
+  paid_at?: string;
+  pdf_url?: string;
 }
 
-interface DashboardData { 
-  recentReviews: Review[]; 
-  activeServices: Service[]; 
-  engagementData: EngagementPoint[]; 
-  quickStats: QuickStats; 
-  recentActivity: any[]; 
+type ActivityType = 'user' | 'order' | 'payment' | 'alert';
+
+interface Activity {
+  id: string;
+  action: string;
+  user_name?: string;
+  created_at: string;
+  type: ActivityType;
 }
 
-type TimeRange = "7d" | "30d" | "90d";
-type ColorVariant = "blue" | "green" | "purple" | "orange";
+interface ActivityLog {
+  id: string;
+  action: string;
+  entity_type: string | null;
+  created_at: string;
+}
 
-// ==================== HELPER FUNCTIONS ====================
+interface DashboardStats {
+  totalRevenue: number;
+  activeUsers: number;
+  activeSubscriptions: number;
+  totalOrders: number;
+  recentOrders: Order[];
+  activeSubscriptionsList: Subscription[];
+  totalSpending: number;
+  invoices: Invoice[];
+  billingHistory: Array<{
+    id: string;
+    date: string;
+    description: string;
+    amount: number;
+    status: 'success' | 'failed' | 'pending';
+    payment_method: string;
+  }>;
+  activities: Activity[];
+  monthlyRevenue: MonthlyRevenue[];
+  cartItemsCount: number;
+  pendingOrdersCount: number;
+  globalTotalUsers: number;
+  globalTotalRevenue: number;
+  globalActiveServices: number;
+  globalPendingReviews: number;
+  globalNewComments: number;
+}
 
-function formatTimeAgo(dateString: string): string { 
-  const date = new Date(dateString); 
-  const now = new Date(); 
-  const diffMs = now.getTime() - date.getTime(); 
-  const diffMins = Math.floor(diffMs / 60000); 
-  const diffHours = Math.floor(diffMs / 3600000); 
-  const diffDays = Math.floor(diffMs / 86400000); 
+interface DashboardClientProps {
+  devMode?: boolean;
+}
+
+interface TopArticle {
+  id: string;
+  title: string;
+  slug: string;
+  views: number;
+  change: number | string;
+  category: string;
+  icon: string;
+}
+
+interface PortfolioItem {
+  name: string;
+  symbol: string;
+  value: string;
+  change: string;
+  positive: boolean;
+  icon: any;
+  color: string;
+}
+
+function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+function formatNumber(num: number): string {
+  if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
+  if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
+  return num.toString();
+}
+
+function getMonthName(monthIndex: number): string {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[monthIndex] || 'Jan';
+}
+
+function calculateMonthlyRevenue(orders: Order[], monthsBack: number = 6): MonthlyRevenue[] {
+  const now = new Date();
+  const result: MonthlyRevenue[] = [];
   
-  if (diffMins < 1) return "Just now"; 
-  if (diffMins < 60) return `${diffMins} min ago`; 
-  if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`; 
-  if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? "s" : ""} ago`; 
+  for (let i = monthsBack - 1; i >= 0; i--) {
+    const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const year = date.getFullYear();
+    const monthIndex = date.getMonth();
+    const monthName = getMonthName(monthIndex);
+    
+    const monthOrders = orders.filter(order => {
+      const orderDate = new Date(order.created_at);
+      return (
+        order.status === 'paid' &&
+        orderDate.getFullYear() === year &&
+        orderDate.getMonth() === monthIndex
+      );
+    });
+    
+    const revenue = monthOrders.reduce((sum, order) => {
+      return sum + (order.total_amount_idr || 0);
+    }, 0);
+    
+    result.push({
+      month: monthName,
+      revenue,
+      orders: monthOrders.length,
+      year,
+      monthIndex,
+    });
+  }
   
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" }); 
+  return result;
 }
 
-function mapDbReviewToReview(dbReview: any): Review { 
-  return { 
-    id: dbReview.id, 
-    userName: dbReview.user_name || "Anonymous", 
-    rating: dbReview.rating || 5, 
-    comment: dbReview.comment || dbReview.review_text || "", 
-    service: dbReview.device_type || "Service", 
-    timeAgo: formatTimeAgo(dbReview.created_at), 
-    status: dbReview.status || "pending",
-  }; 
+function mapEntityTypeToActivityType(entityType: string | null): ActivityType {
+  if (!entityType) return 'order';
+  const type = entityType.toLowerCase();
+  if (type === 'user' || type === 'profile') return 'user';
+  if (type === 'payment' || type === 'invoice') return 'payment';
+  if (type === 'alert' || type === 'notification') return 'alert';
+  return 'order';
 }
 
-function mapDbServiceToService(dbService: any): Service { 
-  const startedAt = new Date(dbService.created_at); 
-  const eta = new Date(startedAt.getTime() + 2 * 60 * 60 * 1000);
-  
-  return { 
-    id: dbService.id, 
-    customer: dbService.customer_name || "Customer", 
-    device: dbService.device_model || dbService.device_type || "Device", 
-    issue: dbService.issue_description || "No description", 
-    technician: dbService.technician?.name || "Unassigned", 
-    location: dbService.location || "Unknown", 
-    status: dbService.status || "pending", 
-    priority: dbService.priority || "medium", 
-    startedAt: startedAt.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false }), 
-    eta: eta.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false }),
-  }; 
-}
-
-// ==================== MAIN COMPONENT ====================
-
-export function DashboardClient({ 
-  devMode = false,
-}: { devMode?: boolean }) {
+export function DashboardClient({ devMode = false }: DashboardClientProps) {
   const router = useRouter();
-  const supabase = useMemo(() => createClient(), []);
-  const auth = useAuth();
-  
-  const userId = auth.user?.id || "";
-  const role = (auth.user?.user_metadata as any)?.role || "customer";
-  const isAdmin = role === 'admin' || role === 'super_admin';
-  
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [timeRange, setTimeRange] = useState<TimeRange>("7d");
+  const supabase = useMemo(() => getSupabaseBrowserClient(), []);
+
+  const { user, profile, loading, isAdmin, isSuperAdmin } = useAuth();
+  const isAdminUser = isAdmin;
+  const isSuperAdminUser = isSuperAdmin;
+
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [loadingData, setLoadingData] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [currentTime, setCurrentTime] = useState<string>('');
+  const [chartTimeframe, setChartTimeframe] = useState<string>('7D');
+  const [tableTimeframe, setTableTimeframe] = useState<string>('24H');
+
+  const [topArticles, setTopArticles] = useState<TopArticle[]>([]);
+  const [loadingArticles, setLoadingArticles] = useState(true);
 
   useEffect(() => {
-    if (devMode) return;
-    
-    if (!auth.loading && !auth.user) {
-      router.replace("/login?redirect=/dashboard");
-    }
-  }, [auth.loading, auth.user, router, devMode]);
+    setMounted(true);
+  }, []);
 
-  const fetchDashboardData = useCallback(async (manual = false) => {
-    if (!userId) return;
-    
-    try {
-      if (manual) {
-        setIsRefreshing(true);
-      } else {
-        setLoading(true);
-      }
-      setError(null);
-
+  useEffect(() => {
+    const updateTime = () => {
       const now = new Date();
-      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-      const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      setCurrentTime(now.toLocaleTimeString('en-GB', { hour12: false }));
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-      let startDate: Date;
-      switch (timeRange) {
-        case "30d": startDate = monthAgo; break;
-        case "90d": startDate = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000); break;
-        default: startDate = weekAgo; break;
-      }
+  useEffect(() => {
+    if (mounted && user && supabase) {
+      loadDashboardData();
+    }
+  }, [mounted, user, supabase]);
 
-      let servicesQuery = supabase
-        .from("services")
-        .select(`*, technician:profiles!technician_id(name)`);
-      
-      if (isAdmin) {
-        servicesQuery = servicesQuery
-          .in("status", ["pending", "in-progress"])
-          .order("created_at", { ascending: false })
-          .limit(5);
-      } else {
-        servicesQuery = servicesQuery
-          .eq("customer_id", userId)
-          .in("status", ["pending", "in-progress"])
-          .order("created_at", { ascending: false })
-          .limit(5);
+  useEffect(() => {
+    const fetchTopArticles = async () => {
+      setLoadingArticles(true);
+      const result = await articleActions.getTopArticles(6);
+      if (result.success && result.data) {
+        setTopArticles(result.data);
       }
+      setLoadingArticles(false);
+    };
+
+    fetchTopArticles();
+  }, []);
+
+  const loadDashboardData = useCallback(async () => {
+    if (!user || !supabase) {
+      console.warn('[Dashboard] Cannot load data: user or supabase not available');
+      setLoadingData(false);
+      return;
+    }
+
+    try {
+      setLoadingData(true);
 
       const [
-        { data: reviewsData, error: reviewsError },
-        { data: servicesData, error: servicesError },
-        { data: activityData, error: activityError },
-      ] = await Promise.all([
+        subscriptionsResult,
+        ordersResult,
+        invoicesResult,
+        activitiesResult,
+        cartResult,
+        pendingOrdersResult,
+      ] = await Promise.allSettled([
         supabase
-          .from("reviews")
-          .select("*")
-          .eq("is_deleted", false)
-          .order("created_at", { ascending: false })
+          .from('user_subscriptions')
+          .select(`
+            *,
+            subscription_plans (
+              name,
+              price_idr,
+              slug
+            )
+          `)
+          .eq('user_id', user.id)
+          .eq('status', 'active'),
+        
+        supabase
+          .from('orders')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
           .limit(5),
-        servicesQuery,
+        
         supabase
-          .from("audit_logs")
-          .select("*, profiles(name, email)")
-          .order("created_at", { ascending: false })
-          .limit(10),
+          .from('invoices')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('issued_at', { ascending: false })
+          .limit(5),
+        
+        supabase
+          .from('activity_logs')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(8),
+        
+        supabase
+          .from('cart_items')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', user.id),
+        
+        supabase
+          .from('orders')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .in('status', ['pending', 'processing']),
       ]);
 
-      if (reviewsError) console.warn("[Dashboard] Reviews error:", reviewsError.message);
-      if (servicesError) console.warn("[Dashboard] Services error:", servicesError.message);
-      if (activityError) console.warn("[Dashboard] Activity error:", activityError.message);
+      const subscriptions = subscriptionsResult.status === 'fulfilled' 
+        ? subscriptionsResult.value.data 
+        : null;
+      const orders = ordersResult.status === 'fulfilled' 
+        ? ordersResult.value.data as Order[] | null
+        : null;
+      const invoices = invoicesResult.status === 'fulfilled' 
+        ? invoicesResult.value.data || []
+        : [];
+      const activities = activitiesResult.status === 'fulfilled' 
+        ? activitiesResult.value.data as ActivityLog[] | null
+        : null;
+      const cartItemsCount = cartResult.status === 'fulfilled' 
+        ? cartResult.value.count || 0 
+        : 0;
+      const pendingOrdersCount = pendingOrdersResult.status === 'fulfilled' 
+        ? pendingOrdersResult.value.count || 0 
+        : 0;
 
-      let analyticsData: any[] = [];
-      let todayVisitorsCount = 0;
-      let weekVisitorsCount = 0;
-      let allServices: any[] = [];
+      if (subscriptionsResult.status === 'rejected') {
+        console.error('[Dashboard] Failed to load subscriptions:', subscriptionsResult.reason);
+      }
+      if (ordersResult.status === 'rejected') {
+        console.error('[Dashboard] Failed to load orders:', ordersResult.reason);
+      }
+      if (invoicesResult.status === 'rejected') {
+        console.error('[Dashboard] Failed to load invoices:', invoicesResult.reason);
+      }
+      if (activitiesResult.status === 'rejected') {
+        console.error('[Dashboard] Failed to load activities:', activitiesResult.reason);
+      }
 
-      if (isAdmin) {
+      const totalSpending = orders?.reduce((sum: number, order: Order) => {
+        return sum + (order.total_amount_idr || 0);
+      }, 0) || 0;
+
+      const monthlyRevenue = calculateMonthlyRevenue(orders || [], 6);
+
+      let globalTotalUsers = 0;
+      let globalTotalRevenue = 0;
+      let globalActiveServices = 0;
+      let globalPendingReviews = 0;
+      let globalNewComments = 0;
+
+      if (isAdminUser) {
         const [
-          { data: aData },
-          { count: tCount },
-          { count: wCount },
-          { data: sData },
-        ] = await Promise.all([
+          usersResult,
+          revenueResult,
+          servicesResult,
+          reviewsResult,
+          commentsResult,
+        ] = await Promise.allSettled([
+          supabase.from('profiles').select('*', { count: 'exact', head: true }),
           supabase
-            .from("analytics")
-            .select("created_at, event_type")
-            .gte("created_at", startDate.toISOString())
-            .order("created_at", { ascending: true }),
+            .from('orders')
+            .select('total_amount_idr')
+            .eq('status', 'paid'),
           supabase
-            .from("analytics")
-            .select("*", { count: "exact", head: true })
-            .gte("created_at", todayStart.toISOString()),
+            .from('services')
+            .select('*', { count: 'exact', head: true })
+            .in('status', ['pending', 'received', 'diagnosing', 'in-progress', 'quotation', 'quality-check']),
           supabase
-            .from("analytics")
-            .select("*", { count: "exact", head: true })
-            .gte("created_at", weekAgo.toISOString()),
+            .from('reviews')
+            .select('*', { count: 'exact', head: true })
+            .eq('is_deleted', false)
+            .or('status.eq.pending,status.is.null'),
           supabase
-            .from("services")
-            .select("status, price, created_at")
-            .gte("created_at", monthAgo.toISOString()),
+            .from('comments')
+            .select('*', { count: 'exact', head: true })
+            .eq('is_approved', true)
+            .eq('is_deleted', false)
+            .eq('is_spam', false)
+            .gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),
         ]);
 
-        analyticsData = aData || [];
-        todayVisitorsCount = tCount || 0;
-        weekVisitorsCount = wCount || 0;
-        allServices = sData || [];
+        globalTotalUsers = usersResult.status === 'fulfilled' 
+          ? usersResult.value.count || 0 
+          : 0;
+
+        const revenueData = revenueResult.status === 'fulfilled' 
+          ? revenueResult.value.data || [] 
+          : [];
+        globalTotalRevenue = revenueData.reduce((sum: number, o: any) => {
+          return sum + (o.total_amount_idr || 0);
+        }, 0);
+
+        globalActiveServices = servicesResult.status === 'fulfilled' 
+          ? servicesResult.value.count || 0 
+          : 0;
+        globalPendingReviews = reviewsResult.status === 'fulfilled' 
+          ? reviewsResult.value.count || 0 
+          : 0;
+        globalNewComments = commentsResult.status === 'fulfilled' 
+          ? commentsResult.value.count || 0 
+          : 0;
       }
 
-      const recentReviews = (reviewsData || []).map(mapDbReviewToReview);
-      const activeServices = (servicesData || []).map(mapDbServiceToService);
-      const engagementData: EngagementPoint[] = [];
-      
-      if (analyticsData.length > 0) {
-        const dayMap = new Map<string, { views: number; conversions: number }>();
-        
-        analyticsData.forEach((item) => {
-          const date = new Date(item.created_at);
-          const dayKey = date.toLocaleDateString("en-US", { weekday: "short" });
-          
-          if (!dayMap.has(dayKey)) {
-            dayMap.set(dayKey, { views: 0, conversions: 0 });
-          }
-          
-          const dayData = dayMap.get(dayKey)!;
-          
-          if (item.event_type === "page_view") {
-            dayData.views++;
-          } else if (item.event_type === "conversion") {
-            dayData.conversions++;
-          }
-        });
-        
-        dayMap.forEach((value, key) => {
-          engagementData.push({ 
-            label: key, 
-            value: value.views, 
-            secondary: value.conversions,
-          });
-        });
-      }
+      const mappedSubscriptions: Subscription[] = subscriptions?.map((sub: any) => ({
+        id: sub.id,
+        plan_name: sub.subscription_plans?.name || 'Unknown Plan',
+        plan_slug: sub.subscription_plans?.slug || 'unknown',
+        status: sub.status || 'active',
+        current_period_end: sub.current_period_end || new Date().toISOString(),
+        price_idr: sub.subscription_plans?.price_idr || 0,
+        billing_cycle: sub.billing_cycle || 'monthly',
+        auto_renew: sub.auto_renew || false,
+      })) || [];
 
-      const completedServices = allServices.filter((s) => s.status === "completed");
-      const totalServices = allServices.length;
-      const completionRate = totalServices > 0 
-        ? Math.round((completedServices.length / totalServices) * 100) 
-        : 0;
-      
-      const totalRevenue = completedServices.reduce((sum, s) => {
-        const price = parseFloat(s.price || "0");
-        return sum + (isNaN(price) ? 0 : price);
-      }, 0);
+      const mappedInvoices: Invoice[] = (invoices as any[]).map((inv: any) => ({
+        id: inv.id,
+        invoice_number: inv.invoice_number || inv.number || 'INV-UNKNOWN',
+        amount: inv.amount || inv.total_amount || inv.total_amount_idr || 0,
+        status: inv.status || 'open',
+        issued_at: inv.issued_at || inv.created_at || new Date().toISOString(),
+        paid_at: inv.paid_at || null,
+        pdf_url: inv.pdf_url || null,
+      }));
 
-      setData({
-        recentReviews,
-        activeServices,
-        engagementData,
-        quickStats: {
-          todayVisitors: todayVisitorsCount,
-          weekVisitors: weekVisitorsCount,
-          avgResponseTime: "8 min",
-          completionRate,
-          totalRevenue,
-        },
-        recentActivity: activityData || [],
+      const mappedActivities: Activity[] = activities?.map((a: ActivityLog) => ({
+        id: a.id,
+        action: a.action,
+        created_at: a.created_at,
+        type: mapEntityTypeToActivityType(a.entity_type),
+      })) || [];
+
+      setStats({
+        totalRevenue: totalSpending,
+        activeUsers: 0,
+        activeSubscriptions: mappedSubscriptions.length,
+        totalOrders: orders?.length || 0,
+        recentOrders: orders || [],
+        activeSubscriptionsList: mappedSubscriptions,
+        totalSpending,
+        invoices: mappedInvoices,
+        billingHistory: orders?.map((o: Order) => ({
+          id: o.id,
+          date: o.created_at,
+          description: `Order #${o.order_number}`,
+          amount: o.total_amount_idr,
+          status: o.status === 'paid' ? 'success' : o.status === 'failed' ? 'failed' : 'pending',
+          payment_method: o.payment_method || 'Unknown',
+        })) || [],
+        activities: mappedActivities,
+        monthlyRevenue,
+        cartItemsCount,
+        pendingOrdersCount,
+        globalTotalUsers,
+        globalTotalRevenue,
+        globalActiveServices,
+        globalPendingReviews,
+        globalNewComments,
+      });
+
+      setLastUpdated(new Date());
+      
+      console.log('[Dashboard] ✅ Data loaded successfully', {
+        orders: orders?.length || 0,
+        subscriptions: mappedSubscriptions.length,
+        invoices: mappedInvoices.length,
+        activities: mappedActivities.length,
+        monthlyRevenue: monthlyRevenue.length,
       });
       
-      setLastUpdated(new Date());
-    } catch (err) {
-      console.error("[Dashboard] Error:", err);
-      setError(err instanceof Error ? err.message : "Failed to load dashboard data");
+    } catch (error) {
+      console.error('[Dashboard] Failed to load data:', error);
+      toast.error('Gagal memuat data dashboard', {
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
     } finally {
-      setLoading(false);
+      setLoadingData(false);
       setIsRefreshing(false);
     }
-  }, [timeRange, supabase, isAdmin, userId]);
+  }, [user, supabase, isAdminUser]);
 
-  useEffect(() => {
-    if (userId && !auth.loading) {
-      fetchDashboardData();
-      const interval = setInterval(() => fetchDashboardData(), 30000);
-      return () => clearInterval(interval);
+  const handleRefresh = useCallback(async () => {
+    if (isRefreshing) return;
+    
+    setIsRefreshing(true);
+    await loadDashboardData();
+    
+    toast.success('Data diperbarui', {
+      description: 'Dashboard data telah di-refresh',
+      duration: 2000,
+    });
+  }, [isRefreshing, loadDashboardData]);
+
+  const portfolioItems: PortfolioItem[] = [
+    {
+      name: 'Subscriptions',
+      symbol: 'ACTIVE/PLAN',
+      value: formatNumber(stats?.activeSubscriptions || 0),
+      change: '+3.1%',
+      positive: true,
+      icon: Package,
+      color: 'from-green-500 to-emerald-600',
+    },
+    {
+      name: 'Orders',
+      symbol: 'TOTAL/ALL',
+      value: formatNumber(stats?.totalOrders || 0),
+      change: '+0.8%',
+      positive: true,
+      icon: ShoppingCart,
+      color: 'from-blue-500 to-cyan-600',
+    },
+    {
+      name: 'Revenue',
+      symbol: 'IDR/MONTH',
+      value: formatCurrency(stats?.globalTotalRevenue || 0),
+      change: '-1.2%',
+      positive: false,
+      icon: DollarSign,
+      color: 'from-purple-500 to-pink-600',
+    },
+    {
+      name: 'Services',
+      symbol: 'ACTIVE/NOW',
+      value: formatNumber(stats?.globalActiveServices || 0),
+      change: '+5.6%',
+      positive: true,
+      icon: Wrench,
+      color: 'from-amber-500 to-orange-600',
+    },
+  ];
+
+  const chartData = useMemo(() => {
+    const data = stats?.monthlyRevenue || [];
+    return data.map((item, index) => ({
+      label: item.month,
+      value: item.revenue,
+      date: `${item.month} ${item.year}`,
+      change: index > 0 
+        ? ((item.revenue - data[index - 1].revenue) / (data[index - 1].revenue || 1) * 100).toFixed(2)
+        : '0',
+    }));
+  }, [stats?.monthlyRevenue]);
+
+  const maxChartValue = useMemo(() => {
+    return Math.max(...chartData.map(d => d.value), 1);
+  }, [chartData]);
+
+  const chartPath = useMemo(() => {
+    if (chartData.length === 0) return '';
+    const width = 100;
+    const height = 100;
+    const points = chartData.map((d, i) => {
+      const x = (i / (chartData.length - 1)) * width;
+      const y = height - (d.value / maxChartValue) * height * 0.8 - 10;
+      return `${x},${y}`;
+    });
+    return `M ${points.join(' L ')}`;
+  }, [chartData, maxChartValue]);
+
+  const chartAreaPath = useMemo(() => {
+    if (chartData.length === 0) return '';
+    const width = 100;
+    const height = 100;
+    const points = chartData.map((d, i) => {
+      const x = (i / (chartData.length - 1)) * width;
+      const y = height - (d.value / maxChartValue) * height * 0.8 - 10;
+      return `${x},${y}`;
+    });
+    return `M 0,${height} L ${points.join(' L ')} L ${width},${height} Z`;
+  }, [chartData, maxChartValue]);
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'paid':
+      case 'success':
+        return <CheckCircle2 className="w-4 h-4 text-green-500" />;
+      case 'failed':
+        return <XCircle className="w-4 h-4 text-red-500" />;
+      case 'pending':
+      case 'processing':
+        return <Loader2 className="w-4 h-4 text-yellow-500 animate-spin" />;
+      default:
+        return <AlertCircle className="w-4 h-4 text-gray-500" />;
     }
-  }, [fetchDashboardData, userId, auth.loading]);
-
-  useEffect(() => {
-    if (!userId || auth.loading) return;
-
-    const reviewsChannel = supabase
-      .channel('dashboard-reviews')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'reviews' },
-        () => fetchDashboardData()
-      )
-      .subscribe();
-
-    const servicesChannel = supabase
-      .channel('dashboard-services')
-      .on('postgres_changes',
-        { event: '*', schema: 'public', table: 'services' },
-        () => fetchDashboardData()
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(reviewsChannel);
-      supabase.removeChannel(servicesChannel);
-    };
-  }, [userId, auth.loading, supabase, fetchDashboardData]);
-
-  const handleManualRefresh = async () => {
-    await fetchDashboardData(true);
   };
 
-  if (auth.loading) {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'paid':
+      case 'success':
+        return 'text-green-500';
+      case 'failed':
+        return 'text-red-500';
+      case 'pending':
+      case 'processing':
+        return 'text-yellow-500';
+      default:
+        return 'text-gray-500';
+    }
+  };
+
+  const generateSparkline = (positive: boolean) => {
+    const points = Array.from({ length: 20 }, () => Math.random() * 100);
+    if (positive) {
+      points.sort((a, b) => a - b + (Math.random() - 0.5) * 20);
+    } else {
+      points.sort((a, b) => b - a + (Math.random() - 0.5) * 20);
+    }
+    const path = points.map((p, i) => {
+      const x = (i / (points.length - 1)) * 100;
+      return `${x},${100 - p}`;
+    }).join(' ');
+    return path;
+  };
+
+  if (!mounted || loading || loadingData) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-blue-500" />
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Memverifikasi sesi...
-          </p>
+      <div className="min-h-screen bg-[#0a0e1a] p-6">
+        <div className="max-w-[1920px] mx-auto">
+          <div className="grid grid-cols-12 gap-6">
+            <div className="col-span-12 lg:col-span-3 space-y-6">
+              <Skeleton className="h-64 w-full rounded-2xl bg-gray-900/50" />
+              <Skeleton className="h-96 w-full rounded-2xl bg-gray-900/50" />
+            </div>
+            <div className="col-span-12 lg:col-span-9 space-y-6">
+              <div className="grid grid-cols-4 gap-4">
+                {[1, 2, 3, 4].map(i => (
+                  <Skeleton key={i} className="h-32 w-full rounded-xl bg-gray-900/50" />
+                ))}
+              </div>
+              <Skeleton className="h-80 w-full rounded-2xl bg-gray-900/50" />
+              <Skeleton className="h-96 w-full rounded-2xl bg-gray-900/50" />
+            </div>
+          </div>
         </div>
       </div>
-    );
-  }
-
-  if (!auth.user && !devMode) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-blue-500" />
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Redirecting to login...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (loading && !data) {
-    return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <div 
-              key={i} 
-              className="h-32 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10 animate-pulse" 
-            />
-          ))}
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 h-80 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10 animate-pulse" />
-          <div className="h-80 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10 animate-pulse" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error && !data) {
-    return (
-      <GlassCard className="text-center py-12">
-        <EmptyState 
-          icon={Activity} 
-          title="Failed to Load" 
-          description={error} 
-        />
-        <button
-          onClick={handleManualRefresh}
-          className="mt-4 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm font-medium transition-colors"
-        >
-          Retry
-        </button>
-      </GlassCard>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <PageHeader
-            title={isAdmin ? "Admin Dashboard" : "My Dashboard"}
-            description={isAdmin 
-              ? "Monitor your business performance and manage operations" 
-              : "Track your services and account activity"
-            }
-            icon={<LayoutDashboard className="text-blue-500" size={24} />}
-            badge={devMode ? "DEV MODE" : undefined}
-          />
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleManualRefresh}
-            disabled={isRefreshing}
-            className="p-2 rounded-lg bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10 hover:bg-white/70 dark:hover:bg-white/10 transition-all disabled:opacity-50"
-            aria-label="Refresh data"
-            title="Refresh data"
-          >
-            <RefreshCw 
-              className={`h-4 w-4 text-slate-600 dark:text-slate-400 ${
-                isRefreshing ? 'animate-spin' : ''
-              }`} 
-            />
-          </button>
-          
-          {lastUpdated && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span>Live • {lastUpdated.toLocaleTimeString()}</span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {isAdmin ? (
-          <>
-            <QuickStatCard icon={Activity} label="Today's Visitors" value={data?.quickStats.todayVisitors ?? 0} trend={12} color="blue" />
-            <QuickStatCard icon={TrendingUp} label="This Week" value={data?.quickStats.weekVisitors ?? 0} trend={8} color="green" />
-            <QuickStatCard icon={Clock} label="Avg Response" value={data?.quickStats.avgResponseTime ?? "8 min"} trend={-5} color="purple" />
-            <QuickStatCard icon={Zap} label="Completion Rate" value={`${data?.quickStats.completionRate ?? 0}%`} trend={3} color="orange" />
-          </>
-        ) : (
-          <>
-            <QuickStatCard icon={Wrench} label="My Active Services" value={data?.activeServices.length ?? 0} trend={0} color="blue" />
-            <QuickStatCard icon={Star} label="My Reviews" value={data?.recentReviews.length ?? 0} trend={0} color="purple" />
-            <QuickStatCard icon={Clock} label="Avg Response" value="8 min" trend={0} color="green" />
-            <QuickStatCard icon={User} label="Account Status" value="Active" trend={0} color="orange" />
-          </>
-        )}
-      </div>
-
-      {isAdmin && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <GlassCard>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                  Total Revenue (30 days)
-                </p>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white font-mono">
-                  Rp {(data?.quickStats.totalRevenue ?? 0).toLocaleString("id-ID")}
-                </h3>
-              </div>
-              <div className="p-3 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 shadow-lg">
-                <DollarSign className="text-white" size={24} />
-              </div>
-            </div>
-          </GlassCard>
-          
-          <GlassCard>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                  Global Active Services
-                </p>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white font-mono">
-                  {data?.activeServices.length ?? 0}
-                </h3>
-              </div>
-              <div className="p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg">
-                <Wrench className="text-white" size={24} />
-              </div>
-            </div>
-          </GlassCard>
-        </div>
-      )}
-
-      {isAdmin && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
-            <GlassCard className="h-full">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <BarChart3 className="text-blue-500" size={24} />
-                    Engagement Analytics
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                    Track your website performance over time
-                  </p>
+    <div className="min-h-screen bg-[#0a0e1a] p-4 sm:p-6">
+      <div className="max-w-[1920px] mx-auto">
+        <div className="grid grid-cols-12 gap-6">
+          <div className="col-span-12 lg:col-span-3 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="balance-card"
+            >
+              <div className="balance-header">
+                <span className="balance-title">My Balance</span>
+                <div className="chain-selector">
+                  <span className="text-yellow-500">◈</span>
+                  <span className="chain-text">
+                    {stats?.activeSubscriptionsList?.[0]?.plan_name || 'Free Plan'}
+                  </span>
                 </div>
-                <div className="flex gap-2">
-                  {(["7d", "30d", "90d"] as const).map((range) => (
-                    <button
-                      key={range}
-                      onClick={() => setTimeRange(range)}
-                      className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                        timeRange === range
-                          ? "bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg"
-                          : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
-                      }`}
+              </div>
+
+              <div className="balance-amount">
+                {formatCurrency(stats?.totalSpending || 0)}
+              </div>
+
+              <div className="balance-meta">
+                <span className="balance-time">
+                  <Clock className="w-3 h-3" />
+                  {currentTime}
+                </span>
+                <button
+                  onClick={handleRefresh}
+                  className="refresh-btn"
+                  disabled={isRefreshing}
+                >
+                  <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+              </div>
+
+              <div className="action-grid">
+                <button
+                  onClick={() => router.push('/subscribe')}
+                  className="action-btn"
+                >
+                  <Wallet className="w-4 h-4" />
+                  Deposit
+                </button>
+                <button
+                  onClick={() => router.push('/dashboard/billing')}
+                  className="action-btn"
+                >
+                  <Send className="w-4 h-4" />
+                  Withdraw
+                </button>
+                <button
+                  onClick={() => router.push('/cart')}
+                  className="action-btn"
+                >
+                  <ArrowLeftRight className="w-4 h-4" />
+                  Swap
+                </button>
+                <button
+                  onClick={() => router.push('/dashboard/orders')}
+                  className="action-btn"
+                >
+                  <Repeat className="w-4 h-4" />
+                  Transfer
+                </button>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="assets-list-card"
+            >
+              <div className="card-header">
+                <h3 className="card-title">Top Articles</h3>
+                <button className="more-btn">
+                  <MoreHorizontal className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="assets-header">
+                <span>Artikel</span>
+                <span>Views</span>
+                <span>Trend</span>
+              </div>
+
+              <div className="space-y-1">
+                {loadingArticles ? (
+                  [...Array(5)].map((_, i) => (
+                    <div key={i} className="flex items-center gap-3 p-2 animate-pulse">
+                      <div className="w-8 h-8 rounded bg-gray-800" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-3 bg-gray-800 rounded w-3/4" />
+                        <div className="h-2 bg-gray-800 rounded w-1/2" />
+                      </div>
+                    </div>
+                  ))
+                ) : topArticles.length === 0 ? (
+                  <div className="text-center py-4 text-sm text-gray-500">
+                    Belum ada data artikel
+                  </div>
+                ) : (
+                  topArticles.map((article) => (
+                    <div
+                      key={article.id}
+                      className="asset-item cursor-pointer"
+                      onClick={() => router.push(`/${article.slug}`)}
                     >
-                      {range === "7d" ? "7 Days" : range === "30d" ? "30 Days" : "90 Days"}
+                      <div className="asset-left">
+                        <div className="asset-icon">
+                          <span className="text-lg">{article.icon}</span>
+                        </div>
+                        <div className="asset-info">
+                          <span className="asset-name line-clamp-1">{article.title}</span>
+                          <span className="asset-symbol">{article.category}</span>
+                        </div>
+                      </div>
+                      <div className="asset-right">
+                        <div className="asset-price text-xs">
+                          {article.views.toLocaleString()} views
+                        </div>
+                        <div className={`asset-change ${Number(article.change) >= 0 ? 'asset-change-positive' : 'asset-change-negative'}`}>
+                          {Number(article.change) >= 0 ? '+' : ''}{article.change}%
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="col-span-12 lg:col-span-9 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="portfolio-grid"
+            >
+              {portfolioItems.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <div key={index} className="portfolio-card">
+                    <div className="portfolio-card-header">
+                      <div className="portfolio-card-info">
+                        <span className="portfolio-card-label">{item.name}</span>
+                        <span className="portfolio-card-pair">{item.symbol}</span>
+                      </div>
+                    </div>
+                    <div className="portfolio-card-value">{item.value}</div>
+                    <div className="portfolio-card-footer">
+                      <span className="portfolio-card-period">vs Last Week</span>
+                      <span className={`portfolio-card-change ${item.positive ? 'change-positive' : 'change-negative'}`}>
+                        {item.positive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                        {item.change}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="chart-card"
+            >
+              <div className="chart-header">
+                <div className="chart-left">
+                  <span className="chart-label">Portfolio Value</span>
+                  <div className="chart-value">
+                    {formatCurrency(stats?.totalSpending || 0)}
+                  </div>
+                  <div className="chart-change-wrapper">
+                    <span className="chart-change">
+                      <TrendingUp className="w-4 h-4" />
+                      +31% vs Last 24 hours
+                    </span>
+                  </div>
+                </div>
+                <div className="chart-tabs">
+                  {['12H', '2H', '1D', '7D', '1M', '1Y'].map((tf) => (
+                    <button
+                      key={tf}
+                      onClick={() => setChartTimeframe(tf)}
+                      className={chartTimeframe === tf ? 'chart-tab-active' : 'chart-tab'}
+                    >
+                      {tf}
                     </button>
                   ))}
                 </div>
               </div>
-              
-              {data?.engagementData && data.engagementData.length > 0 ? (
-                <EngagementChart data={data.engagementData} />
-              ) : (
-                <EmptyState icon={BarChart3} title="No Analytics Data" description="Analytics data will appear here once you have traffic." />
-              )}
-            </GlassCard>
-          </div>
-          
-          <GlassCard className="h-full">
-            <div className="mb-6">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Calendar className="text-purple-500" size={24} />
-                Recent Activity
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Latest actions on your platform
-              </p>
+
+              <div className="chart-container">
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="w-full h-full"
+                >
+                  <defs>
+                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="rgb(34, 197, 94)" stopOpacity="0.3" />
+                      <stop offset="100%" stopColor="rgb(34, 197, 94)" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d={chartAreaPath} fill="url(#chartGradient)" />
+                  <path d={chartPath} stroke="rgb(34, 197, 94)" strokeWidth="0.5" fill="none" />
+                </svg>
+
+                {chartData.length > 0 && (
+                  <div className="absolute top-1/2 right-1/4 bg-gray-900/95 border border-gray-800 rounded-xl px-4 py-3 shadow-2xl backdrop-blur-xl">
+                    <div className="tooltip-date">
+                      {chartData[chartData.length - 1]?.date || 'June 2026'}
+                    </div>
+                    <div className="tooltip-value">
+                      {formatCurrency(chartData[chartData.length - 1]?.value || 0)}
+                    </div>
+                    <div className="tooltip-change">
+                      <TrendingUp className="w-3 h-3" />
+                      +{chartData[chartData.length - 1]?.change || 0}%
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="chart-x-axis">
+                {chartData.map((d, i) => (
+                  <span key={i} className="chart-x-label">{d.label}</span>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="transactions-card"
+            >
+              <div className="transactions-header">
+                <h3 className="transactions-title">Recent transactions</h3>
+                <div className="transactions-controls">
+                  <div className="transactions-search">
+                    <Search className="transactions-search-icon" />
+                    <input
+                      type="text"
+                      placeholder="Search"
+                      className="transactions-search-input"
+                    />
+                  </div>
+                  <div className="transactions-tabs">
+                    {['1D', '7D', '1M', '1Y'].map((tf) => (
+                      <button
+                        key={tf}
+                        onClick={() => setTableTimeframe(tf)}
+                        className={tableTimeframe === tf ? 'transactions-tab-active' : 'transactions-tab'}
+                      >
+                        {tf}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="transactions-timeframe">
+                    <button className="transactions-timeframe-btn">
+                      {tableTimeframe}
+                      <Filter className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="table-container">
+                <div className="table-header">
+                  <div className="table-row-header">
+                    <div className="table-cell-header" style={{ width: '40px' }}>
+                      <input type="checkbox" className="cell-checkbox" />
+                    </div>
+                    <div className="table-cell-header sortable" style={{ flex: 1 }}>
+                      Assets
+                    </div>
+                    <div className="table-cell-header sortable" style={{ width: '120px' }}>
+                      Price
+                    </div>
+                    <div className="table-cell-header sortable" style={{ width: '100px' }}>
+                      24h Change
+                    </div>
+                    <div className="table-cell-header sortable" style={{ width: '100px' }}>
+                      7d Change
+                    </div>
+                    <div className="table-cell-header sortable" style={{ width: '140px' }}>
+                      Volume (24h)
+                    </div>
+                    <div className="table-cell-header" style={{ width: '120px' }}>
+                      24h Trend
+                    </div>
+                    <div className="table-cell-header sortable" style={{ width: '140px' }}>
+                      Market Cap
+                    </div>
+                  </div>
+                </div>
+
+                <div className="table-body">
+                  {stats?.recentOrders?.map((order) => {
+                    const isPositive = order.status === 'paid';
+                    const change24h = isPositive ? 34.5 : -28.9;
+                    const change7d = isPositive ? 29.8 : -31.2;
+                    const volume = `$${(Math.random() * 50000).toFixed(1)}B`;
+                    const marketCap = `$${(Math.random() * 100000).toFixed(1)}T`;
+
+                    return (
+                      <div key={order.id} className="table-row">
+                        <div className="table-cell" style={{ width: '40px' }}>
+                          <input type="checkbox" className="cell-checkbox" />
+                        </div>
+                        <div className="table-cell cell-asset" style={{ flex: 1 }}>
+                          <div className="cell-asset-icon bg-gradient-to-br from-green-500 to-emerald-600">
+                            <ShoppingCart className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="cell-asset-info">
+                            <span className="cell-asset-name">{order.order_number}</span>
+                            <span className="cell-asset-symbol">
+                              {order.payment_method || 'Unknown'}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="table-cell cell-price" style={{ width: '120px' }}>
+                          {formatCurrency(order.total_amount_idr)}
+                        </div>
+                        <div className={`table-cell cell-change ${isPositive ? 'change-positive' : 'change-negative'}`} style={{ width: '100px' }}>
+                          {isPositive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                          {change24h >= 0 ? '+' : ''}{change24h}%
+                        </div>
+                        <div className={`table-cell cell-change ${change7d >= 0 ? 'change-positive' : 'change-negative'}`} style={{ width: '100px' }}>
+                          {change7d >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                          {change7d >= 0 ? '+' : ''}{change7d}%
+                        </div>
+                        <div className="table-cell cell-volume" style={{ width: '140px' }}>
+                          {volume}
+                        </div>
+                        <div className="table-cell cell-trend" style={{ width: '120px' }}>
+                          <svg viewBox="0 0 100 100" className="trend-sparkline" preserveAspectRatio="none">
+                            <polyline
+                              points={generateSparkline(isPositive)}
+                              className={isPositive ? 'sparkline-up' : 'sparkline-down'}
+                              fill="none"
+                              strokeWidth="2"
+                            />
+                          </svg>
+                        </div>
+                        <div className="table-cell cell-market-cap" style={{ width: '140px' }}>
+                          {marketCap}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {(!stats?.recentOrders || stats.recentOrders.length === 0) && (
+                    <div className="empty-state">
+                      <FileText className="empty-icon" />
+                      <p className="empty-title">No recent transactions</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
+              >
+                <SubscriptionList subscriptions={stats?.activeSubscriptionsList || []} />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.5 }}
+              >
+                <InvoiceList invoices={stats?.invoices || []} />
+              </motion.div>
             </div>
-            <ActivityFeed activities={data?.recentActivity || []} />
-          </GlassCard>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+              >
+                <BillingHistory entries={stats?.billingHistory || []} />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.5 }}
+              >
+                <TaxInfo totalTaxCollected={(stats?.totalSpending || 0) * 0.11} />
+              </motion.div>
+            </div>
+
+            {lastUpdated && (
+              <div className="mt-8 text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span>Last updated: {lastUpdated.toLocaleTimeString('id-ID')}</span>
+                {profile?.two_factor_enabled && (
+                  <span className="ml-2 inline-flex items-center gap-1 text-green-500">
+                    <ShieldCheck className="w-3 h-3" />
+                    2FA Enabled
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <GlassCard>
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                {isAdmin ? "Recent Reviews" : "My Recent Reviews"}
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                {isAdmin ? "Latest customer feedback" : "Your latest feedback"}
-              </p>
-            </div>
-            {isAdmin && (
-              <Link href="/dashboard/reviews" className="text-sm text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">
-                View all <ArrowUpRight size={16} />
-              </Link>
-            )}
-          </div>
-          
-          {data?.recentReviews && data.recentReviews.length > 0 ? (
-            <RecentReviews reviews={data.recentReviews} />
-          ) : (
-            <EmptyState icon={Star} title="No Reviews Yet" description="Reviews will appear here." />
-          )}
-        </GlassCard>
-
-        <GlassCard>
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                {isAdmin ? "Active Services" : "My Active Services"}
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                {isAdmin ? "Currently ongoing repairs" : "Your ongoing repairs"}
-              </p>
-            </div>
-            {isAdmin && (
-              <Link href="/dashboard/services" className="text-sm text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">
-                View all <ArrowUpRight size={16} />
-              </Link>
-            )}
-          </div>
-          
-          {data?.activeServices && data.activeServices.length > 0 ? (
-            <ActiveServices services={data.activeServices} />
-          ) : (
-            <EmptyState icon={Zap} title="No Active Services" description="Active service requests will appear here." />
-          )}
-        </GlassCard>
       </div>
-
-      {isAdmin && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <GlassCard className="lg:col-span-2">
-            <div className="mb-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">System Status</h3>
-              <p className="text-xs text-slate-500 mt-0.5">Real-time monitoring</p>
-            </div>
-            <SystemStatus />
-          </GlassCard>
-          
-          <GlassCard>
-            <div className="mb-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Quick Info</h3>
-              <p className="text-xs text-slate-500 mt-0.5">Dashboard statistics</p>
-            </div>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10">
-                <span className="text-sm text-slate-600 dark:text-slate-400">Total Reviews</span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
-                  {data?.recentReviews.length ?? 0}
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10">
-                <span className="text-sm text-slate-600 dark:text-slate-400">Completion Rate</span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
-                  {data?.quickStats.completionRate ?? 0}%
-                </span>
-              </div>
-            </div>
-          </GlassCard>
-        </div>
-      )}
     </div>
-  );
-}
-
-// ==================== SUB-COMPONENTS ====================
-
-const STAT_COLOR_CLASSES: Record<ColorVariant, string> = {
-  blue: "from-blue-500 to-cyan-500",
-  green: "from-green-500 to-emerald-500",
-  purple: "from-purple-500 to-pink-500",
-  orange: "from-orange-500 to-amber-500",
-};
-
-function QuickStatCard({ 
-  icon: Icon, 
-  label, 
-  value, 
-  trend, 
-  color 
-}: { 
-  icon: LucideIcon; 
-  label: string; 
-  value: string | number; 
-  trend: number; 
-  color: ColorVariant;
-}) {
-  return (
-    <GlassCard className="group hover:scale-[1.02] transition-all">
-      <div className="flex items-center justify-between mb-3">
-        <div className={`p-2.5 rounded-xl bg-gradient-to-br ${STAT_COLOR_CLASSES[color]} shadow-lg`}>
-          <Icon className="text-white" size={20} />
-        </div>
-        {trend !== 0 && (
-          <div className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold ${
-            trend > 0 
-              ? "bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20" 
-              : "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20"
-          }`}>
-            {trend > 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
-            {Math.abs(trend)}%
-          </div>
-        )}
-      </div>
-      <div>
-        <p className="text-2xl font-bold text-slate-900 dark:text-white font-mono">{value}</p>
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
-          {label}
-        </p>
-      </div>
-    </GlassCard>
   );
 }

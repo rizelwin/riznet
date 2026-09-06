@@ -21,7 +21,6 @@ export function SearchWithSuggestions({ trendingTags }: SearchWithSuggestionsPro
     setIsOpen(value.length > 0);
     
     if (value.length > 2) {
-      // Simulate suggestions (replace with actual API call)
       const filtered = trendingTags.filter(tag =>
         tag.toLowerCase().includes(value.toLowerCase())
       );
@@ -58,7 +57,6 @@ export function SearchWithSuggestions({ trendingTags }: SearchWithSuggestionsPro
         )}
       </div>
 
-      {/* Suggestions Dropdown */}
       {isOpen && suggestions.length > 0 && (
         <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl z-50 overflow-hidden">
           {suggestions.map((suggestion, i) => (
@@ -74,7 +72,6 @@ export function SearchWithSuggestions({ trendingTags }: SearchWithSuggestionsPro
         </div>
       )}
 
-      {/* Trending Tags */}
       {!query && (
         <div className="mt-3 flex items-center gap-2 flex-wrap">
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">

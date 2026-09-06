@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mempercepat Koneksi WiFi di Rumah — Tips Praktis oleh Teknisi Riz.Net"
 slug: "cara-percepat-koneksi-wifi-di-rumah"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Speedtest 100 Mbps, tapi download hanya 2 MB/s? Ini penyebab & solusinya."
-thumbnail: "/og/cara-percepat-koneksi-wifi-di-rumah.jpg"
+thumbnail: "/og/cara-percepat-koneksi-wifi-di-rumah.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-percepat-koneksi-wifi-di-rumah"

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Fix Error 0x800f0922 Windows 10 Gagal Install Update"
 slug: "fix-error-0x800f0922-windows-10-gagal-install-update"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/fix-error-0x800f0922-windows-10-gagal-install-update.jpg"
+thumbnail: "/og/fix-error-0x800f0922-windows-10-gagal-install-update.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/fix-error-0x800f0922-windows-10-gagal-install-update"

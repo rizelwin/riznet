@@ -1,10 +1,10 @@
----
+﻿---
 title: "IP Address Tidak Valid? Ini 5 Cara Memperbaikinya di Windows 10/11"
 slug: "ip-address-tidak-valid-windows-perbaikan"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Error 'IP address is not valid' muncul setelah update Windows."
-thumbnail: "/og/ip-address-tidak-valid-windows-perbaikan.jpg"
+thumbnail: "/og/ip-address-tidak-valid-windows-perbaikan.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//ip-address-tidak-valid-windows-perbaikan."

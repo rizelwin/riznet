@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Hardisk External Tidak Terdeteksi Di Windows 11"
 slug: "solusi-hardisk-external-tidak-terdeteksi-di-windows-11"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-hardisk-external-tidak-terdeteksi-di-windows-11.jpg"
+thumbnail: "/og/solusi-hardisk-external-tidak-terdeteksi-di-windows-11.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-hardisk-external-tidak-terdeteksi-di-windows-11"

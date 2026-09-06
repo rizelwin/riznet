@@ -1,55 +1,96 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useState, useEffect } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import { useUser } from './hooks/useUser';
+import { useAuth } from '@/hooks/useAuth';
 import { useComments } from './hooks/useComments';
 import { useCommentActions } from './hooks/useCommentActions';
 import { useToast } from './hooks/useToast';
 import { CommentForm } from './CommentForm';
-import { SortButtons } from './SortButtons';
 import { CommentList } from './CommentList';
-import { ToastContainer } from './Toast';
-import SubscribeSection from '@/components/SubscribeSection';
-import { useUserInfo } from '@/hooks/useUserInfo';
-import type { Comment } from './types';
+import { SortButtons } from './SortButtons';
+import { ToastContainer } from './ToastContainer';
+import { Button } from '@/components/ui/button';
+import { Loader2, MessageCircle, MessageSquareOff } from 'lucide-react';
 
 interface CommentSectionProps {
   slug: string;
-  initialComments?: Comment[];
-  isAdmin?: boolean;
-  currentUserId?: string | null;
 }
 
-export default function CommentSection({ 
-  slug, 
-  initialComments = [],
-  isAdmin: propIsAdmin = false,
-  currentUserId: propCurrentUserId = null,
-}: CommentSectionProps) {
-  const pagePath = `/${slug}`;
-  
-  const { user, isAdmin: hookIsAdmin, isLoading: isLoadingUser } = useUserInfo();
+export default function CommentSection({ slug }: CommentSectionProps) {
   const { toasts, addToast, removeToast } = useToast();
   
-  const isAdmin = propIsAdmin || hookIsAdmin;
-  const currentUserId = propCurrentUserId || user?.id || null;
+  const { user: userInfo, isLoading: userLoading, adminName } = useUser();
+  const { user: authUser, isAdmin: authIsAdmin } = useAuth();
+
+  const isUserAdmin = 
+    authIsAdmin === true || 
+    authUser?.email?.toLowerCase() === 'rizelwinhaner@gmail.com';
+
+  const currentUserId = authUser?.id || null;
   
-  const adminName = user?.user_metadata?.full_name || 
-                    user?.email?.split('@')[0] || 
-                    'Admin';
-  
+  const [isCommentsEnabled, setIsCommentsEnabled] = useState(true);
+  const [isLoadingSettings, setIsLoadingSettings] = useState(true);
+
+  useEffect(() => {
+    const checkSettings = async () => {
+      try {
+        const supabase = createClient();
+        const { data } = await supabase
+          .from('site_settings')
+          .select('value')
+          .eq('key', 'comments_enabled')
+          .single();
+        
+        if (data) {
+          setIsCommentsEnabled((data.value as { enabled: boolean }).enabled ?? true);
+        }
+      } catch (error) {
+        console.error('Failed to load comment settings:', error);
+      } finally {
+        setIsLoadingSettings(false);
+      }
+    };
+
+    checkSettings();
+
+    const supabase = createClient();
+    const channel = supabase
+      .channel('comment-settings')
+      .on(
+        'postgres_changes',
+        { 
+          event: 'UPDATE', 
+          schema: 'public', 
+          table: 'site_settings',
+          filter: 'key=eq.comments_enabled'
+        },
+        (payload) => {
+          const newValue = (payload.new.value as { enabled: boolean }).enabled ?? true;
+          setIsCommentsEnabled(newValue);
+          if (!newValue) {
+            addToast('Komentar telah dinonaktifkan oleh admin', 'info');
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [addToast]);
+
   const {
     comments,
     sort,
-    isLoading: isLoadingComments,
+    isLoading: commentsLoading,
     error: commentsError,
     hasMore,
     setSort,
     refresh,
     loadMore,
-  } = useComments({
-    slug,
-    initialComments,
-  });
+  } = useComments({ slug });
 
   const {
     actionsState,
@@ -62,128 +103,107 @@ export default function CommentSection({
     reportComment,
     replyToComment,
   } = useCommentActions({
-    pagePath,
+    pagePath: `/${slug}`,
     onRefresh: refresh,
     onToast: addToast,
-    isAdmin,
+    isAdmin: isUserAdmin,
   });
 
-  const commentCount = useMemo(() => comments.length, [comments]);
-
-  if (isLoadingUser) {
+  if (userLoading || isLoadingSettings) {
     return (
-      <section className="mt-10" aria-label="Memuat komentar">
-        <div className="flex items-center justify-center py-10">
-          <div 
-            className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
-            role="status"
-            aria-label="Memuat"
-          />
-          <span className="ml-3 text-sm text-gray-500">Memuat...</span>
+      <div className="flex items-center justify-center py-10">
+        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+        <span className="ml-3 text-sm text-gray-500 dark:text-gray-400">Memuat...</span>
+      </div>
+    );
+  }
+
+  if (!isCommentsEnabled) {
+    return (
+      <div className="w-full max-w-4xl mx-auto mt-12">
+        <div className="bg-muted/50 border border-dashed border-muted-foreground/25 rounded-xl p-8 text-center">
+          <MessageSquareOff className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-foreground mb-2">
+            Komentar Dinonaktifkan
+          </h3>
+          <p className="text-muted-foreground text-sm">
+            Fitur komentar sedang dinonaktifkan oleh administrator.
+          </p>
         </div>
-      </section>
+      </div>
     );
   }
 
   return (
-    <section className="mt-10" aria-label="Bagian komentar">
+    <div className="w-full max-w-4xl mx-auto space-y-6 mt-12">
       <ToastContainer toasts={toasts} onRemove={removeToast} />
 
-      <div className="mt-6 flex justify-between items-center flex-wrap gap-3">
-        <h3 className="text-lg font-medium">
-          Komentar ({commentCount})
-        </h3>
-        <SubscribeSection />
+      <div className="bg-card border rounded-xl p-4 sm:p-6 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <MessageCircle className="w-5 h-5 text-blue-500" />
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            Diskusi & Komentar
+          </h2>
+        </div>
+        
+        <CommentForm
+          onSubmit={submitComment}
+          isSubmitting={isSubmitting}
+          user={userInfo}
+          isAdmin={isUserAdmin}
+          adminName={adminName}
+        />
       </div>
 
-      <SortButtons currentSort={sort} onSortChange={setSort} />
+      <div className="space-y-4">
+        <SortButtons currentSort={sort} onSortChange={setSort} />
 
-      {commentsError && (
-        <div 
-          className="mb-4 p-3 rounded-lg text-sm bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800"
-          role="alert"
-        >
-          {commentsError}
-          <button
-            onClick={refresh}
-            className="ml-2 underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-red-500 rounded"
-          >
-            Coba lagi
-          </button>
-        </div>
-      )}
+        {commentsError && (
+          <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-400 text-sm flex items-center justify-between">
+            <span>{commentsError}</span>
+            <button 
+              onClick={refresh} 
+              className="ml-2 underline font-medium hover:text-red-800 dark:hover:text-red-300"
+            >
+              Coba lagi
+            </button>
+          </div>
+        )}
 
-      <CommentForm
-        onSubmit={submitComment}
-        isSubmitting={isSubmitting}
-        user={user ? {
-          id: user.id,
-          name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
-          email: user.email || '',
-          avatar: user.user_metadata?.avatar_url || null,
-        } : null}
-        isAdmin={isAdmin}
-        adminName={adminName}
-      />
+        <CommentList
+          comments={comments}
+          actionsState={actionsState}
+          onLike={likeComment}
+          onDelete={deleteComment}
+          onPin={pinComment}
+          onHighlight={highlightComment}
+          onReport={reportComment}
+          onReply={replyToComment}
+          isAdmin={isUserAdmin}
+          currentUserId={currentUserId}
+          adminName={adminName}
+        />
 
-      {isLoadingComments && comments.length === 0 ? (
-        <div className="flex items-center justify-center py-10">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-          <span className="ml-3 text-sm text-gray-500">Memuat komentar...</span>
-        </div>
-      ) : comments.length === 0 ? (
-        <div className="text-center py-10 text-gray-500 dark:text-gray-400">
-          <p className="text-sm">Belum ada komentar.</p>
-          <p className="text-xs mt-1">Jadilah yang pertama berkomentar!</p>
-        </div>
-      ) : (
-        <>
-          <CommentList
-            comments={comments}
-            actionsState={actionsState}
-            onLike={likeComment}
-            onDelete={deleteComment}
-            onPin={pinComment}
-            onHighlight={highlightComment}
-            onReport={reportComment}
-            onReply={replyToComment}
-            isAdmin={isAdmin}
-            currentUserId={currentUserId}
-            adminName={adminName}
-          />
-
-          {hasMore && (
-            <div className="flex justify-center mt-6">
-              <button
-                onClick={loadMore}
-                disabled={isLoadingComments}
-                className="
-                  px-6 py-2 rounded-lg text-sm font-medium
-                  bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300
-                  hover:bg-gray-200 dark:hover:bg-gray-600
-                  disabled:opacity-50 disabled:cursor-not-allowed
-                  transition-all duration-200
-                  focus:outline-none focus:ring-2 focus:ring-blue-500
-                "
-              >
-                {isLoadingComments ? 'Memuat...' : 'Muat Lebih Banyak'}
-              </button>
-            </div>
-          )}
-        </>
-      )}
-
-      {!user && (
-        <footer className="mt-8 text-xs text-gray-500 dark:text-gray-400 text-center border-t border-gray-200 dark:border-gray-700 pt-4">
-          Beberapa komentar mungkin hanya terlihat untuk pengunjung yang login.{' '}
-          <a 
-            href="/login" 
-            className="text-blue-600 hover:underline font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-          >
-            Masuk
-          </a>
-        </footer>
-      )}
-    </section>
+        {hasMore && (
+          <div className="flex justify-center pt-4">
+            <Button
+              variant="outline"
+              onClick={loadMore}
+              disabled={commentsLoading}
+              className="w-full sm:w-auto"
+            >
+              {commentsLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Memuat...
+                </>
+              ) : (
+                'Muat Lebih Banyak'
+              )}
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

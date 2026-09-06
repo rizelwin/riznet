@@ -1,81 +1,76 @@
-# Android & iOS builds
-android/
-ios/
-
-# Capacitor
-capacitor.config.ts
-capacitor.config.json
-
-# Build outputs
-out/
-.next/
-build/
-dist/
-
-# Dependencies
 node_modules/
 .pnpm/
 .pnpm-store/
-pnpm-lock.yaml
+pnpm-workspace.yaml
 
-# Logs
-logs/
-*.log
 
-# IDE
-.vscode/
-.idea/
-
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Environment
-.env*.local
-.env.development
-.env.test
-
-# Backup files
-*.backup
-*.bak
-backups/
-
-# Scripts
-scripts/
-
-# Knowledge base
-knowledge/
-
-# Supabase local
-supabase/.temp/
+/supabase/
 supabase.exe
 
-# Resources
-resources/
+!lib/supabase/
+!lib/supabase/**
 
-# APK/AAB files
-*.apk
-*.aab
+
+android/
+ios/
+capacitor-cordova-android-plugins/
+.gradle/
 *.jks
+*.keystore
+*.key
+*.p12
+*.pfx
+*.apk 
+*.aab
 
-# Temporary files
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+public/fonts/Geist/otf
+public/fonts/GeistMono/otf
+public/fonts/Geist/ttf
+public/fonts/GeistMono/ttf
+
+public/images/blog/*.jpg
+public/images/blog/*.png
+public/og/*.jpg
+
+backups/
+logs/
+*.log
+*.backup
+*.bak
+app/globals.css.backup
+lib/mdx.ts.bak
+components/schema/ArticleSchema.tsx.bak
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+deno.json
+force-rebuild.txt
+rn.ps1
+capacitor.config.ts
 tmp/
 temp/
 *.tmp
+*.swp
+*.swo
+*~
 
-# Java/Gradle build artifacts
-.gradle/
-*.class
-*.jar
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env*.local
+.env.development
+.env.test
+.env.production
+.env*.backup
 
-# Capacitor build artifacts
-capacitor-cordova-android-plugins/
-
-# Deno files
-deno.json
-
-# Misc
-*.tsbuildinfo
-force-rebuild.txt
-rn.ps1
+.vercel

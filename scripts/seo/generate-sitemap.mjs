@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * Sitemap Generator - Riz.Net Official
- * 
- * Auto-detects deployment mode and generates appropriate sitemap format
- * 
- * Usage:
- *   node scripts/seo/generate-sitemap.mjs [--static|--server|--force]
- */
 
 import fs from 'fs/promises';
 import fsSync from 'fs';
@@ -17,48 +9,73 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 
-// ===== CONFIGURATION =====
 const CONFIG = {
-  baseUrl: 'https://riznetofficial.com',
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://riznetofficial.com',
   paths: {
-    articles: 'content/articles',
     appDir: 'app',
     publicDir: 'public',
+    articlesDir: 'content/articles',
     nextConfig: 'next.config.mjs',
   },
-  staticPages: [
+  
+  corePages: [
     { path: '/', priority: 1.0, changeFreq: 'daily' },
-    { path: '/id', priority: 0.8, changeFreq: 'weekly' },
-    { path: '/search', priority: 0.6, changeFreq: 'daily' },
     { path: '/services', priority: 0.9, changeFreq: 'weekly' },
-    { path: '/tracking', priority: 0.7, changeFreq: 'daily' },
-    { path: '/garansi', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/blog', priority: 0.9, changeFreq: 'daily' },
-    { path: '/artikel', priority: 0.9, changeFreq: 'daily' },
-    { path: '/update-news', priority: 0.7, changeFreq: 'daily' },
-    { path: '/reviews', priority: 0.7, changeFreq: 'weekly' },
-    { path: '/testimoni', priority: 0.6, changeFreq: 'weekly' },
-    { path: '/about', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/pricing', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/about', priority: 0.7, changeFreq: 'monthly' },
     { path: '/contact', priority: 0.6, changeFreq: 'monthly' },
     { path: '/faq', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/help', priority: 0.5, changeFreq: 'monthly' },
-    { path: '/api-docs', priority: 0.4, changeFreq: 'monthly' },
-    { path: '/privacy', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/terms', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/cookie', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/disclaimer', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/copyright', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/subscribe', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/careers', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/community', priority: 0.7, changeFreq: 'daily' },
+    { path: '/docs', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/tutorials', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/blog', priority: 0.9, changeFreq: 'daily' },
+    { path: '/artikel', priority: 0.9, changeFreq: 'daily' },
+    { path: '/shop', priority: 0.8, changeFreq: 'daily' },
+    { path: '/reviews', priority: 0.7, changeFreq: 'weekly' },
+    { path: '/testimoni', priority: 0.6, changeFreq: 'weekly' },
+    { path: '/garansi', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/tracking', priority: 0.5, changeFreq: 'daily' },
     { path: '/downloads', priority: 0.6, changeFreq: 'weekly' },
-    { path: '/offline', priority: 0.2, changeFreq: 'yearly' },
-    { path: '/not-found', priority: 0.1, changeFreq: 'yearly' },
-    { path: '/follow', priority: 0.5, changeFreq: 'weekly' },
+    { path: '/features', priority: 0.7, changeFreq: 'monthly' },
     { path: '/why-choose-riznet', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/security', priority: 0.4, changeFreq: 'monthly' },
+    { path: '/affiliate', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/sitemap', priority: 0.4, changeFreq: 'monthly' },
+    
+    { path: '/legal/privacy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/terms', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/cookie', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/disclaimer', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/copyright', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/security', priority: 0.4, changeFreq: 'monthly' },
+    { path: '/legal/editorial-policy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/dmca', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/refund-policy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/accessibility', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/affiliate-disclosure', priority: 0.3, changeFreq: 'yearly' },
   ],
+
+  autoScanDirs: [
+    { dir: 'content/articles', routePrefix: '', priority: 0.8, changeFreq: 'monthly' },
+    { dir: 'app/(main)/author', routePrefix: '/author', priority: 0.6, changeFreq: 'weekly' },
+    { dir: 'app/(main)/docs/services', routePrefix: '/docs/services', priority: 0.7, changeFreq: 'monthly' },
+    { dir: 'app/(main)/shop/category', routePrefix: '/shop/category', priority: 0.7, changeFreq: 'weekly' },
+    { dir: 'app/(main)/tutorials', routePrefix: '/tutorials', priority: 0.7, changeFreq: 'weekly' },
+  ],
+
+  blockedPaths: [
+    '/api/', '/_next/', '/_vercel/', '/admin/', '/dashboard/',
+    '/auth/', '/login', '/signup', '/forgot-password', '/verify', '/verify-email',
+    '/account/', '/settings/', '/cart/', '/checkout/', '/orders/', '/billing/',
+    '/search', '/offline', '/not-found', '/404', '/demo/',
+    '/subscribe', '/follow', '/help', '/support',
+    '/update-news', '/press', '/marketing', '/integration',
+    '/testimonials-world', '/id',
+    '/shop/search', '/wishlist', '/success',
+    '/status', '/tracking',
+  ]
 };
 
-// ===== CLI PARSING =====
 const args = process.argv.slice(2);
 const FLAGS = {
   static: args.includes('--static'),
@@ -75,59 +92,45 @@ Usage:
   node scripts/seo/generate-sitemap.mjs [options]
 
 Options:
-  --static   Force static mode (generate to public/sitemap.xml)
+  --static   Force static mode (generate to public/)
   --server   Force server mode (generate to app/sitemap.ts)
   --force    Overwrite without creating backup
   -h, --help Show this help message
-
-Examples:
-  node scripts/seo/generate-sitemap.mjs
-  node scripts/seo/generate-sitemap.mjs --static
-  node scripts/seo/generate-sitemap.mjs --server --force
   `);
   process.exit(0);
 }
 
-// ===== LOGGING =====
 const log = {
-  info: (msg) => console.log(`\x1b[36mℹ\x1b[0m ${msg}`),
+  info: (msg) => console.log(`\x1b[36m\x1b[0m ${msg}`),
   success: (msg) => console.log(`\x1b[32m✓\x1b[0m ${msg}`),
   warn: (msg) => console.log(`\x1b[33m⚠\x1b[0m ${msg}`),
   error: (msg) => console.error(`\x1b[31m✗\x1b[0m ${msg}`),
 };
 
-// ===== UTILITIES =====
 function resolvePath(...segments) {
   return path.join(ROOT, ...segments);
 }
 
 async function ensureDir(dirPath) {
-  try {
-    await fs.mkdir(dirPath, { recursive: true });
-  } catch (err) {
-    if (err.code !== 'EEXIST') throw err;
-  }
+  try { await fs.mkdir(dirPath, { recursive: true }); } 
+  catch (err) { if (err.code !== 'EEXIST') throw err; }
 }
 
 async function safeWrite(filePath, content, { backup = !FLAGS.force } = {}) {
   await ensureDir(path.dirname(filePath));
-  
   if (backup && fsSync.existsSync(filePath)) {
     const backupPath = `${filePath}.backup-${Date.now()}`;
     await fs.rename(filePath, backupPath);
     log.info(`Backed up: ${path.relative(ROOT, backupPath)}`);
   }
-  
   await fs.writeFile(filePath, content, 'utf8');
 }
 
 function escapeXml(str) {
   if (!str) return '';
   return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 }
 
@@ -137,222 +140,184 @@ function buildUrl(routePath = '') {
   return `${CONFIG.baseUrl}${clean.replace(/\/+$/, '')}`;
 }
 
-// ===== DETECTION =====
+function isBlocked(urlPath) {
+  return CONFIG.blockedPaths.some(blocked => urlPath.startsWith(blocked));
+}
+
 async function detectOutputMode() {
   if (FLAGS.static) return 'static';
   if (FLAGS.server) return 'server';
-  
   const configPath = resolvePath(CONFIG.paths.nextConfig);
   try {
     const content = await fs.readFile(configPath, 'utf8');
-    const isStaticExport = /output\s*:\s*['"]export['"]/.test(content);
-    return isStaticExport ? 'static' : 'server';
+    return /output\s*:\s*['"]export['"]/.test(content) ? 'static' : 'server';
   } catch {
     log.warn('next.config.mjs not found, defaulting to server mode');
     return 'server';
   }
 }
 
-// ===== ARTICLE PARSING =====
-async function getAllArticles() {
-  const articlesDir = resolvePath(CONFIG.paths.articles);
-  
+async function discoverArticles() {
+  const dir = resolvePath(CONFIG.paths.articlesDir);
   try {
-    const files = await fs.readdir(articlesDir);
+    const files = await fs.readdir(dir);
     const mdFiles = files.filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
     
     const articles = [];
-    
     for (const file of mdFiles) {
-      try {
-        const slug = file.replace(/\.(md|mdx)$/, '');
-        const fullPath = path.join(articlesDir, file);
-        const content = await fs.readFile(fullPath, 'utf8');
-        
-        // Extract publishedAt from frontmatter
-        const publishedMatch = content.match(/publishedAt:\s*['"]?([^'"\n]+)/i);
-        let publishedAt = new Date().toISOString();
-        
-        if (publishedMatch) {
-          const dateStr = publishedMatch[1].trim();
-          const date = new Date(dateStr);
-          if (!isNaN(date.getTime())) {
-            publishedAt = date.toISOString();
-          }
-        }
-        
-        articles.push({ slug, publishedAt });
-      } catch (err) {
-        log.warn(`Failed to parse ${file}: ${err.message}`);
+      const slug = file.replace(/\.(md|mdx)$/, '');
+      const fullPath = path.join(dir, file);
+      const content = await fs.readFile(fullPath, 'utf8');
+      
+      const dateMatch = content.match(/publishedAt:\s*['"]?([^'"\n]+)/i) || 
+                        content.match(/date:\s*['"]?([^'"\n]+)/i);
+      let publishedAt = new Date().toISOString();
+      
+      if (dateMatch) {
+        const date = new Date(dateMatch[1].trim());
+        if (!isNaN(date.getTime())) publishedAt = date.toISOString();
+      }
+      
+      const urlPath = `/${slug}`;
+      if (!isBlocked(urlPath)) {
+        articles.push({ urlPath, lastModified: publishedAt, priority: 0.8, changeFreq: 'monthly' });
       }
     }
-    
-    // Sort by date (newest first)
-    articles.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-    
-    return articles;
+    return articles.sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified));
   } catch (err) {
     log.warn(`Cannot read articles directory: ${err.message}`);
     return [];
   }
 }
 
-// ===== CLEANUP CONFLICTS =====
+async function discoverDynamicRoutes() {
+  const discovered = [];
+  
+  for (const scanConfig of CONFIG.autoScanDirs) {
+    const fullPath = resolvePath(scanConfig.dir);
+    try {
+      if (!fsSync.existsSync(fullPath)) continue;
+      
+      const items = await fs.readdir(fullPath);
+      for (const item of items) {
+        if (item.startsWith('(') || item.startsWith('[') || item.startsWith('_')) continue;
+        
+        const stat = await fs.stat(path.join(fullPath, item));
+        if (!stat.isDirectory()) continue;
+        
+        const urlPath = `${scanConfig.routePrefix}/${item}`;
+        if (!isBlocked(urlPath)) {
+          discovered.push({ 
+            urlPath, 
+            lastModified: new Date().toISOString(), 
+            priority: scanConfig.priority, 
+            changeFreq: scanConfig.changeFreq 
+          });
+        }
+      }
+    } catch (err) {
+      log.warn(`Failed to scan ${scanConfig.dir}: ${err.message}`);
+    }
+  }
+  return discovered;
+}
+
 async function cleanupConflicts(mode) {
   log.info('Checking for conflicts...');
-  
   const conflicts = [];
   
   if (mode === 'server') {
-    // Remove static versions
-    const staticFiles = [
-      resolvePath(CONFIG.paths.publicDir, 'sitemap.xml'),
-    ];
-    
-    for (const file of staticFiles) {
-      if (fsSync.existsSync(file)) {
-        await fs.unlink(file);
-        conflicts.push(path.relative(ROOT, file));
-      }
+    const files = ['sitemap.ts', 'sitemap-pages.xml', 'sitemap-articles.xml', 'sitemap-dynamic.xml'];
+    for (const f of files) {
+      const p = resolvePath(CONFIG.paths.appDir, f);
+      if (fsSync.existsSync(p)) { await fs.unlink(p); conflicts.push(p); }
     }
   } else {
-    // Remove server versions
-    const appFiles = [
-      resolvePath(CONFIG.paths.appDir, 'sitemap.ts'),
-    ];
-    
-    for (const file of appFiles) {
-      if (fsSync.existsSync(file)) {
-        await fs.unlink(file);
-        conflicts.push(path.relative(ROOT, file));
-      }
+    const files = ['sitemap.xml', 'sitemap-index.xml', 'sitemap-pages.xml', 'sitemap-articles.xml', 'sitemap-dynamic.xml'];
+    for (const f of files) {
+      const p = resolvePath(CONFIG.paths.publicDir, f);
+      if (fsSync.existsSync(p)) { await fs.unlink(p); conflicts.push(p); }
     }
   }
   
   if (conflicts.length > 0) {
-    log.warn(`Removed ${conflicts.length} conflicting file(s):`);
-    conflicts.forEach(f => console.log(`   - ${f}`));
+    log.warn(`Removed ${conflicts.length} conflicting file(s)`);
   } else {
     log.success('No conflicts found');
   }
 }
 
-// ===== GENERATE SERVER MODE =====
-async function generateServerSitemap(articles) {
-  log.info('Generating server-mode sitemap (app/sitemap.ts)...');
+async function generateServerSitemap(corePages, articles, dynamicRoutes) {
+  log.info('Generating server-mode sitemaps (app/sitemap*.ts)...');
   
-  const staticEntries = CONFIG.staticPages.map(page => {
-    const url = buildUrl(page.path);
-    return `    {
-      url: '${url}',
-      lastModified: new Date(),
-      changeFrequency: '${page.changeFreq}',
-      priority: ${page.priority},
-    }`;
-  }).join(',\n');
-  
-  const articleEntries = articles.map(article => {
-    const url = buildUrl(article.slug);
-    const lastModified = `new Date('${article.publishedAt}')`;
-    return `    {
-      url: '${url}',
-      lastModified: ${lastModified},
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    }`;
-  }).join(',\n');
-  
-  const content = `// Auto-generated by scripts/seo/generate-sitemap.mjs
-import type { MetadataRoute } from 'next';
+  const coreEntries = corePages.map(p => `    { url: '${buildUrl(p.path)}', lastModified: new Date(), changeFrequency: '${p.changeFreq}', priority: ${p.priority} }`).join(',\n');
+  await safeWrite(resolvePath(CONFIG.paths.appDir, 'sitemap-pages.ts'), 
+    `// Auto-generated Sitemap\nimport type { MetadataRoute } from 'next';\nexport const revalidate = 3600;\nexport default function sitemap(): MetadataRoute.Sitemap {\n  return [\n${coreEntries}\n  ];\n}\n`
+  );
 
-export const revalidate = 3600; // Revalidate every hour
+  const articleEntries = articles.map(a => `    { url: '${buildUrl(a.urlPath)}', lastModified: new Date('${a.lastModified}'), changeFrequency: '${a.changeFreq}', priority: ${a.priority} }`).join(',\n');
+  await safeWrite(resolvePath(CONFIG.paths.appDir, 'sitemap-articles.ts'),
+    `// Auto-generated Sitemap\nimport type { MetadataRoute } from 'next';\nexport const revalidate = 3600;\nexport default function sitemap(): MetadataRoute.Sitemap {\n  return [\n${articleEntries}\n  ];\n}\n`
+  );
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-${staticEntries}${articleEntries ? ',\n' + articleEntries : ''}
-  ];
-}
-`;
-  
-  const outPath = resolvePath(CONFIG.paths.appDir, 'sitemap.ts');
-  await safeWrite(outPath, content);
-  
-  const totalUrls = CONFIG.staticPages.length + articles.length;
-  log.success(`sitemap.ts → ${path.relative(ROOT, outPath)} (${totalUrls} URLs)`);
+  if (dynamicRoutes.length > 0) {
+    const dynEntries = dynamicRoutes.map(d => `    { url: '${buildUrl(d.urlPath)}', lastModified: new Date('${d.lastModified}'), changeFrequency: '${d.changeFreq}', priority: ${d.priority} }`).join(',\n');
+    await safeWrite(resolvePath(CONFIG.paths.appDir, 'sitemap-dynamic.ts'),
+      `// Auto-generated Sitemap\nimport type { MetadataRoute } from 'next';\nexport const revalidate = 3600;\nexport default function sitemap(): MetadataRoute.Sitemap {\n  return [\n${dynEntries}\n  ];\n}\n`
+    );
+  }
+
+  const indexContent = `// Auto-generated Sitemap Index\nimport type { MetadataRoute } from 'next';\nexport default function sitemap(): MetadataRoute.Sitemap {\n  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '${CONFIG.baseUrl}';\n  return [\n    { url: \`\${baseUrl}/sitemap-pages.xml\` },\n    { url: \`\${baseUrl}/sitemap-articles.xml\` },${dynamicRoutes.length > 0 ? '\n    { url: `${baseUrl}/sitemap-dynamic.xml` },' : ''}\n  ];\n}\n`;
+  await safeWrite(resolvePath(CONFIG.paths.appDir, 'sitemap.ts'), indexContent);
+
+  const total = corePages.length + articles.length + dynamicRoutes.length;
+  log.success(`Server sitemaps generated → ${total} total URLs across segmented files`);
 }
 
-// ===== GENERATE STATIC MODE =====
-async function generateStaticSitemap(articles) {
-  log.info('Generating static-mode sitemap (public/sitemap.xml)...');
+async function generateStaticSitemap(corePages, articles, dynamicRoutes) {
+  log.info('Generating static-mode sitemaps (public/*.xml)...');
   
-  const staticEntries = CONFIG.staticPages.map(page => {
-    const url = buildUrl(page.path);
-    const lastMod = new Date().toISOString().split('T')[0];
-    return `  <url>
-    <loc>${escapeXml(url)}</loc>
-    <lastmod>${lastMod}</lastmod>
-    <changefreq>${page.changeFreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`;
-  }).join('\n');
-  
-  const articleEntries = articles.map(article => {
-    const url = buildUrl(article.slug);
-    const date = new Date(article.publishedAt);
-    const lastMod = isNaN(date.getTime()) 
-      ? new Date().toISOString().split('T')[0] 
-      : date.toISOString().split('T')[0];
-    
-    return `  <url>
-    <loc>${escapeXml(url)}</loc>
-    <lastmod>${lastMod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`;
-  }).join('\n');
-  
-  const content = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${staticEntries}
-${articleEntries}
-</urlset>
-`;
-  
-  const outPath = resolvePath(CONFIG.paths.publicDir, 'sitemap.xml');
-  await safeWrite(outPath, content);
-  
-  const totalUrls = CONFIG.staticPages.length + articles.length;
-  log.success(`sitemap.xml → ${path.relative(ROOT, outPath)} (${totalUrls} URLs)`);
+  const buildXmlUrl = (p) => `  <url>\n    <loc>${escapeXml(buildUrl(p.urlPath || p.path))}</loc>\n    <lastmod>${new Date(p.lastModified || Date.now()).toISOString().split('T')[0]}</lastmod>\n    <changefreq>${p.changeFreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`;
+
+  const pagesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${corePages.map(buildXmlUrl).join('\n')}\n</urlset>`;
+  await safeWrite(resolvePath(CONFIG.paths.publicDir, 'sitemap-pages.xml'), pagesXml);
+
+  const articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.map(buildXmlUrl).join('\n')}\n</urlset>`;
+  await safeWrite(resolvePath(CONFIG.paths.publicDir, 'sitemap-articles.xml'), articlesXml);
+
+  if (dynamicRoutes.length > 0) {
+    const dynXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${dynamicRoutes.map(buildXmlUrl).join('\n')}\n</urlset>`;
+    await safeWrite(resolvePath(CONFIG.paths.publicDir, 'sitemap-dynamic.xml'), dynXml);
+  }
+
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${CONFIG.baseUrl}/sitemap-pages.xml</loc>\n    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${CONFIG.baseUrl}/sitemap-articles.xml</loc>\n    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n  </sitemap>${dynamicRoutes.length > 0 ? `\n  <sitemap>\n    <loc>${CONFIG.baseUrl}/sitemap-dynamic.xml</loc>\n    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n  </sitemap>` : ''}\n</sitemapindex>`;
+  await safeWrite(resolvePath(CONFIG.paths.publicDir, 'sitemap.xml'), indexXml);
+
+  const total = corePages.length + articles.length + dynamicRoutes.length;
+  log.success(`Static sitemaps generated → ${total} total URLs across segmented files`);
 }
 
-// ===== MAIN =====
 async function main() {
-  console.log('\n\x1b[1m🗺️  Sitemap Generator - Riz.Net Official\x1b[0m\n');
+  console.log('\n\x1b[1m Enterprise Sitemap Generator - Riz.Net Official\x1b[0m\n');
   
   const mode = await detectOutputMode();
   log.info(`Mode: \x1b[1m${mode}\x1b[0m ${mode === 'static' ? '(output: export)' : '(server-side)'}`);
   
-  const articles = await getAllArticles();
-  if (articles.length === 0) {
-    log.warn('No articles found. Generating sitemap for static pages only.');
-  } else {
-    log.info(`Found ${articles.length} article(s)`);
-  }
-  
   await cleanupConflicts(mode);
   
+  log.info('Discovering content dynamically...');
+  const articles = await discoverArticles();
+  const dynamicRoutes = await discoverDynamicRoutes();
+  
+  log.info(`Found: ${CONFIG.corePages.length} core pages, ${articles.length} articles, ${dynamicRoutes.length} dynamic routes`);
+  
   if (mode === 'server') {
-    await generateServerSitemap(articles);
+    await generateServerSitemap(CONFIG.corePages, articles, dynamicRoutes);
   } else {
-    await generateStaticSitemap(articles);
+    await generateStaticSitemap(CONFIG.corePages, articles, dynamicRoutes);
   }
   
-  const totalUrls = CONFIG.staticPages.length + articles.length;
-  console.log(`\n\x1b[1m✅ Sitemap generation completed!\x1b[0m`);
-  console.log(`   Mode: ${mode}`);
-  console.log(`   Static pages: ${CONFIG.staticPages.length}`);
-  console.log(`   Articles: ${articles.length}`);
-  console.log(`   Total URLs: ${totalUrls}\n`);
+  console.log(`\n\x1b[1m Enterprise sitemap generation completed!\x1b[0m\n`);
 }
 
 main().catch(err => {

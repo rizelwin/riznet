@@ -1,5 +1,7 @@
 ﻿/* DARK MODE - Theme Variables & Overrides */
 
+
+
 .dark .footer-main .flex.flex-wrap.items-center.gap-1 span.text-gray-600 {
   color: #475569;
 }
@@ -20,7 +22,86 @@
 
 .dark .stat-number {
   background: linear-gradient(135deg, var(--color-primary-dark), var(--color-accent-dark));
-  -webkit-background-clip: text;
+  -webkit-b body.dark .footer-main.glass {
+  background: oklch(var(--color-background-dark) / 0.85) !important;
+  color: oklch(var(--color-foreground-dark)) !important;
+  border-top-color: oklch(var(--color-border-dark) / 0.4) !important;
+}
+
+  .dark .latest-news-thumb {
+    background: oklch(var(--color-muted-dark));
+  }
+
+  .dark .footer-column a {
+    color: oklch(var(--color-muted-foreground-dark));
+  }
+  .dark .comment-label {
+    color: oklch(var(--color-foreground-dark));
+  }
+ .dark .footer-main {
+    background: oklch(var(--color-background-dark)) !important;
+  }
+  .dark .footer-main {
+    background: oklch(var(--color-background-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .footer-column h3 {
+    color: oklch(var(--color-foreground-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+   .dark .related-card p {
+    color: oklch(var(--color-foreground-dark));
+  }
+ .dark .widget {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .widget-loading {
+    color: oklch(var(--color-muted-foreground-dark));
+  }
+  .dark .about,
+  .dark .contact {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .service-card {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .highlight {
+    background: oklch(var(--color-card-foreground-dark) / 0.06);
+  }
+  .dark .related-card {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+
+  .dark .comment-content {
+    color: oklch(var(--color-foreground-dark));
+  }
+  .dark .comment-item {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .no-comments {
+    background: oklch(var(--color-muted-dark) / 0.1);
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .section-card {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .comment-form {
+    background: oklch(var(--color-card-dark));
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .latest-news-item {
+    border-color: oklch(var(--color-border-dark));
+  }
+  .dark .social-icons a {
+    background: oklch(0 0 0 / 0.12);
+  }
+  ackground-clip: text;
   background-clip: text;
   color: transparent;
 }

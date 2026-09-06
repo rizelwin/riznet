@@ -13,7 +13,6 @@ export default function OrganizationProfile({ workspaceId }: OrganizationProfile
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

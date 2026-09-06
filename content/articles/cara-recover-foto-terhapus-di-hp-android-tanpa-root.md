@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Recover Foto Terhapus Di Hp Android Tanpa Root"
 slug: "cara-recover-foto-terhapus-di-hp-android-tanpa-root"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-recover-foto-terhapus-di-hp-android-tanpa-root.jpg"
+thumbnail: "/og/cara-recover-foto-terhapus-di-hp-android-tanpa-root.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-recover-foto-terhapus-di-hp-android-tanpa-root"

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Laptop Asus Tuf Fan Berisik Saat Idle"
 slug: "solusi-laptop-asus-tuf-fan-berisik-saat-idle"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-laptop-asus-tuf-fan-berisik-saat-idle.jpg"
+thumbnail: "/og/solusi-laptop-asus-tuf-fan-berisik-saat-idle.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-laptop-asus-tuf-fan-berisik-saat-idle"

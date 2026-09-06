@@ -1,10 +1,10 @@
----
+﻿---
 title: "Aplikasi Terblokir oleh Firewall Windows — Cara Mengizinkannya dengan Aman"
 slug: "aplikasi-terblokir-firewall-windows-izinkan"
 date: "2026-06-27"
 publishedAt: "2026-06-20T07:00:00+07:00"
 excerpt: "Firewall Windows bisa memblokir aplikasi tanpa notifikasi. Begini cara mengizinkannya."
-thumbnail: "/og/aplikasi-terblokir-firewall-windows-izinkan.jpg"
+thumbnail: "/og/aplikasi-terblokir-firewall-windows-izinkan.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//aplikasi-terblokir-firewall-windows-izinkan"
@@ -745,19 +745,3 @@ At Riz.Net, we don't just unblock apps.
 *   🔗 [NIST SP 800-41 Rev. 1: Guidelines on Firewalls](https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final)
 *   🔗 [Microsoft: NetSecurity PowerShell Module](https://learn.microsoft.com/en-us/powershell/module/netsecurity/)
 
-* * *
-
-### 📍 Riz.Net Official
-
-**ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support**
-
-**📍 Workshop Address** Jl. Melati No.10, Jakarta Pusat 10110
-
-**🌐 Website** [https://riznetofficial.com/](https://riznetofficial.com/)
-
-**📱 WhatsApp 24/7** [+62 822-5766-0240](https://wa.me/6282257660240)
-
-**📧 Email Support** support@riznetofficial.com
-
-© 2021-2026 CV Rizelwinhaner Teknologi (Riz.Net Official). All rights reserved.  
-This technical guide is for educational and professional use. Always test firewall changes in a controlled environment before deploying to production.

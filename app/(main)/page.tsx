@@ -1,152 +1,114 @@
-// app/page.tsx
-import { Metadata, Viewport } from 'next';
-import Script from 'next/script';
+import { Metadata } from 'next';
 import HomeClient from './HomeClient';
+import { getAllArticles } from '@/lib/articles';
 
 const BASE_URL = 'https://riznetofficial.com/';
 
 export const metadata: Metadata = {
-  title: 'Riz.Net — Certified Electronics Repair in Jakarta | Mobile, Laptop & PC',
-  description:
-    'ATEI-certified technician offering OEM-grade repairs for smartphones, laptops, and PCs in Central Jakarta. Transparent diagnostics, genuine parts, 30-day warranty. ESD-safe facility.',
-  keywords: [
-    'servis hp jakarta',
-    'service laptop cepat',
-    'perbaikan motherboard',
-    'ganti ssd',
-    'hp restart sendiri',
-    'laptop panas',
-    'data recovery',
-    'riz.net web dev',
-    'Full-Stack Developer',
-    'Cybersecurity',
-    'Software Engineer',
-    'Practitioner',
-    'Rizelwin Haner Profile',
-    'Professional tech services in Jakarta',
-    'Professional',
-    'building secure',
-    'scalable applications',
-    'modern technologies',
-    'modern web',
-    'modern',
-    'jasa web',
-    'jasa web murah',
-    'jasa service',
-    'next js app',
-    'next js app route',
-    'riz gates',
-    'Rizelwin Haner',
-    'riz.net',
-    'riznet',
-    'riz.net official',
-    'riz.net service',
-    'riz.net service komputer',
-    'riz.net service hp',
-    'riz.net service laptop',
-    'riznetofficial',
-    'teknisi jakarta',
-    'service 24 jam',
-    'garansi perbaikan elektronik',
-    'servis laptop jakarta pusat',
-    'teknisi hp profesional',
-  ],
-  authors: [{ name: 'Rizelwinhaner', url: BASE_URL }],
-  robots: { index: true, follow: true },
-  alternates: {
-    canonical: BASE_URL,
-    languages: {
-      'en-US': BASE_URL,
-      'id-ID': BASE_URL,
-    },
-  },
+  title: 'Certified Electronics Repair & Enterprise Web Solutions | Riz.Net',
+  description: 'ATEI-certified electronics repair and professional web development in Jakarta. Genuine OEM parts, 30-day warranty, 24/7 support. Free diagnostics & consultation.',
+  alternates: { canonical: BASE_URL },
   openGraph: {
-    type: 'website',
-    locale: 'en-US',
-    siteName: 'Riz.Net Official',
-    title: 'Riz.Net — Certified Mobile, Laptop & PC Repair',
-    description:
-      'ATEI-certified electronics repair service in Jakarta. Transparent diagnostics, genuine OEM parts, and 30-day warranty. On-site & in-shop support within 15 km of Central Jakarta.',
+    title: 'Riz.Net — Certified Electronics Repair & Web Solutions',
+    description: 'ATEI-certified electronics repair and professional web development in Jakarta.',
     url: BASE_URL,
-    images: [
-      {
-        url: `${BASE_URL}/og.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'Riz.Net — ATEI-Certified Electronics Repair in Jakarta',
-        type: 'image/jpeg',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@rizelwinhaner',
-    creator: '@rizelwinhaner',
-    title: 'Riz.Net — Phone, Laptop & PC Repair in Jakarta',
-    description: 'Transparent diagnostics | Genuine OEM parts | 30-day warranty',
-    images: [`${BASE_URL}/og.jpg`],
-  },
-
-  other: {
-    'google-site-verification': 'googlec3c421023d5084ee',
-    'msvalidate.01': '"D26718D4023A318498ED18A41D34A310"',
   },
 };
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-};
+interface Article {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  date: string;
+  tags?: string[];
+  thumbnail?: string;
+  readingTime?: number;
+  author?: string;
+  category?: string;
+  badge?: string;
+}
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ElectronicsStore',
-      '@id': `${BASE_URL}#business`,
-      name: 'Riz.Net',
-      url: BASE_URL,
-      telephone: '+6282257660240',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Jl. Melati No.10',
-        addressLocality: 'Jakarta Pusat',
-        addressCountry: 'ID',
-      },
-      description:
-        'ATEI-certified electronics repair service for smartphones, laptops, and PCs in Central Jakarta. Transparent diagnostics, genuine OEM parts, 30-day warranty.',
-      serviceArea: 'Jakarta and surrounding areas (within 15 km of Central Jakarta)',
-      image: `${BASE_URL}/og.jpg`,
-      founder: { '@id': '#person' },
-    },
-    {
-      '@type': 'Person',
-      '@id': '#person',
-      name: 'Rizelwinhaner',
-      jobTitle: 'ATEI-Certified Electronics Technician',
-      worksFor: { '@id': '#business' },
-      hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'Sertifikasi Teknisi Elektronika Profesional',
-        recognizedBy: {
-          '@type': 'Organization',
-          name: 'Asosiasi Teknisi Elektronika Indonesia (ATEI)',
-        },
-      },
-    },
-  ],
-};
+function getTrendingArticles(articles: Article[], limit: number = 4): Article[] {
+  if (!articles || articles.length === 0) return [];
+  
+  const tagCount: Record<string, number> = {};
+  
+  articles.forEach(article => {
+    if (article.tags && Array.isArray(article.tags)) {
+      article.tags.forEach(tag => {
+        tagCount[tag] = (tagCount[tag] || 0) + 1;
+      });
+    }
+  });
+  
+  const trendingTags = Object.entries(tagCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([tag]) => tag);
+  
+  const scoredArticles = articles.map(article => {
+    let score = 0;
+    
+    if (article.tags && Array.isArray(article.tags)) {
+      article.tags.forEach(tag => {
+        if (trendingTags.includes(tag)) {
+          score += tagCount[tag];
+        }
+      });
+    }
+    
+    if (article.date) {
+      const daysSincePublish = (Date.now() - new Date(article.date).getTime()) / (1000 * 60 * 60 * 24);
+      score += Math.max(0, 30 - daysSincePublish);
+    }
+    
+    return { article, score };
+  });
+  
+  return scoredArticles
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(item => item.article);
+}
+
+function getLatestArticles(articles: Article[], limit: number = 5): Article[] {
+  if (!articles || articles.length === 0) return [];
+  
+  return [...articles]
+    .filter(article => article.date)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, limit);
+}
 
 export default function HomePage() {
-  return (
-    <>
+  let allArticles: Article[] = [];
+  
+  try {
+    const rawArticles = getAllArticles();
+    
+    if (Array.isArray(rawArticles)) {
+      allArticles = rawArticles.map(article => ({
+        id: article.id || article.slug || Math.random().toString(36),
+        title: article.title || 'Untitled',
+        slug: article.slug || '',
+        excerpt: article.excerpt || '',
+        date: article.date || new Date().toISOString(),
+        tags: Array.isArray(article.tags) ? article.tags : [],
+        thumbnail: article.thumbnail,
+        readingTime: article.readingTime || 1,
+        author: article.author,
+        category: article.category,
+        badge: article.badge,
+      }));
+    }
+  } catch (error) {
+    console.error('Error fetching articles:', error);
+    allArticles = [];
+  }
 
-      <Script id="structured-data" type="application/ld+json">
-        {JSON.stringify(structuredData)}
-      </Script>
-      <HomeClient/>
-    </>
-  );
+  const topArticles = getTrendingArticles(allArticles, 4);
+  const latestNews = getLatestArticles(allArticles, 5);
+
+  return <HomeClient topArticles={topArticles} latestNews={latestNews} />;
 }

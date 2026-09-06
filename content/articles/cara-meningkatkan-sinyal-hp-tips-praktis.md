@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Meningkatkan Sinyal HP — Tips Praktis oleh Teknisi Riz.Net"
 slug: "cara-meningkatkan-sinyal-hp-tips-praktis"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Sinyal 1–2 bar? Bisa ditingkatkan tanpa beli repeater mahal."
-thumbnail: "/og/cara-meningkatkan-sinyal-hp-tips-praktis.jpg"
+thumbnail: "/og/cara-meningkatkan-sinyal-hp-tips-praktis.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-meningkatkan-sinyal-hp-tips-praktis"

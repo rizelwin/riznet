@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * SEO Automation Script - Riz.Net Official
- * 
- * Enterprise-grade: No backup files, atomic writes, idempotent
- * 
- * Usage:
- *   node scripts/seo/generate-all.mjs [--static|--server|--verbose]
- */
 
 import fs from 'fs';
 import path from 'path';
@@ -16,9 +8,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 
-// ===== CONFIGURATION =====
 const CONFIG = {
-  baseUrl: 'https://riznetofficial.com',
+    baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 
+             process.env.VERCEL_URL || 
+             'https://riznetofficial.com',
   siteName: 'Riz.Net Official',
   siteDescription: 'Tips teknologi, update layanan, dan panduan perbaikan dari teknisi bersertifikat ATEI.',
   locale: 'id-ID',
@@ -36,37 +29,58 @@ const CONFIG = {
   
   staticPages: [
     { path: '/', priority: 1.0, changeFreq: 'daily' },
-    { path: '/id', priority: 0.8, changeFreq: 'weekly' },
-    { path: '/search', priority: 0.6, changeFreq: 'daily' },
     { path: '/services', priority: 0.9, changeFreq: 'weekly' },
-    { path: '/tracking', priority: 0.7, changeFreq: 'daily' },
-    { path: '/garansi', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/blog', priority: 0.9, changeFreq: 'daily' },
-    { path: '/artikel', priority: 0.9, changeFreq: 'daily' },
-    { path: '/update-news', priority: 0.7, changeFreq: 'daily' },
-    { path: '/reviews', priority: 0.7, changeFreq: 'weekly' },
-    { path: '/testimoni', priority: 0.6, changeFreq: 'weekly' },
-    { path: '/about', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/pricing', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/about', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/whoami', priority: 0.7, changeFreq: 'monthly' },
     { path: '/contact', priority: 0.6, changeFreq: 'monthly' },
     { path: '/faq', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/help', priority: 0.5, changeFreq: 'monthly' },
-    { path: '/api-docs', priority: 0.4, changeFreq: 'monthly' },
-    { path: '/privacy', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/terms', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/cookie', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/disclaimer', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/copyright', priority: 0.3, changeFreq: 'yearly' },
-    { path: '/subscribe', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/careers', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/community', priority: 0.7, changeFreq: 'daily' },
+    { path: '/docs', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/tutorials', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/blog', priority: 0.9, changeFreq: 'daily' },
+    { path: '/artikel', priority: 0.9, changeFreq: 'daily' },
+    { path: '/shop', priority: 0.8, changeFreq: 'daily' },
+    { path: '/reviews', priority: 0.7, changeFreq: 'weekly' },
+    { path: '/testimoni', priority: 0.6, changeFreq: 'weekly' },
+    { path: '/garansi', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/tracking', priority: 0.5, changeFreq: 'daily' },
     { path: '/downloads', priority: 0.6, changeFreq: 'weekly' },
-    { path: '/offline', priority: 0.2, changeFreq: 'yearly' },
-    { path: '/not-found', priority: 0.1, changeFreq: 'yearly' },
-    { path: '/follow', priority: 0.5, changeFreq: 'weekly' },
+    { path: '/features', priority: 0.7, changeFreq: 'monthly' },
     { path: '/why-choose-riznet', priority: 0.6, changeFreq: 'monthly' },
-    { path: '/security', priority: 0.4, changeFreq: 'monthly' },
+    { path: '/affiliate', priority: 0.5, changeFreq: 'monthly' },
+    { path: '/sitemap', priority: 0.4, changeFreq: 'monthly' },
+    { path: '/api-docs', priority: 0.4, changeFreq: 'monthly' },
+    
+    { path: '/legal/privacy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/terms', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/cookie', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/disclaimer', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/contact', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/copyright', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/security', priority: 0.4, changeFreq: 'monthly' },
+    { path: '/legal/editorial-policy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/dmca', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/refund-policy', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/accessibility', priority: 0.3, changeFreq: 'yearly' },
+    { path: '/legal/affiliate-disclosure', priority: 0.3, changeFreq: 'yearly' },
+    
+    { path: '/docs/quick-start', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/booking', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/services', priority: 0.8, changeFreq: 'monthly' },
+    { path: '/docs/services/smartphone', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/services/laptop', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/services/data-recovery', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/api', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/docs/api/auth', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/docs/api/endpoints', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/docs/support', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/docs/troubleshooting', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/docs/warranty', priority: 0.6, changeFreq: 'monthly' },
   ],
 };
 
-// ===== CLI PARSING =====
 const args = process.argv.slice(2);
 const FLAGS = {
   static: args.includes('--static'),
@@ -91,16 +105,14 @@ Options:
   process.exit(0);
 }
 
-// ===== LOGGING =====
 const log = {
-  info: (msg) => FLAGS.verbose && console.log(`\x1b[36mℹ\x1b[0m ${msg}`),
+  info: (msg) => FLAGS.verbose && console.log(`\x1b[36m\x1b[0m ${msg}`),
   success: (msg) => console.log(`\x1b[32m✓\x1b[0m ${msg}`),
   warn: (msg) => console.log(`\x1b[33m⚠\x1b[0m ${msg}`),
   error: (msg) => console.error(`\x1b[31m✗\x1b[0m ${msg}`),
   step: (msg) => console.log(`\n\x1b[35m→\x1b[0m ${msg}`),
 };
 
-// ===== UTILITIES =====
 function resolvePath(...segments) {
   return path.join(ROOT, ...segments);
 }
@@ -111,24 +123,15 @@ function ensureDir(dirPath) {
   }
 }
 
-/**
- * ATOMIC WRITE - Enterprise standard
- * Write to temp file first, then rename (atomic operation)
- * NO BACKUP - auto-generated files are safe to overwrite
- */
 function atomicWrite(filePath, content) {
   ensureDir(path.dirname(filePath));
   
   const tempPath = `${filePath}.tmp-${process.pid}`;
   
   try {
-    // Write to temp file
     fs.writeFileSync(tempPath, content, 'utf8');
-    
-    // Atomic rename (replace existing file)
     fs.renameSync(tempPath, filePath);
   } catch (err) {
-    // Cleanup temp file on error
     if (fs.existsSync(tempPath)) {
       fs.unlinkSync(tempPath);
     }
@@ -169,7 +172,6 @@ function formatDateISO(dateStr) {
   return d.toISOString();
 }
 
-// ===== DETECTION =====
 function detectOutputMode() {
   if (FLAGS.static) return 'static';
   if (FLAGS.server) return 'server';
@@ -186,7 +188,6 @@ function detectOutputMode() {
   return isStaticExport ? 'static' : 'server';
 }
 
-// ===== ARTICLE PARSING =====
 async function loadFrontmatterParser() {
   try {
     const mod = await import('gray-matter');
@@ -258,7 +259,6 @@ async function getAllArticles() {
   return articles;
 }
 
-// ===== OG MAPPING =====
 function generateOgMapping(articles) {
   log.step('Generating OG mapping...');
   
@@ -266,7 +266,7 @@ function generateOgMapping(articles) {
   const ogFiles = fs.existsSync(ogDir) ? fs.readdirSync(ogDir) : [];
   const ogSet = new Set(ogFiles.filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f)));
   
-  const mapping = { fallback: '/og/default.jpg' };
+  const mapping = { fallback: '/og/default.webp' };
   
   for (const { slug } of articles) {
     const exts = ['.jpg', '.jpeg', '.png', '.webp'];
@@ -281,14 +281,50 @@ function generateOgMapping(articles) {
   return mapping;
 }
 
-// ===== ROBOTS =====
 function generateRobots(mode) {
-  log.step('Generating robots...');
+  log.step('Generating enterprise robots...');
   
   const sitemapUrl = buildUrl('/sitemap.xml');
-  
+  const host = CONFIG.baseUrl;
+
+  const DISALLOW_PATHS = [
+    '/login', '/signup', '/auth/', '/forgot-password', '/verify', '/verify-email',
+    '/account/', '/account', '/settings/',
+    
+    '/admin/', '/dashboard/',
+    
+    '/api/', '/_next/', '/_vercel/',
+    
+    '/cart', '/cart/', '/checkout/', '/orders/', '/orders', '/billing/', '/billing',
+    
+    '/search', '/search/', '/shop/search',
+    
+    '/offline', '/offline/', '/not-found', '/not-found/', '/404',
+    
+    '/demo/', '/demo', '/tracking/', '/tracking', '/status/', '/status',
+    
+    '/subscribe/', '/subscribe', '/follow/', '/follow',
+    
+    '/help', '/help/', '/support', '/support/',
+    '/update-news/', '/update-news', '/press/', '/press',
+    '/marketing/', '/marketing', '/integration/', '/integration',
+    '/why-choose-riznet/', '/why-choose-riznet',
+    '/testimonials-world/', '/testimonials-world',
+    '/id', '/id/',
+  ];
+
+  const GOOGLEBOT_DISALLOW = [
+    '/login', '/signup', '/auth/', '/account/', '/account', '/settings/',
+    '/admin/', '/dashboard/',
+    '/api/', '/_next/', '/_vercel/',
+    '/cart', '/cart/', '/checkout/', '/orders/', '/orders', '/billing/', '/billing',
+    '/search', '/search/', '/shop/search',
+    '/offline', '/offline/', '/not-found', '/not-found/', '/404',
+  ];
+
   if (mode === 'server') {
     const content = `// Auto-generated by scripts/seo/generate-all.mjs
+// Generated: ${new Date().toISOString()}
 import type { MetadataRoute } from 'next';
 
 export const revalidate = 3600;
@@ -299,45 +335,75 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/dashboard/', '/api/', '/login/', '/auth/'],
+        disallow: ${JSON.stringify(DISALLOW_PATHS, null, 8)},
+        crawlDelay: 10,
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
+        disallow: ${JSON.stringify(GOOGLEBOT_DISALLOW, null, 8)},
+      },
+      {
+        userAgent: 'Bingbot',
+        allow: '/',
+        disallow: ${JSON.stringify(GOOGLEBOT_DISALLOW, null, 8)},
+        crawlDelay: 5,
       },
     ],
     sitemap: '${sitemapUrl}',
-    host: '${CONFIG.baseUrl}',
+    host: '${host}',
   };
 }
 `;
     
     const outPath = resolvePath(CONFIG.paths.appDir, 'robots.ts');
     atomicWrite(outPath, content);
-    log.success(`robots.ts → ${path.relative(ROOT, outPath)}`);
+    log.success(`robots.ts → ${path.relative(ROOT, outPath)} (${DISALLOW_PATHS.length} blocked paths)`);
+
   } else {
+    const disallowBlock = DISALLOW_PATHS.map(p => `Disallow: ${p}`).join('\n');
+    const googlebotDisallowBlock = GOOGLEBOT_DISALLOW.map(p => `Disallow: ${p}`).join('\n');
+
     const content = `# Auto-generated by scripts/seo/generate-all.mjs
+# Generated: ${new Date().toISOString()}
+# Enterprise Standard Robots.txt for ${CONFIG.siteName}
+
 User-agent: *
 Allow: /
-Disallow: /dashboard/
-Disallow: /api/
-Disallow: /login/
-Disallow: /auth/
+${disallowBlock}
+
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /*.txt$
+Allow: /sitemap.xml$
+Allow: /rss.xml$
+Allow: /atom.xml$
+Allow: /robots.txt$
+Allow: /ads.txt$
+Allow: /app-ads.txt$
+Allow: /llms.txt$
+
+Crawl-delay: 10
 
 User-agent: Googlebot
 Allow: /
+${googlebotDisallowBlock}
+
+User-agent: Bingbot
+Allow: /
+${googlebotDisallowBlock}
+Crawl-delay: 5
 
 Sitemap: ${sitemapUrl}
-Host: ${CONFIG.baseUrl}
+Host: ${host}
 `;
     
     const outPath = resolvePath(CONFIG.paths.publicDir, 'robots.txt');
     atomicWrite(outPath, content);
-    log.success(`robots.txt → ${path.relative(ROOT, outPath)}`);
+    log.success(`robots.txt → ${path.relative(ROOT, outPath)} (${DISALLOW_PATHS.length} blocked paths)`);
   }
 }
 
-// ===== SITEMAP =====
 function generateSitemap(articles, mode) {
   log.step('Generating sitemap...');
   
@@ -417,7 +483,6 @@ ${articleEntries}
   }
 }
 
-// ===== RSS =====
 function generateRss(articles, mode) {
   log.step('Generating RSS feed...');
   
@@ -522,7 +587,6 @@ ${items}
   }
 }
 
-// ===== ATOM =====
 function generateAtom(articles, mode) {
   log.step('Generating Atom feed...');
   
@@ -557,12 +621,12 @@ export async function GET() {
     return [
       '  <entry>',
       '    <title>' + cdata(a.title) + '</title>',
-      '    <link href="' + escapeXml(url) + '"/>',
-      '    <id>' + escapeXml(url) + '</id>',
-      '    <updated>' + updated + '</updated>',
-      '    <summary>' + cdata(a.description) + '</summary>',
-      '    <author><name>' + escapeXml(a.author) + '</name></author>',
-      '  </entry>',
+      '      <link href="' + escapeXml(url) + '"/>',
+      '      <id>' + escapeXml(url) + '</id>',
+      '      <updated>' + updated + '</updated>',
+      '      <summary>' + cdata(a.description) + '</summary>',
+      '      <author><name>' + escapeXml(a.author) + '</name></author>',
+      '    </entry>',
     ].join('\\n');
   }).join('\\n');
   
@@ -624,7 +688,6 @@ ${entries}
   }
 }
 
-// ===== CLEANUP CONFLICTS =====
 function cleanupConflicts(mode) {
   log.step('Cleaning up conflicts...');
   
@@ -679,7 +742,6 @@ function cleanupConflicts(mode) {
   }
 }
 
-// ===== CLEANUP OLD BACKUPS (one-time cleanup) =====
 function cleanupOldBackups() {
   const dirs = [
     resolvePath(CONFIG.paths.appDir),
@@ -700,7 +762,6 @@ function cleanupOldBackups() {
           fs.unlinkSync(fullPath);
           cleaned++;
         } catch {
-          // ignore
         }
       }
     }
@@ -711,7 +772,6 @@ function cleanupOldBackups() {
   }
 }
 
-// ===== REPORT =====
 function generateReport(mode, articleCount) {
   const report = {
     lastRun: new Date().toISOString(),
@@ -732,11 +792,9 @@ function generateReport(mode, articleCount) {
   return report;
 }
 
-// ===== MAIN =====
 async function main() {
-  console.log('\n\x1b[1m🚀 SEO Automation - Riz.Net Official\x1b[0m\n');
+  console.log('\n\x1b[1m SEO Automation - Riz.Net Official\x1b[0m\n');
   
-  // Cleanup old backups first
   cleanupOldBackups();
   
   const mode = detectOutputMode();
@@ -759,7 +817,7 @@ async function main() {
   
   const report = generateReport(mode, articles.length);
   
-  console.log('\n\x1b[1m✅ SEO automation completed!\x1b[0m');
+  console.log('\n\x1b[1m SEO automation completed!\x1b[0m');
   console.log(`   Mode: ${mode}`);
   console.log(`   Articles: ${articles.length}`);
   console.log(`   Static pages: ${CONFIG.staticPages.length}`);

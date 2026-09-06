@@ -13,7 +13,6 @@ export default function BillingSubscription({ workspaceId }: BillingSubscription
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

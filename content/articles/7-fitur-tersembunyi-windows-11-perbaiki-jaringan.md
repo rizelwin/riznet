@@ -1,11 +1,11 @@
----
+﻿---
 title: "7 Fitur Tersembunyi Windows 11 untuk Perbaiki Jaringan Otomatis"
 excerpt: "Panduan teknis dari Riz.Net — servis HP, laptop & PC profesional di Jakarta oleh teknisi ATEI bersertifikat."
 category: "tips"
 date: "2026-06-27"
 author: "Rizelwinhaner"
 reading_time: 5
-og_image: "/og/7-fitur-tersembunyi-windows-11-perbaiki-jaringan.jpg"
+og_image: "/og/7-fitur-tersembunyi-windows-11-perbaiki-jaringan.webp"
 canonical_url: "https://riznetofficial.com//7-fitur-tersembunyi-windows-11-perbaiki-jaringan"
 badge: "baca juga"
 tags: [
@@ -1407,20 +1407,3 @@ Whether you need a simple Network Reset or a comprehensive network overhaul, our
 *   [Why Your Laptop's WiFi is Slower After Windows Update (and How to Fix It at the Driver Layer)](/why-laptop-wifi-slower-after-windows-update)
 *   [From Ping to Perf: Using tracert, pathping, and mtr Like a Network Forensic Analyst](/from-ping-to-perf-tracert-pathping-mtr)
 *   [The Hidden Cost of 'Free' WiFi Optimizers — A Telemetry Audit](/hidden-cost-of-free-wifi-optimizers)
-
-* * *
-
-### 📍 Riz.Net Official
-
-**Certified ATEI Technician | On-Site Service Jakarta | 24/7 WhatsApp Support**
-
-**📍 Address** Jl. Melati No.10, Jakarta Pusat 10110
-
-**🌐 Website** [https://riznetofficial.com/](https://riznetofficial.com/)
-
-**📞 WhatsApp** [+62 822-5766-0240](https://wa.me/6282257660240)
-
-**📧 Email** support@riznetofficial.com
-
-© 2021-2026 CV Rizelwinhaner Teknologi (Riz.Net Official). All rights reserved.  
-This article is for educational purposes. Use network troubleshooting knowledge ethically and legally.

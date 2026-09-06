@@ -49,7 +49,7 @@ export async function createNotificationClient(options: CreateNotificationOption
 
 export async function notifyNewArticleClient(title: string, slug: string, excerpt?: string) {
   return createNotificationClient({
-    title: `📰 Artikel Baru: ${title}`,
+    title: `Artikel Baru: ${title}`,
     message: excerpt || `Baca artikel terbaru kami tentang ${title}`,
     link: `/artikel/${slug}`,
     type: 'article_new',
@@ -59,7 +59,7 @@ export async function notifyNewArticleClient(title: string, slug: string, excerp
 
 export async function notifyArticleUpdateClient(title: string, slug: string, changes?: string) {
   return createNotificationClient({
-    title: `🔄 Artikel Diperbarui: ${title}`,
+    title: `Artikel Diperbarui: ${title}`,
     message: changes || `Artikel "${title}" telah diperbarui`,
     link: `/artikel/${slug}`,
     type: 'article_update',
@@ -69,7 +69,7 @@ export async function notifyArticleUpdateClient(title: string, slug: string, cha
 
 export async function notifySystemAnnouncementClient(title: string, message: string, link?: string) {
   return createNotificationClient({
-    title: `📢 ${title}`,
+    title: ` ${title}`,
     message,
     link,
     type: 'system_announcement',
@@ -79,7 +79,7 @@ export async function notifySystemAnnouncementClient(title: string, message: str
 
 export async function notifyPromoClient(title: string, message: string, link: string) {
   return createNotificationClient({
-    title: `🎉 ${title}`,
+    title: ` ${title}`,
     message,
     link,
     type: 'promo',
@@ -89,7 +89,7 @@ export async function notifyPromoClient(title: string, message: string, link: st
 
 export async function notifyMaintenanceClient(title: string, message: string, scheduledTime?: string) {
   return createNotificationClient({
-    title: `🔧 ${title}`,
+    title: ` ${title}`,
     message: scheduledTime ? `${message}\n\nDijadwalkan: ${scheduledTime}` : message,
     type: 'maintenance',
     priority: 'high',
@@ -98,7 +98,7 @@ export async function notifyMaintenanceClient(title: string, message: string, sc
 
 export async function notifyNewCommentClient(articleTitle: string, articleSlug: string, commenterName: string) {
   return createNotificationClient({
-    title: `💬 Komentar Baru`,
+    title: ` Komentar Baru`,
     message: `${commenterName} mengomentari "${articleTitle}"`,
     link: `/artikel/${articleSlug}#comments`,
     type: 'comment_new',

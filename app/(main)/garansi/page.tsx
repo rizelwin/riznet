@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     creator: '@rizelwinhaner',
     title: 'Service Warranty • Riz.Net',
     description: 'Transparent. Guaranteed. No hidden fees. 7–30 day warranty on all repair services.',
-    images: [`${BASE_URL}/assets/og.jpg`],
+    images: [`${BASE_URL}/assets/og.webp`],
   },
 };
 

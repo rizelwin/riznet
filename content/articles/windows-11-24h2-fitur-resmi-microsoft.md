@@ -1,10 +1,10 @@
----
+﻿---
 title: "Windows 11 24H2 Resmi Rilis — Fitur Baru, Spesifikasi & Dampak ke Perangkat Lama"
 slug: "windows-11-24h2-fitur-resmi-microsoft"
 date: "2026-06-26"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan teknis dari Riz.Net — CV Rizelwinhaner Teknologi."
-thumbnail: "/og/windows-11-24h2-fitur-resmi-microsoft.jpg"
+thumbnail: "/og/windows-11-24h2-fitur-resmi-microsoft.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//windows-11-24h2-fitur-resmi-microsoft"

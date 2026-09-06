@@ -1,10 +1,10 @@
----
+﻿---
 title: "Atasi Wifi Adapter Tidak Terdeteksi Di Device Manager"
 slug: "atasi-wifi-adapter-tidak-terdeteksi-di-device-manager"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/atasi-wifi-adapter-tidak-terdeteksi-di-device-manager.jpg"
+thumbnail: "/og/atasi-wifi-adapter-tidak-terdeteksi-di-device-manager.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/atasi-wifi-adapter-tidak-terdeteksi-di-device-manager"

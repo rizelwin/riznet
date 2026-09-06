@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi HP Cepat Panas Saat Pakai Hotspot — Penyebab & Solusi Ampuh"
 slug: "hp-cepat-panas-saat-pakai-hotspot-solusi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP jadi penghangat tangan? Ini cara turunkan suhu saat jadi hotspot."
-thumbnail: "/og/hp-cepat-panas-saat-pakai-hotspot-solusi.jpg"
+thumbnail: "/og/hp-cepat-panas-saat-pakai-hotspot-solusi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//hp-cepat-panas-saat-pakai-hotspot-solusi."

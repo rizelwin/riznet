@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Error System Thread Exception Not Handled"
 slug: "solusi-error-system-thread-exception-not-handled"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-error-system-thread-exception-not-handled.jpg"
+thumbnail: "/og/solusi-error-system-thread-exception-not-handled.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-error-system-thread-exception-not-handled"

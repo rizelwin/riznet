@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Hp Oppo A58 Mikrofon Tidak Berfungsi"
 slug: "cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi.jpg"
+thumbnail: "/og/cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi"

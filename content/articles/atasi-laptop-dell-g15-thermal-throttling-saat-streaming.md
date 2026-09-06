@@ -1,10 +1,10 @@
----
+﻿---
 title: "Atasi Laptop Dell G15 Thermal Throttling Saat Streaming"
 slug: "atasi-laptop-dell-g15-thermal-throttling-saat-streaming"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/atasi-laptop-dell-g15-thermal-throttling-saat-streaming.jpg"
+thumbnail: "/og/atasi-laptop-dell-g15-thermal-throttling-saat-streaming.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/atasi-laptop-dell-g15-thermal-throttling-saat-streaming"

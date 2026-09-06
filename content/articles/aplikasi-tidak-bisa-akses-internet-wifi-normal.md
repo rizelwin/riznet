@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Aplikasi Tidak Bisa Akses Internet Meski WiFi Normal"
 slug: "aplikasi-tidak-bisa-akses-internet-wifi-normal"
 date: "2026-06-20"
 publishedAt: "2026-06-20T07:00:00+07:00"
 excerpt: "WiFi lancar, browser jalan — tapi WhatsApp/Instagram error? Ini penyebab & solusinya."
-thumbnail: "/og/aplikasi-tidak-bisa-akses-internet-wifi-normal.jpg"
+thumbnail: "/og/aplikasi-tidak-bisa-akses-internet-wifi-normal.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//aplikasi-tidak-bisa-akses-internet-wifi-normal"

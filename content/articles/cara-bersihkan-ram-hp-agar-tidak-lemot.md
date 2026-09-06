@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Membersihkan RAM HP Agar Tidak Lemot"
 slug: "cara-bersihkan-ram-hp-agar-tidak-lemot"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "RAM penuh bikin HP lemot — tapi jangan pakai 'RAM Cleaner' palsu!"
-thumbnail: "/og/cara-bersihkan-ram-hp-agar-tidak-lemot.jpg"
+thumbnail: "/og/cara-bersihkan-ram-hp-agar-tidak-lemot.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-bersihkan-ram-hp-agar-tidak-lemot"
@@ -412,13 +412,3 @@ Kami percaya bahwa edukasi adalah pertahanan terbaik melawan industri aplikasi p
 ✅ Butuh ROM rekomendasi dengan ZRAM optimal?
 
 Balas “RAM-PRO” di WhatsApp — kami siap bantu.
-
-       Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

@@ -99,7 +99,6 @@ export default function WorkspaceSettings({ workspaceId }: WorkspaceSettingsProp
       />
 
       <div className="flex flex-col lg:flex-row gap-6">
-        {/* Sidebar Navigation */}
         <div className="lg:w-64 flex-shrink-0">
           <GlassCard className="sticky top-24">
             <nav className="space-y-1 p-2">
@@ -126,7 +125,6 @@ export default function WorkspaceSettings({ workspaceId }: WorkspaceSettingsProp
           </GlassCard>
         </div>
 
-        {/* Main Content */}
         <div className="flex-1 min-w-0">
           {activeTab === "overview" && <OrganizationProfile workspaceId={workspaceId} />}
           {activeTab === "team" && <TeamManagement workspaceId={workspaceId} />}

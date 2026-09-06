@@ -1,10 +1,10 @@
----
+﻿---
 title: "HP Bisa Hotspot Tapi Laptop Tidak Bisa Terhubung? Ini Solusinya!"
 slug: "hp-bisa-hotspot-tapi-laptop-tidak-nyambung"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Hotspot aktif, tapi laptop stuck di 'Obtaining IP'."
-thumbnail: "/og/hp-bisa-hotspot-tapi-laptop-tidak-nyambung.jpg"
+thumbnail: "/og/hp-bisa-hotspot-tapi-laptop-tidak-nyambung.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//hp-bisa-hotspot-tap-laptop-tidak-nyambung."

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Laptop Cepat Panas — Solusi Tuntas oleh Teknisi Riz.Net"
 slug: "cara-atasi-laptop-cepat-panas-overheating"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Laptop >85°C? Risiko kerusakan permanen pada CPU/GPU."
-thumbnail: "/og/cara-atasi-laptop-cepat-panas-overheating.jpg"
+thumbnail: "/og/cara-atasi-laptop-cepat-panas-overheating.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-atasi-laptop-cepat-panas-overheating"
@@ -403,15 +403,3 @@ Balas “COOLING-PRO” di WhatsApp — kami siap bantu.
        Riz.Net Official
 
 ATEI-Certified Technical Service Provider. Professional repair services, thermal forensics, and cybersecurity consulting with a 2-month warranty, 24-hour consultation, and on-site service in Jakarta and Depok.
-
-  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email:@rizelwinhaner@gmail.com
-
-© 2026 Riz.Net Official. All Rights Reserved. | Member of Asosiasi Teknisi Elektronika Indonesia (ATEI)

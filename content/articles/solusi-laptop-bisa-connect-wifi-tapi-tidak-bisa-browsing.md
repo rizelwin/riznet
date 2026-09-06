@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Laptop Bisa Connect Wifi Tapi Tidak Bisa Browsing"
 slug: "solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing.jpg"
+thumbnail: "/og/solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing"

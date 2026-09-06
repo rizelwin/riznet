@@ -724,43 +724,59 @@ export default function FollowContent() {
           </div>
         </motion.section>
 
-        <motion.section
-          className="flex flex-col md:flex-row items-center gap-8 mb-24 p-8 md:p-12 rounded-3xl glass border border-white/10 shadow-2xl backdrop-blur-2xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.1, duration: 0.7 }}
-          aria-labelledby="profile-heading"
-        >
-          <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-3xl overflow-hidden border-2 border-indigo-500/40 shadow-2xl flex-shrink-0 ring-4 ring-indigo-500/20">
-            <Image
-              src="/og/foto-teknisi.webp"
-              alt="Rizelwinhaner — Professional Web Developer & Tech Content Creator"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-          <div className="text-center md:text-left space-y-4">
-            <h2 id="profile-heading" className="text-3xl md:text-4xl font-bold text-foreground">
-              Rizelwinhaner
-            </h2>
-            <p className="text-emerald-400 font-semibold text-base md:text-lg">
-              ATEI-Certified Electronics Technician • Next.js Specialist • Cybersecurity Practitioner
-            </p>
-            <p className="text-muted-foreground text-base max-w-2xl leading-relaxed">
-              Founder of Riz.Net Official, creating educational content about web development, 
-              cybersecurity, and building enterprise-grade applications. Sharing real-world experience 
-              from 5,000+ client projects to help developers level up their skills.
-            </p>
-            <div className="flex flex-wrap gap-2 justify-center md:justify-start mt-5">
-              {['Next.js Expert', 'Cybersecurity', 'Cloud Architecture', 'Full-Stack'].map((tag, i) => (
-                <span key={i} className="px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-sm font-medium text-indigo-400 backdrop-blur-xl">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.section>
+       <motion.section
+  className="flex flex-col md:flex-row items-center gap-8 mb-24 p-8 md:p-12 rounded-3xl glass border border-white/10 shadow-2xl backdrop-blur-2xl"
+  initial={{ opacity: 0, y: 30 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 2.1, duration: 0.7 }}
+  aria-labelledby="profile-heading"
+>
+  <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-3xl overflow-hidden border-2 border-indigo-500/40 shadow-2xl flex-shrink-0 ring-4 ring-indigo-500/20">
+    <Image
+      src="/og/foto-teknisi.webp"
+      alt="Rizelwinhaner — Professional Web Developer & Tech Content Creator"
+      fill
+      className="object-cover"
+      priority
+    />
+  </div>
+  <div className="text-center md:text-left space-y-4">
+    <div>
+      <Link 
+        href="/author/rizelwinhaner" 
+        className="inline-block hover:opacity-80 transition-opacity group"
+      >
+        <h2 id="profile-heading" className="text-3xl md:text-4xl font-bold text-foreground group-hover:text-indigo-400 transition-colors">
+          Rizelwinhaner
+        </h2>
+      </Link>
+      <p className="text-emerald-400 font-semibold text-base md:text-lg mt-1">
+        ATEI-Certified Electronics Technician • Next.js Specialist • Cybersecurity Practitioner
+      </p>
+    </div>
+    <p className="text-muted-foreground text-base max-w-2xl leading-relaxed">
+      Founder of Riz.Net Official, creating educational content about web development, 
+      cybersecurity, and building enterprise-grade applications. Sharing real-world experience 
+      from 5,000+ client projects to help developers level up their skills.
+    </p>
+    <div className="flex flex-wrap gap-3 justify-center md:justify-start mt-5">
+      {['Next.js Expert', 'Cybersecurity', 'Cloud Architecture', 'Full-Stack'].map((tag, i) => (
+        <span key={i} className="px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-sm font-medium text-indigo-400 backdrop-blur-xl">
+          {tag}
+        </span>
+      ))}
+    </div>
+    <div className="pt-4">
+      <Link
+        href="/author/rizelwinhaner"
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 text-indigo-400 font-semibold transition-all duration-300 hover:scale-105"
+      >
+        View Profile
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    </div>
+  </div>
+</motion.section>
 
         <motion.section
           className="mb-24"

@@ -1,3 +1,4 @@
+// capacitor.config.ts
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
@@ -7,9 +8,6 @@ const config: CapacitorConfig = {
   
   server: {
     androidScheme: 'https',
-    // Uncomment development local server:
-    // url: 'http://192.168.1.103:3000',
-    // cleartext: true,
   },
   
   android: {
@@ -54,6 +52,48 @@ const config: CapacitorConfig = {
       resize: 'body',
       resizeOnFullScreen: true,
       style: 'DARK',
+    },
+    
+    FirebaseAuthentication: {
+      skipNativeAuth: false,
+      providers: [
+        'google.com',
+        'facebook.com',
+      ],
+    },
+    
+    PushNotifications: {
+      presentationOptions: ['badge', 'sound', 'alert'],
+    },
+    
+    LocalNotifications: {
+      sound: 'default',
+      iconColor: '#0d9488',
+      smallIcon: 'ic_stat_notifications',
+      accentColor: '#0d9488',
+    },
+    
+    Camera: {
+      presentationStyle: 'fullscreen',
+      quality: 90,
+      saveToGallery: false,
+      resultType: 'uri',
+    },
+    
+    Geolocation: {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0,
+    },
+    
+    StatusBar: {
+      style: 'DARK',
+      backgroundColor: '#000000',
+      overlays: true,
+    },
+    
+    Preferences: {
+      group: 'riznet_official',
     },
   },
 };

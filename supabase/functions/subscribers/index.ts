@@ -1,96 +1,216 @@
+// supabase/functions/subscribers/index.ts
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createAdminClient } from '../_shared/supabase.ts';
-import { corsHeaders, handleCors } from '../_shared/cors.ts';
-import { handleError, ApiError } from '../_shared/errors.ts';
-import { getIpHash } from '../_shared/auth.ts';
-import { logAudit } from '../_shared/audit.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
-  const corsResponse = handleCors(req);
-  if (corsResponse) return corsResponse;
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
 
   try {
-    const admin = createAdminClient();
-    const ipHash = getIpHash(req);
+    const supabaseAdmin = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      }
+    );
 
-    if (req.method === 'GET') {
-      const { count, error } = await admin
+    const { action, email, name, phone, page, limit } = await req.json();
+
+    if (action === 'count') {
+      const { count, error } = await supabaseAdmin
         .from('subscribers')
         .select('*', { count: 'exact', head: true })
-        .is('unsubscribed_at', null);
+        .eq('status', 'active');
 
       if (error) throw error;
 
       return new Response(
-        JSON.stringify({ success: true, data: { count: count ?? 0 } }),
+        JSON.stringify({ 
+          success: true, 
+          count: count || 0 
+        }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    if (req.method === 'POST') {
-      const body = await req.json();
-      const { email } = body;
 
-      if (!email || !email.includes('@')) {
-        throw ApiError.badRequest('Invalid email');
+    if (action === 'subscribe') {
+      if (!email) {
+        throw new Error('Email is required');
       }
 
-      const normalizedEmail = email.trim().toLowerCase();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return new Response(
+          JSON.stringify({ 
+            success: false, 
+            message: 'Invalid email format' 
+          }),
+          { 
+            status: 400,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+          }
+        );
+      }
 
-      // Check if already subscribed
-      const { data: existing } = await admin
+      const { data: existing } = await supabaseAdmin
         .from('subscribers')
-        .select('id, unsubscribed_at')
-        .eq('email', normalizedEmail)
+        .select('id, status')
+        .eq('email', email.toLowerCase())
         .maybeSingle();
 
       if (existing) {
-        if (existing.unsubscribed_at) {
-          // Re-subscribe
-          await admin
-            .from('subscribers')
-            .update({ 
-              unsubscribed_at: null, 
-              resubscribed_at: new Date().toISOString() 
-            })
-            .eq('id', existing.id);
-
-          await logAudit(null, 'subscriber_resubscribed', { email: normalizedEmail }, ipHash);
-
+        if (existing.status === 'active') {
           return new Response(
-            JSON.stringify({ success: true, message: 'Welcome back!' }),
-            { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            JSON.stringify({ 
+              success: false, 
+              message: 'Already subscribed' 
+            }),
+            { 
+              status: 400,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+            }
           );
         }
+        
+        const { data, error } = await supabaseAdmin
+          .from('subscribers')
+          .update({
+            status: 'active',
+            subscribed_at: new Date().toISOString(),
+            unsubscribed_at: null,
+            name: name || null,
+            phone: phone || null,
+          })
+          .eq('id', existing.id)
+          .select()
+          .single();
 
-        throw ApiError.conflict('Already subscribed');
+        if (error) throw error;
+
+        return new Response(
+          JSON.stringify({ 
+            success: true, 
+            data,
+            message: 'Welcome back! Successfully re-subscribed' 
+          }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
       }
 
-      // Insert new subscriber
-      const { error } = await admin.from('subscribers').insert({
-        email: normalizedEmail,
-        ip_hash: ipHash,
-        subscribed_at: new Date().toISOString(),
-        is_verified: false,
-      });
+      const { data, error } = await supabaseAdmin
+        .from('subscribers')
+        .insert({
+          email: email.toLowerCase(),
+          name: name || null,
+          phone: phone || null,
+          subscribed_at: new Date().toISOString(),
+          status: 'active',
+        })
+        .select()
+        .single();
 
-      if (error) {
-        if (error.code === '23505') {
-          throw ApiError.conflict('Already subscribed');
-        }
-        throw error;
-      }
-
-      await logAudit(null, 'subscriber_created', { email: normalizedEmail }, ipHash);
+      if (error) throw error;
 
       return new Response(
-        JSON.stringify({ success: true, message: 'Subscribed successfully' }),
-        { status: 201, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ 
+          success: true, 
+          data,
+          message: 'Successfully subscribed' 
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    throw ApiError.badRequest('Method not allowed');
-  } catch (error) {
-    return handleError(error);
+    if (action === 'unsubscribe') {
+      if (!email) {
+        throw new Error('Email is required');
+      }
+
+      const { error } = await supabaseAdmin
+        .from('subscribers')
+        .update({ 
+          unsubscribed_at: new Date().toISOString(),
+          status: 'unsubscribed'
+        })
+        .eq('email', email.toLowerCase());
+
+      if (error) throw error;
+
+      return new Response(
+        JSON.stringify({ 
+          success: true, 
+          message: 'Successfully unsubscribed' 
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (action === 'check') {
+      if (!email) {
+        throw new Error('Email is required');
+      }
+
+      const { data } = await supabaseAdmin
+        .from('subscribers')
+        .select('email, status, subscribed_at')
+        .eq('email', email.toLowerCase())
+        .maybeSingle();
+
+      return new Response(
+        JSON.stringify({ 
+          success: true, 
+          subscribed: !!data && data.status === 'active',
+          status: data?.status || null
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (action === 'list') {
+      const currentPage = page || 1;
+      const pageLimit = Math.min(limit || 20, 100);
+      const start = (currentPage - 1) * pageLimit;
+      const end = start + pageLimit - 1;
+
+      const { data, count, error } = await supabaseAdmin
+        .from('subscribers')
+        .select('*', { count: 'exact' })
+        .order('subscribed_at', { ascending: false })
+        .range(start, end);
+
+      if (error) throw error;
+
+      return new Response(
+        JSON.stringify({ 
+          success: true, 
+          data,
+          total: count,
+          page: currentPage,
+          limit: pageLimit
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    throw new Error('Invalid action');
+  } catch (error: any) {
+    console.error('Error in subscribers function:', error);
+    return new Response(
+      JSON.stringify({ 
+        success: false, 
+        error: error.message 
+      }),
+      { 
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+      }
+    );
   }
 });

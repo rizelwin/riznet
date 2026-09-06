@@ -1,19 +1,11 @@
+// lib/supabase/middleware.ts
+
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import type { User } from '@supabase/supabase-js';
 
-export interface SessionResult {
-  response: NextResponse;
-  user: User | null;
-  isAdmin?: boolean;
-  error?: string;
-}
-
-export async function updateSession(request: NextRequest): Promise<SessionResult> {
-  const supabaseResponse = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
+export async function updateSession(request: NextRequest) {
+  let supabaseResponse = NextResponse.next({
+    request,
   });
 
   const supabase = createServerClient(
@@ -25,15 +17,15 @@ export async function updateSession(request: NextRequest): Promise<SessionResult
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) => {
-              request.cookies.set(name, value);
-              
-              supabaseResponse.cookies.set(name, value, options);
-            });
-          } catch (error) {
-            console.error('[Middleware] Cookie set error:', error);
-          }
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          supabaseResponse = NextResponse.next({
+            request,
+          });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            supabaseResponse.cookies.set(name, value, options)
+          );
         },
       },
     }
@@ -41,46 +33,86 @@ export async function updateSession(request: NextRequest): Promise<SessionResult
 
   const {
     data: { user },
-    error,
   } = await supabase.auth.getUser();
 
-  if (error) {
-    console.warn('[Middleware] getUser error:', error.message);
-    return {
-      response: supabaseResponse,
-      user: null,
-      isAdmin: false,
-      error: error.message,
-    };
-  }
+  return supabaseResponse;
+}
 
-  let isAdmin = false;
-  if (user) {
-    try {
-      const adminEmails = ['rizelwinhaner@gmail.com'];
-      if (adminEmails.includes(user.email?.toLowerCase() || '')) {
-        isAdmin = true;
-      } else {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('role, is_admin')
-          .eq('id', user.id)
-          .single();
 
-        isAdmin = 
-          profile?.role === 'admin' || 
-          profile?.role === 'super_admin' || 
-          profile?.is_admin === true;
-      }
-    } catch (error) {
-      console.error('[Middleware] Admin check error:', error);
+export async function createMiddlewareClient(request: NextRequest) {
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options)
+          );
+        },
+      },
     }
+  );
+
+  return { supabase, response };
+}
+
+
+export async function isAdminUser(request: NextRequest): Promise<boolean> {
+  const { supabase } = await createMiddlewareClient(request);
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) return false;
+
+  const adminEmails = ['rizelwinhaner@gmail.com'];
+  const userEmail = user.email?.toLowerCase() || '';
+
+  if (adminEmails.includes(userEmail)) {
+    return true;
   }
 
-  return {
-    response: supabaseResponse,
-    user,
-    isAdmin,
-    error: undefined,
-  };
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role, is_admin')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  return (
+    profile?.role === 'admin' ||
+    profile?.role === 'super_admin' ||
+    profile?.is_admin === true
+  );
+}
+
+
+export async function requireAuth(request: NextRequest) {
+  const { supabase } = await createMiddlewareClient(request);
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (!user || error) {
+    throw new Error('Authentication required');
+  }
+
+  return user;
+}
+
+
+export async function requireAdmin(request: NextRequest) {
+  const user = await requireAuth(request);
+  const isAdmin = await isAdminUser(request);
+
+  if (!isAdmin) {
+    throw new Error('Admin access required');
+  }
+
+  return user;
 }

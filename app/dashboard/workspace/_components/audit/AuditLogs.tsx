@@ -13,7 +13,6 @@ export default function AuditLogs({ workspaceId }: AuditLogsProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

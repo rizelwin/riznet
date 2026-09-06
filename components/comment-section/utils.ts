@@ -1,11 +1,17 @@
-import { ERROR_MESSAGES } from './constants';
+import { ERROR_MESSAGES, TOXIC_PREVIEW_WORDS } from './constants';
 
+/**
+ * Sanitizes HTML input to prevent XSS by escaping HTML tags.
+ */
 export function sanitizeHtml(input: string): string {
   const div = document.createElement('div');
   div.textContent = input;
   return div.innerHTML;
 }
 
+/**
+ * Formats a date string into a relative time string in Indonesian.
+ */
 export function formatDate(dateString: string): string {
   const date = new Date(dateString);
   const now = new Date();
@@ -29,14 +35,23 @@ export function formatDate(dateString: string): string {
   });
 }
 
+/**
+ * Generates a unique ID based on timestamp and random string.
+ */
 export function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
+/**
+ * Checks if an error is a network-related fetch error.
+ */
 export function isNetworkError(error: unknown): boolean {
   return error instanceof TypeError && error.message.includes('fetch');
 }
 
+/**
+ * Maps an error object to a user-friendly error message.
+ */
 export function getErrorMessage(error: unknown): string {
   if (error instanceof Error) {
     if (isNetworkError(error)) return ERROR_MESSAGES.NETWORK_ERROR;
@@ -47,6 +62,9 @@ export function getErrorMessage(error: unknown): string {
   return ERROR_MESSAGES.UNKNOWN;
 }
 
+/**
+ * Client-side rate limiter to prevent spamming API requests.
+ */
 export class RateLimiter {
   private requests: number[] = [];
   private readonly maxRequests: number;
@@ -74,6 +92,9 @@ export class RateLimiter {
   }
 }
 
+/**
+ * Fetches data with exponential backoff retry logic.
+ */
 export async function fetchWithRetry<T>(
   url: string,
   options: RequestInit,
@@ -106,10 +127,24 @@ export async function fetchWithRetry<T>(
   throw lastError || new Error(ERROR_MESSAGES.UNKNOWN);
 }
 
+/**
+ * Cleans and normalizes a URL slug.
+ */
 export function cleanSlug(slug: string): string {
   return slug
     .trim()
     .replace(/^\/+|\/+$/g, '')
     .split('/')[0]
     .replace(/\.(mdx?|html?)$/i, '');
+}
+
+/**
+ * Checks if the content contains any toxic words defined in constants.
+ * Returns an array of matched toxic words.
+ */
+export function checkToxicWords(content: string): string[] {
+  const lowerContent = content.toLowerCase();
+  return TOXIC_PREVIEW_WORDS.filter((word) =>
+    new RegExp(`\\b${word}\\b`, 'i').test(lowerContent)
+  );
 }

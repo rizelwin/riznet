@@ -166,6 +166,7 @@ export default function FloatingAIButton() {
 
   if (
     pathname === '/help' ||
+    pathname === '/auth' ||
     pathname === '/dashboard' ||
     pathname.startsWith('/dashboard/') ||
     pathname.startsWith('/help/') ||
@@ -218,7 +219,6 @@ export default function FloatingAIButton() {
           <RizNetAIIcon className="w-7 h-7 transition-transform duration-300 group-hover:rotate-12"/>
         </div>
 
-        {/* Tooltip */}
         <div className={`absolute top-1/2 -translate-y-1/2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white text-xs font-semibold px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-lg ${
           isButtonOnRight ? 'right-full mr-3' : 'left-full ml-3'
         }`}>

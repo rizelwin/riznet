@@ -22,10 +22,10 @@ export type TechArticleSchema = {
   "@type": "TechArticle";
   headline: string;
   description: string;
-  datePublished: string; // ISO 8601 format, e.g. "2026-01-06"
+  datePublished: string;
   author: Person;
   publisher: Organization;
-  image: string; // Full URL to the main image
+  image: string;
 };
 
 export type FAQPageSchema = {

@@ -1,3 +1,4 @@
+// app/subscribe/page.tsx
 import { AdSlot } from "@/components/ad-slot";
 import SubscribeContent from "./SubscribeContent";
 
@@ -6,7 +7,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznetofficial.com
 export const metadata = {
   title: "Subscribe to Our Newsletter — Weekly Tech Insights | Riz.Net Official",
   description:
-    "Subscribe to Riz.Net Official newsletter for weekly tech insights, development tips, cybersecurity best practices, and exclusive content delivered to your inbox. Join 5,000+ developers.",
+    "Subscribe to Riz.Net Official newsletter for weekly tech insights, development tips, cybersecurity best practices, and exclusive content delivered to your inbox.",
   keywords: [
     "tech newsletter",
     "web development newsletter",
@@ -32,7 +33,7 @@ export const metadata = {
   openGraph: {
     title: "Subscribe to Newsletter • Riz.Net Official",
     description:
-      "Weekly tech insights, development tips, and cybersecurity best practices. Join 5,000+ developers worldwide.",
+      "Weekly tech insights, development tips, and cybersecurity best practices.",
     url: `${BASE_URL}subscribe`,
     type: "website",
     images: [
@@ -50,7 +51,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Subscribe to Newsletter • Riz.Net",
     description:
-      "Weekly tech insights & dev tips. Join 5,000+ subscribers.",
+      "Weekly tech insights & dev tips.",
     images: [`${BASE_URL}og/foto-teknisi.webp`],
   },
 };

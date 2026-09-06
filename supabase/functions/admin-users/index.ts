@@ -15,7 +15,6 @@ serve(async (req) => {
     const url = new URL(req.url);
 
     if (req.method === 'GET') {
-      // Get all users
       const { data: users, error } = await admin
         .from('profiles')
         .select('*')
@@ -30,7 +29,6 @@ serve(async (req) => {
     }
 
     if (req.method === 'PATCH') {
-      // Update user role
       const body = await req.json();
       const { userId, role } = body;
 
@@ -59,7 +57,6 @@ serve(async (req) => {
     }
 
     if (req.method === 'DELETE') {
-      // Delete user (soft delete)
       const { searchParams } = url;
       const userId = searchParams.get('userId');
 

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Fix Error Video Tdr Failure Bsod Saat Main Game"
 slug: "fix-error-video-tdr-failure-bsod-saat-main-game"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/fix-error-video-tdr-failure-bsod-saat-main-game.jpg"
+thumbnail: "/og/fix-error-video-tdr-failure-bsod-saat-main-game.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/fix-error-video-tdr-failure-bsod-saat-main-game"

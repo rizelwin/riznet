@@ -1,0 +1,96 @@
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 2px solid #e2e8f0 !important;
+  font-weight: 500 !important;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+  background: #ffffff !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+}
+
+.dark .modal-content input,
+.dark .modal-content select,
+.dark .modal-content textarea {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+.dark .modal-content input:focus,
+.dark .modal-content select:focus,
+.dark .modal-content textarea:focus {
+  background: #1e293b !important;
+  border-color: #3b82f6 !important;
+}
+
+.modal-content label {
+  color: #1e293b !important;
+  font-weight: 700 !important;
+}
+
+.dark .modal-content label {
+  color: #f1f5f9 !important;
+}
+
+.modal-content [data-radix-select-trigger],
+.modal-content select {
+  background: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.dark .modal-content [data-radix-select-trigger],
+.dark .modal-content select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+.modal-content [data-radix-select-content],
+.modal-content [role="listbox"] {
+  background: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark .modal-content [data-radix-select-content],
+.dark .modal-content [role="listbox"] {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.modal-content [data-radix-select-item],
+.modal-content [role="option"] {
+  color: #1e293b !important;
+}
+
+.modal-content [data-radix-select-item]:hover,
+.modal-content [role="option"]:hover {
+  background: #f1f5f9 !important;
+}
+
+.dark .modal-content [data-radix-select-item],
+.dark .modal-content [role="option"] {
+  color: #f1f5f9 !important;
+}
+
+.dark .modal-content [data-radix-select-item]:hover,
+.dark .modal-content [role="option"]:hover {
+  background: #334155 !important;
+}
+
+.modal-content input::placeholder,
+.modal-content textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 0.8 !important;
+}
+
+.dark .modal-content input::placeholder,
+.dark .modal-content textarea::placeholder {
+  color: #64748b !important;
+}

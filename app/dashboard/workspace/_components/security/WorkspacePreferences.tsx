@@ -1,3 +1,4 @@
+//app/dashboard/workspace/_components/security/WorkspacePreferences.tsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -13,7 +14,6 @@ export default function WorkspacePreferences({ workspaceId }: WorkspacePreferenc
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

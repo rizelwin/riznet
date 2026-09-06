@@ -1,99 +1,154 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { corsHeaders, handleCors } from '../_shared/cors.ts';
-import { handleError } from '../_shared/errors.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
-  const corsResponse = handleCors(req);
-  if (corsResponse) return corsResponse;
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
 
   try {
-    const body = await req.json();
-    const {
-      invoice_number,
-      queue_number,
-      reference,
-      plan,
-      amount,
-      sender_name,
-      sender_phone,
-      payment_method,
-      created_at,
-    } = body;
-
-    if (!invoice_number || !plan || !amount) {
-      throw new Error('Missing required fields');
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
+      throw new Error('Missing authorization header');
     }
 
-    const formattedAmount = typeof amount === 'number'
-      ? amount.toLocaleString('id-ID')
-      : amount;
+    const supabaseAdmin = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      }
+    );
 
-    const createdAt = created_at
-      ? new Date(created_at).toLocaleString('id-ID', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        })
-      : new Date().toLocaleString('id-ID');
+    const { data: { user } } = await supabaseAdmin.auth.getUser(authHeader);
+    if (!user) {
+      throw new Error('Unauthorized');
+    }
 
-    const html = `<!DOCTYPE html>
-<html lang="id">
+    const { 
+      invoice_number, 
+      customer_name, 
+      customer_email, 
+      customer_phone, 
+      customer_address,
+      items, 
+      subtotal, 
+      tax, 
+      discount, 
+      total, 
+      notes,
+      due_date 
+    } = await req.json();
+
+    // Validate
+    if (!invoice_number || !customer_name || !customer_email) {
+      throw new Error('Invoice number, customer name, and email are required');
+    }
+
+    if (!items || items.length === 0) {
+      throw new Error('At least one item is required');
+    }
+
+    if (total <= 0) {
+      throw new Error('Total must be greater than 0');
+    }
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
   <title>Invoice ${invoice_number}</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f5f5f5;
-      padding: 40px 20px;
-      color: #1a1a1a;
-    }
-    .invoice-container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      overflow: hidden;
-    }
-    .header {
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-      color: white;
-      padding: 40px;
-    }
-    .logo { font-size: 32px; font-weight: 800; }
-    .content { padding: 40px; }
-    .total { font-size: 24px; font-weight: 700; color: #06b6d4; }
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .header { border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+    .invoice-title { font-size: 32px; font-weight: bold; color: #333; }
+    .info { margin-bottom: 30px; }
+    .info-row { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 30px 0; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #f5f5f5; font-weight: bold; }
+    .total { text-align: right; font-size: 18px; font-weight: bold; margin-top: 20px; }
+    .footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #666; }
   </style>
 </head>
 <body>
-  <div class="invoice-container">
-    <div class="header">
-      <div class="logo">Riz.Net</div>
-      <h1>INVOICE ${invoice_number}</h1>
-    </div>
-    <div class="content">
-      <p><strong>Customer:</strong> ${sender_name || 'Customer'}</p>
-      <p><strong>Plan:</strong> ${plan.toUpperCase()}</p>
-      <p><strong>Amount:</strong> Rp ${formattedAmount}</p>
-      <p><strong>Date:</strong> ${createdAt}</p>
-      <p class="total">Total: Rp ${formattedAmount}</p>
-    </div>
+  <div class="header">
+    <div class="invoice-title">INVOICE</div>
+    <div>${invoice_number}</div>
+  </div>
+  
+  <div class="info">
+    <div class="info-row"><strong>Bill To:</strong></div>
+    <div class="info-row">${customer_name}</div>
+    <div class="info-row">${customer_email}</div>
+    ${customer_phone ? `<div class="info-row">${customer_phone}</div>` : ''}
+    ${customer_address ? `<div class="info-row">${customer_address}</div>` : ''}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${items.map((item: any) => `
+        <tr>
+          <td>${item.description}</td>
+          <td>${item.quantity}</td>
+          <td>Rp ${item.price.toLocaleString()}</td>
+          <td>Rp ${(item.quantity * item.price).toLocaleString()}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+
+  <div class="total">
+    ${tax ? `<div>Tax: Rp ${tax.toLocaleString()}</div>` : ''}
+    ${discount ? `<div>Discount: -Rp ${discount.toLocaleString()}</div>` : ''}
+    <div>Subtotal: Rp ${subtotal.toLocaleString()}</div>
+    <div style="color: #007bff; font-size: 24px;">Total: Rp ${total.toLocaleString()}</div>
+  </div>
+
+  ${due_date ? `<div style="margin-top: 20px;"><strong>Due Date:</strong> ${due_date}</div>` : ''}
+  ${notes ? `<div style="margin-top: 20px;"><strong>Notes:</strong> ${notes}</div>` : ''}
+
+  <div class="footer">
+    <div>Riz.Net Official - Professional IT Services</div>
+    <div>Jl. Melati No.10, Central Jakarta</div>
+    <div>WhatsApp: +62 822-5766-0240</div>
+    <div>Thank you for your business!</div>
   </div>
 </body>
-</html>`;
+</html>
+    `;
 
-    return new Response(html, {
-      headers: {
-        ...corsHeaders,
-        'Content-Type': 'text/html; charset=utf-8',
-      },
+    return new Response(htmlContent, {
+      headers: { 
+        ...corsHeaders, 
+        'Content-Type': 'text/html',
+        'Content-Disposition': `attachment; filename="invoice-${invoice_number}.html"`
+      }
     });
-  } catch (error) {
-    return handleError(error);
+  } catch (error: any) {
+    console.error('Error in invoice function:', error);
+    return new Response(
+      JSON.stringify({ 
+        success: false, 
+        error: error.message 
+      }),
+      { 
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+      }
+    );
   }
 });

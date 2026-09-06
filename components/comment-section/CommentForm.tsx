@@ -1,9 +1,10 @@
 'use client';
 
-import { memo, useState, useCallback } from 'react';
+import { memo, useState, useCallback, useEffect } from 'react';
 import { COMMENT_LIMITS } from './constants';
 import { sanitizeHtml } from './utils';
 import type { UserInfo } from './types';
+import { AlertTriangle, Shield, Send, Loader2 } from 'lucide-react';
 
 interface CommentFormProps {
   onSubmit: (content: string, userName?: string) => Promise<boolean>;
@@ -12,6 +13,8 @@ interface CommentFormProps {
   isAdmin: boolean;
   adminName?: string;
 }
+
+const TOXIC_PREVIEW_WORDS = ['anjing', 'babi', 'tolol', 'idiot', 'kontol', 'bangsat', 'goblok'];
 
 export const CommentForm = memo(function CommentForm({
   onSubmit,
@@ -23,11 +26,21 @@ export const CommentForm = memo(function CommentForm({
   const [content, setContent] = useState('');
   const [guestName, setGuestName] = useState('');
   const [isFocused, setIsFocused] = useState(false);
+  const [detectedToxic, setDetectedToxic] = useState<string[]>([]);
 
   const displayName = isAdmin ? adminName : (user?.name || '');
   const charCount = content.length;
   const isOverLimit = charCount > COMMENT_LIMITS.MAX_LENGTH;
   const isValid = content.trim().length >= COMMENT_LIMITS.MIN_LENGTH && !isOverLimit;
+  const hasToxicWarning = detectedToxic.length > 0;
+
+  useEffect(() => {
+    const lowerContent = content.toLowerCase();
+    const found = TOXIC_PREVIEW_WORDS.filter(word => 
+      new RegExp(`\\b${word}\\b`, 'i').test(lowerContent)
+    );
+    setDetectedToxic(found);
+  }, [content]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,6 +64,7 @@ export const CommentForm = memo(function CommentForm({
     if (success) {
       setContent('');
       setGuestName('');
+      setDetectedToxic([]);
     }
   }, [content, guestName, user, isAdmin, adminName, isValid, isSubmitting, onSubmit]);
 
@@ -61,22 +75,34 @@ export const CommentForm = memo(function CommentForm({
     }
   }, [isValid, handleSubmit]);
 
+  const avatarUrl = user?.avatar || user?.provider_avatar_url;
+  const isOAuthUser = user?.auth_provider && user.auth_provider !== 'email';
+
   return (
     <form onSubmit={handleSubmit} className="flex gap-3 mb-6">
       <div 
         className={`
-          w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-md
+          w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 shadow-md overflow-hidden
           ${isAdmin 
-            ? 'bg-gradient-to-br from-green-500 to-emerald-600 text-white' 
-            : 'bg-gradient-to-br from-blue-500 to-purple-600 text-white'
+            ? 'bg-gradient-to-br from-green-500 to-emerald-600 text-white ring-2 ring-green-400/50' 
+            : isOAuthUser
+              ? 'bg-gradient-to-br from-orange-500 to-pink-600 text-white ring-2 ring-orange-400/50'
+              : 'bg-gradient-to-br from-blue-500 to-purple-600 text-white'
           }
         `}
         aria-hidden="true"
       >
-        {user?.avatar && !isAdmin ? (
-          <img src={user.avatar} alt="" className="w-full h-full rounded-full object-cover" />
+        {avatarUrl && !isAdmin ? (
+          <img 
+            src={avatarUrl} 
+            alt="" 
+            className="w-full h-full rounded-full object-cover"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
         ) : isAdmin ? (
-          'ADM'
+          <Shield size={16} />
         ) : (
           displayName ? displayName.charAt(0).toUpperCase() : 'U'
         )}
@@ -97,21 +123,27 @@ export const CommentForm = memo(function CommentForm({
         )}
 
         {user && !isAdmin && (
-          <div className="mb-2 text-sm text-gray-600 dark:text-gray-400 italic">
-            Posting sebagai{' '}
+          <div className="mb-2 text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
+            <span>Posting sebagai</span>
             <span className="font-semibold text-blue-600 dark:text-blue-400">
               {displayName}
             </span>
+            {isOAuthUser && (
+              <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-[10px] rounded-full font-medium uppercase">
+                {user.auth_provider}
+              </span>
+            )}
           </div>
         )}
 
         {isAdmin && (
-          <div className="mb-2 text-sm text-gray-600 dark:text-gray-400 italic flex items-center gap-2">
-            Posting sebagai{' '}
+          <div className="mb-2 text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
+            <span>Posting sebagai</span>
             <span className="font-semibold text-green-600 dark:text-green-400">
               {adminName}
             </span>
-            <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full font-medium">
+            <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] rounded-full font-medium flex items-center gap-1">
+              <Shield size={10} />
               Admin
             </span>
           </div>
@@ -122,9 +154,11 @@ export const CommentForm = memo(function CommentForm({
             w-full border rounded-lg px-3 py-2 text-sm min-h-[100px]
             focus:outline-none focus:ring-2 dark:bg-gray-800 dark:text-white resize-none
             transition-all duration-200
-            ${isFocused 
-              ? 'border-blue-500 ring-2 ring-blue-500' 
-              : 'border-gray-300 dark:border-gray-600'
+            ${hasToxicWarning
+              ? 'border-yellow-500 ring-2 ring-yellow-500/50'
+              : isFocused 
+                ? 'border-blue-500 ring-2 ring-blue-500' 
+                : 'border-gray-300 dark:border-gray-600'
             }
             ${isOverLimit ? 'border-red-500 ring-2 ring-red-500' : ''}
           `}
@@ -140,6 +174,20 @@ export const CommentForm = memo(function CommentForm({
           aria-invalid={isOverLimit}
           aria-describedby="char-count"
         />
+
+        {hasToxicWarning && (
+          <div className="mt-2 p-2 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg flex items-start gap-2">
+            <AlertTriangle size={14} className="text-yellow-600 dark:text-yellow-400 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="text-xs text-yellow-800 dark:text-yellow-200 font-medium">
+                Terdeteksi kata yang mungkin tidak pantas
+              </p>
+              <p className="text-[11px] text-yellow-700 dark:text-yellow-300 mt-0.5">
+                Komentar Anda akan disembunyikan otomatis jika mengandung: {detectedToxic.join(', ')}
+              </p>
+            </div>
+          </div>
+        )}
 
         <div className="flex justify-between items-center mt-2">
           <span 
@@ -164,21 +212,26 @@ export const CommentForm = memo(function CommentForm({
               transition-all duration-200 font-medium shadow-md
               focus:outline-none focus:ring-2 focus:ring-offset-2
               dark:focus:ring-offset-gray-900
-              hover:shadow-lg active:scale-95
-              ${isAdmin
-                ? 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 focus:ring-green-500'
-                : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:ring-blue-500'
+              hover:shadow-lg active:scale-95 flex items-center gap-2
+              ${hasToxicWarning
+                ? 'bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 focus:ring-yellow-500'
+                : isAdmin
+                  ? 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 focus:ring-green-500'
+                  : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:ring-blue-500'
               }
             `}
             aria-label="Kirim komentar"
           >
             {isSubmitting ? (
-              <span className="flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <>
+                <Loader2 size={14} className="animate-spin" />
                 Mengirim...
-              </span>
+              </>
             ) : (
-              'Kirim Komentar'
+              <>
+                <Send size={14} />
+                Kirim Komentar
+              </>
             )}
           </button>
         </div>

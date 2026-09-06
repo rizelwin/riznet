@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Hardisk Bunyi Klik Klik Tidak Terdeteksi"
 slug: "solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi.jpg"
+thumbnail: "/og/solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi"

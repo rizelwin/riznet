@@ -1,7 +1,7 @@
 'use client';
 
-import { commentActions } from '@/lib/api/interactions';
 import { useState, useCallback } from 'react';
+import { commentActions } from '@/lib/api/comments';
 import type { CommentActionsState, ActionType, ActionState, ToastType } from '../types';
 
 interface UseCommentActionsProps {
@@ -36,6 +36,13 @@ export function useCommentActions({
     []
   );
 
+  const getErrorMessage = (error: unknown): string => {
+    if (error instanceof Error) {
+      return error.message;
+    }
+    return 'Terjadi kesalahan yang tidak terduga';
+  };
+
   const submitComment = useCallback(
     async (content: string, userName?: string): Promise<boolean> => {
       setIsSubmitting(true);
@@ -47,13 +54,21 @@ export function useCommentActions({
         });
 
         if (result.success) {
-          onToast('Komentar berhasil dikirim!', 'success');
+          if (result.moderation?.isToxic) {
+            if (result.moderation.status === 'deleted') {
+              onToast('Komentar dihapus otomatis karena mengandung kata terlarang', 'warning');
+            } else {
+              onToast('Komentar disembunyikan karena terdeteksi mengandung kata tidak pantas', 'warning');
+            }
+          } else {
+            onToast('Komentar berhasil dikirim!', 'success');
+          }
           onRefresh();
           return true;
         }
         return false;
-      } catch (error: any) {
-        onToast(error.message || 'Gagal mengirim komentar', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
         return false;
       } finally {
         setIsSubmitting(false);
@@ -66,26 +81,36 @@ export function useCommentActions({
     async (commentId: string): Promise<void> => {
       updateActionState(commentId, 'like', { isLoading: true });
       try {
-        await commentActions.likeComment(commentId);
-        onRefresh();
-      } catch (error: any) {
-        onToast(error.message || 'Gagal menyukai komentar', 'error');
+        const result = await commentActions.likeComment(commentId);
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Gagal menyukai komentar');
+        }
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
       } finally {
         updateActionState(commentId, 'like', { isLoading: false });
       }
     },
-    [onRefresh, onToast, updateActionState]
+    [onToast, updateActionState]
   );
 
   const deleteComment = useCallback(
-    async (commentId: string, hardDelete?: boolean): Promise<void> => {
+    async (commentId: string, hardDelete: boolean = false): Promise<void> => {
       updateActionState(commentId, 'delete', { isLoading: true });
       try {
-        await commentActions.deleteComment(commentId, hardDelete && isAdmin);
-        onToast('Komentar dihapus', 'success');
+        const isHardDelete = hardDelete && isAdmin;
+        
+        const result = await commentActions.deleteComment(commentId, isHardDelete);
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Gagal menghapus komentar');
+        }
+
+        onToast(isHardDelete ? 'Komentar dihapus permanen' : 'Komentar dihapus', 'success');
         onRefresh();
-      } catch (error: any) {
-        onToast(error.message || 'Gagal menghapus komentar', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
       } finally {
         updateActionState(commentId, 'delete', { isLoading: false });
       }
@@ -95,50 +120,75 @@ export function useCommentActions({
 
   const pinComment = useCallback(
     async (commentId: string, pinned: boolean): Promise<void> => {
+      if (!isAdmin) {
+        onToast('Hanya admin yang dapat menyematkan komentar', 'error');
+        return;
+      }
+
       updateActionState(commentId, 'pin', { isLoading: true });
       try {
-        await commentActions.pinComment(commentId, pinned);
+        const result = await commentActions.pinComment(commentId, pinned);
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Gagal mengubah status pin');
+        }
+
         onToast(pinned ? 'Komentar disematkan' : 'Pin dilepas', 'success');
         onRefresh();
-      } catch (error: any) {
-        onToast(error.message || 'Gagal menyematkan komentar', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
       } finally {
         updateActionState(commentId, 'pin', { isLoading: false });
       }
     },
-    [onRefresh, onToast, updateActionState]
+    [isAdmin, onRefresh, onToast, updateActionState]
   );
 
   const highlightComment = useCallback(
     async (commentId: string, highlighted: boolean): Promise<void> => {
+      if (!isAdmin) {
+        onToast('Hanya admin yang dapat menyorot komentar', 'error');
+        return;
+      }
+
       updateActionState(commentId, 'highlight', { isLoading: true });
       try {
-        await commentActions.highlightComment(commentId, highlighted);
+        const result = await commentActions.highlightComment(commentId, highlighted);
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Gagal mengubah status highlight');
+        }
+
         onToast(highlighted ? 'Komentar di-highlight' : 'Highlight dilepas', 'success');
         onRefresh();
-      } catch (error: any) {
-        onToast(error.message || 'Gagal menyorot komentar', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
       } finally {
         updateActionState(commentId, 'highlight', { isLoading: false });
       }
     },
-    [onRefresh, onToast, updateActionState]
+    [isAdmin, onRefresh, onToast, updateActionState]
   );
 
   const reportComment = useCallback(
     async (commentId: string): Promise<void> => {
       const reason = prompt('Alasan melaporkan komentar ini:');
       if (!reason || reason.length < 10) {
-        onToast('Alasan minimal 10 karakter', 'error');
+        if (reason !== null) onToast('Alasan minimal 10 karakter', 'error');
         return;
       }
 
       updateActionState(commentId, 'report', { isLoading: true });
       try {
-        await commentActions.reportComment(commentId, reason);
+        const result = await commentActions.reportComment(commentId, reason);
+        
+        if (!result.success) {
+          throw new Error(result.error || 'Gagal mengirim laporan');
+        }
+
         onToast('Laporan berhasil dikirim', 'success');
-      } catch (error: any) {
-        onToast(error.message || 'Gagal melaporkan komentar', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
       } finally {
         updateActionState(commentId, 'report', { isLoading: false });
       }
@@ -156,13 +206,17 @@ export function useCommentActions({
         });
 
         if (result.success) {
-          onToast('Balasan terkirim', 'success');
+          if (result.moderation?.isToxic) {
+            onToast('Balasan disembunyikan karena mengandung kata tidak pantas', 'warning');
+          } else {
+            onToast('Balasan terkirim', 'success');
+          }
           onRefresh();
           return true;
         }
         return false;
-      } catch (error: any) {
-        onToast(error.message || 'Gagal mengirim balasan', 'error');
+      } catch (error) {
+        onToast(getErrorMessage(error), 'error');
         return false;
       }
     },

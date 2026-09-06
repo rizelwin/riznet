@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Gunakan Network Reset di Windows Tanpa Install Ulang — Panduan Aman"
 slug: "cara-gunakan-network-reset-windows-aman"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Network Reset bisa perbaiki 90% masalah jaringan — tanpa reinstall Windows."
-thumbnail: "/og/cara-gunakan-network-reset-windows-aman.jpg"
+thumbnail: "/og/cara-gunakan-network-reset-windows-aman.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-gunakan-network-reset-windows-aman"
@@ -313,13 +313,3 @@ Because in networking,
 ✅ Butuh laporan resmi untuk keperluan kantor?
 
 Balas “RESET-PRO” di WhatsApp — kami siap bantu.
-
-       Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

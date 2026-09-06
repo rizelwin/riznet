@@ -161,7 +161,6 @@ export function AISupportChat() {
         try {
           recognitionRef.current.stop();
         } catch (e) {
-          // ignore
         }
       }
     };
@@ -436,7 +435,6 @@ export function AISupportChat() {
       throw new Error(`HTTP ${res.status}: ${errorText}`);
     }
 
-    // ✅ Handle SSE streaming response
     const reader = res.body?.getReader();
     const decoder = new TextDecoder();
     

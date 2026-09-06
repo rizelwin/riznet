@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
 import localFont from 'next/font/local';
 import Script from 'next/script';
-import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -12,12 +11,15 @@ import BusinessSchema from '@/components/schema/BusinessSchema';
 import LocalSchema from '@/components/schema/LocalSchema';
 import GlobalSchema from '@/components/schema/GlobalSchema';
 
-import { NotificationProvider } from '@/app/providers/NotificationProvider';
-import { AuthProvider } from '@/app/providers/AuthProvider';
+import { NotificationProvider } from '@/providers/NotificationProvider';
+import { AuthProvider } from '@/providers/AuthProvider';
+import { FloatingNotifications } from '@/components/floating-notifications';
+
 import FloatingAIButton from '@/components/FloatingAIButton';
 import PageFeedback from '@/components/feedback/PageFeedback';
 import AdMobLoader from '@/components/AdMobLoader';
 import CapacitorHandler from '@/components/CapacitorHandler';
+import { ClientPermissionsWrapper } from './ClientPermissionsWrapper';
 
 const geistSans = localFont({
   src: [
@@ -72,41 +74,63 @@ const geistMono = localFont({
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
 });
 
-const BASE_URL = 'https://riznetofficial.com/';
+const BASE_URL = 'https://riznetofficial.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   alternates: {
     canonical: BASE_URL,
+    languages: {
+      'id-ID': `${BASE_URL}/id`,
+      'en-US': BASE_URL,
+    },
   },
   title: {
-    default: 'Electronics Repair in Jakarta | Riz.Net Official',
-    template: '%s | Riz.Net',
+    default: 'Riz.Net — Professional Electronics Repair & Full-Stack Web Development',
+    template: '%s | Riz.Net Official',
   },
   description:
-    'Professional smartphone, laptop & PC repair in Jakarta. 2-month warranty, free diagnostics, 24/7 WhatsApp support. ATEI-certified technician.',
+    'Enterprise-grade web development (Next.js, TypeScript, React) and professional electronics repair services. ATEI-certified technician serving 5000+ clients globally. 2-month warranty, free diagnostics, 24/7 support.',
   keywords: [
     'phone repair jakarta',
     'laptop repair jakarta',
     'pc repair jakarta',
-    'certified technician indonesia',
-    '2-month warranty',
-    'hardware repair jakarta pusat',
-    'data backup service',
-    'on-site tech support depok',
+    'smartphone repair service',
     'motherboard repair',
     'ssd upgrade jakarta',
-    'wifi troubleshooting',
-    'windows network reset',
+    'data recovery service',
+    'electronics technician jakarta',
+    'certified technician indonesia',
+    '2-month warranty repair',
+    'hardware repair jakarta pusat',
+    'on-site tech support depok',
+    'web development indonesia',
+    'full-stack developer',
+    'next.js developer',
+    'react developer indonesia',
+    'typescript expert',
+    'supabase developer',
+    'enterprise web development',
+    'custom web application',
+    'saas development',
+    'api development',
+    'cloud infrastructure',
+    'devops services',
     'RizelWinhaner',
     'Riz.Net Official',
-    'electronics technician jakarta',
+    'CV Rizelwinhaner Teknologi',
+    'cybersecurity services',
+    'ai integration',
+    'tech consultation',
+    'it support jakarta',
   ],
   authors: [{ name: 'Rizelwinhaner', url: BASE_URL }],
   creator: 'RizelWinhaner',
   publisher: 'CV Rizelwinhaner Teknologi',
-  generator: 'Next.js 16',
-  applicationName: 'Riz.Net',
+  generator: 'Next.js 16.1.2',
+  applicationName: 'RizNet Official',
+  category: 'technology',
+  classification: 'Professional Services - Electronics Repair & Web Development',
   robots: {
     index: true,
     follow: true,
@@ -118,39 +142,50 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  openGraph: {
+   openGraph: {
     type: 'website',
     locale: 'id_ID',
-    title: 'Riz.Net — Professional Electronics Repair in Jakarta',
-    description:
-      'ATEI-certified technician offering phone, laptop & PC repair with 2-month warranty, free diagnostics, and 24/7 WhatsApp support.',
+    alternateLocale: ['en_US'],
     siteName: 'Riz.Net Official',
+    title: 'Riz.Net — Professional Electronics Repair & Full-Stack Web Development',
+    description:
+      'Enterprise-grade web development and certified electronics repair services. Trusted by 5000+ clients globally. Next.js, TypeScript, React expert with 2-month hardware warranty.',
     url: BASE_URL,
     images: [
       {
-        url: `${BASE_URL}og/homepage-og.jpg`,
+        url: `${BASE_URL}/og.webp`,
         width: 1200,
         height: 630,
-        alt: 'Riz.Net Official — Electronics Repair Service in Jakarta',
+        alt: 'Riz.Net Official — Electronics Repair & Web Development Services',
+        type: 'image/webp',
+      },
+      {
+        url: `${BASE_URL}/og/default.webp`,
+        width: 1200,
+        height: 630,
+        alt: 'Riz.Net Official Logo',
+        type: 'image/webp',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    site: 'https://riznetofficial.com/',
+    site: '@rizelwinhaner',
     creator: '@rizelwinhaner',
-    title: 'Riz.Net Official',
-    description: 'Professional Electronics Repair in Jakarta',
-    images: [`${BASE_URL}og/homepage-og.jpg`],
+    title: 'Riz.Net — Professional Repair & Web Development',
+    description: 'Enterprise web dev & certified electronics repair. 5000+ clients globally. 2-month warranty.',
+    images: [`${BASE_URL}/og.webp`],
   },
   verification: {
-    google: 'google08c218f935da0411.html',
+    google: 'google08c218f935da0411',
+    yandex: '',
     other: {
       'msvalidate.01': 'D26718D4023A318498ED18A41D34A310',
     },
   },
   icons: {
     icon: [
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
       { url: '/favicon-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -161,16 +196,40 @@ export const metadata: Metadata = {
     other: [
       {
         rel: 'mask-icon',
-        url: '/safari-pinned-tab.svg',
+        url: '/icon-512x512-maskable.webp',
         color: '#1d4ed8',
       },
     ],
   },
   manifest: '/manifest.json',
-  other: {
-    'fluid-icon': '/icon.svg',
-    'google-adsense-account': 'ca-pub-3718715222356798',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Riz.Net',
   },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
+  other: {
+    'fluid-icon': '/icon-512x512.webp',
+    'google-adsense-account': 'ca-pub-6350201971499074',
+    'admob-app-id': 'ca-app-pub-3718715222356798~8135690638',
+    'theme-color': '#1d4ed8',
+    'mobile-web-app-capable': 'yes',
+  },
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#1d4ed8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+  ],
 };
 
 export default function RootLayout({
@@ -206,8 +265,18 @@ export default function RootLayout({
         <link rel="preconnect" href="https://the.gatekeeperconsent.com"/>
         <link rel="preconnect" href="https://www.ezojs.com"/>
         <link rel="preconnect" href="https://ezoicanalytics.com"/>
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com"/>
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net"/>
         <link rel="dns-prefetch" href="https://www.googletagmanager.com"/>
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com"/>
+        <link rel="dns-prefetch" href="https://www.google-analytics.com"/>
+        
+        <link rel="icon" href="/favicon.ico" sizes="any"/>
+        <link rel="icon" href="/icon-512x512.webp" type="image/webp"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+        <meta name="apple-mobile-web-app-title" content="Riz.Net"/>
       </head>
       
       <body
@@ -220,23 +289,26 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AuthProvider>
-            <NotificationProvider>
-              <SchemaGate>
-                <BusinessSchema/>
-                <LocalSchema/>
-                <GlobalSchema/>
-              </SchemaGate>
+            <AuthProvider>
+              <NotificationProvider>
+                <FloatingNotifications/>
 
-              {children}
-              
-              <PageFeedback/>
-              <AdMobLoader/>
-              <FloatingAIButton/>
-              
-              <CapacitorHandler/>
-            </NotificationProvider>
-          </AuthProvider>
+                <SchemaGate>
+                  <BusinessSchema/>
+                  <LocalSchema/>
+                  <GlobalSchema/>
+                </SchemaGate>
+                
+                <ClientPermissionsWrapper>
+                  {children}
+                </ClientPermissionsWrapper>
+                
+                <PageFeedback/>
+                <AdMobLoader/>
+                <FloatingAIButton/>
+                <CapacitorHandler/>
+              </NotificationProvider>
+            </AuthProvider>
         </ThemeProvider>
 
         <Analytics/>
@@ -273,6 +345,14 @@ export default function RootLayout({
         <Script
           id="ezoic-analytics"
           src="//ezoicanalytics.com/analytics.js"
+          strategy="lazyOnload"
+        />
+
+        <Script
+          id="adsense-script"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6350201971499074"
+          crossOrigin="anonymous"
           strategy="lazyOnload"
         />
 

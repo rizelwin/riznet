@@ -1,84 +1,93 @@
+// supabase/functions/settings-verify-subscription/index.ts
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createAdminClient } from '../_shared/supabase.ts';
-import { getUser } from '../_shared/auth.ts';
-import { corsHeaders, handleCors } from '../_shared/cors.ts';
-import { handleError } from '../_shared/errors.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { corsHeaders } from '../_shared/cors.ts';
 
 serve(async (req) => {
-  const corsResponse = handleCors(req);
-  if (corsResponse) return corsResponse;
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
 
   try {
-    const user = await getUser(req);
-    const admin = createAdminClient();
-
-    const { data: profile } = await admin
-      .from('profiles')
-      .select('plan, plan_status, plan_expires_at')
-      .eq('id', user.id)
-      .single();
-
-    if (!profile) {
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader) {
       return new Response(
-        JSON.stringify({
-          plan: 'free',
-          status: 'active',
-          expires_at: null,
-          is_ad_free: false,
-          days_remaining: null,
+        JSON.stringify({ 
+          success: false, 
+          error: 'Missing authorization header' 
         }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { 
+          status: 401,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+        }
       );
     }
 
-    const plan = profile.plan || 'free';
-    let status = profile.plan_status || 'active';
-    let expires_at = profile.plan_expires_at;
-    let days_remaining = null;
-
-    if (expires_at) {
-      const expDate = new Date(expires_at);
-      const now = new Date();
-      const diffMs = expDate.getTime() - now.getTime();
-      days_remaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-
-      if (days_remaining <= 0) {
-        status = 'expired';
-        await admin
-          .from('profiles')
-          .update({
-            plan: 'free',
-            plan_status: 'active',
-            plan_expires_at: null,
-          })
-          .eq('id', user.id);
-
-        return new Response(
-          JSON.stringify({
-            plan: 'free',
-            status: 'active',
-            expires_at: null,
-            is_ad_free: false,
-            days_remaining: null,
-          }),
-          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
+    const supabaseAdmin = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
       }
+    );
+
+    const { data: { user }, error: userError } = await supabaseAdmin.auth.getUser(authHeader);
+    
+    if (userError || !user) {
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: 'Unauthorized - Invalid token' 
+        }),
+        { 
+          status: 401,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+        }
+      );
     }
 
-    const is_ad_free = plan === 'pro' || plan === 'enterprise';
+    const { data: subscription, error: subError } = await supabaseAdmin
+      .from('subscriptions')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('status', 'active')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (subError) {
+      console.error('Error fetching subscription:', subError);
+    }
+
+    const { data: profile } = await supabaseAdmin
+      .from('profiles')
+      .select('role, full_name, avatar_url')
+      .eq('id', user.id)
+      .maybeSingle();
 
     return new Response(
       JSON.stringify({
-        plan,
-        status,
-        expires_at,
-        is_ad_free,
-        days_remaining,
+        success: true,
+        subscription: subscription || null,
+        profile: profile || null,
+        is_admin: profile?.role === 'admin' || profile?.role === 'super_admin',
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
-  } catch (error) {
-    return handleError(error);
+  } catch (error: any) {
+    console.error('Error in verify-subscription function:', error);
+    return new Response(
+      JSON.stringify({ 
+        success: false, 
+        error: error.message 
+      }),
+      { 
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+      }
+    );
   }
 });

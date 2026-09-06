@@ -39,7 +39,7 @@ export function normalizeToInternational(phone: string, defaultCountryCode: stri
 }
 
 /**
- * @param phone - Nomor telepon
+ * @param phone 
  * @returns Boolean
  */
 export function isValidPhoneNumber(phone: string): boolean {

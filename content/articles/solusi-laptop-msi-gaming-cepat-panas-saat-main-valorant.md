@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Laptop Msi Gaming Cepat Panas Saat Main Valorant"
 slug: "solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant.jpg"
+thumbnail: "/og/solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant"

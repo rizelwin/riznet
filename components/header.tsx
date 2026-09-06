@@ -1,93 +1,47 @@
-// components/header.tsx
-"use client";
+﻿"use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
 import { useRouter, usePathname } from "next/navigation";
 import { LogOut, UserIcon, Menu, X, Loader2, Shield } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
 
 export function Header() {
   const router = useRouter();
   const pathname = usePathname();
-  const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const { user, profile, loading, isAdmin, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-
-    const checkUser = async () => {
-      try {
-        const supabase = createClient();
-        const { data: { session }, error } = await supabase.auth.getSession();
-        
-        if (!mounted) return;
-        
-        if (error) {
-          console.error("Session check error:", error);
-          setUser(null);
-        } else {
-          setUser(session?.user || null);
-        }
-        
-        setLoading(false);
-      } catch (error) {
-        if (!mounted) return;
-        console.error("User check error:", error);
-        setUser(null);
-        setLoading(false);
-      }
-    };
-
-    checkUser();
-
-    const supabase = createClient();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!mounted) return;
-      
-      console.log("Auth state changed:", event);
-      setUser(session?.user || null);
-      setLoading(false);
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
 
   const handleLogout = async () => {
     try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
+      await signOut();
       
-      console.log("✅ Logout successful");
-      toast.success("Logged out successfully", {
+      toast.success("Logout berhasil", {
         description: "Sampai jumpa lagi!",
       });
       
-      setUser(null);
       setIsMenuOpen(false);
       router.push("/");
       router.refresh();
     } catch (error: any) {
-      console.error("❌ Logout error:", error);
-      toast.error("Logout failed", {
-        description: error.message || "Please try again",
+      console.error("Logout error:", error);
+      toast.error("Logout gagal", {
+        description: error.message || "Silakan coba lagi",
       });
     }
   };
 
-  const isAdmin = user?.email === 'rizelwinhaner@gmail.com' || 
-                  user?.user_metadata?.role === 'admin';
+  const userName = 
+    profile?.full_name ||
+    profile?.username ||
+    (user?.user_metadata?.full_name as string) ||
+    (user?.user_metadata?.name as string) ||
+    user?.email?.split('@')[0] ||
+    'User';
 
-  const userName = user?.user_metadata?.full_name || 
-                   user?.user_metadata?.name || 
-                   user?.email?.split('@')[0] || 
-                   'User';
+  const userAvatar = profile?.avatar_url || (user?.user_metadata?.avatar_url as string) || null;
 
   const mainNavLinks = [
     { href: "/", label: "Beranda" },
@@ -180,7 +134,15 @@ export function Header() {
                     size="sm"
                     className="text-white hover:bg-white/10 gap-1.5"
                   >
-                    <UserIcon className="h-4 w-4"/>
+                    {userAvatar ? (
+                      <img 
+                        src={userAvatar} 
+                        alt={userName}
+                        className="h-5 w-5 rounded-full object-cover"
+                      />
+                    ) : (
+                      <UserIcon className="h-4 w-4"/>
+                    )}
                     <span className="hidden sm:inline">
                       {userName.split(" ")[0]}
                     </span>
@@ -191,7 +153,7 @@ export function Header() {
                 </Link>
                 
                 {isAdmin && (
-                  <Link href="/admin/dashboard" className="hidden md:block">
+                  <Link href="/dashboard/admin" className="hidden md:block">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -289,14 +251,28 @@ export function Header() {
                 <>
                   <div className="h-px bg-white/10 my-2"/>
                   
-                  <div className="px-4 py-2 text-sm text-gray-400">
-                    <p className="font-medium text-white">{user.email}</p>
-                    {isAdmin && (
-                      <p className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
-                        <Shield className="h-3 w-3"/>
-                        Admin Access
-                      </p>
+                  <div className="flex items-center gap-3 px-4 py-2">
+                    {userAvatar ? (
+                      <img 
+                        src={userAvatar} 
+                        alt={userName}
+                        className="h-10 w-10 rounded-full object-cover ring-2 ring-emerald-500/30"
+                      />
+                    ) : (
+                      <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                        {userName.charAt(0).toUpperCase()}
+                      </div>
                     )}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-white truncate">{userName}</p>
+                      <p className="text-xs text-gray-400 truncate">{user.email}</p>
+                      {isAdmin && (
+                        <p className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                          <Shield className="h-3 w-3"/>
+                          Admin Access
+                        </p>
+                      )}
+                    </div>
                   </div>
                   
                   <Link
@@ -310,7 +286,7 @@ export function Header() {
                   
                   {isAdmin && (
                     <Link
-                      href="/admin/dashboard"
+                      href="/dashboard/admin"
                       className="nav-link block px-4 py-2.5 rounded-lg font-medium text-emerald-400"
                       onClick={() => setIsMenuOpen(false)}
                     >

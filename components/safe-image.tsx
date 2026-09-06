@@ -9,7 +9,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 export function SafeImage({
   src,
-  fallbackSrc = "/og/default.jpg",
+  fallbackSrc = "/og/default.webp",
   alt = "",
   ...props
 }: SafeImageProps) {

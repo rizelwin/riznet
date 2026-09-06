@@ -23,7 +23,6 @@ export function RevenueChart({ segments = defaultSegments }: { segments?: Segmen
 
   return (
     <div className="flex flex-col sm:flex-row items-center gap-6">
-      {/* Donut Chart */}
       <div className="relative w-48 h-48 flex-shrink-0">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 160 160">
           <circle cx="80" cy="80" r={radius} fill="none" stroke="currentColor" strokeWidth="16" className="text-slate-200/50 dark:text-white/5" />
@@ -55,7 +54,6 @@ export function RevenueChart({ segments = defaultSegments }: { segments?: Segmen
         </div>
       </div>
 
-      {/* Legend */}
       <div className="flex-1 space-y-2 w-full">
         {segments.map((segment, i) => (
           <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-white/50 dark:hover:bg-white/5 transition-colors">

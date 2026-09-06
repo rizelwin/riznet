@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Merawat HP Supaya Awet dan Tahan 5+ Tahun"
 slug: "cara-merawat-hp-awet-dan-tidak-mudah-rusak"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP bisa awet 5+ tahun jika hindari 3 kesalahan ini."
-thumbnail: "/og/cara-merawat-hp-awet-dan-tidak-mudah-rusak.jpg"
+thumbnail: "/og/cara-merawat-hp-awet-dan-tidak-mudah-rusak.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-merawat-hp-awet-dan-tidak-mudah-rusak"

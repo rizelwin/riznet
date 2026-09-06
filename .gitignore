@@ -1,50 +1,81 @@
-# Build outputs
+release-key.jks
+android/release-key.jks
+*.jks
+*.keystore
+ *.key.json
+ service-account*.jsonound
+*.key
+*.p12
+*.pfx
+.env*.local
+.env.development
+.env.test
+.env.production
+.env*.backup
+
 .next/
 out/
 build/
 dist/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
 
-# Dependencies
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+android/local.properties
+android/capacitor.settings.gradle
+ios/App/build/
+ios/App/Pods/
+*.apk
+*.aab
+
 node_modules/
 .pnpm/
+.pnpm-store/
 
-# Environment
-.env*.local
-.env.development
-.env.test
 
-# Logs
+supabase.exe
+supabase/.temp/
+supabase/config.toml.local
+
 logs/
 *.log
 npm-debug.log*
 pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+backups/
+*.backup
+*.bak
+app/globals.css.backup
+lib/mdx.ts.bak
+components/schema/ArticleSchema.tsx.bak
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
 
-# APK files (build artifacts)
-*.apk
-*.aab
-*.jks
-
-# Capacitor
-android/.gradle/
-android/build/
-android/app/build/
-ios/App/build/
-
-# Backup files
-*.backup
-backups/
-
-# Supabase
-supabase/.temp/
-
-# Misc
+tmp/
+temp/
+*.tmp
 *.tsbuildinfo
 force-rebuild.txt
+deno.json
+rn.ps1
+
+# scripts/
+# knowledge/
+# resources/
+
+public/images/blog/*.jpg
+public/images/blog/*.png
+public/og/*.jpg
+.vercel
+.env*

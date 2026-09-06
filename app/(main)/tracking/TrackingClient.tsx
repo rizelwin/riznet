@@ -1,258 +1,163 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { 
-  Search, Package, CheckCircle2, Clock, AlertCircle, XCircle,
-  Phone, User, Smartphone, Laptop, Cpu, MapPin, Calendar
+  Search, 
+  Package, 
+  ArrowRight, 
+  Loader2, 
+  Shield, 
+  Clock, 
+  CheckCircle2, 
+  Info 
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 export function TrackingClient() {
-  const supabase = useMemo(() => createClient(), []);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [services, setServices] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [hasSearched, setHasSearched] = useState(false);
+  const router = useRouter();
+  const [trackingNumber, setTrackingNumber] = useState("");
+  const [isRedirecting, setIsRedirecting] = useState(false);
+  const [showRedirectMessage, setShowRedirectMessage] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  const searchServices = async () => {
-    if (!searchQuery.trim()) return;
-    
-    try {
-      setLoading(true);
-      setHasSearched(true);
-      
-      const { data, error } = await supabase
-        .from("services")
-        .select("*")
-        .or(`customer_phone.eq.${searchQuery},id.eq.${searchQuery}`)
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-      setServices(data || []);
-    } catch (error) {
-      console.error("Error searching services:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Real-time subscription
   useEffect(() => {
-    if (!hasSearched) return;
+    setMounted(true);
+  }, []);
 
-    const channel = supabase
-      .channel('tracking-changes')
-      .on('postgres_changes', 
-        { event: 'UPDATE', schema: 'public', table: 'services' }, 
-        () => {
-          searchServices();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [supabase, hasSearched, searchQuery]);
-
-  const getStatusInfo = (status: string) => {
-    switch (status) {
-      case "pending":
-        return { icon: Clock, color: "amber", label: "Pending", description: "Your service request has been received" };
-      case "in-progress":
-        return { icon: AlertCircle, color: "blue", label: "In Progress", description: "Our technician is working on your device" };
-      case "completed":
-        return { icon: CheckCircle2, color: "green", label: "Completed", description: "Your device is ready for pickup" };
-      case "cancelled":
-        return { icon: XCircle, color: "red", label: "Cancelled", description: "This service has been cancelled" };
-      default:
-        return { icon: Clock, color: "slate", label: status, description: "" };
+  const handleTrack = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!trackingNumber.trim()) {
+      toast.error("Masukkan nomor tracking atau nomor telepon Anda");
+      return;
     }
+
+    setIsRedirecting(true);
+    setShowRedirectMessage(true);
+    
+    toast.success("Lihat detail perangkat anda...", {
+      duration: 3000,
+    });
+
+    setTimeout(() => {
+      router.push("/dashboard/tracking");
+    }, 2000);
   };
 
-  const getDeviceIcon = (type: string) => {
-    switch (type) {
-      case "smartphone": return Smartphone;
-      case "laptop": return Laptop;
-      case "pc": return Cpu;
-      default: return Package;
-    }
-  };
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-16 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <Loader2 className="animate-spin mx-auto text-blue-500" size={48} />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-3">
-            Track Your Service
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white mb-8 shadow-2xl shadow-blue-500/20 ring-4 ring-blue-500/10">
+            <Package size={40} strokeWidth={1.5} />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
+            Lacak Status Servis
           </h1>
-          <p className="text-slate-600 dark:text-slate-400">
-            Enter your phone number or service ID to check status
+          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Pantau progress perbaikan perangkat Anda secara real-time. 
+            Masukkan nomor tracking atau nomor telepon untuk melihat detail lengkap.
           </p>
         </div>
 
-        {/* Search Box */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 mb-8 border border-slate-200 dark:border-slate-700">
-          <div className="flex gap-3">
-            <div className="flex-1 relative">
-              <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+        <form 
+          onSubmit={handleTrack} 
+          className="bg-white dark:bg-slate-800/80 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-10 border border-slate-200/80 dark:border-slate-700/50"
+        >
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 relative group">
+              <Search 
+                size={22} 
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" 
+              />
               <input
                 type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && searchServices()}
-                placeholder="Phone number or Service ID..."
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                value={trackingNumber}
+                onChange={(e) => setTrackingNumber(e.target.value)}
+                placeholder="Nomor Tracking (SRV...) atau No. HP"
+                className="w-full pl-14 pr-6 py-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-lg placeholder:text-slate-400"
+                disabled={isRedirecting}
+                autoComplete="off"
               />
             </div>
             <button
-              onClick={searchServices}
-              disabled={loading || !searchQuery.trim()}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium shadow-lg hover:shadow-xl transition-all disabled:opacity-50"
+              type="submit"
+              disabled={isRedirecting || !trackingNumber.trim()}
+              className="px-10 py-5 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold shadow-xl shadow-blue-500/20 hover:shadow-2xl hover:shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-3 min-w-[180px] text-lg"
             >
-              {loading ? "Searching..." : "Track"}
+              {isRedirecting ? (
+                <>
+                  <Loader2 size={22} className="animate-spin" />
+                  <span>Mengarahkan...</span>
+                </>
+              ) : (
+                <>
+                  <span>Lacak</span>
+                  <ArrowRight size={22} />
+                </>
+              )}
             </button>
           </div>
-        </div>
 
-        {/* Results */}
-        {hasSearched && (
-          <div className="space-y-4">
-            {services.length === 0 ? (
-              <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-                <Package size={64} className="mx-auto text-slate-300 dark:text-slate-600 mb-4" />
-                <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
-                  No Services Found
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400">
-                  Please check your phone number or service ID and try again
-                </p>
-              </div>
-            ) : (
-              services.map((service) => {
-                const statusInfo = getStatusInfo(service.status);
-                const StatusIcon = statusInfo.icon;
-                const DeviceIcon = getDeviceIcon(service.device_type);
+          {showRedirectMessage && (
+            <div className="mt-6 flex items-center gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
+              <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <p className="text-blue-800 dark:text-blue-300 font-medium">
+                Lihat detail perangkat anda... Mengarahkan ke dashboard.
+              </p>
+            </div>
+          )}
+          
+          {!showRedirectMessage && (
+            <div className="mt-6 flex items-center justify-center sm:justify-start gap-2 text-sm text-slate-500 dark:text-slate-400">
+              <Shield size={16} className="text-green-500" />
+              <span>Data Anda aman dan terenkripsi. Anda akan diarahkan ke dashboard untuk melihat detail.</span>
+            </div>
+          )}
+        </form>
 
-                return (
-                  <div 
-                    key={service.id}
-                    className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-700 animate-in fade-in slide-in-from-bottom-4 duration-500"
-                  >
-                    {/* Status Header */}
-                    <div className={cn(
-                      "p-6 border-b",
-                      statusInfo.color === "amber" && "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20",
-                      statusInfo.color === "blue" && "bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/20",
-                      statusInfo.color === "green" && "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/20",
-                      statusInfo.color === "red" && "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20"
-                    )}>
-                      <div className="flex items-center gap-4">
-                        <div className={cn(
-                          "p-3 rounded-xl",
-                          statusInfo.color === "amber" && "bg-amber-100 dark:bg-amber-500/20",
-                          statusInfo.color === "blue" && "bg-blue-100 dark:bg-blue-500/20",
-                          statusInfo.color === "green" && "bg-green-100 dark:bg-green-500/20",
-                          statusInfo.color === "red" && "bg-red-100 dark:bg-red-500/20"
-                        )}>
-                          <StatusIcon 
-                            size={32} 
-                            className={cn(
-                              statusInfo.color === "amber" && "text-amber-600 dark:text-amber-400",
-                              statusInfo.color === "blue" && "text-blue-600 dark:text-blue-400",
-                              statusInfo.color === "green" && "text-green-600 dark:text-green-400",
-                              statusInfo.color === "red" && "text-red-600 dark:text-red-400"
-                            )}
-                          />
-                        </div>
-                        <div>
-                          <h3 className={cn(
-                            "text-xl font-bold",
-                            statusInfo.color === "amber" && "text-amber-900 dark:text-amber-300",
-                            statusInfo.color === "blue" && "text-blue-900 dark:text-blue-300",
-                            statusInfo.color === "green" && "text-green-900 dark:text-green-300",
-                            statusInfo.color === "red" && "text-red-900 dark:text-red-300"
-                          )}>
-                            {statusInfo.label}
-                          </h3>
-                          <p className={cn(
-                            "text-sm",
-                            statusInfo.color === "amber" && "text-amber-700 dark:text-amber-400/80",
-                            statusInfo.color === "blue" && "text-blue-700 dark:text-blue-400/80",
-                            statusInfo.color === "green" && "text-green-700 dark:text-green-400/80",
-                            statusInfo.color === "red" && "text-red-700 dark:text-red-400/80"
-                          )}>
-                            {statusInfo.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Service Details */}
-                    <div className="p-6 space-y-4">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="flex items-start gap-3">
-                          <User size={20} className="text-slate-400 mt-0.5" />
-                          <div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Customer</p>
-                            <p className="text-sm font-medium text-slate-900 dark:text-white">{service.customer_name}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-start gap-3">
-                          <Phone size={20} className="text-slate-400 mt-0.5" />
-                          <div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Phone</p>
-                            <p className="text-sm font-medium text-slate-900 dark:text-white">{service.customer_phone}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-start gap-3">
-                          <DeviceIcon size={20} className="text-slate-400 mt-0.5" />
-                          <div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Device</p>
-                            <p className="text-sm font-medium text-slate-900 dark:text-white capitalize">{service.device_type}</p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400">{service.device_model}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-start gap-3">
-                          <Calendar size={20} className="text-slate-400 mt-0.5" />
-                          <div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Created</p>
-                            <p className="text-sm font-medium text-slate-900 dark:text-white">
-                              {new Date(service.created_at).toLocaleDateString("en-US", {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric"
-                              })}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Issue Description</p>
-                        <p className="text-sm text-slate-700 dark:text-slate-300">{service.issue_description}</p>
-                      </div>
-
-                      {service.estimated_cost && (
-                        <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Estimated Cost</p>
-                          <p className="text-lg font-bold text-slate-900 dark:text-white">
-                            Rp {parseInt(service.estimated_cost).toLocaleString("id-ID")}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })
-            )}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+          <div className="bg-white dark:bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow group">
+            <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <Search className="text-blue-600 dark:text-blue-400" size={24} />
+            </div>
+            <h3 className="font-bold text-xl text-slate-900 dark:text-white mb-3">Cari Mudah</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Cukup masukkan nomor tracking atau nomor HP yang terdaftar saat servis.
+            </p>
           </div>
-        )}
+          
+          <div className="bg-white dark:bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow group">
+            <div className="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <Clock className="text-green-600 dark:text-green-400" size={24} />
+            </div>
+            <h3 className="font-bold text-xl text-slate-900 dark:text-white mb-3">Real-time Update</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Lihat progress perbaikan dari tahap diagnosa hingga perangkat selesai.
+            </p>
+          </div>
+          
+          <div className="bg-white dark:bg-slate-800/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow group">
+            <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+              <CheckCircle2 className="text-purple-600 dark:text-purple-400" size={24} />
+            </div>
+            <h3 className="font-bold text-xl text-slate-900 dark:text-white mb-3">Akses Dashboard</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Detail lengkap, timeline, dan riwayat servis tersedia di dashboard Anda.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,17 +1,33 @@
+//components/review-section/useReviewActions.ts
 'use client';
 
 import { useState, useCallback } from 'react';
-import { useAuth } from '@/app/providers/AuthProvider';
+import { useAuth } from '@/hooks/useAuth';
+import { createClient } from '@/lib/supabase/client';
 
 interface UseReviewActionsReturn {
   isSubmitting: boolean;
   submitReview: (rating: number, comment: string, deviceType?: string, userName?: string) => Promise<boolean>;
-  voteReview: (reviewId: string, value: boolean) => Promise<void>;
+  voteReview: (reviewId: string, value: boolean) => Promise<any>;
 }
 
 export function useReviewActions(): UseReviewActionsReturn {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const supabase = createClient();
+
+  const getAuthHeaders = async (): Promise<Record<string, string>> => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${session.access_token}`,
+      };
+    }
+    return {
+      'Content-Type': 'application/json',
+    };
+  };
 
   const submitReview = useCallback(async (
     rating: number,
@@ -22,31 +38,37 @@ export function useReviewActions(): UseReviewActionsReturn {
     setIsSubmitting(true);
 
     try {
+      const headers = await getAuthHeaders();
+
       const finalUserName = userName 
-        || user?.user_metadata?.full_name 
-        || user?.user_metadata?.name 
+        || profile?.full_name 
+        || profile?.username
+        || (user?.user_metadata?.full_name as string)
+        || (user?.user_metadata?.name as string)
         || user?.email?.split('@')[0] 
         || 'Pelanggan';
 
-      const res = await fetch('/api/interactions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          action: 'create_review',
-          payload: {
-            rating,
-            comment,
-            user_name: finalUserName,
-            device_type: deviceType,
-            page_path: window.location.pathname,
-          },
-        }),
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/interactions`,
+        {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            action: 'create_review',
+            payload: {
+              rating,
+              comment,
+              user_name: finalUserName,
+              user_id: user?.id,
+              device_type: deviceType,
+              page_path: window.location.pathname,
+            },
+          }),
+        }
+      );
 
-      if (!res.ok) {
-        const err = await res.json();
-        console.error('[Review API Error]', err);
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({ error: 'Unknown error' }));
         throw new Error(err.error || 'Gagal mengirim ulasan');
       }
 
@@ -58,35 +80,40 @@ export function useReviewActions(): UseReviewActionsReturn {
     } finally {
       setIsSubmitting(false);
     }
-  }, [user]);
+  }, [user, profile, supabase]);
 
   const voteReview = useCallback(async (reviewId: string, value: boolean) => {
     try {
-      const res = await fetch('/api/interactions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          action: 'vote_review',
-          payload: { review_id: reviewId, value },
-        }),
-      });
+      const headers = await getAuthHeaders();
 
-      if (!res.ok) {
-        const err = await res.json();
-        console.error('[Vote API Error]', err);
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/interactions`,
+        {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            action: 'vote_review',
+            payload: { 
+              review_id: reviewId, 
+              value,
+              user_id: user?.id,
+            },
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({ error: 'Unknown error' }));
         throw new Error(err.error || 'Gagal vote ulasan');
       }
 
-      const data = await res.json();
-      console.log('[Vote Result]', data);
-    
-      
+      const data = await response.json();
+      return data;
     } catch (err: any) {
       console.error('Vote review error:', err);
-      alert(err.message || 'Gagal vote ulasan');
+      throw err;
     }
-  }, []);
+  }, [user, supabase]);
 
   return {
     isSubmitting,

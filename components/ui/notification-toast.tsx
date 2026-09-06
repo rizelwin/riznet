@@ -2,7 +2,14 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { Notification } from '@/app/providers/NotificationProvider';
+
+export interface Notification {
+  id: string;
+  title: string;
+  message?: string;
+  description?: string;
+  type: 'success' | 'error' | 'warning' | 'info';
+}
 
 type NotificationType = 'success' | 'error' | 'warning' | 'info';
 
@@ -24,21 +31,23 @@ export function NotificationToast({
   notification: Notification;
   onDismiss: () => void;
 }) {
+  const text = notification.message || notification.description || '';
+
+  const styles = typeStyles[(notification.type as NotificationType) || 'info'] || typeStyles.info;
+
   return (
     <div
-      className={`rounded-lg border p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out animate-in slide-in-from-top-2 fade-in-0 ${
-        typeStyles[notification.type as NotificationType]
-      }`}
+      className={`rounded-lg border p-4 shadow-lg backdrop-blur-sm transition-all duration-300 ease-out animate-in slide-in-from-top-2 fade-in-0 ${styles}`}
       role="alert"
       aria-live="polite"
-      aria-label={`${notification.title} ${notification.description ? notification.description : ''}`}
+      aria-label={`${notification.title} ${text}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h4 className="font-semibold truncate">{notification.title}</h4>
-          {notification.description && (
+          {text && (
             <p className="text-sm mt-1 opacity-90 dark:opacity-80">
-              {notification.description}
+              {text}
             </p>
           )}
         </div>
@@ -47,7 +56,7 @@ export function NotificationToast({
           className="flex-shrink-0 rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400"
           aria-label="Tutup notifikasi"
         >
-          <X size={14}/>
+          <X size={14} />
         </button>
       </div>
     </div>

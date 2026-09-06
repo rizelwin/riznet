@@ -1,4 +1,4 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+// supabase/functions/admin-analytics/index.ts
 import { createAdminClient } from '../_shared/supabase.ts';
 import { requireAdmin } from '../_shared/auth.ts';
 import { corsHeaders, handleCors } from '../_shared/cors.ts';
@@ -31,7 +31,6 @@ serve(async (req) => {
         previousStartDate = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
     }
 
-    // Fetch all data in parallel
     const [
       usersResult,
       reviewsResult,
@@ -56,14 +55,12 @@ serve(async (req) => {
       admin.from("analytics").select("*").gte("created_at", previousStartDate.toISOString()).lt("created_at", startDate.toISOString()).order("created_at", { ascending: true }),
     ]);
 
-    // Helper functions
     const getCount = (result: any) => result.status === "fulfilled" && result.value?.count ? result.value.count : 0;
     const calculateGrowth = (current: number, previous: number) => {
       if (previous === 0) return current > 0 ? 100 : 0;
       return Math.round(((current - previous) / previous) * 100);
     };
 
-    // Calculate metrics
     const totalUsers = getCount(usersResult);
     const totalReviews = getCount(reviewsResult);
     const totalComments = getCount(commentsResult);
@@ -79,7 +76,6 @@ serve(async (req) => {
     const commentGrowth = calculateGrowth(totalComments, previousComments);
     const serviceGrowth = calculateGrowth(activeServices, previousServices);
 
-    // Analytics data processing
     const analyticsData = analyticsResult.status === "fulfilled" ? analyticsResult.value?.data || [] : [];
     const previousAnalyticsData = previousAnalyticsResult.status === "fulfilled" ? previousAnalyticsResult.value?.data || [] : [];
 
@@ -102,7 +98,6 @@ serve(async (req) => {
     const ctrGrowth = calculateGrowth(avgCTR, previousCTR);
     const positionGrowth = previousPosition > avgPosition ? Math.round(((previousPosition - avgPosition) / previousPosition) * 100) : 0;
 
-    // Performance data
     const performanceMap = new Map<string, { clicks: number; impressions: number }>();
     analyticsData.forEach((item: any) => {
       const dateKey = new Date(item.created_at).toISOString().split('T')[0];
@@ -122,7 +117,6 @@ serve(async (req) => {
       }))
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    // Device data
     const deviceMap = new Map<string, { clicks: number; impressions: number }>();
     analyticsData.forEach((item: any) => {
       const deviceType = item.device_type || "Desktop";
@@ -140,7 +134,6 @@ serve(async (req) => {
       color: label === "Mobile" ? "from-purple-500 to-pink-500" : label === "Tablet" ? "from-amber-500 to-orange-500" : "from-blue-500 to-cyan-500",
     }));
 
-    // Traffic sources
     const sourceMap = new Map<string, number>();
     analyticsData.forEach((item: any) => {
       const source = item.referrer || "Direct";
@@ -157,7 +150,6 @@ serve(async (req) => {
       }))
       .sort((a, b) => b.visitors - a.visitors);
 
-    // Top pages
     const pageMap = new Map<string, { clicks: number; impressions: number }>();
     analyticsData.forEach((item: any) => {
       if (item.page_url) {
@@ -179,7 +171,6 @@ serve(async (req) => {
       .sort((a, b) => b.clicks - a.clicks)
       .slice(0, 10);
 
-    // Top queries
     const queryMap = new Map<string, { clicks: number; impressions: number }>();
     analyticsData.forEach((item: any) => {
       if (item.query) {

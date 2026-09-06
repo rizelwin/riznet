@@ -65,7 +65,6 @@ export function ArticleSearch({ initialArticles }: { initialArticles: Article[] 
         )}
       </div>
 
-      {/* Results Grid */}
       {filteredArticles.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredArticles.map((article) => <ArticleCard key={article.id || article.slug} article={article} />)}
@@ -81,7 +80,6 @@ export function ArticleSearch({ initialArticles }: { initialArticles: Article[] 
   );
 }
 
-// Komponen Card (Sama persis dengan di server)
 function ArticleCard({ article }: { article: Article }) {
   const formattedDate = new Date(article.date).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' });
   return (

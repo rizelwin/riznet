@@ -1,91 +1,106 @@
-import { createClient } from "@/lib/supabase/server";
+// lib/subscription.ts
+import 'server-only';
+import { createClient as createServerClient } from '@/lib/supabase/server';
+import { createClient as createBrowserClient } from '@/lib/supabase/client';
+import { redirect } from 'next/navigation';
 
 export interface SubscriptionStatus {
-  plan: "free" | "pro" | "enterprise";
-  status: "active" | "trial" | "expired" | "cancelled";
-  expires_at: string | null;
-  is_ad_free: boolean;
-  days_remaining: number | null;
+  plan: 'free' | 'pro' | 'enterprise';
+  status: 'active' | 'trial' | 'cancelled' | 'expired';
+  expiresAt?: string;
 }
 
-export async function getSubscriptionStatus(userId?: string): Promise<SubscriptionStatus> {
-  const supabase = await createClient();
-  
-  let user_id = userId;
-  if (!user_id) {
+
+export async function getClientSubscriptionStatus(): Promise<SubscriptionStatus> {
+  try {
+    const supabase = createBrowserClient();
     const { data: { user } } = await supabase.auth.getUser();
+
     if (!user) {
+      return { plan: 'free', status: 'expired' };
+    }
+
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('plan, plan_status, plan_expires_at')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('[Subscription] Client error fetching status:', error);
+      return { plan: 'free', status: 'active' };
+    }
+
+    if (profile?.plan) {
       return {
-        plan: "free",
-        status: "active",
-        expires_at: null,
-        is_ad_free: false,
-        days_remaining: null,
+        plan: profile.plan as 'free' | 'pro' | 'enterprise',
+        status: (profile.plan_status as 'active' | 'trial' | 'cancelled') || 'active',
+        expiresAt: profile.plan_expires_at || undefined,
       };
     }
-    user_id = user.id;
+
+    return { plan: 'free', status: 'active' };
+  } catch (error) {
+    console.error('[Subscription] Client error:', error);
+    return { plan: 'free', status: 'active' };
   }
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("plan, plan_status, plan_expires_at")
-    .eq("id", user_id)
-    .single();
-
-  if (!profile) {
-    return {
-      plan: "free",
-      status: "active",
-      expires_at: null,
-      is_ad_free: false,
-      days_remaining: null,
-    };
-  }
-
-  const plan = (profile.plan || "free") as SubscriptionStatus["plan"];
-  let status = (profile.plan_status || "active") as SubscriptionStatus["status"];
-  let expires_at = profile.plan_expires_at;
-  let days_remaining: number | null = null;
-
-  if (expires_at) {
-    const expDate = new Date(expires_at);
-    const now = new Date();
-    const diffMs = expDate.getTime() - now.getTime();
-    days_remaining = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-
-    if (days_remaining <= 0) {
-      status = "expired";
-      await supabase
-        .from("profiles")
-        .update({
-          plan: "free",
-          plan_status: "active",
-          plan_expires_at: null,
-        })
-        .eq("id", user_id);
-      
-      return {
-        plan: "free",
-        status: "active",
-        expires_at: null,
-        is_ad_free: false,
-        days_remaining: null,
-      };
-    }
-  }
-
-  const is_ad_free = plan === "pro" || plan === "enterprise";
-
-  return {
-    plan,
-    status,
-    expires_at,
-    is_ad_free,
-    days_remaining,
-  };
 }
 
-export async function isUserAdFree(): Promise<boolean> {
-  const status = await getSubscriptionStatus();
-  return status.is_ad_free;
+
+export async function getServerSubscriptionStatus(): Promise<SubscriptionStatus> {
+  try {
+    const supabase = await createServerClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return { plan: 'free', status: 'expired' };
+    }
+
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('plan, plan_status, plan_expires_at')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('[Subscription] Server error fetching status:', error);
+      return { plan: 'free', status: 'active' };
+    }
+
+    if (profile?.plan) {
+      return {
+        plan: profile.plan as 'free' | 'pro' | 'enterprise',
+        status: (profile.plan_status as 'active' | 'trial' | 'cancelled') || 'active',
+        expiresAt: profile.plan_expires_at || undefined,
+      };
+    }
+
+    return { plan: 'free', status: 'active' };
+  } catch (error) {
+    console.error('[Subscription] Server error:', error);
+    return { plan: 'free', status: 'active' };
+  }
+}
+
+export const getSubscriptionStatus = getClientSubscriptionStatus;
+
+
+export async function requireProPlan() {
+  const status = await getServerSubscriptionStatus();
+  
+  if (status.plan === 'free') {
+    redirect('/pricing=billing&upgrade=pro');
+  }
+  
+  return status;
+}
+
+export async function requireEnterprisePlan() {
+  const status = await getServerSubscriptionStatus();
+  
+  if (status.plan !== 'enterprise') {
+    redirect('/pricing=billing&upgrade=enterprise');
+  }
+  
+  return status;
 }

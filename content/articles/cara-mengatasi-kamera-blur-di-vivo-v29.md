@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Kamera Blur Di Vivo V29"
 slug: "cara-mengatasi-kamera-blur-di-vivo-v29"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-mengatasi-kamera-blur-di-vivo-v29.jpg"
+thumbnail: "/og/cara-mengatasi-kamera-blur-di-vivo-v29.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-mengatasi-kamera-blur-di-vivo-v29"

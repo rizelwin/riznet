@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mempercepat Koneksi Wifi Indihome Di Rumah"
 slug: "cara-mempercepat-koneksi-wifi-indihome-di-rumah"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-mempercepat-koneksi-wifi-indihome-di-rumah.jpg"
+thumbnail: "/og/cara-mempercepat-koneksi-wifi-indihome-di-rumah.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-mempercepat-koneksi-wifi-indihome-di-rumah"

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi HP Terhubung ke WiFi Tapi Tidak Bisa Internet — Solusi Lengkap"
 slug: "hp-terhubung-wifi-tapi-tidak-bisa-internet"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi lancar di laptop, tapi HP error? Ini 5 solusi teknis."
-thumbnail: "/og/hp-terhubung-wifi-tapi-tidak-bisa-internet.jpg"
+thumbnail: "/og/hp-terhubung-wifi-tapi-tidak-bisa-internet.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//hp-terhubung-wifi-tapi-tidak-bisa-internet."
@@ -266,13 +266,3 @@ Dengan memahami protokol DHCP, mematikan fitur "pintar" OEM yang mengganggu, dan
 
 Because in mobile networking,
  the truth is always in the IP address.
-
-      Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

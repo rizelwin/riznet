@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Menghemat Baterai HP Agar Tahan Seharian"
 slug: "cara-hemat-baterai-hp-tahan-seharian"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP 5000mAh habis dalam 8 jam? Ini 5 setting yang wajib diubah."
-thumbnail: "/og/cara-hemat-baterai-hp-tahan-seharian.jpg"
+thumbnail: "/og/cara-hemat-baterai-hp-tahan-seharian.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-hemat-baterai-hp-tahan-seharian"
@@ -151,5 +151,3 @@ Pada kondisi ini, baterai biasanya mulai kehilangan kemampuan menyimpan daya sec
 | Menutup semua aplikasi membuat baterai hemat | Tidak selalu. Sistem modern sudah mengelola RAM secara otomatis. |
 | Powerbank merusak baterai | Salah, selama powerbank berkualitas dan bersertifikasi. |
 | Ngecas semalaman pasti merusak baterai | Smartphone modern memiliki proteksi otomatis. |
-
-   © 2026 Panduan Lengkap Baterai Smartphone

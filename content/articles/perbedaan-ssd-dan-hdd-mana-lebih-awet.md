@@ -1,10 +1,10 @@
----
+﻿---
 title: "Perbedaan SSD dan HDD: Mana yang Lebih Tahan Lama untuk PC/Laptop?"
 slug: "perbedaan-ssd-dan-hdd-mana-lebih-awet"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "SSD lebih cepat, tapi apakah lebih awet? Ini data lifetime sebenarnya."
-thumbnail: "/og/perbedaan-ssd-dan-hdd-mana-lebih-awet.jpg"
+thumbnail: "/og/perbedaan-ssd-dan-hdd-mana-lebih-awet.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//perbedaan-ssd-dan-hdd-mana-lebih-awet."

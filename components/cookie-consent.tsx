@@ -2,35 +2,25 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Script from 'next/script';
+import { useGdprConsent } from '@/hooks/useGdprConsent';
+import { Loader2 } from 'lucide-react';
 
 export function CookieConsent() {
+  const { consent, hasConsented, loading, saveConsent } = useGdprConsent();
   const [show, setShow] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
-  const [consent, setConsent] = useState<{
-    necessary: boolean;
-    analytics: boolean;
-    advertising: boolean;
-  } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const saved = localStorage.getItem('riznet_cookie_consent');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setConsent(parsed);
-      } catch {
-        const timer = setTimeout(() => setShow(true), 1000);
-        return () => clearTimeout(timer);
-      }
-    } else {
+    if (loading) return;
+    
+    if (!hasConsented) {
       const timer = setTimeout(() => setShow(true), 1000);
       return () => clearTimeout(timer);
     }
+  }, [hasConsented, loading]);
 
-
+  useEffect(() => {
     const handleOpenPreferences = () => {
       setShowPreferences(true);
       setShow(false);
@@ -42,43 +32,70 @@ export function CookieConsent() {
     };
   }, []);
 
-  const handleAcceptAll = () => {
-    const newConsent = {
-      necessary: true,
-      analytics: true,
-      advertising: true,
-    };
-    localStorage.setItem('riznet_cookie_consent', JSON.stringify(newConsent));
-    setConsent(newConsent);
-    setShow(false);
-    setShowPreferences(false);
+  const handleAcceptAll = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    
+    try {
+      await saveConsent({
+        necessary: true,
+        analytics: true,
+        marketing: true,
+        preferences: true,
+      });
+      setShow(false);
+      setShowPreferences(false);
+      
+
+    } catch (error) {
+      console.error('[CookieConsent] Failed to save consent:', error);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleAcceptNecessary = () => {
-    const newConsent = {
-      necessary: true,
-      analytics: false,
-      advertising: false,
-    };
-    localStorage.setItem('riznet_cookie_consent', JSON.stringify(newConsent));
-    setConsent(newConsent);
-    setShow(false);
-    setShowPreferences(false);
+  const handleAcceptNecessary = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    
+    try {
+      await saveConsent({
+        necessary: true,
+        analytics: false,
+        marketing: false,
+        preferences: false,
+      });
+      setShow(false);
+      setShowPreferences(false);
+    } catch (error) {
+      console.error('[CookieConsent] Failed to save consent:', error);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleSavePreferences = (preferences: {
+  const handleSavePreferences = async (preferences: {
     analytics: boolean;
-    advertising: boolean;
+    marketing: boolean;
+    preferences: boolean;
   }) => {
-    const newConsent = {
-      necessary: true,
-      analytics: preferences.analytics,
-      advertising: preferences.advertising,
-    };
-    localStorage.setItem('riznet_cookie_consent', JSON.stringify(newConsent));
-    setConsent(newConsent);
-    setShow(false);
-    setShowPreferences(false);
+    if (isSaving) return;
+    setIsSaving(true);
+    
+    try {
+      await saveConsent({
+        necessary: true,
+        analytics: preferences.analytics,
+        marketing: preferences.marketing,
+        preferences: preferences.preferences,
+      });
+      setShow(false);
+      setShowPreferences(false);
+    } catch (error) {
+      console.error('[CookieConsent] Failed to save preferences:', error);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleClose = () => {
@@ -92,19 +109,20 @@ export function CookieConsent() {
         onSave={handleSavePreferences} 
         onClose={handleClose}
         existingConsent={consent}
+        isSaving={isSaving}
       />
     );
   }
 
-  if (!consent && show) {
+  if (!hasConsented && show) {
     return (
       <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
-        <div className="cookie-banner-professional">
+        <div className="cookie-banner-professional bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 shadow-2xl">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-start gap-3 mb-3">
-                  <div className="cookie-icon-wrapper">
+                  <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
@@ -114,16 +132,15 @@ export function CookieConsent() {
                       We value your privacy
                     </h4>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                      We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. 
-                      By clicking &quot;Accept All&quot;, you consent to our use of cookies.
+                      We use cookies to enhance your browsing experience and analyze traffic. 
+                      By clicking &quot;Accept All&quot;, you consent to our use of cookies for marketing and analytics.
                     </p>
                   </div>
                 </div>
 
-
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-600"></span>
                     Essential
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
@@ -132,7 +149,7 @@ export function CookieConsent() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
-                    Advertising
+                    Marketing
                   </span>
                 </div>
 
@@ -145,7 +162,8 @@ export function CookieConsent() {
                   </Link>
                   <button 
                     onClick={() => setShowPreferences(true)}
-                    className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white underline decoration-gray-400 hover:decoration-gray-600 dark:decoration-gray-600 dark:hover:decoration-white underline-offset-4 transition-all"
+                    disabled={isSaving}
+                    className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white underline decoration-gray-400 hover:decoration-gray-600 dark:decoration-gray-600 dark:hover:decoration-white underline-offset-4 transition-all disabled:opacity-50"
                   >
                     Customize
                   </button>
@@ -155,15 +173,24 @@ export function CookieConsent() {
               <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <button
                   onClick={handleAcceptNecessary}
-                  className="px-6 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                  disabled={isSaving}
+                  className="px-6 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   Necessary Only
                 </button>
                 <button
                   onClick={handleAcceptAll}
-                  className="px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-600/25 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transform hover:-translate-y-0.5"
+                  disabled={isSaving}
+                  className="px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-600/25 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
                 >
-                  Accept All Cookies
+                  {isSaving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    'Accept All Cookies'
+                  )}
                 </button>
               </div>
             </div>
@@ -173,33 +200,28 @@ export function CookieConsent() {
     );
   }
 
-  return consent?.advertising ? (
-    <Script
-      id="adsbygoogle"
-      strategy="afterInteractive"
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3718715222356798"
-      crossOrigin="anonymous"
-    />
-  ) : null;
+  return null;
 }
-
 
 function CookiePreferencesModal({ 
   onSave, 
   onClose,
-  existingConsent
+  existingConsent,
+  isSaving = false,
 }: { 
-  onSave: (prefs: { analytics: boolean; advertising: boolean }) => void;
+  onSave: (prefs: { analytics: boolean; marketing: boolean; preferences: boolean }) => void;
   onClose: () => void;
   existingConsent: {
     necessary: boolean;
     analytics: boolean;
-    advertising: boolean;
+    marketing: boolean;
+    preferences: boolean;
   } | null;
+  isSaving?: boolean;
 }) {
   const [analytics, setAnalytics] = useState(existingConsent?.analytics ?? false);
-  const [advertising, setAdvertising] = useState(existingConsent?.advertising ?? false);
-
+  const [marketing, setMarketing] = useState(existingConsent?.marketing ?? false);
+  const [preferences, setPreferences] = useState(existingConsent?.preferences ?? false);
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -210,24 +232,24 @@ function CookiePreferencesModal({
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isSaving) onClose();
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose]);
+  }, [onClose, isSaving]);
 
   const handleSave = () => {
-    onSave({ analytics, advertising });
+    if (isSaving) return;
+    onSave({ analytics, marketing, preferences });
   };
 
   return (
     <>
       <div
         className="fixed inset-0 z-[9998] bg-black/60 backdrop-blur-sm animate-fade-in"
-        onClick={onClose}
+        onClick={isSaving ? undefined : onClose}
         aria-hidden="true"
       />
-
 
       <div 
         className="fixed inset-0 z-[9999] flex items-center justify-center p-4 pointer-events-none"
@@ -237,7 +259,6 @@ function CookiePreferencesModal({
       >
         <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in pointer-events-auto relative">
           
-
           <div className="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-6 py-4 flex items-center justify-between z-10">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
@@ -255,7 +276,8 @@ function CookiePreferencesModal({
             </div>
             <button 
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              disabled={isSaving}
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors disabled:opacity-50"
               aria-label="Close modal"
             >
               <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -263,7 +285,6 @@ function CookiePreferencesModal({
               </svg>
             </button>
           </div>
-
 
           <div className="p-6 space-y-6">
             <div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
@@ -273,7 +294,7 @@ function CookiePreferencesModal({
                   <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded-full">Required</span>
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  These cookies are necessary for the website to function and cannot be switched off. They are usually only set in response to actions made by you such as setting your privacy preferences, logging in, or filling in forms.
+                  These cookies are necessary for the website to function and cannot be switched off.
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -290,15 +311,13 @@ function CookiePreferencesModal({
                   <span className="px-2 py-0.5 text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300 rounded-full">Optional</span>
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site.
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
-                  Provider: Vercel Analytics (anonymous, non-personalized)
+                  These cookies allow us to count visits and traffic sources.
                 </p>
               </div>
               <button 
                 onClick={() => setAnalytics(!analytics)}
-                className={`w-12 h-7 rounded-full transition-colors relative flex-shrink-0 ${analytics ? 'bg-purple-600' : 'bg-gray-300 dark:bg-gray-600'}`}
+                disabled={isSaving}
+                className={`w-12 h-7 rounded-full transition-colors relative flex-shrink-0 ${analytics ? 'bg-purple-600' : 'bg-gray-300 dark:bg-gray-600'} disabled:opacity-50`}
                 aria-label="Toggle analytics cookies"
               >
                 <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${analytics ? 'left-6' : 'left-1'}`}></div>
@@ -308,39 +327,65 @@ function CookiePreferencesModal({
             <div className="flex items-start gap-4 p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-orange-300 dark:hover:border-orange-700 transition-colors">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <h4 className="font-semibold text-gray-900 dark:text-white">Advertising Cookies</h4>
+                  <h4 className="font-semibold text-gray-900 dark:text-white">Marketing Cookies</h4>
                   <span className="px-2 py-0.5 text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 rounded-full">Optional</span>
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  These cookies may be set through our site by our advertising partners (Google AdSense).
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
-                  Provider: Google AdSense (personalized ads)
+                  These cookies may be set through our site by our advertising partners (e.g., Google AdSense).
                 </p>
               </div>
               <button 
-                onClick={() => setAdvertising(!advertising)}
-                className={`w-12 h-7 rounded-full transition-colors relative flex-shrink-0 ${advertising ? 'bg-orange-600' : 'bg-gray-300 dark:bg-gray-600'}`}
-                aria-label="Toggle advertising cookies"
+                onClick={() => setMarketing(!marketing)}
+                disabled={isSaving}
+                className={`w-12 h-7 rounded-full transition-colors relative flex-shrink-0 ${marketing ? 'bg-orange-600' : 'bg-gray-300 dark:bg-gray-600'} disabled:opacity-50`}
+                aria-label="Toggle marketing cookies"
               >
-                <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${advertising ? 'left-6' : 'left-1'}`}></div>
+                <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${marketing ? 'left-6' : 'left-1'}`}></div>
+              </button>
+            </div>
+
+            <div className="flex items-start gap-4 p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:border-green-300 dark:hover:border-green-700 transition-colors">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-2">
+                  <h4 className="font-semibold text-gray-900 dark:text-white">Preference Cookies</h4>
+                  <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 rounded-full">Optional</span>
+                </div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  These cookies allow the website to remember choices you make.
+                </p>
+              </div>
+              <button 
+                onClick={() => setPreferences(!preferences)}
+                disabled={isSaving}
+                className={`w-12 h-7 rounded-full transition-colors relative flex-shrink-0 ${preferences ? 'bg-green-600' : 'bg-gray-300 dark:bg-gray-600'} disabled:opacity-50`}
+                aria-label="Toggle preference cookies"
+              >
+                <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${preferences ? 'left-6' : 'left-1'}`}></div>
               </button>
             </div>
           </div>
 
- 
           <div className="sticky bottom-0 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-200 dark:border-gray-800 px-6 py-4 flex flex-col sm:flex-row gap-3 justify-end">
             <button
               onClick={onClose}
-              className="px-6 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              disabled={isSaving}
+              className="px-6 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 rounded-lg shadow-lg hover:shadow-xl transition-all"
+              disabled={isSaving}
+              className="px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 rounded-lg shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              Save Preferences
+              {isSaving ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Preferences'
+              )}
             </button>
           </div>
         </div>

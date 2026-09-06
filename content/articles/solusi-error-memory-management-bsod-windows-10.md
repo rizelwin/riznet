@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Error Memory Management Bsod Windows 10"
 slug: "solusi-error-memory-management-bsod-windows-10"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-error-memory-management-bsod-windows-10.jpg"
+thumbnail: "/og/solusi-error-memory-management-bsod-windows-10.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-error-memory-management-bsod-windows-10"

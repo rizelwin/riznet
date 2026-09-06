@@ -1,10 +1,10 @@
----
+﻿---
 title: "WhatsApp/Instagram Tidak Bisa Terbuka? Bukan Jaringan, Tapi Ini Masalahnya!"
 slug: "whatsapp-instagram-tidak-bisa-terbuka-solusi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Aplikasi stuck di splash screen? Ini 3 penyebab utama."
-thumbnail: "/og/whatsapp-instagram-tidak-bisa-terbuka-solusi.jpg"
+thumbnail: "/og/whatsapp-instagram-tidak-bisa-terbuka-solusi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//whatsapp-instagram-tidak-bisa-terbuka-solusi."

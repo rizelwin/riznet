@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Laptop Tidak Bisa Connect Wifi Kantor 802 1x"
 slug: "solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x"
 date: "2026-06-24"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x.jpg"
+thumbnail: "/og/solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x"

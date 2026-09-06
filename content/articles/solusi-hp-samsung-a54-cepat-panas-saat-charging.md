@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Hp Samsung A54 Cepat Panas Saat Charging"
 slug: "solusi-hp-samsung-a54-cepat-panas-saat-charging"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-hp-samsung-a54-cepat-panas-saat-charging.jpg"
+thumbnail: "/og/solusi-hp-samsung-a54-cepat-panas-saat-charging.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-hp-samsung-a54-cepat-panas-saat-charging"

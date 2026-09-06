@@ -1,109 +1,91 @@
+// filepath: supabase/functions/services/index.ts
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createAdminClient } from '../_shared/supabase.ts';
-import { getUser, checkAdmin, getIpHash } from '../_shared/auth.ts';
-import { corsHeaders, handleCors } from '../_shared/cors.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const VALID_STATUSES = ['received', 'checking', 'repair', 'done'] as const;
-type ServiceStatus = (typeof VALID_STATUSES)[number];
-
-const STATUS_MAP_TO_DB: Record<ServiceStatus, string> = {
-  received: 'pending',
-  checking: 'confirmed',
-  repair: 'in_progress',
-  done: 'completed',
-};
-
-const STATUS_TITLES: Record<ServiceStatus, string> = {
-  received: 'Perangkat Diterima',
-  checking: 'Sedang Diagnosa',
-  repair: 'Dalam Perbaikan',
-  done: 'Selesai Diperbaiki',
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
 serve(async (req) => {
-  const corsResponse = handleCors(req);
-  if (corsResponse) return corsResponse;
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
 
   try {
-    const url = new URL(req.url);
-    const pathParts = url.pathname.split('/');
-    const serviceId = pathParts[pathParts.length - 1];
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+    );
 
-    if (req.method === 'GET') {
-      // Admin: Get all services
-      const isAdmin = await checkAdmin(req);
-      if (!isAdmin) {
-        throw new Error('Unauthorized');
+    const { action, payload } = await req.json();
+
+    switch (action) {
+      case 'track': {
+        const { tracking_number } = payload;
+        const { data, error } = await supabase
+          .from('services')
+          .select(`
+            *,
+            customers:customer_id (full_name, phone, email),
+            technicians:technician_id (full_name, phone)
+          `)
+          .eq('tracking_number', tracking_number)
+          .maybeSingle();
+
+        if (error) throw error;
+        
+        return new Response(
+          JSON.stringify({ 
+            success: true, 
+            data: data ? {
+              ...data,
+              customer_name: data.customers?.full_name,
+              technician_name: data.technicians?.full_name,
+            } : null 
+          }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
       }
 
-      const admin = createAdminClient();
-      const { data: services, error } = await admin
-        .from('service_bookings')
-        .select('*')
-        .order('created_at', { ascending: false });
+      case 'stats': {
+        const { data: services, error } = await supabase
+          .from('services')
+          .select('status, total_cost, created_at, completed_at');
 
-      if (error) throw error;
+        if (error) throw error;
 
-      return new Response(
-        JSON.stringify({ services }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+        const stats = {
+          total: services.length,
+          pending: services.filter(s => s.status === 'pending').length,
+          inProgress: services.filter(s => 
+            ['received', 'diagnosing', 'in-progress', 'quotation', 'quality-check'].includes(s.status)
+          ).length,
+          completed: services.filter(s => s.status === 'completed').length,
+          cancelled: services.filter(s => s.status === 'cancelled').length,
+          totalRevenue: services
+            .filter(s => s.status === 'completed')
+            .reduce((sum, s) => sum + (s.total_cost || 0), 0),
+        };
+
+        return new Response(
+          JSON.stringify({ success: true, data: stats }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      default:
+        throw new Error(`Unknown action: ${action}`);
     }
-
-    if (req.method === 'PATCH') {
-      // Admin: Update service status
-      const user = await getUser(req);
-      const isAdmin = await checkAdmin(req);
-      if (!isAdmin) {
-        throw new Error('Forbidden');
-      }
-
-      const body = await req.json();
-      const { status, note } = body;
-
-      if (!status || !VALID_STATUSES.includes(status as ServiceStatus)) {
-        throw new Error('Invalid status');
-      }
-
-      if (!note || note.trim().length < 3) {
-        throw new Error('Tracking note is required (min 3 chars)');
-      }
-
-      const admin = createAdminClient();
-      const dbStatus = STATUS_MAP_TO_DB[status as ServiceStatus];
-
-      const { error: updateError } = await admin
-        .from('service_bookings')
-        .update({ status: dbStatus, updated_at: new Date().toISOString() })
-        .eq('id', serviceId);
-
-      if (updateError) throw updateError;
-
-      const { error: logError } = await admin
-        .from('service_tracking_logs')
-        .insert({
-          booking_id: serviceId,
-          status: status,
-          title: STATUS_TITLES[status as ServiceStatus],
-          description: note.trim(),
-          created_by: user.id,
-        });
-
-      if (logError) throw logError;
-
-      return new Response(
-        JSON.stringify({ success: true, message: 'Status & tracking updated' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    throw new Error('Method not allowed');
-  } catch (error: any) {
+  } catch (error) {
     return new Response(
-      JSON.stringify({ error: error.message }),
-      {
-        status: error.message === 'Unauthorized' ? 401 : 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      JSON.stringify({ 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Unknown error' 
+      }),
+      { 
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
       }
     );
   }

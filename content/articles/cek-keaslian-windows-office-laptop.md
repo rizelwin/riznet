@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Cek Keaslian Windows & Office di Laptop Anda — Panduan Lengkap 2026"
 slug: "cek-keaslian-windows-office-laptop"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Laptop baru tapi tidak bisa update? Bisa jadi pakai lisensi retail ilegal."
-thumbnail: "/og/cek-keaslian-windows-office-laptop.jpg"
+thumbnail: "/og/cek-keaslian-windows-office-laptop.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cek-keaslian-windows-office-laptop"

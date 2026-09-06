@@ -1,4 +1,5 @@
-﻿import { DashboardClient } from "./DashboardClient";
+﻿// app/dashboard/page.tsx
+import { DashboardClient } from "./DashboardClient";
 import { isDevMode } from "@/lib/dev-mode";
 
 export const metadata = { 

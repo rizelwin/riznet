@@ -1,10 +1,10 @@
----
+﻿---
 title: "Google UP Beta Resmi: Fitur, Cara Aktivasi & Dampak ke Baterai (2026)"
 slug: "google-up-beta-resmi-google-fitur-cara-aktivasi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Google UP menggantikan Project Mainline — update keamanan tanpa reboot."
-thumbnail: "/og/google-up-beta-resmi-google-fitur-cara-aktivasi.jpg"
+thumbnail: "/og/google-up-beta-resmi-google-fitur-cara-aktivasi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//google-up-beta-resmi-google-fitur-cara-aktivasi"

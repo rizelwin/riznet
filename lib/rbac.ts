@@ -1,7 +1,8 @@
-// lib/rbac.ts
+﻿// lib/rbac.ts
+import 'server-only';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
-import { isDevMode } from '@/lib/dev-mode';
+import { isDevMode, getDevUser } from '@/lib/dev-mode';
 
 export type UserRole = 'admin' | 'super_admin' | 'technician' | 'customer';
 
@@ -9,10 +10,24 @@ export const ADMIN_EMAILS = ['rizelwinhaner@gmail.com'];
 
 export async function getUser() {
   if (isDevMode()) {
-    return { id: 'dev-admin-uuid-12345', email: 'rizelwinhaner@gmail.com' };
+    const devUser = getDevUser();
+    return { 
+      id: devUser.id, 
+      email: devUser.email,
+      user_metadata: {
+        role: devUser.role,
+        full_name: devUser.full_name,
+      }
+    };
   }
+  
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  
+  if (error || !user) {
+    return null;
+  }
+  
   return user;
 }
 
@@ -26,12 +41,22 @@ export async function getUserRole(): Promise<UserRole> {
     return 'admin';
   }
 
+  const tokenRole = (user.user_metadata?.role as string)?.toLowerCase();
+  if (tokenRole === 'admin' || tokenRole === 'super_admin') {
+    return tokenRole as UserRole;
+  }
+
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
     .select('role')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
+
+  if (error) {
+    console.error('[RBAC] Error fetching user role:', error);
+    return 'customer';
+  }
 
   return (data?.role as UserRole) || 'customer';
 }

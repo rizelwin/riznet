@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Setting Dns Cloudflare 1 1 1 1 Di Windows 11"
 slug: "cara-setting-dns-cloudflare-1-1-1-1-di-windows-11"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-setting-dns-cloudflare-1-1-1-1-di-windows-11.jpg"
+thumbnail: "/og/cara-setting-dns-cloudflare-1-1-1-1-di-windows-11.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-setting-dns-cloudflare-1-1-1-1-di-windows-11"

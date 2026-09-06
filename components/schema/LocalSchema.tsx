@@ -1,5 +1,4 @@
-'use client';
-
+//components/schema/LocalSchema.tsx
 import Script from 'next/script';
 
 const BASE_URL = 'https://riznetofficial.com';

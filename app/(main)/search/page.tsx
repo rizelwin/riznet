@@ -1,192 +1,642 @@
 // app/search/page.tsx
-import { Metadata } from 'next';
-import { Search, Zap, MessageCircle, FileText, Wrench } from "lucide-react";
-import Link from "next/link";
+'use client';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://riznetofficial.com/";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { SafeImage } from '@/components/safe-image';
+import { AdSlot } from '@/components/ad-slot';
+import { Badge } from '@/components/ui/badge';
+import { SearchForm } from '@/components/search-form';
+import { Suspense } from 'react';
+import { 
+  Search, 
+  Calendar, 
+  Clock, 
+  ArrowRight, 
+  Filter,
+  AlertCircle,
+  BookOpen,
+  ChevronRight,
+  Crown,
+  Zap,
+  User,
+  Building2,
+  Check,
+  Shield,
+  MessageCircle
+} from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: "Search Results | Riz.Net Official",
-  description: "Find tech articles, phone/laptop repair guides, and technical solutions at Riz.Net — certified technician, 30-day warranty.",
-  keywords: [
-    "search phone repair guide",
-    "overheating laptop fix",
-    "data recovery Jakarta",
-    "motherboard repair service",
-    "24/7 tech support Jakarta",
-    "Riz.Net search",
-  ],
-  authors: [{ name: "Rizelwinhaner", url: BASE_URL }],
-  robots: { index: true, follow: true },
-  alternates: {
-    canonical: `${BASE_URL}/search`,
-    languages: { "en-US": `${BASE_URL}/search` },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "Riz.Net Official",
-    title: "Search — Riz.Net 24/7 Phone & Laptop Repair",
-    description: "Find technical solutions: phone/laptop repair, data recovery, and tech education articles.",
-    url: `${BASE_URL}/search`,
-    images: [
-      {
-        url: `${BASE_URL}/og/homepage-og.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Riz.Net — 24/7 Phone & Laptop Repair in Jakarta",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "🔍 Search | Riz.Net",
-    description: "Find repair guides & tech articles — fast, accurate, from certified technicians.",
-    creator: "@rizelwinhaner",
-    images: [`${BASE_URL}/og/homepage-og.jpg`],
-  },
-};
+interface Article {
+  id: string;
+  title: string;
+  slug: string;
+  tags: string[];
+  date: string;
+  excerpt: string;
+  author: string;
+  readingTime: number;
+  badge?: string;
+  thumbnail?: string;
+  category?: string;
+}
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com';
+
+function searchArticles(
+  articles: Article[],
+  query: string,
+  tagFilter?: string,
+  sort?: string
+) {
+  let results = [...articles];
+
+  if (tagFilter) {
+    results = results.filter((a) =>
+      a.tags?.some((t: string) => t.toLowerCase() === tagFilter.toLowerCase())
+    );
+  }
+
+  if (query && query.trim()) {
+    const q = query.toLowerCase().trim();
+    const keywords = q.split(/\s+/).filter(Boolean);
+    
+    results = results.filter((article) => {
+      const searchableText = [
+        article.title,
+        article.excerpt,
+        ...(article.tags || []),
+        article.category || '',
+        article.author || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return keywords.some((keyword) => searchableText.includes(keyword));
+    });
+
+    results = results
+      .map((article) => {
+        const title = article.title?.toLowerCase() || '';
+        const excerpt = article.excerpt?.toLowerCase() || '';
+        const tags = (article.tags || []).map((t: string) => t.toLowerCase()).join(' ');
+        
+        let score = 0;
+        keywords.forEach((keyword) => {
+          if (title.includes(keyword)) score += 10;
+          if (excerpt.includes(keyword)) score += 5;
+          if (tags.includes(keyword)) score += 3;
+        });
+        
+        return { ...article, score };
+      })
+      .sort((a, b) => b.score - a.score);
+  } else {
+    results.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  if (sort === 'oldest') {
+    results.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  } else if (sort === 'az') {
+    results.sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  return results;
+}
+
+function highlightText(text: string, query: string): string {
+  if (!query || !text) return text;
+  
+  const keywords = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let result = text;
+  
+  keywords.forEach((keyword) => {
+    const regex = new RegExp(`(${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    result = result.replace(regex, '<mark class="bg-yellow-200 dark:bg-yellow-700/50 text-inherit px-0.5 rounded">$1</mark>');
+  });
+  
+  return result;
+}
+
+const popularSearches = [
+  { query: 'laptop lemot', icon: '💻', desc: 'Optimasi performa' },
+  { query: 'hp mati total', icon: '📱', desc: 'Troubleshooting HP' },
+  { query: 'overheat', icon: '🔥', desc: 'Masalah panas' },
+  { query: 'SSD upgrade', icon: '⚡', desc: 'Upgrade storage' },
+  { query: 'baterai kembung', icon: '🔋', desc: 'Masalah baterai' },
+  { query: 'windows error', icon: '🪟', desc: 'Error Windows' },
+  { query: 'data recovery', icon: '💾', desc: 'Pemulihan data' },
+  { query: 'bootloop', icon: '🔄', desc: 'HP stuck boot' },
+];
 
 export default function SearchPage() {
+  const searchParams = useSearchParams();
+  const query = searchParams.get('q') || '';
+  const tagFilter = searchParams.get('tag') || '';
+  const sort = searchParams.get('sort') || 'newest';
+  
+  const [allArticles, setAllArticles] = useState<Article[]>([]);
+  const [results, setResults] = useState<Article[]>([]);
+  const [allTags, setAllTags] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/articles-data.json')
+      .then(res => res.json())
+      .then(articles => {
+        setAllArticles(articles);
+        
+        const tags: string[] = Array.from(
+  new Set(articles.flatMap((a: Article) => a.tags || []))
+) as string[];
+setAllTags(tags.sort());
+        
+        const searchResults = searchArticles(articles, query, tagFilter, sort);
+        setResults(searchResults);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to load articles:', err);
+        setLoading(false);
+      });
+  }, [query, tagFilter, sort]);
+
+  const waUrl = `https://wa.me/6282257660240?text=${encodeURIComponent(
+    `Halo Riz.Net, saya mencari informasi tentang: ${query || 'teknis'}`
+  )}`;
+
+  if (loading) {
+    return (
+      <main className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-slate-600 dark:text-slate-400">Memuat artikel...</p>
+        </div>
+      </main>
+    );
+  }
+
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "Search — Riz.Net Official",
-            description: "Search page for Riz.Net technical services and articles",
-            url: `${BASE_URL}/search`,
-            publisher: {
-              "@type": "ComputerService",
-              name: "Riz.Net Official",
-              url: BASE_URL,
-              sameAs: [
-                "https://wa.me/6282257660240",
-                "https://www.instagram.com/rizelwinhaner",
-                "https://www.Riznet.com/@rizelwinhaner",
-                "https://www.youtube.com/@rizelwinhanerjr",
-              ],
-            },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: `${BASE_URL}/search?q={search_term_string}`,
-              "query-input": "required name=search_term_string",
-            },
-            dateModified: "2026-01-01",
-          }),
-        }}
-  />
+    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-indigo-600/5 to-purple-600/5 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
 
-      <main className="min-h-screen">
-        <div className="container mx-auto px-4 py-10 sm:py-12 max-w-4xl">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-500/10 text-blue-500 mb-4">
-              <Search className="w-8 h-8"/>
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 lg:pt-16 lg:pb-12">
+          <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              Beranda
+            </Link>
+            <ChevronRight className="w-4 h-4" />
+            <span className="text-slate-900 dark:text-white font-medium">Pencarian</span>
+          </nav>
+
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium mb-4">
+              <Search className="w-4 h-4" />
+              <span>Cari Artikel & Panduan</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold mb-3">Search Results</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Full search functionality is under development. In the meantime, here are the fastest ways to find a
-              solution:
+            
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
+              {query ? (
+                <>
+                  Hasil Pencarian:{' '}
+                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+                    "{query}"
+                  </span>
+                </>
+              ) : (
+                <>
+                  Temukan{' '}
+                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+                    Solusi Teknis
+                  </span>
+                </>
+              )}
+            </h1>
+            
+            <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+              {query
+                ? `Menampilkan ${results.length} hasil untuk "${query}" dari ${allArticles.length} artikel.`
+                : 'Cari di 1.200+ panduan praktis dari teknisi bersertifikat ATEI.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <Link
-              href="/artikel"
-              className="flex items-start gap-4 p-6 rounded-xl border border-border hover:border-primary/50 hover:shadow-md transition-all bg-card hover:bg-accent/5"
-            >
-              <div className="p-2 bg-blue-500/10 text-blue-500 rounded-lg">
-                <FileText className="w-5 h-5"/>
-              </div>
-              <div>
-                <h3 className="font-bold text-lg mb-1">Articles & Guides</h3>
-                <p className="text-sm text-muted-foreground">
-                  Self-help solutions: cracked screen, swollen battery, overheating, bootloop, and more.
-                </p>
-              </div>
-            </Link>
+          <SearchForm defaultValue={query} />
+        </div>
+      </div>
 
-            <Link
-              href="/services"
-              className="flex items-start gap-4 p-6 rounded-xl border border-border hover:border-primary/50 hover:shadow-md transition-all bg-card hover:bg-accent/5"
-            >
-              <div className="p-2 bg-purple-500/10 text-purple-500 rounded-lg">
-                <Wrench className="w-5 h-5"/>
-              </div>
-              <div>
-                <h3 className="font-bold text-lg mb-1">Repair Services</h3>
-                <p className="text-sm text-muted-foreground">
-                  Phone, laptop & PC repair — free diagnosis, 1–2 hours, 30-day warranty, genuine parts.
-                </p>
-              </div>
-            </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
+          
+          <div>
+            {(query || tagFilter) && (
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm text-slate-600 dark:text-slate-400">
+                    {results.length} hasil ditemukan
+                  </span>
+                  
+                  {query && (
+                    <Badge variant="secondary" className="bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                      <Search className="w-3 h-3 mr-1" />
+                      "{query}"
+                    </Badge>
+                  )}
+                  
+                  {tagFilter && (
+                    <Badge variant="secondary" className="bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
+                      <Filter className="w-3 h-3 mr-1" />
+                      #{tagFilter}
+                    </Badge>
+                  )}
+                </div>
 
-            <Link
-              href="/faq"
-              className="flex items-start gap-4 p-6 rounded-xl border border-border hover:border-primary/50 hover:shadow-md transition-all bg-card hover:bg-accent/5"
-            >
-              <div className="p-2 bg-green-500/10 text-green-500 rounded-lg">
-                <Zap className="w-5 h-5"/>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">Urutkan:</span>
+                  <select
+                    value={sort}
+                    className="text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    onChange={(e) => {
+                      const params = new URLSearchParams(window.location.search);
+                      params.set('sort', e.target.value);
+                      window.location.search = params.toString();
+                    }}
+                  >
+                    <option value="newest">Terbaru</option>
+                    <option value="oldest">Terlama</option>
+                    <option value="az">A-Z</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <h3 className="font-bold text-lg mb-1">Popular FAQs</h3>
-                <p className="text-sm text-muted-foreground">
-                  Common questions: pricing, turnaround time, data backup, warranty terms, and more.
-                </p>
-              </div>
-            </Link>
+            )}
 
-            <Link
-              href="/contact"
-              className="flex items-start gap-4 p-6 rounded-xl border border-border hover:border-primary/50 hover:shadow-md transition-all bg-card hover:bg-accent/5"
-            >
-              <div className="p-2 bg-teal-500/10 text-teal-500 rounded-lg">
-                <MessageCircle className="w-5 h-5"/>
+            {results.length > 0 ? (
+              <div className="space-y-4">
+                {results.slice(0, 20).map((article, index) => (
+                  <SearchResultCard
+                    key={article.slug}
+                    article={article}
+                    query={query}
+                    rank={index + 1}
+                  />
+                ))}
+
+                {results.length > 20 && (
+                  <div className="text-center py-6">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      Menampilkan 20 dari {results.length} hasil. Perbaiki kata kunci untuk hasil lebih spesifik.
+                    </p>
+                  </div>
+                )}
               </div>
-              <div>
-                <h3 className="font-bold text-lg mb-1">Live Consultation</h3>
-                <p className="text-sm text-muted-foreground">
-                  Free 24/7 consultation via WhatsApp — our technician is ready to help.
-                </p>
-              </div>
-            </Link>
+            ) : (
+              <EmptyState query={query} tagFilter={tagFilter} />
+            )}
+
+            <div className="mt-10">
+              <Suspense fallback={<div className="h-64 bg-slate-100 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
+                <AdSlot adSlot="5725628999" format="rectangle" />
+              </Suspense>
+            </div>
           </div>
 
-          <div className="text-center p-6 sm:p-8 bg-gradient-to-r from-blue-500/5 to-purple-500/5 border border-blue-200/30 dark:border-blue-800/30 rounded-xl">
-            <h2 className="text-2xl font-bold mb-3">Need Immediate Help?</h2>
-            <p className="text-muted-foreground mb-5">
-              Message our technician directly — fast response, accurate diagnosis.
-            </p>
-            <a
-              href="https://wa.me/6282257660240?text=Hi%20Riz.Net%2C%20I%20need%20help."
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium shadow transition-colors"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.967-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
-              Chat on WhatsApp Now
-            </a>
+          <aside className="space-y-6">
+            
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div className="flex items-center gap-2 mb-4">
+                <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <h3 className="font-bold text-slate-900 dark:text-white">Pencarian Populer</h3>
+              </div>
+              <div className="space-y-2">
+                {popularSearches.map((item) => (
+                  <Link
+                    key={item.query}
+                    href={`/search?q=${encodeURIComponent(item.query)}`}
+                    className="group flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
+                  >
+                    <span className="text-xl">{item.icon}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        {item.query}
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {item.desc}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div className="flex items-center gap-2 mb-4">
+                <Filter className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <h3 className="font-bold text-slate-900 dark:text-white">Filter Kategori</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/search">
+                  <Badge
+                    variant={tagFilter ? 'outline' : 'secondary'}
+                    className="cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
+                  >
+                    Semua
+                  </Badge>
+                </Link>
+                {allTags.slice(0, 12).map((tag) => (
+                  <Link key={tag} href={`/search?tag=${encodeURIComponent(tag.toLowerCase())}`}>
+                    <Badge
+                      variant={tagFilter === tag ? 'secondary' : 'outline'}
+                      className="cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
+                    >
+                      #{tag}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-5 text-white shadow-xl border border-blue-800/30">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-indigo-500/20 rounded-full blur-3xl" />
+              
+              <div className="relative">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg">
+                    <Crown className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm">Fitur Langganan</h3>
+                    <p className="text-xs text-blue-200">Akses premium tanpa iklan</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2 mb-4">
+                  <div className="flex items-center justify-between p-2.5 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10">
+                    <div className="flex items-center gap-2">
+                      <User className="w-3.5 h-3.5 text-slate-300" />
+                      <span className="font-medium text-xs">Free</span>
+                    </div>
+                    <span className="text-xs font-bold">Rp 0</span>
+                  </div>
+                  <div className="relative p-2.5 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-sm rounded-lg border border-cyan-400/30">
+                    <div className="absolute -top-2 right-2">
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[9px] font-bold rounded-full">
+                        <Zap className="w-2 h-2" /> POPULER
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Zap className="w-3.5 h-3.5 text-cyan-300" />
+                        <span className="font-medium text-xs">Pro</span>
+                      </div>
+                      <span className="text-xs font-bold text-cyan-200">Rp 299K</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10">
+                    <div className="flex items-center gap-2">
+                      <Building2 className="w-3.5 h-3.5 text-purple-300" />
+                      <span className="font-medium text-xs">Enterprise</span>
+                    </div>
+                    <span className="text-xs font-bold">Rp 999K</span>
+                  </div>
+                </div>
+
+                <ul className="space-y-1.5 mb-4 text-xs">
+                  <li className="flex items-center gap-2 text-blue-100">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <span>Tanpa iklan (Ad-free)</span>
+                  </li>
+                  <li className="flex items-center gap-2 text-blue-100">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <span>Konten premium eksklusif</span>
+                  </li>
+                  <li className="flex items-center gap-2 text-blue-100">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <span>Priority support 24/7</span>
+                  </li>
+                </ul>
+
+                <Link
+                  href="/settings"
+                  className="group flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-lg font-semibold text-sm transition-all shadow-lg"
+                >
+                  <Crown className="w-4 h-4" />
+                  <span>Upgrade Sekarang</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <p className="text-[10px] text-center text-blue-200 mt-2">
+                  <Shield className="w-3 h-3 inline mr-1" />
+                  30 hari uji coba gratis
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl border-2 border-green-200 dark:border-green-800 p-6 shadow-sm">
+              <div className="text-center">
+                <div className="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-lg">
+                  <MessageCircle className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                  Tidak Menemukan?
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                  Tanya langsung ke teknisi kami via WhatsApp
+                </p>
+                <Link
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:scale-105 shadow-lg"
+                >
+                  <span>Chat Sekarang</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function SearchResultCard({ 
+  article, 
+  query, 
+  rank 
+}: { 
+  article: Article; 
+  query: string; 
+  rank: number;
+}) {
+  const formattedDate = new Date(article.date).toLocaleDateString('id-ID', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
+  const highlightedTitle = highlightText(article.title || '', query);
+  const highlightedExcerpt = highlightText(article.excerpt || '', query);
+
+  return (
+    <Link href={`/${article.slug}`} className="group block">
+      <article className="relative bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+        <div className="flex flex-col sm:flex-row gap-4 p-5">
+          {rank <= 3 && (
+            <div className="absolute top-3 left-3 z-10">
+              <div
+                className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm shadow-lg ${
+                  rank === 1
+                    ? 'bg-gradient-to-br from-amber-400 to-orange-500'
+                    : rank === 2
+                    ? 'bg-gradient-to-br from-slate-300 to-slate-400'
+                    : 'bg-gradient-to-br from-orange-400 to-amber-600'
+                }`}
+              >
+                #{rank}
+              </div>
+            </div>
+          )}
+
+          <div className="flex-shrink-0 w-full sm:w-40 h-40 sm:h-32 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+            <SafeImage
+              src={article.thumbnail || `/og/${article.slug}.webp`}
+              fallbackSrc="/og.webp"
+              alt={article.title}
+              width={160}
+              height={128}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
 
-          <div className="mt-12 text-center">
-            <p className="text-sm text-muted-foreground mb-4">Or explore other pages:</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="text-sm text-primary hover:underline">Home</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link href="/artikel" className="text-sm text-primary hover:underline">Latest Articles</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link href="/testimoni" className="text-sm text-primary hover:underline">Testimonials</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link href="/garansi" className="text-sm text-primary hover:underline">Warranty</Link>
+          <div className="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2 flex-wrap">
+                <span className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  {formattedDate}
+                </span>
+                <span className="text-slate-300 dark:text-slate-700">•</span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  {article.readingTime || 5} min baca
+                </span>
+                {article.author && (
+                  <>
+                    <span className="text-slate-300 dark:text-slate-700">•</span>
+                    <span>{article.author}</span>
+                  </>
+                )}
+              </div>
+
+              <h3
+                className="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
+                dangerouslySetInnerHTML={{ __html: highlightedTitle }}
+              />
+
+              {article.excerpt && (
+                <p
+                  className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-3"
+                  dangerouslySetInnerHTML={{ __html: highlightedExcerpt }}
+                />
+              )}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-1.5 flex-wrap flex-1">
+                {article.tags?.slice(0, 3).map((tag: string) => (
+                  <span
+                    key={tag}
+                    className="text-[10px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+                {article.tags && article.tags.length > 3 && (
+                  <span className="text-[10px] text-slate-400">
+                    +{article.tags.length - 3}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm font-semibold group-hover:gap-2 transition-all flex-shrink-0">
+                <span className="hidden sm:inline">Baca</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
           </div>
         </div>
-      </main>
-    </>
+      </article>
+    </Link>
+  );
+}
+
+function EmptyState({ query, tagFilter }: { query: string; tagFilter: string }) {
+  return (
+    <div className="text-center py-16 px-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="w-20 h-20 mx-auto mb-6 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+        <AlertCircle className="w-10 h-10 text-slate-400" />
+      </div>
+      
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
+        Tidak Ada Hasil Ditemukan
+      </h2>
+      
+      <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto">
+        {query ? (
+          <>
+            Maaf, kami tidak menemukan artikel yang cocok dengan kata kunci{' '}
+            <strong className="text-slate-900 dark:text-white">"{query}"</strong>.
+          </>
+        ) : tagFilter ? (
+          <>
+            Belum ada artikel dengan tag <strong className="text-slate-900 dark:text-white">#{tagFilter}</strong>.
+          </>
+        ) : (
+          'Silakan masukkan kata kunci untuk mencari artikel.'
+        )}
+      </p>
+
+      <div className="mb-6">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">Coba kata kunci lain:</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          {['laptop lemot', 'hp mati', 'overheat', 'SSD', 'baterai'].map((suggestion) => (
+            <Link
+              key={suggestion}
+              href={`/search?q=${encodeURIComponent(suggestion)}`}
+              className="px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 hover:text-blue-700 dark:hover:text-blue-300 transition-all"
+            >
+              {suggestion}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <Link
+          href="/artikel"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-all"
+        >
+          <BookOpen className="w-4 h-4" />
+          Lihat Semua Artikel
+        </Link>
+        <Link
+          href={`https://wa.me/6282257660240?text=${encodeURIComponent(`Halo, saya mencari info tentang: ${query || 'teknis'}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-all"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Tanya via WhatsApp
+        </Link>
+      </div>
+    </div>
   );
 }

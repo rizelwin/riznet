@@ -1,13 +1,10 @@
 ﻿// lib/dashboard/constants.ts
 
-// ============================================================
-// CORE CONFIGURATION
-// ============================================================
 export const DASHBOARD_CONFIG = {
   APP_NAME: "Riz.Net Enterprise",
   VERSION: "2.0.0",
   AUTHOR: "Rizel Winhaner",
-  REFRESH_INTERVAL: 30000, // 30 seconds
+  REFRESH_INTERVAL: 30000,
   MAX_RETRIES: 3,
   ITEMS_PER_PAGE: 10,
   DEBOUNCE_DELAY: 300,
@@ -15,39 +12,30 @@ export const DASHBOARD_CONFIG = {
   ANIMATION_DURATION: 300,
 } as const;
 
-// ============================================================
-// API ENDPOINTS
-// ============================================================
+
 export const API_ENDPOINTS = {
-  // Dashboard
   STATS: "/api/admin/dashboard",
   ANALYTICS: "/api/admin/analytics",
   ACTIVITY: "/api/admin/activity",
   
-  // Management
   USERS: "/api/admin/users",
   REVIEWS: "/api/admin/reviews",
   SERVICES: "/api/admin/services",
   COMMENTS: "/api/admin/comments",
   
-  // Communication
   NOTIFICATIONS: "/api/admin/notifications",
   ANNOUNCEMENTS: "/api/admin/announcements",
   FEEDBACK: "/api/admin/feedback",
   
-  // System
   DATABASE: "/api/admin/database",
   PROMOS: "/api/admin/promos",
   MAINTENANCE: "/api/admin/maintenance",
   SETTINGS: "/api/admin/settings",
   
-  // Public
   INTERACTIONS: "/api/interactions",
 } as const;
 
-// ============================================================
-// SERVICE STATUS
-// ============================================================
+
 export const SERVICE_STATUS = {
   PENDING: "pending",
   IN_PROGRESS: "in-progress",
@@ -71,9 +59,7 @@ export const SERVICE_STATUS_COLORS: Record<ServiceStatus, string> = {
   [SERVICE_STATUS.CANCELLED]: "red",
 };
 
-// ============================================================
-// USER ROLES
-// ============================================================
+
 export const USER_ROLES = {
   SUPER_ADMIN: "super_admin",
   ADMIN: "admin",
@@ -114,9 +100,7 @@ export const USER_ROLES_PERMISSIONS: Record<UserRole, string[]> = {
 
 
 
-// ============================================================
-// REVIEW STATUS
-// ============================================================
+
 export const REVIEW_STATUS = {
   PENDING: "pending",
   APPROVED: "approved",
@@ -131,9 +115,6 @@ export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
   [REVIEW_STATUS.REJECTED]: "Rejected",
 };
 
-// ============================================================
-// PRIORITY LEVELS
-// ============================================================
 export const PRIORITY_LEVELS = {
   LOW: "low",
   MEDIUM: "medium",
@@ -157,9 +138,6 @@ export const PRIORITY_COLORS: Record<PriorityLevel, string> = {
   [PRIORITY_LEVELS.URGENT]: "red",
 };
 
-// ============================================================
-// DEVICE TYPES
-// ============================================================
 export const DEVICE_TYPES = {
   SMARTPHONE: "smartphone",
   LAPTOP: "laptop",
@@ -176,9 +154,6 @@ export const DEVICE_TYPE_LABELS: Record<DeviceType, string> = {
   [DEVICE_TYPES.OTHER]: "Other",
 };
 
-// ============================================================
-// NOTIFICATION TYPES
-// ============================================================
 export const NOTIFICATION_TYPES = {
   INFO: "info",
   SUCCESS: "success",
@@ -188,9 +163,6 @@ export const NOTIFICATION_TYPES = {
 
 export type NotificationType = typeof NOTIFICATION_TYPES[keyof typeof NOTIFICATION_TYPES];
 
-// ============================================================
-// SORT OPTIONS
-// ============================================================
 export const SORT_OPTIONS = {
   NEWEST: "newest",
   OLDEST: "oldest",
@@ -209,9 +181,6 @@ export const SORT_LABELS: Record<SortOption, string> = {
   [SORT_OPTIONS.NAME_DESC]: "Name (Z-A)",
 };
 
-// ============================================================
-// DATE FORMATS
-// ============================================================
 export const DATE_FORMATS = {
   DISPLAY: "DD MMMM YYYY",
   SHORT: "DD/MM/YYYY",
@@ -221,18 +190,14 @@ export const DATE_FORMATS = {
   RELATIVE: "relative",
 } as const;
 
-// ============================================================
-// FILE UPLOAD
-// ============================================================
+
 export const FILE_UPLOAD = {
   MAX_SIZE: 5 * 1024 * 1024, // 5MB
   ALLOWED_TYPES: ["image/jpeg", "image/png", "image/webp", "image/gif"],
   MAX_FILES: 5,
 } as const;
 
-// ============================================================
-// VALIDATION
-// ============================================================
+
 export const VALIDATION = {
   EMAIL_REGEX: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   PHONE_REGEX: /^(\+62|62|0)[0-9]{9,12}$/,
@@ -245,69 +210,52 @@ export const VALIDATION = {
   REVIEW_MAX_LENGTH: 2000,
 } as const;
 
-// ============================================================
-// ERROR MESSAGES
-// ============================================================
+
 export const ERROR_MESSAGES = {
-  // Auth
   UNAUTHORIZED: "You must be logged in to perform this action",
   FORBIDDEN: "You don't have permission to perform this action",
   
-  // Network
   NETWORK_ERROR: "Network error. Please check your connection",
   TIMEOUT: "Request timeout. Please try again",
   
-  // Validation
   INVALID_EMAIL: "Please enter a valid email address",
   INVALID_PHONE: "Please enter a valid phone number",
   REQUIRED_FIELD: "This field is required",
   MIN_LENGTH: (min: number) => `Minimum ${min} characters required`,
   MAX_LENGTH: (max: number) => `Maximum ${max} characters allowed`,
   
-  // Data
   NOT_FOUND: "Resource not found",
   ALREADY_EXISTS: "This item already exists",
   DELETE_FAILED: "Failed to delete item",
   UPDATE_FAILED: "Failed to update item",
   CREATE_FAILED: "Failed to create item",
   
-  // Rate Limit
   RATE_LIMIT: "Too many requests. Please try again later",
   
-  // Generic
   GENERIC_ERROR: "An error occurred. Please try again",
   UNKNOWN_ERROR: "Unknown error occurred",
 } as const;
 
-// ============================================================
-// SUCCESS MESSAGES
-// ============================================================
+
 export const SUCCESS_MESSAGES = {
-  // Auth
   LOGIN_SUCCESS: "Successfully logged in",
   LOGOUT_SUCCESS: "Successfully logged out",
   REGISTER_SUCCESS: "Account created successfully",
   
-  // CRUD
   CREATE_SUCCESS: "Item created successfully",
   UPDATE_SUCCESS: "Item updated successfully",
   DELETE_SUCCESS: "Item deleted successfully",
   
-  // Actions
   APPROVE_SUCCESS: "Item approved successfully",
   REJECT_SUCCESS: "Item rejected successfully",
   SUBMIT_SUCCESS: "Submitted successfully",
   
-  // Generic
   SAVED_SUCCESS: "Changes saved successfully",
   SENT_SUCCESS: "Sent successfully",
 } as const;
 
-// ============================================================
-// UI CONSTANTS
-// ============================================================
+
 export const UI = {
-  // Breakpoints
   BREAKPOINTS: {
     SM: 640,
     MD: 768,
@@ -316,7 +264,6 @@ export const UI = {
     "2XL": 1536,
   },
   
-  // Z-Index Layers
   Z_INDEX: {
     DROPDOWN: 1000,
     STICKY: 1020,
@@ -328,7 +275,6 @@ export const UI = {
     TOAST: 1080,
   },
   
-  // Spacing
   SPACING: {
     XS: "0.25rem",
     SM: "0.5rem",
@@ -338,7 +284,6 @@ export const UI = {
     "2XL": "3rem",
   },
   
-  // Border Radius
   RADIUS: {
     SM: "0.25rem",
     MD: "0.5rem",
@@ -348,7 +293,6 @@ export const UI = {
     FULL: "9999px",
   },
   
-  // Shadows
   SHADOWS: {
     SM: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
     MD: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
@@ -357,7 +301,6 @@ export const UI = {
     "2XL": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
   },
   
-  // Transitions
   TRANSITIONS: {
     FAST: "150ms",
     NORMAL: "300ms",
@@ -365,9 +308,7 @@ export const UI = {
   },
 } as const;
 
-// ============================================================
-// CHART CONFIGURATIONS
-// ============================================================
+
 export const CHART_CONFIG = {
   COLORS: {
     PRIMARY: "#3b82f6",
@@ -383,9 +324,7 @@ export const CHART_CONFIG = {
   TOOLTIP_BG: "rgba(15, 23, 42, 0.95)",
 } as const;
 
-// ============================================================
-// TABLE CONFIGURATIONS
-// ============================================================
+
 export const TABLE_CONFIG = {
   DEFAULT_PAGE_SIZE: 10,
   PAGE_SIZE_OPTIONS: [10, 20, 50, 100],
@@ -393,28 +332,22 @@ export const TABLE_CONFIG = {
   MIN_SEARCH_LENGTH: 2,
 } as const;
 
-// ============================================================
-// FORM CONFIGURATIONS
-// ============================================================
+
 export const FORM_CONFIG = {
   AUTOSAVE_DELAY: 1000,
   VALIDATION_DELAY: 300,
   SUBMIT_TIMEOUT: 10000,
 } as const;
 
-// ============================================================
-// CACHE CONFIGURATIONS
-// ============================================================
+
 export const CACHE_CONFIG = {
-  STATS_TTL: 60000, // 1 minute
-  USERS_TTL: 300000, // 5 minutes
-  REVIEWS_TTL: 300000, // 5 minutes
-  SERVICES_TTL: 60000, // 1 minute
+  STATS_TTL: 60000,
+  USERS_TTL: 300000,
+  REVIEWS_TTL: 300000,
+  SERVICES_TTL: 60000,
 } as const;
 
-// ============================================================
-// EXPORT ALL
-// ============================================================
+
 export const DASHBOARD_CONSTANTS = {
   CONFIG: DASHBOARD_CONFIG,
   API: API_ENDPOINTS,

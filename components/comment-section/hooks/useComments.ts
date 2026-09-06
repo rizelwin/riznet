@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { commentActions } from '@/lib/api/interactions';
+import { createClient } from '@/lib/supabase/client';
+import { commentActions } from '@/lib/api/comments';
 import type { Comment } from '../types';
 import { COMMENT_LIMITS } from '../constants';
 
@@ -23,6 +24,38 @@ interface UseCommentsReturn {
   loadMore: () => Promise<void>;
 }
 
+function buildNestedComments(flatComments: Comment[]): Comment[] {
+  const commentMap = new Map<string, Comment>();
+  const rootComments: Comment[] = [];
+
+  flatComments.forEach((comment) => {
+    commentMap.set(comment.id, { 
+      ...comment, 
+      replies: comment.replies || [] 
+    });
+  });
+
+  flatComments.forEach((comment) => {
+    const current = commentMap.get(comment.id);
+    if (!current) return;
+
+    if (comment.parent_id && commentMap.has(comment.parent_id)) {
+      const parent = commentMap.get(comment.parent_id);
+      
+      if (parent) {
+        if (!parent.replies) {
+          parent.replies = [];
+        }
+        parent.replies.push(current);
+      }
+    } else {
+      rootComments.push(current);
+    }
+  });
+
+  return rootComments;
+}
+
 export function useComments({
   slug,
   initialComments = [],
@@ -34,7 +67,9 @@ export function useComments({
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [offset, setOffset] = useState(0);
+  
   const abortControllerRef = useRef<AbortController | null>(null);
+  const realtimeChannelRef = useRef<any>(null);
 
   const fetchComments = useCallback(
     async (currentSort: SortType, currentOffset: number, append: boolean = false) => {
@@ -57,25 +92,26 @@ export function useComments({
         );
 
         if (!result.success) {
-          throw new Error('Invalid response from server');
+          throw new Error(result.error || 'Invalid response from server');
         }
 
-        const newComments = result.data || [];
+        const rawComments = result.data || [];
+        const nestedComments = buildNestedComments(rawComments);
 
         if (append) {
-          setComments((prev) => [...prev, ...newComments]);
+          setComments((prev) => [...prev, ...nestedComments]);
         } else {
-          setComments(newComments);
+          setComments(nestedComments);
         }
 
         setHasMore(result.hasMore || false);
-      } catch (err: any) {
-        if (err.name === 'AbortError') {
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
           return;
         }
 
-        console.error('[useComments] Error:', err);
-        setError(err.message || 'Gagal memuat komentar');
+        const errorMessage = err instanceof Error ? err.message : 'Gagal memuat komentar';
+        setError(errorMessage);
         
         if (!append && initialComments.length > 0) {
           setComments(initialComments);
@@ -90,12 +126,34 @@ export function useComments({
   useEffect(() => {
     fetchComments(sort, 0, false);
 
+    const supabase = createClient();
+    const channel = supabase
+      .channel(`comments-${slug}`)
+      .on(
+        'postgres_changes',
+        { 
+          event: '*', 
+          schema: 'public', 
+          table: 'article_comments', 
+          filter: `page_path=eq.${pagePath}` 
+        },
+        () => {
+          fetchComments(sort, 0, false);
+        }
+      )
+      .subscribe();
+
+    realtimeChannelRef.current = channel;
+
     return () => {
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
+      if (realtimeChannelRef.current) {
+        supabase.removeChannel(realtimeChannelRef.current);
+      }
     };
-  }, [pagePath]);
+  }, [pagePath, sort, fetchComments, slug]);
 
   const handleSetSort = useCallback(
     (newSort: SortType) => {

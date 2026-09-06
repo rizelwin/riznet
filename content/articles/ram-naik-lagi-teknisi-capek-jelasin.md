@@ -1,9 +1,9 @@
----
+﻿---
 title: "RAM Naik Lagi? Ini Bukan Inflasi, Ini Karma Buat yang Nge-Game di Laptop Core i3!"
 slug: "ram-naik-lagi-teknisi-capek-jelasin"
 excerpt: "fakta pahit: harga RAM naik terus, tapi bukan karena spekulan — karena kalian nge-‘multitasking’ 50 tab Chrome + Valorant + Zoom + Spotify. Ini surat terbuka dari teknisi yang capek jelasin 'kenapa laptop lemot'."
-thumbnail: "/og/ram-naik-lagi-teknisi-capek-jelasin.jpg"
-category: "opini"
+thumbnail: "/og/ram-naik-lagi-teknisi-capek-jelasin.webp"
+category: "article"
 date: "2026-01-06"
 author: "Rizelwinhaner"
 reading_time: 6
@@ -34,7 +34,7 @@ tags: [
 
 ---
 
-![Ilustrasi RAM Penuh](/images/blog/ram-full-illustration.png)
+![Ilustrasi RAM Penuh](/images/blog/ram-full-illustration.webp)
 *Ilustrasi: Ketika RAM 8GB mencoba menahan beban hidup kalian.*
 
 **Dulu, RAM 4GB itu standar emas untuk mengetik skripsi. Sekarang? RAM 16GB saja masih sering dibilang: "Kok agak nge-lag ya, Bang?"**
@@ -217,7 +217,3 @@ Merasa tertampar dengan artikel ini? Tenang, kami punya solusinya. Tunjukkan art
 🔖 **Kode Promo:** `RAMNAIK2026`
 
 *Ingat: Laptop lemot jarang karena salah spesifikasi pabrik. Biasanya, salah ekspektasi pemiliknya.*
-
-***
-
-_Ditulis oleh **Rizelwinhaner**, teknisi yang baru saja menutup 40 tab Chrome pelanggannya dan laptop tersebut langsung ngebut kembali._

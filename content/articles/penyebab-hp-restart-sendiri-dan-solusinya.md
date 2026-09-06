@@ -1,10 +1,10 @@
----
+﻿---
 title: "Penyebab HP Restart Sendiri & Cara Mengatasinya — Panduan Teknis oleh Riz.Net"
 slug: "penyebab-hp-restart-sendiri-dan-solusinya"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP restart sendiri saat gaming? Ini 4 penyebab utama."
-thumbnail: "/og/penyebab-hp-restart-sendiri-dan-solusinya.jpg"
+thumbnail: "/og/penyebab-hp-restart-sendiri-dan-solusinya.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//penyebab-hp-restart-sendiri-dan-solusinya"

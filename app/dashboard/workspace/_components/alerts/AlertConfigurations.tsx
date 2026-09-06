@@ -13,7 +13,6 @@ export default function AlertConfigurations({ workspaceId }: AlertConfigurations
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

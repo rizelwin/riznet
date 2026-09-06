@@ -1,5 +1,5 @@
 // lib/software-image-service.ts
-import { SoftwareItem } from '@/app/downloads/_data/software';
+import { SoftwareItem } from '@/app/(main)/downloads/_data/software';
 
 interface CachedImage {
   url: string;
@@ -54,13 +54,12 @@ export class SoftwareImageService {
       development: '/assets/icons/code.png',
     };
 
-    return fallbacks[category] || '/assets/icons/default.png';
+    return fallbacks[category] || '/assets/icons/default.webp';
   }
 
   static preloadImages(softwareList: SoftwareItem[]): void {
     softwareList.forEach((software) => {
       this.fetchImage(software).catch(() => {
-        // Ignore errors
       });
     });
   }

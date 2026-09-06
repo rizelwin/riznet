@@ -14,7 +14,7 @@ export const metadata = {
       'Fast, reliable 24/7 repair service for phones, laptops, and PCs in Jakarta. Free consultation, OEM parts, 2-month warranty.',
     images: [
       {
-        url: 'https://riznetofficial.com/og.jpg',
+        url: 'https://riznetofficial.com/.webp',
         width: 1200,
         height: 630,
         alt: 'Riz.Net Official Contact',
@@ -28,7 +28,7 @@ export const metadata = {
     creator: '@rizelwinhaner',
     title: 'Contact Riz.Net — 24/7 Repair Service',
     description: 'Get instant help via WhatsApp or AI Chat. Free diagnostics & data backup.',
-    images: ['https://riznetofficial.com/og.jpg'],
+    images: ['https://riznetofficial.com/og.webp'],
   },
   alternates: {
     canonical: 'https://riznetofficial.com/contact',

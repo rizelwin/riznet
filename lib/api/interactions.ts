@@ -1,77 +1,76 @@
-import { createClient } from '@/lib/supabase/client';
+﻿import { createClient } from '@/lib/supabase/client';
 
 export async function interact(action: string, payload: any): Promise<any> {
   const supabase = createClient();
-  const { data: { session } } = await supabase.auth.getSession();
-
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/interactions`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${session?.access_token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ action, payload }),
-    }
-  );
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error || 'Interaction failed');
+  
+  let accessToken: string | undefined;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    accessToken = session?.access_token;
+  } catch {
   }
 
-  const data = await response.json();
-  return data;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+
+  if (accessToken) {
+    headers['Authorization'] = `Bearer ${accessToken}`;
+  }
+
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/interactions`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ action, payload }),
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      let errorData = { error: 'Unknown error' };
+      try {
+        errorData = JSON.parse(errorText);
+      } catch {
+      }
+      throw new Error(errorData.error || `HTTP ${response.status}: ${errorText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error: any) {
+    console.error(`[Interact Error] ${action}:`, error);
+    throw error;
+  }
 }
 
-// Convenience functions
-export const commentActions = {
-  getComments: (pagePath: string, sort = 'newest', limit = 20, offset = 0) =>
-    interact('get_comments_with_replies', { page_path: pagePath, sort, limit, offset }),
-  
-  createComment: (data: any) => interact('create_comment', data),
-  
-  likeComment: (commentId: string) => interact('like_comment', { comment_id: commentId }),
-  
-  editComment: (commentId: string, content: string) =>
-    interact('edit_comment', { comment_id: commentId, content }),
-  
-  deleteComment: (commentId: string, hardDelete = false) =>
-    interact('delete_comment', { comment_id: commentId, hard_delete: hardDelete }),
-  
-  pinComment: (commentId: string, value: boolean) =>
-    interact('pin_comment', { comment_id: commentId, value }),
-  
-  highlightComment: (commentId: string, value: boolean) =>
-    interact('highlight_comment', { comment_id: commentId, value }),
-  
-  reportComment: (commentId: string, reason: string) =>
-    interact('report_comment', { comment_id: commentId, reason }),
-  
-  markAsSpam: (commentId: string, value: boolean) =>
-    interact('mark_as_spam', { comment_id: commentId, value }),
-};
+export const articleActions = {
+  getStats: async (slug: string) => {
+    const baseStats = await interact('get_article_stats', { slug });
+    const supabase = createClient();
+    const { count } = await supabase
+      .from('article_comments')
+      .select('*', { count: 'exact', head: true })
+      .eq('page_path', `/${slug}`)
+      .eq('is_deleted', false);
 
-export const reviewActions = {
-  voteReview: (reviewId: string, value: boolean) =>
-    interact('vote_review', { review_id: reviewId, value }),
+    return {
+      ...baseStats,
+      comments: count ?? 0,
+    };
+  },
   
-  createReview: (data: any) => interact('create_review', data),
+  incrementViews: (slug: string) =>
+    interact('increment_article_views', { slug }),
   
-  getReviewStats: () => interact('get_review_stats', {}),
+  share: (slug: string, platform: string = 'unknown') =>
+    interact('share_article', { slug, platform }),
   
-  getPublicReviews: () => interact('get_public_reviews', {}),
+  like: (slug: string, value: boolean = true) =>
+    interact('like_article', { slug, value }),
   
-  deleteReview: (reviewId: string) =>
-    interact('delete_review', { review_id: reviewId }),
-  
-  approveReview: (reviewId: string) =>
-    interact('approve_review', { review_id: reviewId }),
-  
-  rejectReview: (reviewId: string) =>
-    interact('reject_review', { review_id: reviewId }),
-  
-  featureReview: (reviewId: string, value: boolean) =>
-    interact('feature_review', { comment_id: reviewId, value }),
+  getUserVote: (slug: string) =>
+    interact('get_user_article_vote', { slug }),
 };

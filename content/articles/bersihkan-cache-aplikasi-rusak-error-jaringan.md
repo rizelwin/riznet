@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Membersihkan Cache Aplikasi yang Rusak Penyebab Error Jaringan"
 slug: "bersihkan-cache-aplikasi-rusak-error-jaringan"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Cache korup bisa bikin aplikasi gagal koneksi — meski jaringan stabil."
-thumbnail: "/og/bersihkan-cache-aplikasi-rusak-error-jaringan.jpg"
+thumbnail: "/og/bersihkan-cache-aplikasi-rusak-error-jaringan.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//bersihkan-cache-aplikasi-rusak-error-jaringan"
@@ -583,15 +583,3 @@ Cache is a snapshot of the past.
       Riz.Net Official
 
 ATEI-Certified Technical Service Provider. Professional repair services, network forensics, and cybersecurity consulting with a 2-month warranty, 24-hour consultation, and on-site service in Jakarta and Depok.
-
-  [Home](https://riznet-official.vercel.app) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/62257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: rizel@riznet.id | rizelwinhaner@gmail.com
-
-© 2026 Riz.Net Official. All Rights Reserved. | Member of Asosiasi Teknisi Elektronika Indonesia (ATEI)

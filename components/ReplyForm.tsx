@@ -1,9 +1,9 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
 import { hashIP } from '@/lib/utils/ip-hash';
+import { useAuth } from '@/hooks/useAuth';
 
 interface ReplyFormProps {
   articleId: string;
@@ -18,39 +18,33 @@ export default function ReplyForm({
   parentName,
   onSubmitted,
 }: ReplyFormProps) {
+  const { user, profile, isAdmin, loading } = useAuth();
   const [name, setName] = useState('');
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-  const supabase = createClient();
 
   useEffect(() => {
-    const checkAdmin = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('role')
-          .eq('id', session.user.id)
-          .single();
-        const isAdminUser = profile?.role === 'admin';
-        setIsAdmin(isAdminUser);
-        if (isAdminUser) {
-          setName('Rizelwinhaner');
-        }
-      } else {
-        setIsAdmin(false);
-      }
-    };
-    checkAdmin();
-  }, [supabase]);
+    if (loading) return;
+
+    if (isAdmin && profile?.full_name) {
+      setName(profile.full_name);
+    } else if (user && !name) {
+      const metadataName = 
+        (user.user_metadata?.full_name as string) ||
+        (user.user_metadata?.name as string);
+      if (metadataName) setName(metadataName);
+    }
+  }, [loading, isAdmin, profile, user, name]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
-    const finalName = isAdmin ? 'Rizelwinhaner' : name.trim();
+    const finalName = isAdmin 
+      ? (profile?.full_name || 'Rizelwinhaner')
+      : name.trim();
+
     if (!finalName) {
       setError('Name is required.');
       return;
@@ -81,6 +75,7 @@ export default function ReplyForm({
             name: finalName,
             comment: comment.trim(),
             ip_hash: ipHash,
+            user_id: user?.id,
           },
         }),
       });
@@ -101,7 +96,7 @@ export default function ReplyForm({
     }
   };
 
-  if (isAdmin === null) {
+  if (loading) {
     return (
       <div className="mt-3 ml-4 p-3 border rounded-lg bg-background/60 animate-pulse">
         <div className="h-4 bg-muted rounded w-1/3 mb-2"/>
@@ -132,12 +127,12 @@ export default function ReplyForm({
             placeholder="Your name"
             className="w-full px-3 py-1.5 text-sm border rounded-md bg-background border-border/50 focus:outline-none focus:ring-1 focus:ring-primary"
             required
-      />
+          />
         )}
 
         {isAdmin && (
           <div className="text-xs text-muted-foreground italic">
-            Posting as <span className="font-semibold text-green-600">Rizelwinhaner (Admin)</span>
+            Posting as <span className="font-semibold text-green-600">{profile?.full_name || 'Rizelwinhaner'} (Admin)</span>
           </div>
         )}
 
@@ -148,7 +143,7 @@ export default function ReplyForm({
           rows={2}
           className="w-full px-3 py-1.5 text-sm border rounded-md bg-background border-border/50 focus:outline-none focus:ring-1 focus:ring-primary"
           required
-    />
+        />
 
         {error && <p className="text-xs text-red-500">{error}</p>}
 

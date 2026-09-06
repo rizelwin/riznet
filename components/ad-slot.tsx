@@ -1,6 +1,9 @@
+// components/AdSlot.tsx (bagian import saja yang berubah)
 'use client';
 
 import { useEffect, useState } from 'react';
+import { getSubscriptionStatus, SubscriptionStatus } from '@/lib/api/subscriptions';
+
 
 type AdFormat = 
   | "horizontal" 
@@ -21,12 +24,6 @@ interface AdSlotProps {
   style?: React.CSSProperties;
 }
 
-interface SubscriptionStatus {
-  plan: "free" | "pro" | "enterprise";
-  is_ad_free: boolean;
-  days_remaining: number | null;
-}
-
 export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: AdSlotProps) {
   const [shouldRender, setShouldRender] = useState(false);
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus | null>(null);
@@ -35,17 +32,8 @@ export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: 
   useEffect(() => {
     async function checkSubscription() {
       try {
-        const res = await fetch("/api/settings/verify-subscription");
-        if (res.ok) {
-          const data = await res.json();
-          setSubscriptionStatus(data);
-        } else {
-          setSubscriptionStatus({
-            plan: "free",
-            is_ad_free: false,
-            days_remaining: null,
-          });
-        }
+        const status = await getSubscriptionStatus();
+        setSubscriptionStatus(status);
       } catch (error) {
         console.error("[AdSlot] Failed to check subscription:", error);
         setSubscriptionStatus({
@@ -197,7 +185,7 @@ export function AdSlot({ adSlot, format = "auto", className = "", style = {} }: 
           textAlign: format === "in-article" ? "center" : "left",
           ...style,
         }}
-        data-ad-client="ca-pub-3718715222356798"
+        data-ad-client="ca-pub-6350201971499074"
         data-ad-slot={adSlot}
         {...attrs}
       />

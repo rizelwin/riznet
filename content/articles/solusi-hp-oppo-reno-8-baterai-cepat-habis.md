@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Hp Oppo Reno 8 Baterai Cepat Habis"
 slug: "solusi-hp-oppo-reno-8-baterai-cepat-habis"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-hp-oppo-reno-8-baterai-cepat-habis.jpg"
+thumbnail: "/og/solusi-hp-oppo-reno-8-baterai-cepat-habis.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-hp-oppo-reno-8-baterai-cepat-habis"

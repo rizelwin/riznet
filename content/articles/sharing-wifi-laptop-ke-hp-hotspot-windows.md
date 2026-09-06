@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Sharing WiFi dari Laptop ke HP via Hotspot Virtual di Windows 10/11"
 slug: "sharing-wifi-laptop-ke-hp-hotspot-windows"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Laptop pakai WiFi, HP butuh internet? Jadikan laptop sebagai hotspot."
-thumbnail: "/og/sharing-wifi-laptop-ke-hp-hotspot-windows.jpg"
+thumbnail: "/og/sharing-wifi-laptop-ke-hp-hotspot-windows.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//sharing-wifi-laptop-ke-hp-hotspot-windows"
@@ -262,13 +262,3 @@ Namun, ingatlah batasan termal dan keamanan. Sebuah laptop bukanlah router enter
 
 Because in networking,
  the best router is the one you already own.
-
-      Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

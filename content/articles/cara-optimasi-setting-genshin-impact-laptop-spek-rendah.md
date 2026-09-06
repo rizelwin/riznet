@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Optimasi Setting Genshin Impact Laptop Spek Rendah"
 slug: "cara-optimasi-setting-genshin-impact-laptop-spek-rendah"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-optimasi-setting-genshin-impact-laptop-spek-rendah.jpg"
+thumbnail: "/og/cara-optimasi-setting-genshin-impact-laptop-spek-rendah.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-optimasi-setting-genshin-impact-laptop-spek-rendah"

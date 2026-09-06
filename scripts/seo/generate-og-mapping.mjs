@@ -52,7 +52,7 @@ export async function generateOgMapping() {
     mapping[slug] = matchedFile || '/og/default.jpg';
   }
 
-  mapping['fallback'] = '/og/default.jpg';
+  mapping['fallback'] = '/og/default.webp';
 
   const outputDir = path.join(cwd, 'lib', 'seo');
   await fs.mkdir(outputDir, { recursive: true });
@@ -63,5 +63,5 @@ export async function generateOgMapping() {
   );
 
   console.log(` OG mapping generated for ${validSlugs.size} articles`);
-  console.log(`   • Fallback: /og/default.jpg`);
+  console.log(`   • Fallback: /og/default.webp`);
 }

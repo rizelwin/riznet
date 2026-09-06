@@ -1,10 +1,10 @@
----
+﻿---
 title: "Atasi Error Irql Not Less Or Equal Windows 11"
 slug: "atasi-error-irql-not-less-or-equal-windows-11"
 date: "2026-12-27"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/atasi-error-irql-not-less-or-equal-windows-11.jpg"
+thumbnail: "/og/atasi-error-irql-not-less-or-equal-windows-11.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/atasi-error-irql-not-less-or-equal-windows-11"
@@ -274,9 +274,3 @@ Kunci utamanya adalah kesabaran. Jangan langsung melakukan instal ulang Windows 
 Jika Anda telah mengikuti seluruh panduan ini (termasuk tes hardware MemTest86 dan penggantian komponen) namun error tetap muncul, kemungkinan besar terdapat kerusakan pada Motherboard (VRM atau Slot PCIe) yang memerlukan intervensi teknisi hardware profesional.
 
   Butuh Bantuan Langsung? Jika Anda berada di area Jakarta dan sekitarnya, **RizNet Official** menyediakan layanan diagnosa onsite dan service resmi. Hubungi kami untuk konsultasi lebih lanjut mengenai perangkat Anda.
-
-© 2026 RizNet Official. All Rights Reserved.
-
-Panduan ini disediakan "sebagaimana adanya" untuk tujuan edukasi. Gunakan dengan risiko Anda sendiri.
-
-[Privacy Policy](#) | [Terms of Service](#) | [Hubungi Kami](#)

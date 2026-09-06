@@ -1,12 +1,12 @@
----
+﻿---
 title: "Apa Itu “Room HP”? Penjelasan Teknis & Risiko — Link Resmi AOSP, Qualcomm, MTK"
 excerpt: "Istilah “Room HP” bukan standar Android — ini penjelasan teknis berbasis AOSP, Qualcomm, & MediaTek dari teknisi bersertifikat Riz.Net."
-category: "hp"
+category: "article"
 date: "2026-06-27"
 updated: "2026-06-20"
 author: "Rizelwinhaner"
 reading_time: 8
-og_image: "/og/apa-itu-room-hp-dan-bahayanya-link-resmi-2026.jpg"
+og_image: "/og/apa-itu-room-hp-dan-bahayanya-link-resmi-2026.webp"
 canonical_url: "https://riznetofficial.com//apa-itu-room-hp-dan-bahayanya-link-resmi-2026"
 badge: "baca juga"
 tags: [
@@ -443,20 +443,3 @@ We don’t seek to shame the term "Room" — we seek to **elevate the practice**
 *   📡 **MediaTek:** SP Flash Tool & Scatter File Specification
 *   📱 **Google:** [Android Verified Boot (AVB) 2.0](https://source.android.com/docs/security/features/verified-boot)
 *   🛠️ **Open Source:** `mtkclient` (bkerler), `edl` (bkerler), `avbtool` (AOSP)
-
-* * *
-
-### 📍 Riz.Net Official
-
-**ATEI-Certified Firmware & Hardware Lab | On-Site Jakarta | WhatsApp 24/7**
-
-**📍 Workshop Address** Jl. Melati No.10, Jakarta Pusat 10110
-
-**🌐 Website** [https://riznetofficial.com/](https://riznetofficial.com/)
-
-**📱 WhatsApp 24/7** [+62 822-5766-0240](https://wa.me/6282257660240)
-
-**📧 Email Support** support@riznetofficial.com
-
-© 2021-2026 CV Rizelwinhaner Teknologi (Riz.Net Official). All rights reserved.  
-This technical analysis is for educational and forensic purposes. Always obtain proper authorization before modifying device firmware.

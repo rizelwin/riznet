@@ -1,10 +1,10 @@
----
+﻿---
 title: "Masalah Roaming Jaringan di HP — Kenapa Sering Ganti Sinyal & Cara Tetap Stabil"
 slug: "masalah-roaming-jaringan-hp-stabilkan-sinyal"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Sinyal gonta-ganti antara 4G/3G? Ini bukan gangguan — tapi fitur."
-thumbnail: "/og/masalah-roaming-jaringan-hp-stabilkan-sinyal.jpg"
+thumbnail: "/og/masalah-roaming-jaringan-hp-stabilkan-sinyal.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//masalah-roaming-jaringan-hp-stabilkan-sinyal."

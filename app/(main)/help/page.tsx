@@ -1,7 +1,6 @@
 'use client';
-'use client';
 import { useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, Search, Mail } from 'lucide-react'; // Menambahkan icon Mail opsional jika ingin digunakan
 import { AISupportChat } from '@/components/ai-support-chat';
 
 export default function HelpPage() {
@@ -62,8 +61,17 @@ export default function HelpPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1 mb-1">
                   <span className="font-bold text-[15px] text-[#0f1419] dark:text-[#e7e9ea]">Human Support</span>
-                  <span className="text-[#536471] dark:text-[#71767b] text-[13px]">@riznet_care</span>
                 </div>
+                
+                <div className="mb-2">
+                   <a 
+                     href="mailto:adminriznet@gmail.com" 
+                     className="text-[#1d9bf0] hover:underline text-[14px] font-medium flex items-center gap-1"
+                   >
+                     adminriznet@gmail.com
+                   </a>
+                </div>
+
                 <p className="text-[15px] text-[#0f1419] dark:text-[#e7e9ea] mb-3 leading-relaxed">
                   Prefer talking to a real person? Our certified technicians are ready to help you via WhatsApp. Average response time: 8 minutes.
                 </p>

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Penyimpanan Penuh Bikin HP Error Jaringan? Ini Fakta & Solusinya"
 slug: "penyimpanan-penuh-bikin-error-jaringan-hp"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "HP 95% penuh sering error jaringan — ini hubungannya dengan sistem."
-thumbnail: "/og/penyimpanan-penuh-bikin-error-jaringan-hp.jpg"
+thumbnail: "/og/penyimpanan-penuh-bikin-error-jaringan-hp.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//penyimpanan-penuh-bikin-error-jaringan-hp"

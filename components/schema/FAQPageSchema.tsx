@@ -1,5 +1,4 @@
-'use client';
-
+//components/schema/FAQPageSchema.tsx
 import Script from 'next/script';
 
 const BASE_URL = 'https://riznetofficial.com';

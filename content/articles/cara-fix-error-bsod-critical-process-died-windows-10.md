@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Fix Error BSOD CRITICAL_PROCESS_DIED Windows 10//11 — Panduan Lengkap 2026"
 slug: "cara-fix-error-bsod-critical-process-died-windows-10/11"
 date: "2026-06-27"
 publishedAt: "2026-08-06T07:00:00+07:00"
 excerpt: "BSOD CRITICAL_PROCESS_DIED bikin panik? 9 langkah ini bisa fix 95% kasus — tanpa install ulang Windows."
-thumbnail: "/og/cara-fix-error-bsod-critical-process-died-windows-10/11.jpg"
+thumbnail: "/og/cara-fix-error-bsod-critical-process-died-windows-10-11.webp"
 author: "Rizelwinhaner"
 readingTime: 9
 canonicalUrl: "https://riznetofficial.com/cara-fix-error-bsod-critical-process-died-windows-10/11"
@@ -50,7 +50,7 @@ tags: [
 ---
          Cara Fix Error BSOD CRITICAL\_PROCESS\_DIED Windows 10/11 - Panduan Lengkap 2026 | Riz.Net Official
 
-![Cara Fix Error BSOD CRITICAL_PROCESS_DIED Windows 10/11 Banner](/images/blog/Cara Fix Error BSOD CRITICAL_PROCESS_DIED Windows 10/11.jpg)
+![Cara Fix Error BSOD CRITICAL_PROCESS_DIED Windows 10/11 Banner](/images/blog/Cara Fix Error BSOD CRITICAL_PROCESS_DIED Windows 10/11.webp)
 
 # Cara Fix Error BSOD CRITICAL\_PROCESS\_DIED Windows 10/11 — Panduan Lengkap 2026
 
@@ -442,9 +442,3 @@ _"Kepuasan customer adalah prioritas utama kami. Kami tidak hanya memperbaiki de
 **Bagikan artikel ini jika bermanfaat!**
 
 Bantu teman-teman Anda yang mungkin sedang mengalami masalah serupa dengan membagikan artikel ini ke media sosial.
-
-© 2026 Riz.Net Official - CV Rizelwinhaner Teknologi. All rights reserved.
-
-Artikel ditulis oleh **Rizelwinhaner**, ATEI-Certified Technician. Pengalaman 10+ tahun menangani 1200+ device.
-
-Terakhir diupdate: Juni 2026

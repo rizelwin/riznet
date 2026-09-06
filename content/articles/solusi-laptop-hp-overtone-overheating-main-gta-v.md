@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Laptop Hp Overtone Overheating Main Gta V"
 slug: "solusi-laptop-hp-overtone-overheating-main-gta-v"
 date: "2026-06-27"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-laptop-hp-overtone-overheating-main-gta-v.jpg"
+thumbnail: "/og/solusi-laptop-hp-overtone-overheating-main-gta-v.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-laptop-hp-overtone-overheating-main-gta-v"

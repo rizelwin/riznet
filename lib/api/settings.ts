@@ -1,9 +1,6 @@
-import { callEdgeFunction } from './client';
-import { createClient } from '@/lib/supabase/client';
+﻿import { createClient } from '@/lib/supabase/client';
+import { postEdgeFunction, getEdgeFunction, callEdgeFunction } from '@/lib/api/edge-function';
 
-// ==================== TYPES ====================
-
-// Tambahkan properties ini ke interface Profile di lib/api/settings.ts
 
 export interface Profile {
   id: string;
@@ -14,6 +11,8 @@ export interface Profile {
   website?: string;
   location?: string;
   avatar_url?: string;
+  provider_avatar_url?: string;
+  auth_provider?: string;
   role?: string;
   is_admin?: boolean;
   created_at?: string;
@@ -39,6 +38,32 @@ export interface UpdateProfileData {
   bio?: string;
   website?: string;
   location?: string;
+}
+
+export interface AvatarUploadResponse {
+  success: boolean;
+  avatar_url: string;
+  file_name?: string;
+  message: string;
+}
+
+export interface AvatarDeleteResponse {
+  success: boolean;
+  avatar_url: string | null;
+  message: string;
+}
+
+export interface AvatarSyncResponse {
+  success: boolean;
+  avatar_url: string;
+  provider: string;
+  message: string;
+}
+
+export interface AvatarInfo {
+  avatar_url: string | null;
+  provider_avatar_url: string | null;
+  auth_provider: string | null;
 }
 
 export interface NotificationSettings {
@@ -120,61 +145,34 @@ export interface InvoiceData {
   notes?: string;
 }
 
-// ==================== HELPER FUNCTIONS ====================
-
-async function getSession() {
+async function requireAuth() {
   const supabase = createClient();
-  const { data: { session }, error } = await supabase.auth.getSession();
+  const { data: { user } } = await supabase.auth.getUser();
   
-  if (error || !session) {
+  if (!user) {
     throw new Error('Unauthorized: Please login again');
   }
-  
-  return session;
-}
-
-async function getCurrentUser() {
-  const supabase = createClient();
-  const { data: { user }, error } = await supabase.auth.getUser();
-  
-  if (error || !user) {
-    throw new Error('Unauthorized: Please login again');
-  }
-  
   return user;
 }
 
-async function authenticatedFetch(
-  endpoint: string,
-  options: RequestInit & { requireJson?: boolean } = {}
-) {
-  const session = await getSession();
-  const { requireJson = true, ...fetchOptions } = options;
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  const supabase = createClient();
+  const { data: { session } } = await supabase.auth.getSession();
   
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/${endpoint}`,
-    {
-      ...fetchOptions,
-      headers: {
-        'Authorization': `Bearer ${session.access_token}`,
-        ...(fetchOptions.headers || {}),
-      },
-    }
-  );
-  
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.error || `Request failed: ${response.status}`);
+  if (!session?.access_token) {
+    throw new Error('Unauthorized: Please login again');
   }
   
-  return requireJson ? response.json() : response;
+  return {
+    'Authorization': `Bearer ${session.access_token}`,
+    'apikey': process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+  };
 }
 
-// ==================== PROFILE ====================
 
 export async function getProfile(): Promise<Profile> {
+  const user = await requireAuth();
   const supabase = createClient();
-  const user = await getCurrentUser();
   
   const { data: profile, error } = await supabase
     .from('profiles')
@@ -191,79 +189,146 @@ export async function getProfile(): Promise<Profile> {
 }
 
 export async function updateProfile(data: UpdateProfileData): Promise<Profile> {
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-profile', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-profile', data, { requireAuth: true });
 }
 
-// ==================== AVATAR ====================
 
-export async function uploadAvatar(file: File): Promise<{ avatar_url: string }> {
+export async function uploadAvatar(file: File): Promise<AvatarUploadResponse> {
   if (!file.type.startsWith('image/')) {
     throw new Error('File must be an image');
   }
   
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error('File size must be less than 5MB');
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error('Invalid file type. Only JPG, PNG, WebP, and GIF are allowed');
   }
   
+  if (file.size > 2 * 1024 * 1024) {
+    throw new Error('File size must be less than 2MB');
+  }
+  
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!baseUrl) {
+    throw new Error('Supabase configuration missing');
+  }
+
+  const headers = await getAuthHeaders();
   const formData = new FormData();
   formData.append('avatar', file);
-  
-  return authenticatedFetch('settings-avatar', {
-    method: 'POST',
-    body: formData,
-    headers: {},
-  });
+
+  const response = await fetch(
+    `${baseUrl}/functions/v1/settings-avatar?action=upload`,
+    {
+      method: 'POST',
+      headers,
+      body: formData,
+    }
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `Request failed: ${response.status}`);
+  }
+
+  return response.json();
 }
 
-// ==================== PASSWORD ====================
+export async function deleteAvatar(): Promise<AvatarDeleteResponse> {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!baseUrl) {
+    throw new Error('Supabase configuration missing');
+  }
+
+  const headers = await getAuthHeaders();
+
+  const response = await fetch(
+    `${baseUrl}/functions/v1/settings-avatar?action=delete`,
+    {
+      method: 'POST',
+      headers,
+    }
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `Request failed: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+export async function syncProviderAvatar(): Promise<AvatarSyncResponse> {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!baseUrl) {
+    throw new Error('Supabase configuration missing');
+  }
+
+  const headers = await getAuthHeaders();
+
+  const response = await fetch(
+    `${baseUrl}/functions/v1/settings-avatar?action=sync-provider`,
+    {
+      method: 'POST',
+      headers,
+    }
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `Request failed: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+export async function getAvatarInfo(): Promise<AvatarInfo> {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!baseUrl) {
+    throw new Error('Supabase configuration missing');
+  }
+
+  const headers = await getAuthHeaders();
+
+  const response = await fetch(
+    `${baseUrl}/functions/v1/settings-avatar?action=get`,
+    {
+      method: 'GET',
+      headers,
+    }
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `Request failed: ${response.status}`);
+  }
+
+  const result = await response.json();
+  return result.data;
+}
+
 
 export async function changePassword(newPassword: string): Promise<{ success: boolean }> {
   if (newPassword.length < 8) {
     throw new Error('Password must be at least 8 characters');
   }
   
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-password', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: { new_password: newPassword },
-  });
+  return postEdgeFunction('settings-password', { new_password: newPassword }, { requireAuth: true });
 }
 
-// ==================== NOTIFICATIONS ====================
 
 export async function updateNotifications(data: NotificationSettings): Promise<NotificationSettings> {
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-notifications', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-notifications', data, { requireAuth: true });
 }
 
-// ==================== APPEARANCE ====================
+
 
 export async function updateAppearance(data: AppearanceSettings): Promise<AppearanceSettings> {
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-appearance', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-appearance', data, { requireAuth: true });
 }
 
-// ==================== API KEYS ====================
 
 export async function getApiKeys(): Promise<ApiKey[]> {
-  return callEdgeFunction('settings-api-keys', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-api-keys', { requireAuth: true });
 }
 
 export async function createApiKey(name: string): Promise<ApiKey> {
@@ -271,11 +336,7 @@ export async function createApiKey(name: string): Promise<ApiKey> {
     throw new Error('API key name is required');
   }
   
-  return callEdgeFunction('settings-api-keys', {
-    method: 'POST',
-    requireAuth: true,
-    body: { name: name.trim() },
-  });
+  return postEdgeFunction('settings-api-keys', { name: name.trim() }, { requireAuth: true });
 }
 
 export async function revokeApiKey(id: string): Promise<{ success: boolean }> {
@@ -285,18 +346,14 @@ export async function revokeApiKey(id: string): Promise<{ success: boolean }> {
   
   return callEdgeFunction('settings-api-keys', {
     method: 'DELETE',
-    requireAuth: true,
-    body: { id },
+    body: { id, action: 'revoke' },
+    requireAuth: true
   });
 }
 
-// ==================== SESSIONS ====================
 
 export async function getSessions(): Promise<Session[]> {
-  return callEdgeFunction('settings-sessions', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-sessions', { requireAuth: true });
 }
 
 export async function revokeSession(id: string): Promise<{ success: boolean }> {
@@ -306,26 +363,23 @@ export async function revokeSession(id: string): Promise<{ success: boolean }> {
   
   return callEdgeFunction('settings-sessions', {
     method: 'DELETE',
-    requireAuth: true,
     body: { id },
+    requireAuth: true
   });
 }
 
 export async function revokeAllOtherSessions(): Promise<{ success: boolean }> {
   return callEdgeFunction('settings-sessions', {
     method: 'DELETE',
-    requireAuth: true,
     body: { revoke_all: true },
+    requireAuth: true
   });
 }
 
-// ==================== TEAM ====================
+
 
 export async function getTeamMembers(): Promise<TeamMember[]> {
-  return callEdgeFunction('settings-team', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-team', { requireAuth: true });
 }
 
 export async function inviteTeamMember(email: string, role: string): Promise<TeamMember> {
@@ -337,11 +391,7 @@ export async function inviteTeamMember(email: string, role: string): Promise<Tea
     throw new Error('Role is required');
   }
   
-  return callEdgeFunction('settings-team', {
-    method: 'POST',
-    requireAuth: true,
-    body: { email: email.trim(), role },
-  });
+  return postEdgeFunction('settings-team', { email: email.trim(), role }, { requireAuth: true });
 }
 
 export async function removeTeamMember(memberId: string): Promise<{ success: boolean }> {
@@ -351,8 +401,8 @@ export async function removeTeamMember(memberId: string): Promise<{ success: boo
   
   return callEdgeFunction('settings-team', {
     method: 'DELETE',
-    requireAuth: true,
     body: { member_id: memberId },
+    requireAuth: true
   });
 }
 
@@ -361,21 +411,16 @@ export async function updateTeamMemberRole(memberId: string, role: string): Prom
     throw new Error('Member ID and role are required');
   }
   
-  // ✅ GANTI PUT → PATCH
   return callEdgeFunction('settings-team', {
     method: 'PATCH',
-    requireAuth: true,
     body: { member_id: memberId, role },
+    requireAuth: true
   });
 }
 
-// ==================== BILLING ====================
 
 export async function verifySubscription(): Promise<Subscription> {
-  return callEdgeFunction('settings-verify-subscription', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-verify-subscription', { requireAuth: true });
 }
 
 export async function createPayment(data: PaymentData): Promise<{ payment_id: string; status: string }> {
@@ -391,11 +436,7 @@ export async function createPayment(data: PaymentData): Promise<{ payment_id: st
     throw new Error('Amount must be greater than 0');
   }
   
-  return callEdgeFunction('settings-create-payment', {
-    method: 'POST',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-create-payment', data, { requireAuth: true });
 }
 
 export async function checkPayment(reference: string): Promise<{ status: string; payment?: any }> {
@@ -403,11 +444,7 @@ export async function checkPayment(reference: string): Promise<{ status: string;
     throw new Error('Payment reference is required');
   }
   
-  return callEdgeFunction('settings-check-payment', {
-    method: 'GET',
-    requireAuth: true,
-    body: { reference },
-  });
+  return postEdgeFunction('settings-check-payment', { reference }, { requireAuth: true });
 }
 
 export async function generateInvoice(data: InvoiceData): Promise<Blob> {
@@ -423,76 +460,38 @@ export async function generateInvoice(data: InvoiceData): Promise<Blob> {
     throw new Error('Total must be greater than 0');
   }
   
-  return authenticatedFetch('settings-invoice', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-    requireJson: false,
-  });
+  return postEdgeFunction('settings-invoice', data, { requireAuth: true, requireJson: false }) as Promise<Blob>;
 }
 
-// ==================== PRIVACY ====================
 
 export async function exportData(): Promise<{ download_url: string; expires_at: string }> {
-  return callEdgeFunction('settings-privacy', {
-    method: 'POST',
-    requireAuth: true,
-    body: { action: 'export' },
-  });
+  return postEdgeFunction('settings-export-data', { action: 'export' }, { requireAuth: true });
 }
 
 export async function deleteAccount(): Promise<{ success: boolean }> {
-  return callEdgeFunction('settings-privacy', {
-    method: 'POST',
-    requireAuth: true,
-    body: { action: 'delete' },
-  });
+  return postEdgeFunction('settings-delete-account', { action: 'delete' }, { requireAuth: true });
 }
 
-// ==================== WORKSPACE (ADMIN ONLY) ====================
 
 export async function getWorkspaceSettings(): Promise<any> {
-  return callEdgeFunction('settings-workspace', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-workspace', { requireAuth: true });
 }
 
 export async function updateWorkspaceSettings(data: any): Promise<any> {
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-workspace', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-workspace', data, { requireAuth: true });
 }
 
-// ==================== SECURITY ====================
 
 export async function getSecuritySettings(): Promise<any> {
-  return callEdgeFunction('settings-security', {
-    method: 'GET',
-    requireAuth: true,
-  });
+  return getEdgeFunction('settings-security', { requireAuth: true });
 }
 
 export async function updateSecuritySettings(data: any): Promise<any> {
-  // ✅ GANTI PUT → PATCH
-  return callEdgeFunction('settings-security', {
-    method: 'PATCH',
-    requireAuth: true,
-    body: data,
-  });
+  return postEdgeFunction('settings-security', data, { requireAuth: true });
 }
 
 export async function enable2FA(): Promise<{ secret: string; qr_code: string }> {
-  return callEdgeFunction('settings-security', {
-    method: 'POST',
-    requireAuth: true,
-    body: { action: 'enable_2fa' },
-  });
+  return postEdgeFunction('settings-security', { action: 'enable_2fa' }, { requireAuth: true });
 }
 
 export async function verify2FA(code: string): Promise<{ success: boolean }> {
@@ -500,11 +499,7 @@ export async function verify2FA(code: string): Promise<{ success: boolean }> {
     throw new Error('Valid 6-digit code is required');
   }
   
-  return callEdgeFunction('settings-security', {
-    method: 'POST',
-    requireAuth: true,
-    body: { action: 'verify_2fa', code },
-  });
+  return postEdgeFunction('settings-security', { action: 'verify_2fa', code }, { requireAuth: true });
 }
 
 export async function disable2FA(password: string): Promise<{ success: boolean }> {
@@ -512,9 +507,5 @@ export async function disable2FA(password: string): Promise<{ success: boolean }
     throw new Error('Password is required to disable 2FA');
   }
   
-  return callEdgeFunction('settings-security', {
-    method: 'POST',
-    requireAuth: true,
-    body: { action: 'disable_2fa', password },
-  });
+  return postEdgeFunction('settings-security', { action: 'disable_2fa', password }, { requireAuth: true });
 }

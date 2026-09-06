@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Memberi Izin Internet ke Aplikasi di Android & Windows — Panduan Lengkap"
 slug: "beri-izin-internet-aplikasi-android-windows"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Aplikasi tidak bisa akses internet? Bisa jadi izin internet-nya dimatikan."
-thumbnail: "/og/beri-izin-internet-aplikasi-android-windows.jpg"
+thumbnail: "/og/beri-izin-internet-aplikasi-android-windows.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//beri-izin-internet-aplikasi-android-windows"
@@ -412,14 +412,3 @@ Sebuah aplikasi butuh:
 
 Dengan pemahaman lapisan ini, Anda tak lagi menebak.
  Anda mendiagnosis — lalu memperbaiki.
-
-### 📍 Riz.Net Official
-
-**ATEI-Certified | On-Site Jakarta | 24/7 WhatsApp Support**
-
-📍 Jl. Melati No.10, Jakarta Pusat
- 🌐 [https://riznetofficial.com/](https://riznetofficial.com/)
- 📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240)
-
-© 2026 Riz.Net Official. All rights reserved.
- Dokumen ini disusun berdasarkan data lapangan dan best practices industri.

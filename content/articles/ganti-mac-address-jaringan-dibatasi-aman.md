@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Ganti MAC Address saat Jaringan Dibatasi — Panduan Aman oleh Riz.Net"
 slug: "ganti-mac-address-jaringan-dibatasi-aman"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Kampus/kantor batasi 1 device per MAC? Ini cara ganti tanpa risiko."
-thumbnail: "/og/ganti-mac-address-jaringan-dibatasi-aman.jpg"
+thumbnail: "/og/ganti-mac-address-jaringan-dibatasi-aman.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//ganti-mac-address-jaringan-dibatasi-aman"
@@ -390,4 +390,3 @@ MAC = Layer 2 identifier (Data Link Layer OSI)
 | Degrading | 40–69 |
 | Critical failure | <40 |
 
----

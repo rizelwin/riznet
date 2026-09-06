@@ -1,98 +1,117 @@
-﻿"use client";
+'use client';
 
-import { Wrench, Clock, User, MapPin, MoreVertical } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion } from 'framer-motion';
+import { Package, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
-interface Service {
+interface Subscription {
   id: string;
-  customer: string;
-  device: string;
-  issue: string;
-  technician: string;
-  location: string;
-  status: "pending" | "in-progress" | "completed" | "cancelled";
-  priority: "low" | "medium" | "high" | "urgent";
-  startedAt: string;
-  eta: string;
+  plan_name: string;
+  status: string;
+  current_period_end: string;
+  price_idr: number;
+  billing_cycle: string;
 }
 
-const mockServices: Service[] = [
-  { id: "SRV-001", customer: "Ahmad Rizki", device: "MacBook Pro M1", issue: "Overheating & Slow", technician: "Rizel W.", location: "Jakarta Pusat", status: "in-progress", priority: "high", startedAt: "10:30", eta: "12:30" },
-  { id: "SRV-002", customer: "Siti Nurhaliza", device: "iPhone 14 Pro", issue: "LCD Broken", technician: "Budi S.", location: "Depok", status: "pending", priority: "medium", startedAt: "11:15", eta: "14:00" },
-  { id: "SRV-003", customer: "Budi Santoso", device: "PC Gaming RTX 4070", issue: "BSOD Critical Process", technician: "Rizel W.", location: "Jakarta Selatan", status: "in-progress", priority: "urgent", startedAt: "09:00", eta: "11:00" },
-  { id: "SRV-004", customer: "Dewi Lestari", device: "Samsung S23 Ultra", issue: "Water Damage", technician: "Andi P.", location: "Jakarta Barat", status: "in-progress", priority: "high", startedAt: "08:45", eta: "13:00" },
-];
+interface ActiveServicesProps {
+  subscriptions?: Subscription[];
+}
 
-export function ActiveServices({ services = mockServices }: { services?: Service[] }) {
-  const statusConfig = {
-    "pending": { label: "Pending", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" },
-    "in-progress": { label: "In Progress", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20" },
-    "completed": { label: "Completed", color: "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20" },
-    "cancelled": { label: "Cancelled", color: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20" },
+export function ActiveServices({ subscriptions = [] }: ActiveServicesProps) {
+  const router = useRouter();
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+    }).format(amount);
   };
 
-  const priorityConfig = {
-    "low": { color: "bg-slate-500", label: "Low" },
-    "medium": { color: "bg-blue-500", label: "Medium" },
-    "high": { color: "bg-orange-500", label: "High" },
-    "urgent": { color: "bg-red-500 animate-pulse", label: "Urgent" },
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'active':
+        return (
+          <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-500/20">
+            <CheckCircle2 className="h-3 w-3 mr-1" />
+            Aktif
+          </Badge>
+        );
+      case 'past_due':
+        return (
+          <Badge variant="outline" className="bg-yellow-500/10 text-yellow-600 border-yellow-500/20">
+            <AlertCircle className="h-3 w-3 mr-1" />
+            Jatuh Tempo
+          </Badge>
+        );
+      case 'cancelled':
+        return (
+          <Badge variant="outline" className="bg-red-500/10 text-red-600 border-red-500/20">
+            <AlertCircle className="h-3 w-3 mr-1" />
+            Dibatalkan
+          </Badge>
+        );
+      default:
+        return (
+          <Badge variant="outline" className="bg-gray-500/10 text-gray-600 border-gray-500/20">
+            <Clock className="h-3 w-3 mr-1" />
+            {status}
+          </Badge>
+        );
+    }
   };
+
+  if (subscriptions.length === 0) {
+    return (
+      <div className="text-center py-8">
+        <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+        <p className="text-muted-foreground mb-4">Belum ada langganan aktif</p>
+        <Button onClick={() => router.push('/subscribe')}>
+          Lihat Paket Langganan
+        </Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-2">
-      {services.map((service) => {
-        const status = statusConfig[service.status];
-        const priority = priorityConfig[service.priority];
-        return (
-          <div
-            key={service.id}
-            className="group p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-white/40 dark:border-white/10 hover:border-blue-400/30 transition-all"
-          >
-            <div className="flex items-start gap-3">
-              <div className={cn("w-1 h-12 rounded-full flex-shrink-0", priority.color)} />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-xs font-mono text-slate-500">{service.id}</span>
-                    <h4 className="font-semibold text-sm text-slate-900 dark:text-white truncate">
-                      {service.device}
-                    </h4>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className={cn("px-2 py-0.5 text-[10px] font-semibold rounded-full border", status.color)}>
-                      {status.label}
-                    </span>
-                    <button className="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-white/50 dark:hover:bg-white/10 transition-all">
-                      <MoreVertical size={14} className="text-slate-400" />
-                    </button>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-3 truncate">
-                  {service.issue}
-                </p>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                  <div className="flex items-center gap-1">
-                    <User size={11} />
-                    {service.customer}
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Wrench size={11} />
-                    {service.technician}
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <MapPin size={11} />
-                    {service.location}
-                  </div>
-                  <div className="flex items-center gap-1 ml-auto">
-                    <Clock size={11} />
-                    ETA: {service.eta}
-                  </div>
-                </div>
-              </div>
+    <div className="space-y-4">
+      {subscriptions.map((sub, index) => (
+        <motion.div
+          key={sub.id}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.1, duration: 0.5 }}
+          className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+              <Package className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h3 className="font-semibold">{sub.plan_name}</h3>
+              <p className="text-sm text-muted-foreground">
+                {sub.billing_cycle === 'yearly' ? 'Tahunan' : 'Bulanan'}
+              </p>
             </div>
           </div>
-        );
-      })}
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <div className="font-semibold">
+                {formatCurrency(sub.price_idr)}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                Berakhir: {new Date(sub.current_period_end).toLocaleDateString('id-ID')}
+              </div>
+            </div>
+            {getStatusBadge(sub.status)}
+            <Button variant="outline" size="sm" onClick={() => router.push('/subscribe')}>
+              Upgrade
+            </Button>
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 }

@@ -1,83 +1,31 @@
-'use client';
+﻿'use client';
 
-import { useState, useEffect } from 'react';
-import { createClient } from '@/lib/supabase/client';
-import type { UserInfo } from '@/components/comment-section/types';
+import { useMemo } from 'react';
+import { useAuth } from '@/hooks/useAuth';
+import type { UserInfo } from '../types';
 
 export function useUser() {
-  const [user, setUser] = useState<UserInfo | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [adminName, setAdminName] = useState('Admin');
-  const [isLoading, setIsLoading] = useState(true);
+  const { user: authUser, profile, loading, isAdmin } = useAuth();
 
-  useEffect(() => {
-    const checkUser = async () => {
-      try {
-        const supabase = createClient();
-        const { data: { user: authUser } } = await supabase.auth.getUser();
+  const userInfo = useMemo<UserInfo | null>(() => {
+    if (!authUser) return null;
 
-        if (!authUser) {
-          setUser(null);
-          setIsAdmin(false);
-          setIsLoading(false);
-          return;
-        }
-
-        // Fetch profile
-        const { data: profile, error } = await supabase
-          .from('profiles')
-          .select('id, name, full_name, email, avatar_url, role, is_admin')
-          .eq('id', authUser.id)
-          .single();
-
-        if (error) {
-          console.error('Error fetching profile:', error);
-          setIsLoading(false);
-          return;
-        }
-
-        const userInfo: UserInfo = {
-          id: authUser.id,
-          name: profile?.full_name || profile?.name || authUser.email?.split('@')[0] || 'User',
-          email: authUser.email || '',
-          avatar: profile?.avatar_url || null,
-        };
-
-        setUser(userInfo);
-
-        // Check admin status - MULTIPLE WAYS
-        const adminEmails = ['rizelwinhaner@gmail.com']; // Tambahkan email admin lain
-        const isAdminByEmail = adminEmails.includes(authUser.email?.toLowerCase() || '');
-        const isAdminByRole = profile?.role === 'admin' || profile?.role === 'super_admin';
-        const isAdminByFlag = profile?.is_admin === true;
-
-        const isAdminUser = isAdminByEmail || isAdminByRole || isAdminByFlag;
-        
-        setIsAdmin(isAdminUser);
-        
-        if (isAdminUser) {
-          setAdminName(profile?.full_name || profile?.name || 'Admin');
-        }
-
-      } catch (error) {
-        console.error('Error in useUser:', error);
-      } finally {
-        setIsLoading(false);
-      }
+    return {
+      id: authUser.id,
+      name: profile?.full_name || authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || 'User',
+      email: authUser.email || '',
+      avatar: profile?.avatar_url || authUser.user_metadata?.avatar_url || null,
+      provider_avatar_url: profile?.provider_avatar_url || authUser.user_metadata?.avatar_url || null,
+      auth_provider: profile?.auth_provider || 'email',
     };
+  }, [authUser, profile]);
 
-    checkUser();
+  const adminName = profile?.full_name || authUser?.user_metadata?.full_name || 'Admin';
 
-    // Subscribe to auth changes
-    const supabase = createClient();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-      checkUser();
-    });
-
-    return () => {
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  return { user, isAdmin, isLoading, adminName };
+  return { 
+    user: userInfo, 
+    isAdmin, 
+    isLoading: loading, 
+    adminName 
+  };
 }

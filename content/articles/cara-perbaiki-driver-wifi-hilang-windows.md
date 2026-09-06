@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Memperbaiki Driver WiFi yang Hilang di Windows — Panduan Lengkap"
 slug: "cara-perbaiki-driver-wifi-hilang-windows"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi adapter tidak muncul di Device Manager? Ini solusinya."
-thumbnail: "/og/cara-perbaiki-driver-wifi-hilang-windows.jpg"
+thumbnail: "/og/cara-perbaiki-driver-wifi-hilang-windows.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-perbaiki-driver-wifi-hilang-windows"

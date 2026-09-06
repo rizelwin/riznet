@@ -1,0 +1,63 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { toast } from "sonner";
+import { GlassCard } from "@/app/dashboard/_components/cards/GlassCard";
+import { FileText, Save, Loader2, Plus, Trash2, Edit2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+interface EmailTemplatesProps {
+  user: any;
+  profile: any;
+  workspace?: any;
+}
+
+export function EmailTemplates({ user, profile, workspace }: EmailTemplatesProps) {
+  const supabase = createClient();
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadData();
+  }, [workspace?.id]);
+
+  const loadData = async () => {
+  };
+
+  const handleSave = async () => {
+    setLoading(true);
+    try {
+      toast.success("Settings saved");
+    } catch (error: any) {
+      toast.error("Failed to save", { description: error.message });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <GlassCard>
+        <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <FileText className="text-blue-500" size={20} />
+            Email Templates
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Notification templates
+          </p>
+        </div>
+
+        <div className="p-6">
+          <div className="text-center py-12">
+            <FileText className="w-16 h-16 mx-auto mb-4 text-slate-300 dark:text-slate-600" />
+            <p className="text-slate-500 dark:text-slate-400">Email Templates Configuration</p>
+            <p className="text-sm text-slate-400 dark:text-slate-500 mt-1">
+              Configure your notification templates
+            </p>
+          </div>
+        </div>
+      </GlassCard>
+    </div>
+  );
+}

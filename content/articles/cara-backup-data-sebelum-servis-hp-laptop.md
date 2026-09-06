@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Backup Data Sebelum Servis HP/Laptop — Jangan Sampai Hilang!"
 slug: "cara-backup-data-sebelum-servis-hp-laptop"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Lebih dari 200 klien kehilangan data karena tidak backup sebelum servis."
-thumbnail: "/og/cara-backup-data-sebelum-servis-hp-laptop.jpg"
+thumbnail: "/og/cara-backup-data-sebelum-servis-hp-laptop.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//cara-backup-data-sebelum-servis-hp-laptop"
@@ -341,13 +341,3 @@ Balas “BACKUP-PRO” di WhatsApp — kami siap bantu.
 
 Because in 2026,
  the most valuable part of your device isn’t the hardware — it’s what’s inside.
-
-      Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

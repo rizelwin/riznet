@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Recover Video Terhapus Di Iphone Tanpa Backup"
 slug: "cara-recover-video-terhapus-di-iphone-tanpa-backup"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-recover-video-terhapus-di-iphone-tanpa-backup.jpg"
+thumbnail: "/og/cara-recover-video-terhapus-di-iphone-tanpa-backup.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-recover-video-terhapus-di-iphone-tanpa-backup"

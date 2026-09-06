@@ -238,7 +238,7 @@ export interface AlertConfiguration {
   type: 'security' | 'billing' | 'usage' | 'performance' | 'custom';
   severity: 'low' | 'medium' | 'high' | 'critical';
   conditions: AlertCondition[];
-  channels: string[]; // Alert channel IDs
+  channels: string[];
   enabled: boolean;
   created_at: string;
   updated_at: string;
@@ -249,7 +249,7 @@ export interface AlertCondition {
   field: string;
   operator: 'gt' | 'lt' | 'eq' | 'neq' | 'contains' | 'threshold';
   value: any;
-  duration?: number; // minutes
+  duration?: number;
 }
 
 export interface UsageMetrics {
@@ -258,10 +258,10 @@ export interface UsageMetrics {
   period_end: string;
   api_calls: number;
   api_calls_limit: number;
-  storage_used: number; // bytes
-  storage_limit: number; // bytes
-  bandwidth_used: number; // bytes
-  bandwidth_limit: number; // bytes
+  storage_used: number;
+  storage_limit: number;
+  bandwidth_used: number;
+  bandwidth_limit: number;
   active_users: number;
   active_users_limit: number;
   custom_metrics?: Record<string, { value: number; limit: number }>;

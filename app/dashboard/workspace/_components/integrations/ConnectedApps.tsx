@@ -13,7 +13,6 @@ export default function ConnectedApps({ workspaceId }: ConnectedAppsProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load data
     setIsLoading(false);
   }, [workspaceId]);
 

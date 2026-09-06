@@ -1,10 +1,10 @@
----
+﻿---
 title: "DNS Tidak Merespons? Ganti ke Google/Cloudflare Sekarang!"
 slug: "dns-tidak-merespons-ganti-google-cloudflare"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Error 'DNS server not responding' bisa diatasi dalam 1 menit."
-thumbnail: "/og/dns-tidak-merespons-ganti-google-cloudflare.jpg"
+thumbnail: "/og/dns-tidak-merespons-ganti-google-cloudflare.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//dns-tidak-merespons-ganti-google-cloudflare"
@@ -302,13 +302,3 @@ Dengan mengambil alih kontrol DNS Anda, Anda tidak hanya memperbaiki error "No I
 
 Because in networking,
  the fastest connection is the one you can trust.
-
-      Riz.Net Official  [Home](https://riznetofficial.com/) [Whitepaper](#opening) [WhatsApp Support](https://wa.me/6282257660240) [Facebook](https://facebook.com/rizelwinhaner) [Instagram](https://instagram.com/rizelwinhaner) [TikTok](https://tiktok.com/@rizelwinhaner)
-
-**CV Rizelwinhaner Teknologi**
-
-📍 Jl. Melati No.10, Jakarta Pusat, DKI Jakarta, 10110, Indonesia
-
-📱 WhatsApp: [+62 822-5766-0240](https://wa.me/6282257660240) (24/7 Support & Fast Response 8 Menit)
-
-📧 Email: [rizelwinhaner@gmail.com](mailto:rizelwinhaner@gmail.com)

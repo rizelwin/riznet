@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Fix Speaker Hp Infinix Hot 30 Tidak Bunyi"
 slug: "cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi.jpg"
+thumbnail: "/og/cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi"
@@ -21,6 +21,8 @@ tags: [
   "service-resmi"
 ]
 ---
+![FIX SPEAKER INFINIX](/images/blog/fixspeakerinfinix.webp)
+
 
 # Cara fix speaker HP Infinix Hot 30 tidak bunyi
 

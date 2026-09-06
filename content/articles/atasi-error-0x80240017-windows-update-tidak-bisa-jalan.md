@@ -1,10 +1,10 @@
----
+﻿---
 title: "Atasi Error 0x80240017 Windows Update Tidak Bisa Jalan - Panduan Lengkap 2026"
 slug: "atasi-error-0x80240017-windows-update-tidak-bisa-jalan"
 date: "2026-06-27"
 publishedAt: "2026-06-23T07:00:00+07:00"
 excerpt: "Panduan paling lengkap untuk memperbaiki error 0x80240017 di Windows Update. Analisis mendalam, tabel perbandingan, studi kasus, dan 25+ solusi step-by-step dari teknisi berpengalaman."
-thumbnail: "/og/atasi-error-0x80240017-windows-update-tidak-bisa-jalan.jpg"
+thumbnail: "/og/atasi-error-0x80240017-windows-update-tidak-bisa-jalan.webp"
 author: "Rizelwinhaner"
 readingTime: 45
 canonicalUrl: "https://riznetofficial.com/atasi-error-0x80240017-windows-update-tidak-bisa-jalan"

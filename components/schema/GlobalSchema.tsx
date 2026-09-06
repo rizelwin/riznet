@@ -1,5 +1,4 @@
-'use client';
-
+//components/schema/GlobalSchema.tsx
 import Script from 'next/script';
 
 const BASE_URL = 'https://riznetofficial.com';
@@ -12,8 +11,8 @@ export default function GlobalSchema() {
     name: 'Riz.Net Official',
     legalName: 'CV Rizelwinhaner Teknologi',
     url: BASE_URL,
-    logo: `${BASE_URL}/icon.svg`,
-    image: `${BASE_URL}/og/homepage-og.jpg`,
+    logo: `${BASE_URL}/icon.webp`,
+    image: `${BASE_URL}/og/homepage-og.webp`,
     description:
       'Enterprise-grade web development and electronics repair services. Trusted by 5000+ clients globally. Specializing in Next.js 16, TypeScript, React, Supabase, Tailwind CSS, cybersecurity, and AI-powered solutions.',
     alternateName: 'Jasa Servis HP, Laptop & Pengembangan Web Profesional di Jakarta',

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Fix Sd Card Korup Tidak Bisa Dibuka Di Hp Android"
 slug: "fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android.jpg"
+thumbnail: "/og/fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android"
@@ -85,4 +85,4 @@ Jika setelah seluruh langkah di atas masalah masih muncul, kemungkinan besar ker
 
 ---
 
-_Panduan ini disusun sebagai referensi umum untuk kasus: **Fix SD card korup tidak bisa dibuka di HP Android**. Sesuaikan langkah dengan kondisi perangkat Anda._
+Panduan ini disusun sebagai referensi umum untuk kasus: **Fix SD card korup tidak bisa dibuka di HP Android**. Sesuaikan langkah dengan kondisi perangkat Anda._

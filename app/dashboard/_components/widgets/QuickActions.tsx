@@ -1,36 +1,81 @@
-﻿"use client";
+'use client';
 
-import { Plus, UserPlus, FileText, MessageSquare, Wrench, Megaphone, Zap } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion } from 'framer-motion';
+import { Package, DollarSign, ShoppingCart, TrendingUp } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 
-const actions = [
-  { icon: UserPlus, label: "Add User", color: "from-blue-500 to-cyan-500", href: "/dashboard/users/create" },
-  { icon: FileText, label: "New Article", color: "from-purple-500 to-pink-500", href: "/admin/articles/create" },
-  { icon: Wrench, label: "New Service", color: "from-emerald-500 to-teal-500", href: "/dashboard/services/create" },
-  { icon: MessageSquare, label: "Moderate", color: "from-amber-500 to-orange-500", href: "/dashboard/comments" },
-  { icon: Megaphone, label: "Announce", color: "from-rose-500 to-red-500", href: "/dashboard/announcements" },
-  { icon: Zap, label: "Quick Fix", color: "from-indigo-500 to-blue-500", href: "/dashboard/maintenance" },
-];
+interface StatsCardsProps {
+  activeSubscriptions: number;
+  totalSpending: number;
+  totalOrders: number;
+}
 
-export function QuickActions() {
+export default function StatsCards({ activeSubscriptions, totalSpending, totalOrders }: StatsCardsProps) {
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const stats = [
+    {
+      title: 'Langganan Aktif',
+      value: activeSubscriptions.toString(),
+      icon: Package,
+      color: 'from-indigo-500 to-purple-500',
+      description: 'Paket yang sedang aktif',
+    },
+    {
+      title: 'Total Pengeluaran',
+      value: formatCurrency(totalSpending),
+      icon: DollarSign,
+      color: 'from-emerald-500 to-teal-500',
+      description: 'Sepanjang waktu',
+    },
+    {
+      title: 'Total Pesanan',
+      value: totalOrders.toString(),
+      icon: ShoppingCart,
+      color: 'from-blue-500 to-cyan-500',
+      description: 'Pesanan yang dibuat',
+    },
+    {
+      title: 'Status Akun',
+      value: 'Aktif',
+      icon: TrendingUp,
+      color: 'from-pink-500 to-rose-500',
+      description: 'Akun dalam keadaan baik',
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-      {actions.map((action, i) => {
-        const Icon = action.icon;
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat, index) => {
+        const Icon = stat.icon;
         return (
-          <a
-            key={i}
-            href={action.href}
-            className="group relative flex flex-col items-center gap-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 hover:border-blue-400/30 hover:-translate-y-1 transition-all duration-300"
+          <motion.div
+            key={stat.title}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1, duration: 0.5 }}
           >
-            <div className={cn("absolute inset-0 rounded-xl bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity", action.color)} />
-            <div className={cn("relative p-2.5 rounded-xl bg-gradient-to-br shadow-lg", action.color)}>
-              <Icon className="text-white" size={18} />
-            </div>
-            <span className="relative text-xs font-medium text-slate-700 dark:text-slate-300 text-center">
-              {action.label}
-            </span>
-          </a>
+            <Card className="relative overflow-hidden">
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">{stat.title}</p>
+                    <p className="text-2xl font-bold">{stat.value}</p>
+                    <p className="text-xs text-muted-foreground">{stat.description}</p>
+                  </div>
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${stat.color} flex items-center justify-center`}>
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
         );
       })}
     </div>

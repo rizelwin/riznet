@@ -3,7 +3,6 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-// ===== TYPES =====
 export interface Article {
   id: string;
   title: string;
@@ -18,37 +17,46 @@ export interface Article {
   content: string;
   category?: string;
   draft?: boolean;
+  published?: boolean;
+  description?: string;
+  ogImage?: string;
+  featured?: boolean;
 }
 
-// ===== CONFIG =====
+export interface ArticleStats {
+  total: number;
+  published: number;
+  drafts: number;
+  categories: Record<string, number>;
+  tags: Record<string, number>;
+}
+
 const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles');
 const WORDS_PER_MINUTE = 200;
 const EXCERPT_MAX_LENGTH = 160;
 
-// ===== CACHE (untuk performa build) =====
 let articlesCache: Article[] | null = null;
 let cacheTimestamp: number = 0;
-const CACHE_TTL = 60 * 1000; // 1 menit (untuk dev mode)
+const CACHE_TTL = 60 * 1000;
 
-// ===== UTILITIES =====
+
 function estimateReadingTime(content: string): number {
   const words = content.trim().split(/\s+/).length;
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
 function extractExcerpt(content: string, maxLength: number = EXCERPT_MAX_LENGTH): string {
-  // Remove frontmatter jika masih ada
   const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, '');
   
-  // Remove headings, links, images, code blocks
   const cleanContent = withoutFrontmatter
-    .replace(/^#+\s+.+$/gm, '') // Remove headings
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Links -> text
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '') // Remove images
-    .replace(/```[\s\S]*?```/g, '') // Remove code blocks
-    .replace(/`([^`]+)`/g, '$1') // Inline code -> text
-    .replace(/[*_~]/g, '') // Remove formatting
-    .replace(/\n+/g, ' ') // Newlines -> space
+    .replace(/^#+\s+.+$/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/[*_~]/g, '')
+    .replace(/\n+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
   
   if (!cleanContent) return '';
@@ -57,7 +65,6 @@ function extractExcerpt(content: string, maxLength: number = EXCERPT_MAX_LENGTH)
     return cleanContent;
   }
   
-  // Cut at word boundary
   const truncated = cleanContent.substring(0, maxLength);
   const lastSpace = truncated.lastIndexOf(' ');
   
@@ -66,10 +73,15 @@ function extractExcerpt(content: string, maxLength: number = EXCERPT_MAX_LENGTH)
 
 function parseTags(tags: any): string[] {
   if (Array.isArray(tags)) {
-    return tags.map(t => String(t).trim()).filter(t => t.length > 0);
+    return tags
+      .map(t => String(t).trim())
+      .filter(t => t.length > 0);
   }
   if (typeof tags === 'string') {
-    return tags.split(',').map(t => t.trim()).filter(t => t.length > 0);
+    return tags
+      .split(',')
+      .map(t => t.trim())
+      .filter(t => t.length > 0);
   }
   return [];
 }
@@ -79,31 +91,51 @@ function parseDate(date: any): string {
   
   const d = new Date(date);
   if (isNaN(d.getTime())) {
+    console.warn(`[parseDate] Invalid date: ${date}`);
     return new Date().toISOString().split('T')[0];
   }
   
   return d.toISOString().split('T')[0];
 }
 
-// ===== CORE FUNCTIONS =====
+function validateSlug(slug: string): boolean {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+}
 
-/**
- * Parse single article file
- */
+function generateSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+}
+
+
 function parseArticle(filename: string): Article | null {
   try {
     const slug = filename.replace(/\.md$/, '');
-    const fullPath = path.join(ARTICLES_DIR, filename);
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const { data, content } = matter(fileContents);
     
-    // Skip draft articles
-    if (data.draft === true) {
+    if (!validateSlug(slug)) {
+      console.warn(`[parseArticle] Invalid slug format: ${slug}`);
+    }
+    
+    const fullPath = path.join(ARTICLES_DIR, filename);
+    
+    if (!fs.existsSync(fullPath)) {
+      console.warn(`[parseArticle] File not found: ${fullPath}`);
       return null;
     }
     
-    // Skip unpublished articles
-    if (data.published === false) {
+    const fileContents = fs.readFileSync(fullPath, 'utf8');
+    const { data, content } = matter(fileContents);
+    
+    if (data.draft === true || data.published === false) {
+      return null;
+    }
+    
+    if (!data.title) {
+      console.warn(`[parseArticle] Missing title in ${filename}`);
       return null;
     }
     
@@ -115,17 +147,18 @@ function parseArticle(filename: string): Article | null {
                    extractExcerpt(content);
     
     const thumbnail = data.og_image || 
+                     data.ogImage ||
                      data.thumbnail || 
-                     `/og/${slug}.jpg`;
+                     `/og/${slug}.webp`;
     
     return {
       id: data.id || slug,
-      title: data.title || slug.replace(/-/g, ' '),
+      title: data.title,
       slug,
       tags,
       date,
       excerpt,
-      author: data.author || 'RizelWinhaner',
+      author: data.author || 'Rizel Winhaner',
       readingTime: data.readingTime 
         ? Number(data.readingTime) 
         : estimateReadingTime(content),
@@ -134,6 +167,10 @@ function parseArticle(filename: string): Article | null {
       content,
       category: data.category,
       draft: false,
+      published: true,
+      description: data.description || excerpt,
+      ogImage: thumbnail,
+      featured: data.featured === true,
     };
   } catch (error) {
     console.error(`[parseArticle] Error parsing ${filename}:`, error);
@@ -141,12 +178,9 @@ function parseArticle(filename: string): Article | null {
   }
 }
 
-/**
- * Get all articles (with caching)
- */
 export function getAllArticles(query?: string, category?: string): Article[] {
-  // Check cache
   const now = Date.now();
+  
   if (articlesCache && (now - cacheTimestamp) < CACHE_TTL) {
     return filterArticles(articlesCache, query, category);
   }
@@ -162,6 +196,13 @@ export function getAllArticles(query?: string, category?: string): Article[] {
     const filenames = fs.readdirSync(ARTICLES_DIR);
     const mdFiles = filenames.filter(f => f.endsWith('.md'));
     
+    if (mdFiles.length === 0) {
+      console.warn(`[getAllArticles] No markdown files found in ${ARTICLES_DIR}`);
+      articlesCache = [];
+      cacheTimestamp = now;
+      return [];
+    }
+    
     const articles: Article[] = [];
     
     for (const filename of mdFiles) {
@@ -171,10 +212,12 @@ export function getAllArticles(query?: string, category?: string): Article[] {
       }
     }
     
-    // Sort by date (newest first)
-    articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    articles.sort((a, b) => {
+      const dateDiff = new Date(b.date).getTime() - new Date(a.date).getTime();
+      if (dateDiff !== 0) return dateDiff;
+      return a.title.localeCompare(b.title);
+    });
     
-    // Update cache
     articlesCache = articles;
     cacheTimestamp = now;
     
@@ -185,9 +228,6 @@ export function getAllArticles(query?: string, category?: string): Article[] {
   }
 }
 
-/**
- * Filter articles by query and category
- */
 function filterArticles(articles: Article[], query?: string, category?: string): Article[] {
   let filtered = [...articles];
   
@@ -198,7 +238,8 @@ function filterArticles(articles: Article[], query?: string, category?: string):
         article.title.toLowerCase().includes(q) ||
         article.excerpt.toLowerCase().includes(q) ||
         article.content.toLowerCase().includes(q) ||
-        article.tags.some(tag => tag.toLowerCase().includes(q))
+        article.tags.some(tag => tag.toLowerCase().includes(q)) ||
+        article.author.toLowerCase().includes(q)
       );
     }
   }
@@ -216,11 +257,13 @@ function filterArticles(articles: Article[], query?: string, category?: string):
   return filtered;
 }
 
-/**
- * Get single article by slug (SYNC untuk static export)
- */
 export function getArticleBySlug(slug: string): Article | null {
   try {
+    if (!slug || typeof slug !== 'string') {
+      console.warn('[getArticleBySlug] Invalid slug provided');
+      return null;
+    }
+    
     const filename = `${slug}.md`;
     const fullPath = path.join(ARTICLES_DIR, filename);
     
@@ -236,85 +279,237 @@ export function getArticleBySlug(slug: string): Article | null {
   }
 }
 
-/**
- * Get related articles (DETERMINISTIC - no random)
- */
-export function getRelatedArticles(currentSlug: string, limit: number = 2): Article[] {
-  const allArticles = getAllArticles();
-  const currentArticle = allArticles.find(a => a.slug === currentSlug);
-  
-  if (!currentArticle) return [];
-  
-  // Priority 1: Same tags (sorted by date, newest first)
-  const relatedByTag = allArticles
-    .filter(article =>
-      article.slug !== currentSlug &&
-      article.tags.some(tag => currentArticle.tags.includes(tag))
-    )
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, limit);
-  
-  // Priority 2: If not enough, add newest articles
-  if (relatedByTag.length < limit) {
-    const remaining = limit - relatedByTag.length;
-    const newest = allArticles
+export function getRelatedArticles(currentSlug: string, limit: number = 4): Article[] {
+  try {
+    const allArticles = getAllArticles();
+    const currentArticle = allArticles.find(a => a.slug === currentSlug);
+    
+    if (!currentArticle) return [];
+    
+    const relatedByTag = allArticles
       .filter(article =>
         article.slug !== currentSlug &&
-        !relatedByTag.some(r => r.slug === article.slug)
+        article.tags.some(tag => currentArticle.tags.includes(tag))
       )
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, remaining);
+      .sort((a, b) => {
+        // Sort by number of matching tags, then by date
+        const aMatches = a.tags.filter(tag => currentArticle.tags.includes(tag)).length;
+        const bMatches = b.tags.filter(tag => currentArticle.tags.includes(tag)).length;
+        if (bMatches !== aMatches) return bMatches - aMatches;
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
+      })
+      .slice(0, limit);
     
-    relatedByTag.push(...newest);
+    if (relatedByTag.length < limit) {
+      const remaining = limit - relatedByTag.length;
+      const newest = allArticles
+        .filter(article =>
+          article.slug !== currentSlug &&
+          !relatedByTag.some(r => r.slug === article.slug)
+        )
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .slice(0, remaining);
+      
+      relatedByTag.push(...newest);
+    }
+    
+    return relatedByTag;
+  } catch (error) {
+    console.error(`[getRelatedArticles] Error for slug "${currentSlug}":`, error);
+    return [];
   }
-  
-  return relatedByTag;
 }
 
-/**
- * Get top articles (by date)
- */
 export function getTopArticles(limit: number = 5): Article[] {
   const all = getAllArticles();
   return all.slice(0, limit);
 }
 
-/**
- * Get articles by tag
- */
+export function getFeaturedArticles(limit: number = 3): Article[] {
+  const all = getAllArticles();
+  const featured = all.filter(a => a.featured === true);
+  
+  if (featured.length < limit) {
+    const remaining = limit - featured.length;
+    const newest = all
+      .filter(a => !a.featured)
+      .slice(0, remaining);
+    return [...featured, ...newest].slice(0, limit);
+  }
+  
+  return featured.slice(0, limit);
+}
+
 export function getArticlesByTag(tag: string): Article[] {
+  if (!tag) return [];
+  
   return getAllArticles().filter(article =>
     article.tags.some(t => t.toLowerCase() === tag.toLowerCase())
   );
 }
 
-/**
- * Get articles by category
- */
 export function getArticlesByCategory(category: string): Article[] {
+  if (!category) return [];
+  
   return getAllArticles().filter(article =>
     article.category?.toLowerCase() === category.toLowerCase()
   );
 }
 
-/**
- * Clear cache (untuk dev mode)
- */
+export function getArticlesByDateRange(startDate: string, endDate: string): Article[] {
+  try {
+    const start = new Date(startDate).getTime();
+    const end = new Date(endDate).getTime();
+    
+    if (isNaN(start) || isNaN(end)) {
+      console.warn('[getArticlesByDateRange] Invalid date range');
+      return [];
+    }
+    
+    return getAllArticles().filter(article => {
+      const articleDate = new Date(article.date).getTime();
+      return articleDate >= start && articleDate <= end;
+    });
+  } catch (error) {
+    console.error('[getArticlesByDateRange] Error:', error);
+    return [];
+  }
+}
+
+export function getArticlesByAuthor(author: string): Article[] {
+  if (!author) return [];
+  
+  return getAllArticles().filter(article =>
+    article.author.toLowerCase().includes(author.toLowerCase())
+  );
+}
+
+export function searchArticles(query: string, limit: number = 10): Article[] {
+  if (!query || query.trim().length === 0) return [];
+  
+  return getAllArticles(query).slice(0, limit);
+}
+
+
 export function clearArticlesCache(): void {
   articlesCache = null;
   cacheTimestamp = 0;
 }
 
-/**
- * Get article count
- */
 export function getArticleCount(): number {
   return getAllArticles().length;
 }
 
-/**
- * Check if article exists
- */
 export function articleExists(slug: string): boolean {
   return getArticleBySlug(slug) !== null;
+}
+
+export function getArticleStats(): ArticleStats {
+  const allArticles = getAllArticles();
+  
+  const categories: Record<string, number> = {};
+  const tags: Record<string, number> = {};
+  
+  allArticles.forEach(article => {
+    if (article.category) {
+      categories[article.category] = (categories[article.category] || 0) + 1;
+    }
+    
+    article.tags.forEach(tag => {
+      tags[tag] = (tags[tag] || 0) + 1;
+    });
+  });
+  
+  return {
+    total: allArticles.length,
+    published: allArticles.filter(a => a.published).length,
+    drafts: 0,
+    categories,
+    tags,
+  };
+}
+
+export function getAllTags(): string[] {
+  const stats = getArticleStats();
+  return Object.keys(stats.tags).sort();
+}
+
+export function getAllCategories(): string[] {
+  const stats = getArticleStats();
+  return Object.keys(stats.categories).sort();
+}
+
+export function getMostUsedTags(limit: number = 10): Array<{ tag: string; count: number }> {
+  const stats = getArticleStats();
+  
+  return Object.entries(stats.tags)
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
+
+export function getLatestArticles(limit: number = 10): Article[] {
+  return getAllArticles().slice(0, limit);
+}
+
+export function getOldestArticles(limit: number = 10): Article[] {
+  return getAllArticles().sort((a, b) => 
+    new Date(a.date).getTime() - new Date(b.date).getTime()
+  ).slice(0, limit);
+}
+
+export function getRandomArticles(limit: number = 5): Article[] {
+  const all = getAllArticles();
+  const shuffled = [...all].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, limit);
+}
+
+export function getArticleByIndex(index: number): Article | null {
+  const all = getAllArticles();
+  if (index < 0 || index >= all.length) return null;
+  return all[index];
+}
+
+export function getPreviousArticle(currentSlug: string): Article | null {
+  const all = getAllArticles();
+  const currentIndex = all.findIndex(a => a.slug === currentSlug);
+  
+  if (currentIndex === -1 || currentIndex === 0) return null;
+  return all[currentIndex - 1];
+}
+
+export function getNextArticle(currentSlug: string): Article | null {
+  const all = getAllArticles();
+  const currentIndex = all.findIndex(a => a.slug === currentSlug);
+  
+  if (currentIndex === -1 || currentIndex === all.length - 1) return null;
+  return all[currentIndex + 1];
+}
+
+export function validateArticle(article: Partial<Article>): boolean {
+  if (!article.title || article.title.trim().length === 0) return false;
+  if (!article.slug || !validateSlug(article.slug)) return false;
+  if (!article.date || isNaN(new Date(article.date).getTime())) return false;
+  if (!article.content || article.content.trim().length === 0) return false;
+  
+  return true;
+}
+
+export function generateArticleSlug(title: string): string {
+  return generateSlug(title);
+}
+
+export function getArticleWordCount(slug: string): number {
+  const article = getArticleBySlug(slug);
+  if (!article) return 0;
+  
+  return article.content.trim().split(/\s+/).length;
+}
+
+export function getAverageReadingTime(): number {
+  const all = getAllArticles();
+  if (all.length === 0) return 0;
+  
+  const totalTime = all.reduce((sum, article) => sum + article.readingTime, 0);
+  return Math.round(totalTime / all.length);
 }

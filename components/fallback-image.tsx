@@ -22,7 +22,7 @@ export default function FallbackImage({
   height,
   className = '',
   fallbackType = 'generic',
-  fallback = '/placeholder-user.jpg',
+  fallback = '/placeholder-user.webp',
   nameInitial = 'R',
   priority = false,
   ...rest

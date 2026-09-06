@@ -2,14 +2,9 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { 
-  ThumbsUp, 
-  ThumbsDown, 
-  X, 
-  Send, 
-  CheckCircle
-} from 'lucide-react';
+import { ThumbsUp, ThumbsDown, X, Send, CheckCircle, Loader2 } from 'lucide-react';
 import Image from 'next/image';
+import { submitFeedback } from '@/lib/actions/feedback';
 import './feedback.css';
 
 export default function PageFeedback() {
@@ -24,7 +19,6 @@ export default function PageFeedback() {
   const [shouldShow, setShouldShow] = useState(false);
   const [alreadyVoted, setAlreadyVoted] = useState(false);
 
-
   const modalRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -32,7 +26,7 @@ export default function PageFeedback() {
   const { shouldShow: baseShouldShow, pagePath, pageTitle } = useMemo(() => {
     const excludedPaths = [
       '/admin', '/login', '/signup', '/api', '/dashboard', 
-      '/test-', '/_next', '/offline', '/not-found',
+      '/test-', '/_next', '/offline', '/not-found', '/account', '/checkout',
     ];
 
     const isExcluded = excludedPaths.some(path => pathname.startsWith(path));
@@ -58,10 +52,9 @@ export default function PageFeedback() {
     return {
       shouldShow: true,
       pagePath: pathname,
-      pageTitle: `${pageTitle} - Riz Net`,
+      pageTitle: `${pageTitle} — Riz.Net`,
     };
   }, [pathname]);
-
 
   useEffect(() => {
     setHasMounted(true);
@@ -71,13 +64,11 @@ export default function PageFeedback() {
       return;
     }
 
-
     const dismissedAt = localStorage.getItem('feedback_dismissed_global');
     if (dismissedAt && Date.now() - parseInt(dismissedAt) < 7 * 24 * 60 * 60 * 1000) {
       setShouldShow(false);
       return;
     }
-
 
     if (sessionStorage.getItem('feedback_shown_session')) {
       setShouldShow(false);
@@ -128,10 +119,8 @@ export default function PageFeedback() {
     };
   }, [shouldShow, alreadyVoted]);
 
- 
   useEffect(() => {
     if (selectedFeedback && textareaRef.current) {
-
       const timer = setTimeout(() => {
         textareaRef.current?.focus();
       }, 150);
@@ -139,11 +128,9 @@ export default function PageFeedback() {
     }
   }, [selectedFeedback]);
 
-
   useEffect(() => {
     if (!showModal) return;
 
- 
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -152,7 +139,6 @@ export default function PageFeedback() {
         return;
       }
 
- 
       if (e.key === 'Tab' && modalRef.current) {
         const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -204,20 +190,16 @@ export default function PageFeedback() {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          page_path: pagePath,
-          page_title: pageTitle,
-          feedback: selectedFeedback,
-          comment: comment.trim(),
-          user_agent: navigator.userAgent,
-          screen_resolution: `${window.screen.width}x${window.screen.height}`,
-        }),
+      const result = await submitFeedback({
+        page_path: pagePath,
+        page_title: pageTitle,
+        feedback: selectedFeedback,
+        comment: comment.trim(),
+        user_agent: navigator.userAgent,
+        screen_resolution: `${window.screen.width}x${window.screen.height}`,
       });
 
-      if (response.ok) {
+      if (result.success) {
         setShowSuccess(true);
         localStorage.setItem(`feedback_voted_${pagePath}`, Date.now().toString());
         
@@ -229,9 +211,12 @@ export default function PageFeedback() {
             setComment('');
           }, 200);
         }, 2500);
+      } else {
+        alert(result.message);
       }
     } catch (error) {
       console.error('Failed to submit feedback:', error);
+      alert('Terjadi kesalahan sistem. Silakan coba lagi.');
     } finally {
       setSubmitting(false);
     }
@@ -248,7 +233,7 @@ export default function PageFeedback() {
               <div className="feedback-banner-text">
                 <div className="feedback-banner-icon">
                   <Image 
-                    src="https://riznetofficial.com/icons/feedback.png"
+                    src="/icons/feedback.webp"
                     alt=""
                     width={24}
                     height={24}
@@ -308,7 +293,6 @@ export default function PageFeedback() {
             ref={modalRef}
             onClick={(e) => e.stopPropagation()}
           >
-
             <div className="feedback-modal-header">
               <button
                 ref={closeButtonRef}
@@ -322,7 +306,7 @@ export default function PageFeedback() {
               {!showSuccess && (
                 <div className="feedback-modal-icon">
                   <Image 
-                    src="/icons/feedback.png"
+                    src="/icons/feedback.webp"
                     alt=""
                     width={28}
                     height={28}
@@ -340,7 +324,6 @@ export default function PageFeedback() {
               </p>
             </div>
 
- 
             <div className="feedback-modal-body">
               {showSuccess ? (
                 <div className="feedback-success-state">
@@ -352,7 +335,7 @@ export default function PageFeedback() {
                   </h4>
                   <p className="feedback-success-text">
                     Terima kasih telah membantu kami meningkatkan layanan. 
-                    Pendapat Anda sangat berharga bagi Riz Net.
+                    Pendapat Anda sangat berharga bagi Riz.Net.
                   </p>
                 </div>
               ) : (
@@ -437,7 +420,6 @@ export default function PageFeedback() {
               )}
             </div>
 
-
             {!showSuccess && (
               <div className="feedback-modal-footer">
                 <button
@@ -453,7 +435,7 @@ export default function PageFeedback() {
                 >
                   {submitting ? (
                     <>
-                      <div className="feedback-spinner" aria-hidden="true"/>
+                      <Loader2 size={16} className="animate-spin" aria-hidden="true"/>
                       <span>Mengirim...</span>
                     </>
                   ) : (

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Error 0x8007000e Out Of Memory"
 slug: "cara-mengatasi-error-0x8007000e-out-of-memory"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-mengatasi-error-0x8007000e-out-of-memory.jpg"
+thumbnail: "/og/cara-mengatasi-error-0x8007000e-out-of-memory.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-mengatasi-error-0x8007000e-out-of-memory"

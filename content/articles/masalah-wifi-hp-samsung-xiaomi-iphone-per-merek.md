@@ -1,10 +1,10 @@
----
+﻿---
 title: "Masalah WiFi di HP Samsung, Xiaomi, iPhone? Penyebab & Solusi Spesifik Per Merek"
 slug: "masalah-wifi-hp-samsung-xiaomi-iphone-per-merek"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Setiap merek punya bug WiFi berbeda — ini solusi per merek."
-thumbnail: "/og/masalah-wifi-hp-samsung-xiaomi-iphone-per-merek.jpg"
+thumbnail: "/og/masalah-wifi-hp-samsung-xiaomi-iphone-per-merek.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//masalah-wifi-hp-samsung-xiaomi-iphone-per-merek."

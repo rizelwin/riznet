@@ -1,4 +1,5 @@
-﻿"use client";
+﻿//app/dashboard/_components/tables/RecentReviews.tsx
+"use client";
 
 import { Star, Clock, MoreVertical } from "lucide-react";
 import { cn } from "@/lib/utils";

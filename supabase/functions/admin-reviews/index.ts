@@ -14,53 +14,93 @@ serve(async (req) => {
     const admin = createAdminClient();
 
     if (req.method === 'GET') {
-      const { data: reviews, error } = await admin
+      const url = new URL(req.url);
+      const status = url.searchParams.get('status');
+      const limit = parseInt(url.searchParams.get('limit') || '50');
+      const offset = parseInt(url.searchParams.get('offset') || '0');
+
+      let query = admin
         .from('reviews')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .select('*, images:review_images(id, image_url, display_order)')
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+
+      if (status && status !== 'all') {
+        query = query.eq('status', status);
+      }
+
+      const { data: reviews, error, count } = await query;
 
       if (error) throw error;
 
       return new Response(
-        JSON.stringify({ success: true, data: reviews }),
+        JSON.stringify({ success: true, data: reviews, count }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
     if (req.method === 'PATCH') {
       const body = await req.json();
-      const { reviewId, action } = body;
+      const { reviewId, action, reason } = body;
 
       if (!reviewId || !action) {
         throw ApiError.badRequest('reviewId and action are required');
       }
 
-      const validActions = ['approve', 'reject', 'feature', 'delete'];
+      const validActions = ['approve', 'reject', 'feature', 'unfeature', 'delete'];
       if (!validActions.includes(action)) {
         throw ApiError.badRequest('Invalid action');
       }
 
-      let updateData: any = {};
+      let updateData: Record<string, any> = {};
+      const now = new Date().toISOString();
 
       if (action === 'approve') {
         updateData = {
           status: 'approved',
-          approved_at: new Date().toISOString(),
-          approved_by: adminUser.id,
+          is_approved: true,
+          reviewed_at: now,
+          reviewed_by: adminUser.id,
+          updated_at: now,
         };
       } else if (action === 'reject') {
         updateData = {
           status: 'rejected',
-          rejected_at: new Date().toISOString(),
-          rejected_by: adminUser.id,
+          is_approved: false,
+          rejection_reason: reason || null,
+          reviewed_at: now,
+          reviewed_by: adminUser.id,
+          updated_at: now,
         };
       } else if (action === 'feature') {
-        updateData = { is_featured: true };
+        updateData = { is_featured: true, updated_at: now };
+      } else if (action === 'unfeature') {
+        updateData = { is_featured: false, updated_at: now };
+      
       } else if (action === 'delete') {
-        updateData = {
-          is_deleted: true,
-          deleted_at: new Date().toISOString(),
-        };
+        const { data: images } = await admin
+          .from('review_images')
+          .select('image_path')
+          .eq('review_id', reviewId);
+
+        if (images && images.length > 0) {
+          const pathsToDelete = images.map(img => img.image_path);
+          await admin.storage.from('user-data').remove(pathsToDelete);
+        }
+
+        const { error: deleteError } = await admin
+          .from('reviews')
+          .delete()
+          .eq('id', reviewId);
+
+        if (deleteError) throw deleteError;
+
+        await logAudit(adminUser.id, 'hard_delete_review', { reviewId });
+
+        return new Response(
+          JSON.stringify({ success: true, message: 'Review permanently deleted' }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
       }
 
       const { error } = await admin
@@ -73,7 +113,7 @@ serve(async (req) => {
       await logAudit(adminUser.id, `${action}_review`, { reviewId });
 
       return new Response(
-        JSON.stringify({ success: true, message: `Review ${action}d` }),
+        JSON.stringify({ success: true, message: `Review ${action}ed successfully` }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }

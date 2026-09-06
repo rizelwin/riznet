@@ -1,11 +1,9 @@
-import { callEdgeFunction } from './client';
+import { callEdgeFunction } from './edge-function';
 
 export const adminApi = {
-  // ==================== DASHBOARD ====================
   getDashboard: () => 
     callEdgeFunction('admin-dashboard', { method: 'GET', requireAuth: true }),
 
-  // ==================== ACTIVITIES ====================
   getActivities: (params?: {
     page?: number;
     limit?: number;
@@ -19,7 +17,6 @@ export const adminApi = {
       body: { action: 'get_activities', payload: params || {} }
     }),
 
-  // ==================== ANALYTICS ====================
   getAnalytics: (timeRange: '7d' | '30d' | '90d' = '7d') => 
     callEdgeFunction('admin-analytics', { 
       method: 'POST', 
@@ -27,7 +24,6 @@ export const adminApi = {
       body: { action: 'get_analytics', payload: { timeRange } }
     }),
 
-  // ==================== USERS ====================
   getUsers: () => 
     callEdgeFunction('admin-users', { method: 'GET', requireAuth: true }),
   
@@ -45,7 +41,6 @@ export const adminApi = {
       body: { userId },
     }),
 
-  // ==================== SERVICES ====================
   getServices: (params?: { status?: string }) => 
     callEdgeFunction('admin-services', { 
       method: 'GET', 
@@ -74,7 +69,6 @@ export const adminApi = {
       body: { serviceId },
     }),
 
-  // ==================== REVIEWS ====================
   getReviews: (params?: { status?: string }) => 
     callEdgeFunction('admin-reviews', { 
       method: 'GET', 
@@ -82,14 +76,13 @@ export const adminApi = {
       body: params 
     }),
   
-  moderateReview: (reviewId: string, action: 'approve' | 'reject' | 'feature' | 'delete') =>
+  moderateReview: (reviewId: string, action: 'approve' | 'reject' | 'feature' | 'unfeature' | 'pin' | 'unpin' | 'delete', value?: boolean) =>
     callEdgeFunction('admin-reviews', {
       method: 'PATCH',
       requireAuth: true,
-      body: { reviewId, action },
+      body: { reviewId, action, value },
     }),
 
-  // ==================== COMMENTS ====================
   getComments: (params?: { filter?: string }) => 
     callEdgeFunction('admin-comments', { 
       method: 'GET', 
@@ -97,14 +90,27 @@ export const adminApi = {
       body: params 
     }),
   
-  moderateComment: (commentId: string, action: string, value?: boolean) =>
-    callEdgeFunction('admin-comments', {
-      method: 'PATCH',
+  moderateComment: (commentId: string, action: string, value?: boolean, hardDelete?: boolean) =>
+  callEdgeFunction('admin-comments', {
+    method: 'PATCH',
+    requireAuth: true,
+    body: { commentId, action, value, hard_delete: hardDelete },
+  }),
+
+  getTestimonials: (params?: { limit?: number }) => 
+    callEdgeFunction('admin-testimonials', { 
+      method: 'GET', 
       requireAuth: true,
-      body: { commentId, action, value },
+      body: params 
+    }),
+  
+  deleteTestimonial: (testimonialId: string) =>
+    callEdgeFunction('admin-testimonials', {
+      method: 'DELETE',
+      requireAuth: true,
+      body: { testimonialId },
     }),
 
-  // ==================== NOTIFICATIONS ====================
   getNotifications: () => 
     callEdgeFunction('admin-notifications', { method: 'GET', requireAuth: true }),
   
@@ -122,7 +128,6 @@ export const adminApi = {
       body: { notificationId },
     }),
 
-  // ==================== FEEDBACK ====================
   getFeedbacks: () => 
     callEdgeFunction('admin-feedback', { method: 'GET', requireAuth: true }),
   
@@ -140,7 +145,6 @@ export const adminApi = {
       body: { feedbackId },
     }),
 
-  // ==================== ANNOUNCEMENTS ====================
   getAnnouncements: () => 
     callEdgeFunction('admin-announcements', { method: 'GET', requireAuth: true }),
   
@@ -165,7 +169,6 @@ export const adminApi = {
       body: { id },
     }),
 
-  // ==================== PROMOS ====================
   getPromos: () => 
     callEdgeFunction('admin-promos', { method: 'GET', requireAuth: true }),
   

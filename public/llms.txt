@@ -1,0 +1,2136 @@
+# riznet-project - Enterprise LLM Context File
+
+> Auto-generated on 03/09/2026, 23.35.18
+> Version: 0.6.4
+> ⚠️ This file contains ARCHITECTURAL CONTEXT only. NO secrets or credentials are included.
+
+## Project Overview
+Full-stack Next.js enterprise application with Supabase backend, serving as a technology resource platform and e-commerce site.
+
+## Tech Stack
+- **Framework**: Next.js 16+ (App Router) + TypeScript (Strict Mode)
+- **Styling**: Tailwind CSS v4 + shadcn/ui + CSS Modules
+- **Backend**: Supabase (PostgreSQL, Auth, Storage, Realtime, Edge Functions)
+- **Deployment**: Vercel (Edge Runtime + Serverless)
+- **Mobile**: Capacitor (Android/iOS PWA Hybrid)
+- **AI Integration**: Groq, Google Gemini
+- **Payments**: Stripe
+- **Analytics**: Google Analytics 4, Vercel Analytics
+- **Email**: Resend + Twilio SMS
+
+## Architecture Principles
+1. **Server Components First**: All pages default to RSC. Client components explicitly marked with 'use client'.
+2. **Colocation**: Related components, hooks, types, and utilities live near their usage.
+3. **Type Safety**: Strict TypeScript everywhere. No `any` types allowed.
+4. **Security by Default**: All API routes protected via middleware + RLS. Never trust client input.
+5. **Performance**: Images optimized via Next.js Image component. Fonts self-hosted (Geist). Code-splitting automatic.
+6. **Accessibility**: WCAG 2.1 AA compliant. Semantic HTML. ARIA labels mandatory.
+
+## Project Structure
+```
+.pnpm/
+app/
+│   ├── (main)/
+│   │   ├── [slug]/
+│   │   │   ├── ArticleClient.tsx
+│   │   │   ├── loading.tsx
+│   │   │   └── page.tsx
+│   │   ├── about/
+│   │   │   └── page.tsx
+│   │   ├── account/
+│   │   │   ├── addresses/
+│   │   │   │   ├── AddressesClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── api/
+│   │   │   │   ├── ApiClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── appearance/
+│   │   │   │   ├── AppearanceClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── billing/
+│   │   │   │   ├── BillingClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── notifications/
+│   │   │   │   ├── NotificationsClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── privacy/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── PrivacyClient.tsx
+│   │   │   ├── profile/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── ProfileClient.tsx
+│   │   │   ├── security/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── SecurityClient.tsx
+│   │   │   ├── sessions/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── SessionsClient.tsx
+│   │   │   ├── settings/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── SettingsClient.tsx
+│   │   │   ├── team/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── TeamClient.tsx
+│   │   │   ├── AccountClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── affiliate/
+│   │   │   └── page.tsx
+│   │   ├── artikel/
+│   │   │   ├── page/
+│   │   │   │   ├── [pageNumber]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── loading.tsx
+│   │   │   └── page.tsx
+│   │   ├── author/
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx
+│   │   ├── billing/
+│   │   │   ├── invoices/
+│   │   │   │   └── page.tsx
+│   │   │   ├── payment-method/
+│   │   │   │   └── page.tsx
+│   │   │   ├── subscription/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── blog/
+│   │   │   └── page.tsx
+│   │   ├── careers/
+│   │   │   ├── CareersClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── cart/
+│   │   │   ├── CartClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── checkout/
+│   │   │   ├── address/
+│   │   │   │   └── page.tsx
+│   │   │   ├── payment/
+│   │   │   │   └── page.tsx
+│   │   │   ├── review/
+│   │   │   │   └── page.tsx
+│   │   │   ├── success/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── community/
+│   │   │   ├── CommunityClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── contact/
+│   │   │   ├── metadata.tsx
+│   │   │   └── page.tsx
+│   │   ├── demo/
+│   │   │   ├── ecommerce-pro/
+│   │   │   │   └── page.tsx
+│   │   │   ├── personal-site/
+│   │   │   │   └── page.tsx
+│   │   │   ├── saas-platform/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── docs/
+│   │   │   ├── api/
+│   │   │   │   ├── auth/
+│   │   │   │   │   ├── AuthClient.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── endpoints/
+│   │   │   │   │   ├── EndpointsClient.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── ApiClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── booking/
+│   │   │   │   ├── BookingClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── quick-start/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── QuickStartClient.tsx
+│   │   │   ├── services/
+│   │   │   │   ├── data-recovery/
+│   │   │   │   │   ├── DataRecoveryClient.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── laptop/
+│   │   │   │   │   ├── LaptopClient.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── smartphone/
+│   │   │   │   │   ├── page.tsx
+│   │   │   │   │   └── SmartphoneClient.tsx
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── ServicesClient.tsx
+│   │   │   ├── support/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── SupportClient.tsx
+│   │   │   ├── troubleshooting/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── TroubleshootingClient.tsx
+│   │   │   ├── warranty/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── WarrantyClient.tsx
+│   │   │   ├── DocsClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── downloads/
+│   │   │   ├── _data/
+│   │   │   │   └── software.ts
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── faq/
+│   │   │   ├── FAQClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── features/
+│   │   │   └── page.tsx
+│   │   ├── follow/
+│   │   │   ├── FollowContent.tsx
+│   │   │   └── page.tsx
+│   │   ├── garansi/
+│   │   │   └── page.tsx
+│   │   ├── help/
+│   │   │   └── page.tsx
+│   │   ├── id/
+│   │   │   └── page.tsx
+│   │   ├── integration/
+│   │   │   └── page.tsx
+│   │   ├── marketing/
+│   │   │   └── page.tsx
+│   │   ├── not-found/
+│   │   │   └── page.tsx
+│   │   ├── offline/
+│   │   │   └── page.tsx
+│   │   ├── orders/
+│   │   │   ├── [id]/
+│   │   │   │   ├── fetch-orders.ts
+│   │   │   │   ├── order-detail-client.tsx
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── press/
+│   │   │   ├── page.tsx
+│   │   │   └── press-client.tsx
+│   │   ├── pricing/
+│   │   │   └── page.tsx
+│   │   ├── reviews/
+│   │   │   ├── page.tsx
+│   │   │   └── ReviewsClient.tsx
+│   │   ├── search/
+│   │   │   ├── loading.tsx
+│   │   │   └── page.tsx
+│   │   ├── services/
+│   │   │   └── page.tsx
+│   │   ├── shop/
+│   │   │   ├── category/
+│   │   │   │   └── [slug]/
+│   │   │   │       ├── page.tsx
+│   │   │   │       └── shop-category-client.tsx
+│   │   │   ├── product/
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx
+│   │   │   ├── search/
+│   │   │   │   └── page.tsx
+│   │   │   ├── wishlist/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── status/
+│   │   │   ├── page.tsx
+│   │   │   └── status-client.tsx
+│   │   ├── subscribe/
+│   │   │   ├── page.tsx
+│   │   │   └── SubscribeContent.tsx
+│   │   ├── support/
+│   │   │   └── page.tsx
+│   │   ├── testimoni/
+│   │   │   ├── page.tsx
+│   │   │   └── testimonials-client.tsx
+│   │   ├── testimonials-world/
+│   │   │   └── page.tsx
+│   │   ├── tracking/
+│   │   │   ├── page.tsx
+│   │   │   └── TrackingClient.tsx
+│   │   ├── troubleshooting/
+│   │   │   ├── page.tsx
+│   │   │   └── TroubleshootingClient.tsx
+│   │   ├── tutorials/
+│   │   │   ├── [slug]/
+│   │   │   │   ├── loading.tsx
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── TutorialClient.tsx
+│   │   │   ├── loading.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── TutorialsClient.tsx
+│   │   ├── update-news/
+│   │   │   └── page.tsx
+│   │   ├── why-choose-riznet/
+│   │   │   ├── page.tsx
+│   │   │   └── WhyChooseRizNetClient.tsx
+│   │   ├── HomeClient.tsx
+│   │   ├── layout.tsx
+│   │   ├── loading.tsx
+│   │   └── page.tsx
+│   ├── auth/
+│   │   ├── _components/
+│   │   │   ├── AuthContainer.tsx
+│   │   │   ├── AuthFooter.tsx
+│   │   │   ├── AuthForm.tsx
+│   │   │   ├── AuthTabs.tsx
+│   │   │   ├── AuthToggle.tsx
+│   │   │   ├── CountryCodeSelector.tsx
+│   │   │   ├── LoginForm.tsx
+│   │   │   ├── LoginMethodTabs.tsx
+│   │   │   ├── PhoneMockup.tsx
+│   │   │   ├── PhoneNumberInput.tsx
+│   │   │   ├── QRCodeLogin.tsx
+│   │   │   ├── SendCodeButton.tsx
+│   │   │   ├── SignupForm.tsx
+│   │   │   ├── SignupMethodTabs.tsx
+│   │   │   ├── SignupModal.tsx
+│   │   │   ├── SocialAuth.tsx
+│   │   │   ├── TermsCheckbox.tsx
+│   │   │   └── VerificationCodeInput.tsx
+│   │   ├── callback/
+│   │   │   └── route.ts
+│   │   ├── components/
+│   │   │   ├── user-menu.module.css
+│   │   │   └── UserMenu.tsx
+│   │   ├── verify/
+│   │   │   ├── page.tsx
+│   │   │   └── VerifyClient.tsx
+│   │   ├── verify-email/
+│   │   │   ├── page.tsx
+│   │   │   └── VerifyEmailClient.tsx
+│   │   ├── auth.css
+│   │   ├── AuthClientWrapper.tsx
+│   │   ├── AuthDeepLinkWrapper.tsx
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── dashboard/
+│   │   ├── _components/
+│   │   │   ├── cards/
+│   │   │   │   ├── EmptyState.tsx
+│   │   │   │   └── GlassCard.tsx
+│   │   │   ├── charts/
+│   │   │   │   ├── EngagementChart.tsx
+│   │   │   │   └── RevenueChart.tsx
+│   │   │   ├── forms/
+│   │   │   ├── layout/
+│   │   │   │   ├── Breadcrumb.tsx
+│   │   │   │   ├── DashboardLayout.tsx
+│   │   │   │   ├── DashboardNavbar.tsx
+│   │   │   │   ├── PageHeader.tsx
+│   │   │   │   └── Sidebar.tsx
+│   │   │   ├── modals/
+│   │   │   ├── stats/
+│   │   │   │   ├── StatBox.tsx
+│   │   │   │   └── StatsCards.tsx
+│   │   │   ├── tables/
+│   │   │   │   ├── ActiveServices.tsx
+│   │   │   │   ├── DataTable.tsx
+│   │   │   │   └── RecentReviews.tsx
+│   │   │   ├── ui/
+│   │   │   │   └── StatusBadge.tsx
+│   │   │   └── widgets/
+│   │   │       ├── ActivityFeed.tsx
+│   │   │       ├── QuickActions.tsx
+│   │   │       └── SystemStatus.tsx
+│   │   ├── admin/
+│   │   │   ├── _actions/
+│   │   │   │   └── feedback.ts
+│   │   │   ├── activity/
+│   │   │   │   ├── ActivityLogClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── analytics/
+│   │   │   │   ├── AnalyticsClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── announcements/
+│   │   │   │   ├── AnnouncementsClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── careers/
+│   │   │   │   ├── CareersAdminClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── comments/
+│   │   │   │   ├── CommentsClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── database/
+│   │   │   │   ├── DatabaseClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── feedback/
+│   │   │   │   ├── FeedbackClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── maintenance/
+│   │   │   │   ├── MaintenanceClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── notifications/
+│   │   │   │   ├── NotificationsClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── orders/
+│   │   │   │   ├── OrdersClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── promos/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── PromosClient.tsx
+│   │   │   ├── revenue/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── RevenueClient.tsx
+│   │   │   ├── reviews/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── ReviewsClient.tsx
+│   │   │   ├── services/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── services-modal.css
+│   │   │   │   └── ServicesClient.tsx
+│   │   │   ├── settings/
+│   │   │   │   ├── _components/
+│   │   │   │   │   ├── admin/
+│   │   │   │   │   │   ├── AlertConfigurations.tsx
+│   │   │   │   │   │   ├── ApiKeysManagement.tsx
+│   │   │   │   │   │   ├── AuditLogs.tsx
+│   │   │   │   │   │   ├── BackupRecovery.tsx
+│   │   │   │   │   │   ├── BillingManagement.tsx
+│   │   │   │   │   │   ├── BrandingSettings.tsx
+│   │   │   │   │   │   ├── ComplianceReports.tsx
+│   │   │   │   │   │   ├── ConnectedApps.tsx
+│   │   │   │   │   │   ├── DataRetention.tsx
+│   │   │   │   │   │   ├── DomainManagement.tsx
+│   │   │   │   │   │   ├── EmailTemplates.tsx
+│   │   │   │   │   │   ├── FeatureFlags.tsx
+│   │   │   │   │   │   ├── InvoiceHistory.tsx
+│   │   │   │   │   │   ├── IPWhitelist.tsx
+│   │   │   │   │   │   ├── MaintenanceMode.tsx
+│   │   │   │   │   │   ├── PerformanceMonitoring.tsx
+│   │   │   │   │   │   ├── RolePermissions.tsx
+│   │   │   │   │   │   ├── SSOConfiguration.tsx
+│   │   │   │   │   │   ├── SystemConfig.tsx
+│   │   │   │   │   │   ├── TeamManagement.tsx
+│   │   │   │   │   │   ├── UsageAnalytics.tsx
+│   │   │   │   │   │   ├── WebhookManagement.tsx
+│   │   │   │   │   │   └── WorkspaceSettings.tsx
+│   │   │   │   │   ├── AlertsSettings.tsx
+│   │   │   │   │   ├── ApiKeysSettings.tsx
+│   │   │   │   │   ├── AppearanceSettings.tsx
+│   │   │   │   │   ├── AuditLogsSettings.tsx
+│   │   │   │   │   ├── BillingSettings.tsx
+│   │   │   │   │   ├── IntegrationsSettings.tsx
+│   │   │   │   │   ├── NotificationSettings.tsx
+│   │   │   │   │   ├── PrivacySettings.tsx
+│   │   │   │   │   ├── ProfileSettings.tsx
+│   │   │   │   │   ├── SecuritySettings.tsx
+│   │   │   │   │   ├── SessionsSettings.tsx
+│   │   │   │   │   ├── TeamSettings.tsx
+│   │   │   │   │   └── WorkspaceSettings.tsx
+│   │   │   │   ├── _hooks/
+│   │   │   │   │   └── useSettings.ts
+│   │   │   │   ├── _lib/
+│   │   │   │   │   └── api.ts
+│   │   │   │   ├── _types/
+│   │   │   │   │   └── settings.ts
+│   │   │   │   ├── AdminSettingsClient.tsx
+│   │   │   │   ├── AdminSettingsPageClient.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── subscriptions/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── SubscriptionsClient.tsx
+│   │   │   ├── users/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── UsersClient.tsx
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── billing/
+│   │   │   ├── BillingClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── notifications/
+│   │   │   └── permissions/
+│   │   │       └── page.tsx
+│   │   ├── orders/
+│   │   │   ├── OrdersClient.tsx
+│   │   │   └── page.tsx
+│   │   ├── subscriptions/
+│   │   │   ├── page.tsx
+│   │   │   └── SubscriptionsClient.tsx
+│   │   ├── tracking/
+│   │   │   ├── page.tsx
+│   │   │   └── TrackingClient.tsx
+│   │   ├── workspace/
+│   │   │   ├── _components/
+│   │   │   │   ├── alerts/
+│   │   │   │   │   └── AlertConfigurations.tsx
+│   │   │   │   ├── audit/
+│   │   │   │   │   └── AuditLogs.tsx
+│   │   │   │   ├── billing/
+│   │   │   │   │   └── BillingSubscription.tsx
+│   │   │   │   ├── integrations/
+│   │   │   │   │   └── ConnectedApps.tsx
+│   │   │   │   ├── organization/
+│   │   │   │   │   └── OrganizationProfile.tsx
+│   │   │   │   ├── security/
+│   │   │   │   │   ├── SessionManagement.tsx
+│   │   │   │   │   └── WorkspacePreferences.tsx
+│   │   │   │   ├── shared/
+│   │   │   │   └── team/
+│   │   │   │       └── TeamManagement.tsx
+│   │   │   ├── _hooks/
+│   │   │   ├── _lib/
+│   │   │   │   └── api.ts
+│   │   │   ├── _types/
+│   │   │   │   └── workspace.ts
+│   │   │   └── page.tsx
+│   │   ├── dashboard.css
+│   │   ├── DashboardClient.tsx
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── legal/
+│   │   ├── accessibility/
+│   │   │   └── page.tsx
+│   │   ├── affiliate-disclosure/
+│   │   │   └── page.tsx
+│   │   ├── cookie/
+│   │   │   └── page.tsx
+│   │   ├── copyright/
+│   │   │   ├── components/
+│   │   │   │   ├── article-section.tsx
+│   │   │   │   ├── legal-seal.tsx
+│   │   │   │   └── signature-block.tsx
+│   │   │   ├── content/
+│   │   │   │   ├── articles.tsx
+│   │   │   │   └── treaties.tsx
+│   │   │   └── page.tsx
+│   │   ├── disclaimer/
+│   │   │   └── page.tsx
+│   │   ├── dmca/
+│   │   │   └── page.tsx
+│   │   ├── editorial-policy/
+│   │   │   └── page.tsx
+│   │   ├── privacy/
+│   │   │   └── page.tsx
+│   │   ├── refund-policy/
+│   │   │   └── page.tsx
+│   │   ├── security/
+│   │   │   └── page.tsx
+│   │   ├── terms/
+│   │   │   └── page.tsx
+│   │   ├── footer.tsx
+│   │   ├── layout.tsx
+│   │   ├── legal.css
+│   │   ├── navbar.tsx
+│   │   └── page.tsx
+│   ├── login/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── signup/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── sitemap/
+│   │   ├── page.tsx
+│   │   └── SitemapClient.tsx
+│   ├── styles/
+│   │   ├── animations.css
+│   │   ├── base.css
+│   │   ├── dark.css
+│   │   └── responsive.css
+│   ├── ClientPermissionsWrapper.tsx
+│   ├── globals.css
+│   ├── globals.css.backup
+│   └── layout.tsx
+assets/
+│   └── pricing/
+│       ├── icons/
+│       │   └── .gitkeep
+│       ├── illustrations/
+│       │   └── .gitkeep
+│       └── logos/
+│           └── .gitkeep
+components/
+│   ├── account/
+│   │   ├── AccountHeader.tsx
+│   │   ├── AccountLayout.tsx
+│   │   └── AccountSidebar.tsx
+│   ├── ads/
+│   │   └── AdUnit.tsx
+│   ├── author/
+│   │   ├── AuthorBio.tsx
+│   │   └── FollowButton.tsx
+│   ├── billing/
+│   │   ├── BillingHistory.tsx
+│   │   ├── CancelSubscription.tsx
+│   │   ├── CurrentPlan.tsx
+│   │   ├── InvoiceTable.tsx
+│   │   ├── PaymentMethod.tsx
+│   │   ├── PlanCard.tsx
+│   │   └── UpgradeModal.tsx
+│   ├── cart/
+│   │   ├── CartItem.tsx
+│   │   ├── CartSummary.tsx
+│   │   ├── CouponInput.tsx
+│   │   └── ShippingEstimate.tsx
+│   ├── checkout/
+│   │   ├── AddressForm.tsx
+│   │   ├── CheckoutForm.tsx
+│   │   ├── OrderSummary.tsx
+│   │   └── PaymentMethod.tsx
+│   ├── comment-section/
+│   │   ├── hooks/
+│   │   │   ├── useCommentActions.ts
+│   │   │   ├── useComments.ts
+│   │   │   ├── useToast.ts
+│   │   │   └── useUser.ts
+│   │   ├── comment-section-dynamic.tsx
+│   │   ├── comment-section-wrapper.tsx
+│   │   ├── comment-section.tsx
+│   │   ├── CommentCard.tsx
+│   │   ├── CommentForm.tsx
+│   │   ├── CommentList.tsx
+│   │   ├── constants.ts
+│   │   ├── index.tsx
+│   │   ├── ReplyForm.tsx
+│   │   ├── SortButtons.tsx
+│   │   ├── Toast.tsx
+│   │   ├── ToastContainer.tsx
+│   │   ├── types.ts
+│   │   └── utils.ts
+│   ├── common/
+│   │   ├── Badge.tsx
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Loading.tsx
+│   │   ├── Modal.tsx
+│   │   ├── Navbar.tsx
+│   │   └── Table.tsx
+│   ├── dashboard/
+│   │   ├── admin/
+│   │   │   ├── AnalyticsChart.tsx
+│   │   │   ├── NotificationPanel.tsx
+│   │   │   ├── RevenueReport.tsx
+│   │   │   ├── SystemHealth.tsx
+│   │   │   └── UserTable.tsx
+│   │   ├── billing/
+│   │   │   ├── BillingHistory.tsx
+│   │   │   ├── InvoiceList.tsx
+│   │   │   ├── PaymentMethodCard.tsx
+│   │   │   └── TaxInfo.tsx
+│   │   ├── layout/
+│   │   │   ├── Breadcrumb.tsx
+│   │   │   ├── DashboardLayout.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── TopNav.tsx
+│   │   ├── orders/
+│   │   │   ├── InvoiceDownload.tsx
+│   │   │   ├── OrderDetails.tsx
+│   │   │   ├── OrderTable.tsx
+│   │   │   └── PaymentStatus.tsx
+│   │   ├── overview/
+│   │   │   ├── ActivityFeed.tsx
+│   │   │   ├── RecentOrders.tsx
+│   │   │   ├── RevenueChart.tsx
+│   │   │   └── StatsCards.tsx
+│   │   └── subscriptions/
+│   │       ├── SubscriptionCard.tsx
+│   │       ├── SubscriptionList.tsx
+│   │       ├── SubscriptionStatus.tsx
+│   │       └── UpgradeModal.tsx
+│   ├── demo/
+│   │   └── DemoNav.tsx
+│   ├── feedback/
+│   │   ├── feedback.css
+│   │   └── PageFeedback.tsx
+│   ├── marketing/
+│   │   └── CTASection.tsx
+│   ├── notifications/
+│   │   └── NotificationBell.tsx
+│   ├── pricing/
+│   │   ├── BillingToggle.tsx
+│   │   ├── FeatureComparison.tsx
+│   │   ├── PopularBadge.tsx
+│   │   ├── PricingCard.tsx
+│   │   ├── PricingCTA.tsx
+│   │   ├── PricingFAQ.tsx
+│   │   ├── PricingFooter.tsx
+│   │   ├── PricingGrid.tsx
+│   │   └── PricingHero.tsx
+│   ├── review-section/
+│   │   └── useReviewActions.ts
+│   ├── schema/
+│   │   ├── BusinessSchema.tsx
+│   │   ├── FAQPageSchema.tsx
+│   │   ├── GlobalSchema.tsx
+│   │   ├── LocalSchema.tsx
+│   │   └── SchemaGate.tsx
+│   ├── shop/
+│   │   ├── ProductCard.tsx
+│   │   ├── ProductFilter.tsx
+│   │   ├── ProductGallery.tsx
+│   │   ├── ProductGrid.tsx
+│   │   ├── ProductReview.tsx
+│   │   └── ProductSearch.tsx
+│   ├── ui/
+│   │   ├── accordion.module.css
+│   │   ├── accordion.tsx
+│   │   ├── alert-dialog.tsx
+│   │   ├── alert.module.css
+│   │   ├── alert.tsx
+│   │   ├── aspect-ratio.module.css
+│   │   ├── aspect-ratio.tsx
+│   │   ├── avatar.module.css
+│   │   ├── avatar.tsx
+│   │   ├── badge.module.css
+│   │   ├── badge.tsx
+│   │   ├── breadcrumb.module.css
+│   │   ├── breadcrumb.tsx
+│   │   ├── button-group.module.css
+│   │   ├── button-group.tsx
+│   │   ├── button.tsx
+│   │   ├── calendar.tsx
+│   │   ├── card.tsx
+│   │   ├── carousel.tsx
+│   │   ├── chart.module.css
+│   │   ├── chart.tsx
+│   │   ├── checkbox.module.css
+│   │   ├── checkbox.tsx
+│   │   ├── collapsible.module.css
+│   │   ├── collapsible.tsx
+│   │   ├── command.module.css
+│   │   ├── command.tsx
+│   │   ├── context-menu.module.css
+│   │   ├── context-menu.tsx
+│   │   ├── dialog.module.css
+│   │   ├── dialog.tsx
+│   │   ├── drawer.module.css
+│   │   ├── drawer.tsx
+│   │   ├── dropdown-menu.module.css
+│   │   ├── dropdown-menu.tsx
+│   │   ├── empty.module.css
+│   │   ├── empty.tsx
+│   │   ├── field.module.css
+│   │   ├── field.tsx
+│   │   ├── form.module.css
+│   │   ├── form.tsx
+│   │   ├── hover-card.module.css
+│   │   ├── hover-card.tsx
+│   │   ├── input-otp.module.css
+│   │   ├── input-otp.tsx
+│   │   ├── input.module.css
+│   │   ├── input.tsx
+│   │   ├── item.module.css
+│   │   ├── item.tsx
+│   │   ├── kbd.module.css
+│   │   ├── kbd.tsx
+│   │   ├── label.module.css
+│   │   ├── label.tsx
+│   │   ├── menubar.module.css
+│   │   ├── menubar.tsx
+│   │   ├── navigation-menu.module.css
+│   │   ├── navigation-menu.tsx
+│   │   ├── notification-toast.tsx
+│   │   ├── pagination.tsx
+│   │   ├── popover.module.css
+│   │   ├── popover.tsx
+│   │   ├── progress.module.css
+│   │   ├── progress.tsx
+│   │   ├── radio-group.module.css
+│   │   ├── radio-group.tsx
+│   │   ├── resizable.module.css
+│   │   ├── resizable.tsx
+│   │   ├── safe-toast.tsx
+│   │   ├── scroll-area.module.css
+│   │   ├── scroll-area.tsx
+│   │   ├── select.module.css
+│   │   ├── select.tsx
+│   │   ├── separator.module.css
+│   │   ├── separator.tsx
+│   │   ├── sheet.module.css
+│   │   ├── sheet.tsx
+│   │   ├── sidebar.tsx
+│   │   ├── skeleton.module.css
+│   │   ├── skeleton.tsx
+│   │   ├── slider.module.css
+│   │   ├── slider.tsx
+│   │   ├── sonner.module.css
+│   │   ├── sonner.tsx
+│   │   ├── spinner.module.css
+│   │   ├── spinner.tsx
+│   │   ├── switch.module.css
+│   │   ├── switch.tsx
+│   │   ├── table.module.css
+│   │   ├── table.tsx
+│   │   ├── tabs.module.css
+│   │   ├── tabs.tsx
+│   │   ├── textarea.module.css
+│   │   ├── textarea.tsx
+│   │   ├── toast.module.css
+│   │   ├── toast.tsx
+│   │   ├── toaster.module.css
+│   │   ├── toaster.tsx
+│   │   ├── toggle-group.module.css
+│   │   ├── toggle-group.tsx
+│   │   ├── toggle.module.css
+│   │   ├── toggle.tsx
+│   │   ├── tooltip.module.css
+│   │   ├── tooltip.tsx
+│   │   ├── use-mobile.module.css
+│   │   ├── use-mobile.tsx
+│   │   └── use-toast.ts
+│   ├── ad-slot.tsx
+│   ├── admin-badge.tsx
+│   ├── AdminGuard.tsx
+│   ├── AdMobBanner.tsx
+│   ├── AdMobBannerPlacement.tsx
+│   ├── AdMobLoader.tsx
+│   ├── ai-support-chat.tsx
+│   ├── AnimatedContentWrapper.tsx
+│   ├── AnimatedMarkdown.tsx
+│   ├── AnimatedSection.tsx
+│   ├── ArticleSearch.tsx
+│   ├── ArticleStats.tsx
+│   ├── AuthGuard.tsx
+│   ├── AutoTags.tsx
+│   ├── CapacitorHandler.tsx
+│   ├── ClientNavbar.tsx
+│   ├── cookie-consent.tsx
+│   ├── fallback-image.tsx
+│   ├── floating-notifications.tsx
+│   ├── FloatingAIButton.tsx
+│   ├── footer.tsx
+│   ├── header.tsx
+│   ├── helpful-button.tsx
+│   ├── latest-news.tsx
+│   ├── LeagueSwitcher.tsx
+│   ├── MainContentWrapper.tsx
+│   ├── navbar.tsx
+│   ├── Pagination.tsx
+│   ├── PublicOnly.tsx
+│   ├── RelatedArticleCard.tsx
+│   ├── RelatedArticles.tsx
+│   ├── ReplyForm.tsx
+│   ├── review-card.tsx
+│   ├── safe-image.tsx
+│   ├── scroll-to-top.tsx
+│   ├── ScrollProgressBar.tsx
+│   ├── ScrollReveal.tsx
+│   ├── search-form.tsx
+│   ├── SearchWithSuggestions.tsx
+│   ├── ShareButtons.tsx
+│   ├── StorePromoCard.tsx
+│   ├── SubscribeButton.tsx
+│   ├── SubscribeSection.tsx
+│   ├── testimonials-world-client.tsx
+│   ├── theme-toggle.tsx
+│   ├── view-counter.tsx
+│   └── whatsapp-float.tsx
+content/
+│   └── articles/
+│       ├── 7-fitur-tersembunyi-windows-11-perbaiki-jaringan.md
+│       ├── apa-itu-room-hp-dan-bahayanya-link-resmi-2025.md
+│       ├── aplikasi-terblokir-firewall-windows-izinkan.md
+│       ├── aplikasi-tidak-bisa-akses-internet-wifi-normal.md
+│       ├── atasi-error-0x80240017-windows-update-tidak-bisa-jalan.md
+│       ├── atasi-error-irql-not-less-or-equal-windows-11.md
+│       ├── atasi-error-kernel-security-check-failure-windows-11.md
+│       ├── atasi-file-corrupt-tidak-bisa-dibuka-di-windows.md
+│       ├── atasi-hp-infinix-note-30-layar-bergaris.md
+│       ├── atasi-hp-iphone-12-face-id-tidak-bekerja.md
+│       ├── atasi-hp-iphone-13-pro-max-overheat-main-genshin.md
+│       ├── atasi-hp-xiaomi-13-tidak-bisa-cas-cepat.md
+│       ├── atasi-laptop-dell-g15-thermal-throttling-saat-streaming.md
+│       ├── atasi-layar-sentuh-tidak-responsif-oppo-a78.md
+│       ├── atasi-wifi-adapter-tidak-terdeteksi-di-device-manager.md
+│       ├── atasi-wifi-sering-disconnect-sendiri-di-windows-10-11.md
+│       ├── bahaya-software-bajakan-malware-kerusakan.md
+│       ├── beri-izin-internet-aplikasi-android-windows.md
+│       ├── bersihkan-cache-aplikasi-rusak-error-jaringan.md
+│       ├── cara-agar-penyimpanan-hp-tidak-cepat-penuh.md
+│       ├── cara-atasi-error-0x80070002-di-windows-11-saat-update.md
+│       ├── cara-atasi-error-0x8007000f-device-tidak-berfungsi.md
+│       ├── cara-atasi-error-0x80070020-proses-tidak-bisa-diakses.md
+│       ├── cara-atasi-error-0x8007007e-dll-tidak-ditemukan.md
+│       ├── cara-atasi-fps-drop-di-laptop-lenovo-legion-saat-main-pubg.md
+│       ├── cara-atasi-hp-nge-lag-saat-main-game.md
+│       ├── cara-atasi-laptop-cepat-panas-overheating.md
+│       ├── cara-atasi-wifi-connected-tapi-no-internet-di-windows-11.md
+│       ├── cara-atasi-wifi-tidak-mau-connect-di-xiaomi-redmi-note-12.md
+│       ├── cara-backup-data-sebelum-servis-hp-laptop.md
+│       ├── cara-backup-iphone-ke-pc-tanpa-itunes.md
+│       ├── cara-backup-whatsapp-ke-google-drive-otomatis.md
+│       ├── cara-bersihkan-kipas-laptop-gaming-tanpa-bongkar-total.md
+│       ├── cara-bersihkan-ram-hp-agar-tidak-lemot.md
+│       ├── cara-cek-keaslian-windows-office-laptop.md
+│       ├── cara-fix-err-connection-reset-di-semua-browser.md
+│       ├── cara-fix-err-ssl-protocol-error-website-tidak-bisa-dibuka.md
+│       ├── cara-fix-error-0x80070057-parameter-tidak-benar.md
+│       ├── cara-fix-error-0x80070643-instalasi-gagal-total.md
+│       ├── cara-fix-error-bsod-critical-process-died-windows-10.md
+│       ├── cara-fix-error-unmountable-boot-device-windows-11.md
+│       ├── cara-fix-hp-samsung-m14-tidak-bisa-install-aplikasi.md
+│       ├── cara-fix-hp-vivo-y27-lemot-setelah-update.md
+│       ├── cara-fix-hp-xiaomi-redmi-12-wifi-lemot.md
+│       ├── cara-fix-iphone-11-bootloop-setelah-ganti-baterai.md
+│       ├── cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi.md
+│       ├── cara-ganti-thermal-paste-laptop-gaming-dengan-benar.md
+│       ├── cara-gunakan-network-reset-windows-aman.md
+│       ├── cara-hemat-baterai-hp-tahan-seharian.md
+│       ├── cara-install-blackarch-linux-rufus-usb-bootable-2026.md
+│       ├── cara-mempercepat-koneksi-wifi-indihome-di-rumah.md
+│       ├── cara-mengatasi-error-0x8007000d-saat-install-aplikasi.md
+│       ├── cara-mengatasi-error-0x8007000e-out-of-memory.md
+│       ├── cara-mengatasi-error-0xc000007b-aplikasi-tidak-bisa-dibuka.md
+│       ├── cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi.md
+│       ├── cara-mengatasi-hp-realme-11-pro-kamera-error.md
+│       ├── cara-mengatasi-kamera-blur-di-vivo-v29.md
+│       ├── cara-mengatasi-sinyal-hilang-timbul-samsung-s23.md
+│       ├── cara-meningkatkan-sinyal-hp-tips-praktis.md
+│       ├── cara-merawat-hp-awet-dan-tidak-mudah-rusak.md
+│       ├── cara-optimasi-setting-genshin-impact-laptop-spek-rendah.md
+│       ├── cara-perbaiki-driver-wifi-hilang-windows.md
+│       ├── cara-percepat-koneksi-wifi-di-rumah.md
+│       ├── cara-recover-data-dari-ssd-yang-gagal-boot.md
+│       ├── cara-recover-foto-terhapus-di-hp-android-tanpa-root.md
+│       ├── cara-recover-video-terhapus-di-iphone-tanpa-backup.md
+│       ├── cara-setting-dns-cloudflare-1-1-1-1-di-windows-11.md
+│       ├── cara-undervolting-cpu-laptop-asus-rog-untuk-turunkan-suhu.md
+│       ├── cek-keaslian-windows-office-laptop.md
+│       ├── deteksi-wifi-diblokir-isp-router-solusi.md
+│       ├── dns-tidak-merespons-ganti-google-cloudflare.md
+│       ├── emulator-ringan-untuk-pc-low-end-2026-link-resmi.md
+│       ├── fix-error-0x800f0922-windows-10-gagal-install-update.md
+│       ├── fix-error-dpc-watchdog-violation-bsod-laptop.md
+│       ├── fix-error-inaccessible-boot-device-windows-11.md
+│       ├── fix-error-video-tdr-failure-bsod-saat-main-game.md
+│       ├── fix-laptop-acer-predator-shutdown-sendiri-saat-gaming.md
+│       ├── fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android.md
+│       ├── ganti-mac-address-jaringan-dibatasi-aman.md
+│       ├── google-up-beta-resmi-google-fitur-cara-aktivasi.md
+│       ├── hp-bisa-hotspot-tapi-laptop-tidak-nyambung.md
+│       ├── hp-cepat-panas-saat-pakai-hotspot-solusi.md
+│       ├── hp-terhubung-wifi-tapi-tidak-bisa-internet.md
+│       ├── ip-address-tidak-valid-windows-perbaikan.md
+│       ├── laptop-lemot-setelah-update-windows.md
+│       ├── masalah-roaming-jaringan-hp-stabilkan-sinyal.md
+│       ├── masalah-wifi-hp-samsung-xiaomi-iphone-per-merek.md
+│       ├── penyebab-hp-restart-sendiri-dan-solusinya.md
+│       ├── penyimpanan-penuh-bikin-error-jaringan-hp.md
+│       ├── perbedaan-ssd-dan-hdd-mana-lebih-awet.md
+│       ├── powershell-diagnosa-masalah-wifi-pemula.md
+│       ├── ram-naik-lagi-teknisi-capek-jelasin.md
+│       ├── sharing-wifi-laptop-ke-hp-hotspot-windows.md
+│       ├── solusi-dns-probe-finished-bad-config-chrome-error.md
+│       ├── solusi-error-0x80070005-access-denied-windows-11.md
+│       ├── solusi-error-memory-management-bsod-windows-10.md
+│       ├── solusi-error-system-thread-exception-not-handled.md
+│       ├── solusi-flashdisk-write-protected-tidak-bisa-dihapus.md
+│       ├── solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi.md
+│       ├── solusi-hardisk-external-tidak-terdeteksi-di-windows-11.md
+│       ├── solusi-hp-oppo-reno-8-baterai-cepat-habis.md
+│       ├── solusi-hp-realme-c55-sering-restart-sendiri.md
+│       ├── solusi-hp-samsung-a14-tidak-bisa-terima-otp.md
+│       ├── solusi-hp-samsung-a54-cepat-panas-saat-charging.md
+│       ├── solusi-hp-vivo-v27-fingerprint-error.md
+│       ├── solusi-laptop-asus-tuf-fan-berisik-saat-idle.md
+│       ├── solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing.md
+│       ├── solusi-laptop-hp-overtone-overheating-main-gta-v.md
+│       ├── solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant.md
+│       ├── solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x.md
+│       ├── undervolting-cpu-gpu-laptop-gaming-turun-panas.md
+│       ├── whatsapp-instagram-tidak-bisa-terbuka-solusi.md
+│       ├── wifi-terhubung-tapi-tidak-ada-internet-windows.md
+│       ├── windows-11-24h2-fitur-resmi-microsoft.md
+│       └── windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.md
+data/
+│   ├── careers.ts
+│   ├── pricing-plans.ts
+│   └── products.ts
+hooks/
+│   ├── use-mobile.ts
+│   ├── use-toast.ts
+│   ├── useAppPermissions.ts
+│   ├── useAuth.ts
+│   ├── useDeepLinkAuth.ts
+│   ├── useGdprConsent.ts
+│   ├── useNotification.ts
+│   ├── useNotificationController.ts
+│   ├── useNotifications.ts
+│   ├── useOnScreen.ts
+│   ├── useSocialAuth.ts
+│   ├── useSocialFollowers.ts
+│   ├── useTheme.ts
+│   └── useUserInfo.ts
+keys/
+knowledge/
+│   ├── knowledge-content.ts
+│   └── riznet-ai-knowledge-base.md
+lib/
+│   ├── actions/
+│   │   ├── articles.ts
+│   │   ├── feedback.ts
+│   │   ├── follow-author.ts
+│   │   ├── payment.ts
+│   │   ├── reviews.ts
+│   │   ├── sessions.ts
+│   │   ├── subscribe.ts
+│   │   ├── testimonials.ts
+│   │   └── upgrade-subscription.ts
+│   ├── ai/
+│   │   ├── knowledge-content.ts
+│   │   └── riznet-knowledge.ts
+│   ├── api/
+│   │   ├── admin.ts
+│   │   ├── ai-chat.ts
+│   │   ├── articles.ts
+│   │   ├── careers.ts
+│   │   ├── cart.ts
+│   │   ├── client.ts
+│   │   ├── comments.ts
+│   │   ├── community.ts
+│   │   ├── edge-function.ts
+│   │   ├── feedback.ts
+│   │   ├── interactions.ts
+│   │   ├── notifications.ts
+│   │   ├── responses.ts
+│   │   ├── reviews.ts
+│   │   ├── service-testimonials.ts
+│   │   ├── services.ts
+│   │   ├── sessions.ts
+│   │   ├── settings.ts
+│   │   ├── software-image.ts
+│   │   ├── subscribers.ts
+│   │   ├── subscriptions.ts
+│   │   ├── views.ts
+│   │   └── world-testimonials.ts
+│   ├── client-cache/
+│   │   ├── auto-fetch.ts
+│   │   ├── config.ts
+│   │   ├── index.ts
+│   │   ├── types.ts
+│   │   └── utils.ts
+│   ├── constants/
+│   │   ├── currency.ts
+│   │   ├── notifications.ts
+│   │   ├── pricing.ts
+│   │   ├── roles.ts
+│   │   ├── routes.ts
+│   │   ├── status.ts
+│   │   ├── ui.ts
+│   │   └── validation.ts
+│   ├── dashboard/
+│   │   └── constants.ts
+│   ├── hooks/
+│   │   ├── useCountdown.ts
+│   │   ├── usePhoneNumberValidation.ts
+│   │   └── useSubscriberCount.ts
+│   ├── notifications/
+│   │   ├── cache/
+│   │   │   ├── index.ts
+│   │   │   └── notification-cache.ts
+│   │   ├── constants/
+│   │   │   ├── actions.ts
+│   │   │   ├── channels.ts
+│   │   │   ├── index.ts
+│   │   │   ├── priorities.ts
+│   │   │   ├── sounds.ts
+│   │   │   └── types.ts
+│   │   ├── queue/
+│   │   │   ├── index.ts
+│   │   │   └── notification-queue.ts
+│   │   ├── realtime/
+│   │   │   ├── index.ts
+│   │   │   └── realtime-service.ts
+│   │   ├── reducer/
+│   │   │   ├── actions.ts
+│   │   │   ├── index.ts
+│   │   │   ├── reducer.ts
+│   │   │   └── state.ts
+│   │   ├── services/
+│   │   │   ├── index.ts
+│   │   │   ├── notification-api.ts
+│   │   │   └── notification-service.ts
+│   │   ├── store/
+│   │   │   ├── index.ts
+│   │   │   └── store.ts
+│   │   ├── utils/
+│   │   │   ├── formatter.ts
+│   │   │   ├── index.ts
+│   │   │   ├── mapper.ts
+│   │   │   └── validator.ts
+│   │   └── index.ts
+│   ├── permissions/
+│   │   ├── index.ts
+│   │   ├── permission.ts
+│   │   └── roles.ts
+│   ├── profile/
+│   │   ├── index.ts
+│   │   ├── profile-cache.ts
+│   │   └── profile-service.ts
+│   ├── security/
+│   │   ├── alerts.ts
+│   │   ├── audit-events.ts
+│   │   ├── audit.ts
+│   │   ├── auth-events.ts
+│   │   ├── detect.ts
+│   │   ├── index.ts
+│   │   ├── rules.ts
+│   │   ├── types.ts
+│   │   └── utils.ts
+│   ├── seo/
+│   │   ├── article-schema.ts
+│   │   ├── author-schema.ts
+│   │   ├── og-mapping.json
+│   │   └── schema-validation.ts
+│   ├── supabase/
+│   │   ├── admin.ts
+│   │   ├── api.ts
+│   │   ├── client.ts
+│   │   ├── middleware.ts
+│   │   ├── public.ts
+│   │   ├── server-static.ts
+│   │   └── server.ts
+│   ├── types/
+│   │   └── database.types.ts
+│   ├── utils/
+│   │   ├── auto-tag-generator.ts
+│   │   ├── errors.ts
+│   │   ├── generateFAQFromTitle.ts
+│   │   ├── highlight-theme.ts
+│   │   ├── ip-hash.ts
+│   │   ├── phoneFormatter.ts
+│   │   ├── sanitize.ts
+│   │   ├── slugify.ts
+│   │   └── time.ts
+│   ├── admin-guard.ts
+│   ├── admin.ts
+│   ├── admob.ts
+│   ├── api-error.ts
+│   ├── articles.ts
+│   ├── auth-utils.ts
+│   ├── config.ts
+│   ├── dev-mode.ts
+│   ├── legal-config.ts
+│   ├── markdown-to-html.ts
+│   ├── notifications-client.ts
+│   ├── notifications.ts
+│   ├── push.ts
+│   ├── rbac.ts
+│   ├── software-image-service.ts
+│   ├── storage.ts
+│   ├── subscription.ts
+│   ├── toxic-filter.ts
+│   ├── trending.ts
+│   └── utils.ts
+providers/
+│   ├── AuthProvider.tsx
+│   ├── index.ts
+│   ├── notification-context.ts
+│   └── NotificationProvider.tsx
+public/
+│   ├── .well-known/
+│   │   └── assetlinks.json
+│   ├── assets/
+│   │   ├── advanced-saas.webp
+│   │   ├── business-pro.webp
+│   │   ├── business-web-app.webp
+│   │   ├── custom-enterprise.webp
+│   │   ├── ecommerce-pro.webp
+│   │   ├── enterprise-platform.webp
+│   │   ├── foto-teknisi.webp
+│   │   ├── logo.png
+│   │   ├── logo.webp
+│   │   ├── personal-site.webp
+│   │   └── starter.webp
+│   ├── fonts/
+│   │   ├── Geist/
+│   │   │   ├── otf/
+│   │   │   │   ├── Geist-Black.otf
+│   │   │   │   ├── Geist-BlackItalic.otf
+│   │   │   │   ├── Geist-Bold.otf
+│   │   │   │   ├── Geist-BoldItalic.otf
+│   │   │   │   ├── Geist-ExtraBold.otf
+│   │   │   │   ├── Geist-ExtraBoldItalic.otf
+│   │   │   │   ├── Geist-ExtraLight.otf
+│   │   │   │   ├── Geist-ExtraLightItalic.otf
+│   │   │   │   ├── Geist-Light.otf
+│   │   │   │   ├── Geist-LightItalic.otf
+│   │   │   │   ├── Geist-Medium.otf
+│   │   │   │   ├── Geist-MediumItalic.otf
+│   │   │   │   ├── Geist-Regular.otf
+│   │   │   │   ├── Geist-RegularItalic.otf
+│   │   │   │   ├── Geist-SemiBold.otf
+│   │   │   │   ├── Geist-SemiBoldItalic.otf
+│   │   │   │   ├── Geist-Thin.otf
+│   │   │   │   └── Geist-ThinItalic.otf
+│   │   │   ├── ttf/
+│   │   │   │   ├── Geist-Black.ttf
+│   │   │   │   ├── Geist-BlackItalic.ttf
+│   │   │   │   ├── Geist-Bold.ttf
+│   │   │   │   ├── Geist-BoldItalic.ttf
+│   │   │   │   ├── Geist-ExtraBold.ttf
+│   │   │   │   ├── Geist-ExtraBoldItalic.ttf
+│   │   │   │   ├── Geist-ExtraLight.ttf
+│   │   │   │   ├── Geist-ExtraLightItalic.ttf
+│   │   │   │   ├── Geist-Light.ttf
+│   │   │   │   ├── Geist-LightItalic.ttf
+│   │   │   │   ├── Geist-Medium.ttf
+│   │   │   │   ├── Geist-MediumItalic.ttf
+│   │   │   │   ├── Geist-Regular.ttf
+│   │   │   │   ├── Geist-RegularItalic.ttf
+│   │   │   │   ├── Geist-SemiBold.ttf
+│   │   │   │   ├── Geist-SemiBoldItalic.ttf
+│   │   │   │   ├── Geist-Thin.ttf
+│   │   │   │   └── Geist-ThinItalic.ttf
+│   │   │   ├── variable/
+│   │   │   │   ├── Geist-Italic[wght].ttf
+│   │   │   │   └── Geist[wght].ttf
+│   │   │   └── webfonts/
+│   │   │       ├── Geist-Black.woff2
+│   │   │       ├── Geist-BlackItalic.woff2
+│   │   │       ├── Geist-Bold.woff2
+│   │   │       ├── Geist-BoldItalic.woff2
+│   │   │       ├── Geist-ExtraBold.woff2
+│   │   │       ├── Geist-ExtraBoldItalic.woff2
+│   │   │       ├── Geist-ExtraLight.woff2
+│   │   │       ├── Geist-ExtraLightItalic.woff2
+│   │   │       ├── Geist-Italic[wght].woff2
+│   │   │       ├── Geist-Light.woff2
+│   │   │       ├── Geist-LightItalic.woff2
+│   │   │       ├── Geist-Medium.woff2
+│   │   │       ├── Geist-MediumItalic.woff2
+│   │   │       ├── Geist-Regular.woff2
+│   │   │       ├── Geist-RegularItalic.woff2
+│   │   │       ├── Geist-SemiBold.woff2
+│   │   │       ├── Geist-SemiBoldItalic.woff2
+│   │   │       ├── Geist-Thin.woff2
+│   │   │       ├── Geist-ThinItalic.woff2
+│   │   │       └── Geist[wght].woff2
+│   │   └── GeistMono/
+│   │       ├── otf/
+│   │       │   ├── GeistMono-Black.otf
+│   │       │   ├── GeistMono-BlackItalic.otf
+│   │       │   ├── GeistMono-Bold.otf
+│   │       │   ├── GeistMono-BoldItalic.otf
+│   │       │   ├── GeistMono-ExtraBold.otf
+│   │       │   ├── GeistMono-ExtraBoldItalic.otf
+│   │       │   ├── GeistMono-ExtraLight.otf
+│   │       │   ├── GeistMono-ExtraLightItalic.otf
+│   │       │   ├── GeistMono-Italic.otf
+│   │       │   ├── GeistMono-Light.otf
+│   │       │   ├── GeistMono-LightItalic.otf
+│   │       │   ├── GeistMono-Medium.otf
+│   │       │   ├── GeistMono-MediumItalic.otf
+│   │       │   ├── GeistMono-Regular.otf
+│   │       │   ├── GeistMono-SemiBold.otf
+│   │       │   ├── GeistMono-SemiBoldItalic.otf
+│   │       │   ├── GeistMono-Thin.otf
+│   │       │   └── GeistMono-ThinItalic.otf
+│   │       ├── ttf/
+│   │       │   ├── GeistMono-Black.ttf
+│   │       │   ├── GeistMono-BlackItalic.ttf
+│   │       │   ├── GeistMono-Bold.ttf
+│   │       │   ├── GeistMono-BoldItalic.ttf
+│   │       │   ├── GeistMono-ExtraBold.ttf
+│   │       │   ├── GeistMono-ExtraBoldItalic.ttf
+│   │       │   ├── GeistMono-ExtraLight.ttf
+│   │       │   ├── GeistMono-ExtraLightItalic.ttf
+│   │       │   ├── GeistMono-Italic.ttf
+│   │       │   ├── GeistMono-Light.ttf
+│   │       │   ├── GeistMono-LightItalic.ttf
+│   │       │   ├── GeistMono-Medium.ttf
+│   │       │   ├── GeistMono-MediumItalic.ttf
+│   │       │   ├── GeistMono-Regular.ttf
+│   │       │   ├── GeistMono-SemiBold.ttf
+│   │       │   ├── GeistMono-SemiBoldItalic.ttf
+│   │       │   ├── GeistMono-Thin.ttf
+│   │       │   └── GeistMono-ThinItalic.ttf
+│   │       ├── variable/
+│   │       │   ├── GeistMono-Italic[wght].ttf
+│   │       │   └── GeistMono[wght].ttf
+│   │       └── webfonts/
+│   │           ├── GeistMono-Black.woff2
+│   │           ├── GeistMono-BlackItalic.woff2
+│   │           ├── GeistMono-Bold.woff2
+│   │           ├── GeistMono-BoldItalic.woff2
+│   │           ├── GeistMono-ExtraBold.woff2
+│   │           ├── GeistMono-ExtraBoldItalic.woff2
+│   │           ├── GeistMono-ExtraLight.woff2
+│   │           ├── GeistMono-ExtraLightItalic.woff2
+│   │           ├── GeistMono-Italic.woff2
+│   │           ├── GeistMono-Italic[wght].woff2
+│   │           ├── GeistMono-Light.woff2
+│   │           ├── GeistMono-LightItalic.woff2
+│   │           ├── GeistMono-Medium.woff2
+│   │           ├── GeistMono-MediumItalic.woff2
+│   │           ├── GeistMono-Regular.woff2
+│   │           ├── GeistMono-SemiBold.woff2
+│   │           ├── GeistMono-SemiBoldItalic.woff2
+│   │           ├── GeistMono-Thin.woff2
+│   │           ├── GeistMono-ThinItalic.woff2
+│   │           └── GeistMono[wght].woff2
+│   ├── icons/
+│   │   ├── facebook.svg
+│   │   ├── feedback.webp
+│   │   ├── instagram.svg
+│   │   ├── tiktok.svg
+│   │   ├── Twitter.svg
+│   │   ├── whatsapp.svg
+│   │   ├── whatsapp.webp
+│   │   └── youtube.svg
+│   ├── images/
+│   │   ├── blog/
+│   │   │   ├── blackarch-install-banner.webp
+│   │   │   ├── DPC_WATCHDOG_VIOLATION.webp
+│   │   │   ├── emulator-banner.webp
+│   │   │   ├── fixspeakerinfinix.webp
+│   │   │   ├── ram-full-illustration.webp
+│   │   │   └── win11-25h2-banner.webp
+│   │   └── logo.webp
+│   ├── og/
+│   │   ├── 7-fitur-tersembunyi-windows-11-perbaiki-jaringan.webp
+│   │   ├── apa-itu-room-hp-dan-bahayanya-link-resmi-2026.webp
+│   │   ├── aplikasi-terblokir-firewall-windows-izinkan.webp
+│   │   ├── aplikasi-tidak-bisa-akses-internet-wifi-normal.webp
+│   │   ├── atasi-error-0x80240017-windows-update-tidak-bisa-jalan.webp
+│   │   ├── atasi-error-irql-not-less-or-equal-windows-11.webp
+│   │   ├── atasi-error-kernel-security-check-failure-windows-11.webp
+│   │   ├── atasi-file-corrupt-tidak-bisa-dibuka-di-windows.webp
+│   │   ├── atasi-hp-infinix-note-30-layar-bergaris.webp
+│   │   ├── atasi-hp-iphone-12-face-id-tidak-bekerja.webp
+│   │   ├── atasi-hp-iphone-13-pro-max-overheat-main-genshin.webp
+│   │   ├── atasi-hp-xiaomi-13-tidak-bisa-cas-cepat.webp
+│   │   ├── atasi-laptop-dell-g15-thermal-throttling-saat-streaming.webp
+│   │   ├── atasi-layar-sentuh-tidak-responsif-oppo-a78.webp
+│   │   ├── atasi-wifi-adapter-tidak-terdeteksi-di-device-manager.webp
+│   │   ├── atasi-wifi-sering-disconnect-sendiri-di-windows-10-11.webp
+│   │   ├── bahaya-software-bajakan-malware-kerusakan.webp
+│   │   ├── beri-izin-internet-aplikasi-android-windows.webp
+│   │   ├── bersihkan-cache-aplikasi-rusak-error-jaringan.webp
+│   │   ├── cara-agar-penyimpanan-hp-tidak-cepat-penuh.webp
+│   │   ├── cara-atasi-error-0x80070002-di-windows-11-saat-update.webp
+│   │   ├── cara-atasi-error-0x8007000f-device-tidak-berfungsi.webp
+│   │   ├── cara-atasi-error-0x80070020-proses-tidak-bisa-diakses.webp
+│   │   ├── cara-atasi-error-0x8007007e-dll-tidak-ditemukan.webp
+│   │   ├── cara-atasi-fps-drop-di-laptop-lenovo-legion-saat-main-pubg.webp
+│   │   ├── cara-atasi-hp-nge-lag-saat-main-game.webp
+│   │   ├── cara-atasi-laptop-cepat-panas-overheating.webp
+│   │   ├── cara-atasi-wifi-connected-tapi-no-internet-di-windows-11.webp
+│   │   ├── cara-atasi-wifi-tidak-mau-connect-di-xiaomi-redmi-note-12.webp
+│   │   ├── cara-backup-data-sebelum-servis-hp-laptop.webp
+│   │   ├── cara-backup-iphone-ke-pc-tanpa-itunes.webp
+│   │   ├── cara-backup-whatsapp-ke-google-drive-otomatis.webp
+│   │   ├── cara-bersihkan-kipas-laptop-gaming-tanpa-bongkar-total.webp
+│   │   ├── cara-bersihkan-ram-hp-agar-tidak-lemot.webp
+│   │   ├── cara-cek-keaslian-windows-office-laptop.webp
+│   │   ├── cara-fix-err-connection-reset-di-semua-browser.webp
+│   │   ├── cara-fix-err-ssl-protocol-error-website-tidak-bisa-dibuka.webp
+│   │   ├── cara-fix-error-0x80070057-parameter-tidak-benar.webp
+│   │   ├── cara-fix-error-0x80070643-instalasi-gagal-total.webp
+│   │   ├── cara-fix-error-bsod-critical-process-died-windows-10-11.webp
+│   │   ├── cara-fix-error-unmountable-boot-device-windows-11.webp
+│   │   ├── cara-fix-hp-samsung-m14-tidak-bisa-install-aplikasi.webp
+│   │   ├── cara-fix-hp-vivo-y27-lemot-setelah-update.webp
+│   │   ├── cara-fix-hp-xiaomi-redmi-12-wifi-lemot.webp
+│   │   ├── cara-fix-iphone-11-bootloop-setelah-ganti-baterai.webp
+│   │   ├── cara-fix-speaker-hp-infinix-hot-30-tidak-bunyi.webp
+│   │   ├── cara-ganti-thermal-paste-laptop-gaming-dengan-benar.webp
+│   │   ├── cara-gunakan-network-reset-windows-aman.webp
+│   │   ├── cara-hemat-baterai-hp-tahan-seharian.webp
+│   │   ├── cara-install-blackarch-linux-rufus-usb-bootable-2026.webp
+│   │   ├── cara-mempercepat-koneksi-wifi-indihome-di-rumah.webp
+│   │   ├── cara-mengatasi-error-0x8007000d-saat-install-aplikasi.webp
+│   │   ├── cara-mengatasi-error-0x8007000e-out-of-memory.webp
+│   │   ├── cara-mengatasi-error-0xc000007b-aplikasi-tidak-bisa-dibuka.webp
+│   │   ├── cara-mengatasi-hp-oppo-a58-mikrofon-tidak-berfungsi.webp
+│   │   ├── cara-mengatasi-hp-realme-11-pro-kamera-error.webp
+│   │   ├── cara-mengatasi-kamera-blur-di-vivo-v29.webp
+│   │   ├── cara-mengatasi-sinyal-hilang-timbul-samsung-s23.webp
+│   │   ├── cara-meningkatkan-sinyal-hp-tips-praktis.webp
+│   │   ├── cara-merawat-hp-awet-dan-tidak-mudah-rusak.webp
+│   │   ├── cara-optimasi-setting-genshin-impact-laptop-spek-rendah.webp
+│   │   ├── cara-perbaiki-driver-wifi-hilang-windows.webp
+│   │   ├── cara-percepat-koneksi-wifi-di-rumah.webp
+│   │   ├── cara-recover-data-dari-ssd-yang-gagal-boot.webp
+│   │   ├── cara-recover-foto-terhapus-di-hp-android-tanpa-root.webp
+│   │   ├── cara-recover-video-terhapus-di-iphone-tanpa-backup.webp
+│   │   ├── cara-setting-dns-cloudflare-1-1-1-1-di-windows-11.webp
+│   │   ├── cara-undervolting-cpu-laptop-asus-rog-untuk-turunkan-suhu.webp
+│   │   ├── cek-keaslian-windows-office-laptop.webp
+│   │   ├── default.jpg
+│   │   ├── deteksi-wifi-diblokir-isp-router-solusi.webp
+│   │   ├── dns-tidak-merespons-ganti-google-cloudflare.webp
+│   │   ├── emulator-ringan-untuk-pc-low-end-2025-link-resmi.webp
+│   │   ├── emulator-ringan-untuk-pc-low-end-2026-link-resmi.webp
+│   │   ├── fix-error-0x800f0922-windows-10-gagal-install-update.webp
+│   │   ├── fix-error-dpc-watchdog-violation-bsod-laptop.webp
+│   │   ├── fix-error-inaccessible-boot-device-windows-11.webp
+│   │   ├── fix-error-video-tdr-failure-bsod-saat-main-game.webp
+│   │   ├── fix-laptop-acer-predator-shutdown-sendiri-saat-gaming.webp
+│   │   ├── fix-sd-card-korup-tidak-bisa-dibuka-di-hp-android.webp
+│   │   ├── foto-teknisi.webp
+│   │   ├── ft1.webp
+│   │   ├── ganti-mac-address-jaringan-dibatasi-aman.webp
+│   │   ├── google-up-beta-resmi-google-fitur-cara-aktivasi.webp
+│   │   ├── hp-bisa-hotspot-tapi-laptop-tidak-nyambung.webp
+│   │   ├── hp-cepat-panas-saat-pakai-hotspot-solusi.webp
+│   │   ├── hp-terhubung-wifi-tapi-tidak-bisa-internet.webp
+│   │   ├── ip-address-tidak-valid-windows-perbaikan.webp
+│   │   ├── laptop-lemot-setelah-update-windows.webp
+│   │   ├── masalah-roaming-jaringan-hp-stabilkan-sinyal.webp
+│   │   ├── masalah-wifi-hp-samsung-xiaomi-iphone-per-merek.webp
+│   │   ├── penyebab-hp-restart-sendiri-dan-solusinya.webp
+│   │   ├── penyimpanan-penuh-bikin-error-jaringan-hp.webp
+│   │   ├── perbedaan-ssd-dan-hdd-mana-lebih-awet.webp
+│   │   ├── powershell-diagnosa-masalah-wifi-pemula.webp
+│   │   ├── ram-naik-lagi-teknisi-capek-jelasin.webp
+│   │   ├── sharing-wifi-laptop-ke-hp-hotspot-windows.webp
+│   │   ├── solusi-dns-probe-finished-bad-config-chrome-error.webp
+│   │   ├── solusi-error-0x80070005-access-denied-windows-11.webp
+│   │   ├── solusi-error-memory-management-bsod-windows-10.webp
+│   │   ├── solusi-error-system-thread-exception-not-handled.webp
+│   │   ├── solusi-flashdisk-write-protected-tidak-bisa-dihapus.webp
+│   │   ├── solusi-hardisk-bunyi-klik-klik-tidak-terdeteksi.webp
+│   │   ├── solusi-hardisk-external-tidak-terdeteksi-di-windows-11.webp
+│   │   ├── solusi-hp-oppo-reno-8-baterai-cepat-habis.webp
+│   │   ├── solusi-hp-realme-c55-sering-restart-sendiri.webp
+│   │   ├── solusi-hp-samsung-a14-tidak-bisa-terima-otp.webp
+│   │   ├── solusi-hp-samsung-a54-cepat-panas-saat-charging.webp
+│   │   ├── solusi-hp-vivo-v27-fingerprint-error.webp
+│   │   ├── solusi-laptop-asus-tuf-fan-berisik-saat-idle.webp
+│   │   ├── solusi-laptop-bisa-connect-wifi-tapi-tidak-bisa-browsing.webp
+│   │   ├── solusi-laptop-hp-overtone-overheating-main-gta-v.webp
+│   │   ├── solusi-laptop-msi-gaming-cepat-panas-saat-main-valorant.webp
+│   │   ├── solusi-laptop-tidak-bisa-connect-wifi-kantor-802-1x.webp
+│   │   ├── undervolting-cpu-gpu-laptop-gaming-turun-panas.webp
+│   │   ├── whatsapp-instagram-tidak-bisa-terbuka-solusi.webp
+│   │   ├── wifi-terhubung-tapi-tidak-ada-internet-windows.webp
+│   │   ├── windows-11-24h2-fitur-resmi-microsoft.webp
+│   │   └── windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.webp
+│   ├── testimonials/
+│   │   └── rachel-williams.webp
+│   ├── uploads/
+│   ├── ads.txt
+│   ├── android-chrome-192x192.png
+│   ├── android-chrome-512x512.png
+│   ├── android-icon-144x144.png
+│   ├── app-ads.txt
+│   ├── apple-touch-icon.png
+│   ├── atom.xml
+│   ├── BingSiteAuth.xml
+│   ├── browserconfig.xml
+│   ├── default.webp
+│   ├── facebook.svg
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── favicon.ico
+│   ├── foto-teknisi.webp
+│   ├── google08c218f935da0411.html
+│   ├── icon-512x512-maskable.webp
+│   ├── icon-512x512.webp
+│   ├── icon-light-32x32.webp
+│   ├── instagram.svg
+│   ├── llms.txt
+│   ├── logo.webp
+│   ├── manifest.json
+│   ├── og.webp
+│   ├── placeholder-avatar.webp
+│   ├── placeholder-logo.svg
+│   ├── placeholder-logo.webp
+│   ├── placeholder-user.webp
+│   ├── placeholder.svg
+│   ├── placeholder.webp
+│   ├── profiles.webp
+│   ├── robots.txt
+│   ├── rss.xml
+│   ├── sitemap.xml
+│   ├── sw.js
+│   ├── tiktok.svg
+│   ├── whatsapp.svg
+│   └── youtube.svg
+scripts/
+│   ├── seo/
+│   │   ├── generate-all.mjs
+│   │   ├── generate-og-mapping.mjs
+│   │   ├── generate-robots.mjs
+│   │   ├── generate-schema-validation.mjs
+│   │   ├── generate-sitemap.mjs
+│   │   └── validate-frontmatter.mjs
+│   ├── 01-create-tables.sql
+│   ├── 02-enable-rls.sql
+│   ├── 03-seed-data.sql
+│   ├── 04-create-functions.sql
+│   ├── auto-index-articles.ts
+│   ├── check-articles.ps1
+│   ├── compress-images.js
+│   ├── generate-kb.mjs
+│   ├── generate-llms-txt.js
+│   ├── generate-readme.mjs
+│   ├── generate-sw.mjs
+│   ├── importArticles.js
+│   ├── kb-template.md
+│   ├── kompress-webp.ps1
+│   ├── patch-geist.js
+│   ├── pp.mjs
+│   ├── ppp.mjs
+│   ├── seed-articles-direct.ts
+│   ├── seed-articles.sql
+│   ├── seed-authors.ts
+│   ├── setup-auth.ts
+│   ├── setup-knowledge-base.mjs
+│   ├── setup-riznet.ps1
+│   ├── simple-updater.mjs
+│   ├── supabase-admin.ts
+│   ├── update-images-to-webp.ps1
+│   └── validate-env.ts
+supabase/
+│   ├── .temp/
+│   │   ├── cli-latest
+│   │   ├── gotrue-version
+│   │   ├── linked-project.json
+│   │   ├── pooler-url
+│   │   ├── postgres-version
+│   │   ├── project-ref
+│   │   ├── rest-version
+│   │   ├── storage-migration
+│   │   └── storage-version
+│   ├── functions/
+│   │   ├── admin-analytics/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── admin-comments/
+│   │   │   └── index.ts
+│   │   ├── admin-dashboard/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── admin-reviews/
+│   │   │   └── index.ts
+│   │   ├── admin-services/
+│   │   │   └── index.ts
+│   │   ├── admin-users/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── ai-chat/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── careers-api/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── comments/
+│   │   │   └── index.ts
+│   │   ├── community-chat/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── community-discussions/
+│   │   │   └── index.ts
+│   │   ├── feedback/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── fetch-software-image/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── interactions/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── notifications/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── notify-followers/
+│   │   │   └── index.ts
+│   │   ├── reviews-api/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── service-testimonials/
+│   │   │   └── index.ts
+│   │   ├── services/
+│   │   │   ├── .npmrc
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── services-api/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── settings/
+│   │   │   └── index.ts
+│   │   ├── settings-api-keys/
+│   │   │   └── index.ts
+│   │   ├── settings-appearance/
+│   │   │   └── index.ts
+│   │   ├── settings-avatar/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── settings-check-payment/
+│   │   │   └── index.ts
+│   │   ├── settings-create-payment/
+│   │   │   └── index.ts
+│   │   ├── settings-delete-account/
+│   │   │   └── index.ts
+│   │   ├── settings-export-data/
+│   │   │   └── index.ts
+│   │   ├── settings-invoice/
+│   │   │   └── index.ts
+│   │   ├── settings-notifications/
+│   │   │   └── index.ts
+│   │   ├── settings-privacy/
+│   │   │   └── index.ts
+│   │   ├── settings-profile/
+│   │   │   └── index.ts
+│   │   ├── settings-sessions/
+│   │   │   ├── deno.json
+│   │   │   └── index.ts
+│   │   ├── settings-team/
+│   │   │   └── index.ts
+│   │   ├── settings-verify-subscription/
+│   │   │   └── index.ts
+│   │   ├── smooth-action/
+│   │   │   └── index.ts
+│   │   ├── subscribers/
+│   │   │   └── index.ts
+│   │   └── deno.json
+│   └── config.toml
+types/
+│   ├── activity-log.ts
+│   ├── admin.ts
+│   ├── article.ts
+│   ├── auth.ts
+│   ├── comment.ts
+│   ├── css.d.ts
+│   ├── global.d.ts
+│   ├── highlightjs-solidity.d.ts
+│   ├── index.ts
+│   ├── notification.ts
+│   ├── permission.ts
+│   ├── profile.ts
+│   ├── review-vote.ts
+│   ├── review.ts
+│   ├── service.ts
+│   ├── supabase.ts
+│   └── types.ts
+.eslintrc.json
+.gitignore
+.vercelignore
+capacitor.config.ts
+components.json
+deno.json
+fix-auth.ps1
+middleware.ts
+next-env.d.ts
+next.config.mjs
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+postcss.config.js
+README.md
+supabase.exe
+tailwind.config.ts
+tsconfig.json
+tsconfig.tsbuildinfo
+vercel.json
+```
+
+## Database Schema (Supabase PostgreSQL)
+_No migrations detected. Check supabase/migrations/ folder._
+
+## Edge Functions (Supabase)
+Base URL: `https://<project-ref>.supabase.co/functions/v1/`
+
+### `admin-analytics`
+- File: `supabase\functions\admin-analytics\index.ts`
+- Endpoint: `/functions/v1/admin-analytics`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `admin-comments`
+- File: `supabase\functions\admin-comments\index.ts`
+- Endpoint: `/functions/v1/admin-comments`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `admin-dashboard`
+- File: `supabase\functions\admin-dashboard\index.ts`
+- Endpoint: `/functions/v1/admin-dashboard`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `admin-reviews`
+- File: `supabase\functions\admin-reviews\index.ts`
+- Endpoint: `/functions/v1/admin-reviews`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `admin-services`
+- File: `supabase\functions\admin-services\index.ts`
+- Endpoint: `/functions/v1/admin-services`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `admin-users`
+- File: `supabase\functions\admin-users\index.ts`
+- Endpoint: `/functions/v1/admin-users`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `ai-chat`
+- File: `supabase\functions\ai-chat\index.ts`
+- Endpoint: `/functions/v1/ai-chat`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `careers-api`
+- File: `supabase\functions\careers-api\index.ts`
+- Endpoint: `/functions/v1/careers-api`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `comments`
+- File: `supabase\functions\comments\index.ts`
+- Endpoint: `/functions/v1/comments`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `community-chat`
+- File: `supabase\functions\community-chat\index.ts`
+- Endpoint: `/functions/v1/community-chat`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `community-discussions`
+- File: `supabase\functions\community-discussions\index.ts`
+- Endpoint: `/functions/v1/community-discussions`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `feedback`
+- File: `supabase\functions\feedback\index.ts`
+- Endpoint: `/functions/v1/feedback`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `fetch-software-image`
+- File: `supabase\functions\fetch-software-image\index.ts`
+- Endpoint: `/functions/v1/fetch-software-image`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `interactions`
+- File: `supabase\functions\interactions\index.ts`
+- Endpoint: `/functions/v1/interactions`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `notifications`
+- File: `supabase\functions\notifications\index.ts`
+- Endpoint: `/functions/v1/notifications`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `notify-followers`
+- File: `supabase\functions\notify-followers\index.ts`
+- Endpoint: `/functions/v1/notify-followers`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `reviews-api`
+- File: `supabase\functions\reviews-api\index.ts`
+- Endpoint: `/functions/v1/reviews-api`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `service-testimonials`
+- File: `supabase\functions\service-testimonials\index.ts`
+- Endpoint: `/functions/v1/service-testimonials`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `services`
+- File: `supabase\functions\services\index.ts`
+- Endpoint: `/functions/v1/services`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `services-api`
+- File: `supabase\functions\services-api\index.ts`
+- Endpoint: `/functions/v1/services-api`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings`
+- File: `supabase\functions\settings\index.ts`
+- Endpoint: `/functions/v1/settings`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-api-keys`
+- File: `supabase\functions\settings-api-keys\index.ts`
+- Endpoint: `/functions/v1/settings-api-keys`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-appearance`
+- File: `supabase\functions\settings-appearance\index.ts`
+- Endpoint: `/functions/v1/settings-appearance`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-avatar`
+- File: `supabase\functions\settings-avatar\index.ts`
+- Endpoint: `/functions/v1/settings-avatar`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-check-payment`
+- File: `supabase\functions\settings-check-payment\index.ts`
+- Endpoint: `/functions/v1/settings-check-payment`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-create-payment`
+- File: `supabase\functions\settings-create-payment\index.ts`
+- Endpoint: `/functions/v1/settings-create-payment`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-delete-account`
+- File: `supabase\functions\settings-delete-account\index.ts`
+- Endpoint: `/functions/v1/settings-delete-account`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-export-data`
+- File: `supabase\functions\settings-export-data\index.ts`
+- Endpoint: `/functions/v1/settings-export-data`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-invoice`
+- File: `supabase\functions\settings-invoice\index.ts`
+- Endpoint: `/functions/v1/settings-invoice`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-notifications`
+- File: `supabase\functions\settings-notifications\index.ts`
+- Endpoint: `/functions/v1/settings-notifications`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-password`
+- File: `supabase\functions\settings-password\index.ts`
+- Endpoint: `/functions/v1/settings-password`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-privacy`
+- File: `supabase\functions\settings-privacy\index.ts`
+- Endpoint: `/functions/v1/settings-privacy`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-profile`
+- File: `supabase\functions\settings-profile\index.ts`
+- Endpoint: `/functions/v1/settings-profile`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-sessions`
+- File: `supabase\functions\settings-sessions\index.ts`
+- Endpoint: `/functions/v1/settings-sessions`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-team`
+- File: `supabase\functions\settings-team\index.ts`
+- Endpoint: `/functions/v1/settings-team`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `settings-verify-subscription`
+- File: `supabase\functions\settings-verify-subscription\index.ts`
+- Endpoint: `/functions/v1/settings-verify-subscription`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `smooth-action`
+- File: `supabase\functions\smooth-action\index.ts`
+- Endpoint: `/functions/v1/smooth-action`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+### `subscribers`
+- File: `supabase\functions\subscribers\index.ts`
+- Endpoint: `/functions/v1/subscribers`
+- Auth: Requires valid JWT (except public endpoints)
+- Rate Limit: Applied per IP/user
+
+## Page Routes (Next.js App Router)
+- `/` → `app\(main)\page.tsx`
+- `/[slug]` → `app\(main)\[slug]\page.tsx`
+- `/about` → `app\(main)\about\page.tsx`
+- `/account` → `app\(main)\account\page.tsx`
+- `/account/addresses` → `app\(main)\account\addresses\page.tsx`
+- `/account/api` → `app\(main)\account\api\page.tsx`
+- `/account/appearance` → `app\(main)\account\appearance\page.tsx`
+- `/account/billing` → `app\(main)\account\billing\page.tsx`
+- `/account/notifications` → `app\(main)\account\notifications\page.tsx`
+- `/account/privacy` → `app\(main)\account\privacy\page.tsx`
+- `/account/profile` → `app\(main)\account\profile\page.tsx`
+- `/account/security` → `app\(main)\account\security\page.tsx`
+- `/account/sessions` → `app\(main)\account\sessions\page.tsx`
+- `/account/settings` → `app\(main)\account\settings\page.tsx`
+- `/account/team` → `app\(main)\account\team\page.tsx`
+- `/affiliate` → `app\(main)\affiliate\page.tsx`
+- `/artikel` → `app\(main)\artikel\page.tsx`
+- `/artikel/page` → `app\(main)\artikel\page\page.tsx`
+- `/artikel/page/[pageNumber]` → `app\(main)\artikel\page\[pageNumber]\page.tsx`
+- `/auth` → `app\auth\page.tsx`
+- `/auth/verify` → `app\auth\verify\page.tsx`
+- `/auth/verify-email` → `app\auth\verify-email\page.tsx`
+- `/author/[slug]` → `app\(main)\author\[slug]\page.tsx`
+- `/billing` → `app\(main)\billing\page.tsx`
+- `/billing/invoices` → `app\(main)\billing\invoices\page.tsx`
+- `/billing/payment-method` → `app\(main)\billing\payment-method\page.tsx`
+- `/billing/subscription` → `app\(main)\billing\subscription\page.tsx`
+- `/blog` → `app\(main)\blog\page.tsx`
+- `/careers` → `app\(main)\careers\page.tsx`
+- `/cart` → `app\(main)\cart\page.tsx`
+- `/checkout` → `app\(main)\checkout\page.tsx`
+- `/checkout/address` → `app\(main)\checkout\address\page.tsx`
+- `/checkout/payment` → `app\(main)\checkout\payment\page.tsx`
+- `/checkout/review` → `app\(main)\checkout\review\page.tsx`
+- `/checkout/success` → `app\(main)\checkout\success\page.tsx`
+- `/community` → `app\(main)\community\page.tsx`
+- `/contact` → `app\(main)\contact\page.tsx`
+- `/dashboard` → `app\dashboard\page.tsx`
+- `/dashboard/admin` → `app\dashboard\admin\page.tsx`
+- `/dashboard/admin/activity` → `app\dashboard\admin\activity\page.tsx`
+- `/dashboard/admin/analytics` → `app\dashboard\admin\analytics\page.tsx`
+- `/dashboard/admin/announcements` → `app\dashboard\admin\announcements\page.tsx`
+- `/dashboard/admin/careers` → `app\dashboard\admin\careers\page.tsx`
+- `/dashboard/admin/comments` → `app\dashboard\admin\comments\page.tsx`
+- `/dashboard/admin/database` → `app\dashboard\admin\database\page.tsx`
+- `/dashboard/admin/feedback` → `app\dashboard\admin\feedback\page.tsx`
+- `/dashboard/admin/maintenance` → `app\dashboard\admin\maintenance\page.tsx`
+- `/dashboard/admin/notifications` → `app\dashboard\admin\notifications\page.tsx`
+- `/dashboard/admin/orders` → `app\dashboard\admin\orders\page.tsx`
+- `/dashboard/admin/promos` → `app\dashboard\admin\promos\page.tsx`
+- `/dashboard/admin/revenue` → `app\dashboard\admin\revenue\page.tsx`
+- `/dashboard/admin/reviews` → `app\dashboard\admin\reviews\page.tsx`
+- `/dashboard/admin/services` → `app\dashboard\admin\services\page.tsx`
+- `/dashboard/admin/settings` → `app\dashboard\admin\settings\page.tsx`
+- `/dashboard/admin/subscriptions` → `app\dashboard\admin\subscriptions\page.tsx`
+- `/dashboard/admin/users` → `app\dashboard\admin\users\page.tsx`
+- `/dashboard/billing` → `app\dashboard\billing\page.tsx`
+- `/dashboard/notifications/permissions` → `app\dashboard\notifications\permissions\page.tsx`
+- `/dashboard/orders` → `app\dashboard\orders\page.tsx`
+- `/dashboard/subscriptions` → `app\dashboard\subscriptions\page.tsx`
+- `/dashboard/tracking` → `app\dashboard\tracking\page.tsx`
+- `/dashboard/workspace` → `app\dashboard\workspace\page.tsx`
+- `/demo` → `app\(main)\demo\page.tsx`
+- `/demo/ecommerce-pro` → `app\(main)\demo\ecommerce-pro\page.tsx`
+- `/demo/personal-site` → `app\(main)\demo\personal-site\page.tsx`
+- `/demo/saas-platform` → `app\(main)\demo\saas-platform\page.tsx`
+- `/docs` → `app\(main)\docs\page.tsx`
+- `/docs/api` → `app\(main)\docs\api\page.tsx`
+- `/docs/api/auth` → `app\(main)\docs\api\auth\page.tsx`
+- `/docs/api/endpoints` → `app\(main)\docs\api\endpoints\page.tsx`
+- `/docs/booking` → `app\(main)\docs\booking\page.tsx`
+- `/docs/quick-start` → `app\(main)\docs\quick-start\page.tsx`
+- `/docs/services` → `app\(main)\docs\services\page.tsx`
+- `/docs/services/data-recovery` → `app\(main)\docs\services\data-recovery\page.tsx`
+- `/docs/services/laptop` → `app\(main)\docs\services\laptop\page.tsx`
+- `/docs/services/smartphone` → `app\(main)\docs\services\smartphone\page.tsx`
+- `/docs/support` → `app\(main)\docs\support\page.tsx`
+- `/docs/troubleshooting` → `app\(main)\docs\troubleshooting\page.tsx`
+- `/docs/warranty` → `app\(main)\docs\warranty\page.tsx`
+- `/downloads` → `app\(main)\downloads\page.tsx`
+- `/faq` → `app\(main)\faq\page.tsx`
+- `/features` → `app\(main)\features\page.tsx`
+- `/follow` → `app\(main)\follow\page.tsx`
+- `/garansi` → `app\(main)\garansi\page.tsx`
+- `/help` → `app\(main)\help\page.tsx`
+- `/id` → `app\(main)\id\page.tsx`
+- `/integration` → `app\(main)\integration\page.tsx`
+- `/legal` → `app\legal\page.tsx`
+- `/legal/accessibility` → `app\legal\accessibility\page.tsx`
+- `/legal/affiliate-disclosure` → `app\legal\affiliate-disclosure\page.tsx`
+- `/legal/cookie` → `app\legal\cookie\page.tsx`
+- `/legal/copyright` → `app\legal\copyright\page.tsx`
+- `/legal/disclaimer` → `app\legal\disclaimer\page.tsx`
+- `/legal/dmca` → `app\legal\dmca\page.tsx`
+- `/legal/editorial-policy` → `app\legal\editorial-policy\page.tsx`
+- `/legal/privacy` → `app\legal\privacy\page.tsx`
+- `/legal/refund-policy` → `app\legal\refund-policy\page.tsx`
+- `/legal/security` → `app\legal\security\page.tsx`
+- `/legal/terms` → `app\legal\terms\page.tsx`
+- `/login` → `app\login\page.tsx`
+- `/marketing` → `app\(main)\marketing\page.tsx`
+- `/not-found` → `app\(main)\not-found\page.tsx`
+- `/offline` → `app\(main)\offline\page.tsx`
+- `/orders` → `app\(main)\orders\page.tsx`
+- `/orders/[id]` → `app\(main)\orders\[id]\page.tsx`
+- `/press` → `app\(main)\press\page.tsx`
+- `/pricing` → `app\(main)\pricing\page.tsx`
+- `/reviews` → `app\(main)\reviews\page.tsx`
+- `/search` → `app\(main)\search\page.tsx`
+- `/services` → `app\(main)\services\page.tsx`
+- `/shop` → `app\(main)\shop\page.tsx`
+- `/shop/category/[slug]` → `app\(main)\shop\category\[slug]\page.tsx`
+- `/shop/product/[slug]` → `app\(main)\shop\product\[slug]\page.tsx`
+- `/shop/search` → `app\(main)\shop\search\page.tsx`
+- `/shop/wishlist` → `app\(main)\shop\wishlist\page.tsx`
+- `/signup` → `app\signup\page.tsx`
+- `/sitemap` → `app\sitemap\page.tsx`
+- `/status` → `app\(main)\status\page.tsx`
+- `/subscribe` → `app\(main)\subscribe\page.tsx`
+- `/support` → `app\(main)\support\page.tsx`
+- `/testimoni` → `app\(main)\testimoni\page.tsx`
+- `/testimonials-world` → `app\(main)\testimonials-world\page.tsx`
+- `/tracking` → `app\(main)\tracking\page.tsx`
+- `/troubleshooting` → `app\(main)\troubleshooting\page.tsx`
+- `/tutorials` → `app\(main)\tutorials\page.tsx`
+- `/tutorials/[slug]` → `app\(main)\tutorials\[slug]\page.tsx`
+- `/update-news` → `app\(main)\update-news\page.tsx`
+- `/why-choose-riznet` → `app\(main)\why-choose-riznet\page.tsx`
+
+## API Routes
+_No API routes detected._
+
+## Key UI Components
+- `admin-badge` → `components\admin-badge.tsx`
+- `AdminGuard` → `components\AdminGuard.tsx`
+- `AuthGuard` → `components\AuthGuard.tsx`
+- `AuthorBio` → `components\author\AuthorBio.tsx`
+- `ClientNavbar` → `components\ClientNavbar.tsx`
+- `comment-section-dynamic` → `components\comment-section\comment-section-dynamic.tsx`
+- `comment-section-wrapper` → `components\comment-section\comment-section-wrapper.tsx`
+- `comment-section` → `components\comment-section\comment-section.tsx`
+- `CommentCard` → `components\comment-section\CommentCard.tsx`
+- `CommentForm` → `components\comment-section\CommentForm.tsx`
+- `CommentList` → `components\comment-section\CommentList.tsx`
+- `useCommentActions` → `components\comment-section\hooks\useCommentActions.ts`
+- `useComments` → `components\comment-section\hooks\useComments.ts`
+- `Footer` → `components\common\Footer.tsx`
+- `Navbar` → `components\common\Navbar.tsx`
+- `DashboardLayout` → `components\dashboard\layout\DashboardLayout.tsx`
+- `footer` → `components\footer.tsx`
+- `navbar` → `components\navbar.tsx`
+- `PricingFooter` → `components\pricing\PricingFooter.tsx`
+
+## Core System Architecture
+
+### Comment System
+- **Architecture**: Nested replies (unlimited depth), optimistic updates, real-time via Supabase Realtime
+- **Tables**: `article_comments`, `comment_likes`, `comment_reports`, `admin_comment_actions`
+- **Edge Function**: `comments` (GET, POST, PATCH, DELETE) with rate limiting
+- **Features**: Toxic content detection, admin moderation (pin/highlight/delete), anonymous commenting option
+- **Hooks**: `useComments`, `useCommentActions`, `useToast`
+
+### Authentication & Authorization
+- **Providers**: Email/Password, Google, Facebook, GitHub, Apple OAuth
+- **Flow**: OAuth init → Redirect → `/auth/callback` → Profile sync (preserves RBAC role) → Session established
+- **RBAC Roles**: `user`, `admin`, `super_admin`
+- **Primary Admin**: `rizelwinhaner@gmail.com`
+- **Hooks**: `useAuth`, `useUser`, `useSocialAuth`, `useDeepLinkAuth`
+- **Security**: JWT rotation, session invalidation on password change, IP-based rate limiting
+
+### Admin Dashboard
+- **Route**: `/dashboard` (protected by middleware + server-side role check)
+- **Features**: Analytics charts, user management, content moderation, system health monitoring, audit logs
+- **Components**: `DashboardLayout`, `Sidebar`, `StatBox`, `DataTable`, `GlassCard`
+
+### E-Commerce Flow
+- **Cart**: Persistent via localStorage + Supabase sync for logged-in users
+- **Checkout**: Multi-step (Address → Payment → Review → Success)
+- **Payment**: Stripe integration with webhook verification
+- **Orders**: Protected route, visible only to order owner or admin
+
+## Environment Variables Reference
+⚠️ **NEVER expose actual values. Use this template for reference only.**
+
+```env
+# ============================================
+# ENVIRONMENT VARIABLES TEMPLATE
+# ⚠️ NEVER commit actual values to version control
+# ============================================
+
+# ADMIN & CONFIGURATION
+ADMIN_EMAIL="your-admin@email.com"
+
+# SUPABASE (Backend & Database)
+NEXT_PUBLIC_SUPABASE_ANON_KEY="sb-anon-key-here"
+NEXT_PUBLIC_SUPABASE_URL="https://your-project.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY="sb-service-role-key-here"
+
+# FIREBASE (Web App)
+NEXT_PUBLIC_FIREBASE_API_KEY="firebase-api-key"
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your-app.firebaseapp.com"
+NEXT_PUBLIC_FIREBASE_PROJECT_ID="your-project-id"
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="your-app.appspot.com"
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="123456789"
+NEXT_PUBLIC_FIREBASE_APP_ID="1:123456789:web:abcdef"
+NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="G-XXXXXXXXXX"
+NEXT_PUBLIC_FIREBASE_VAPID_KEY="vapid-key-here"
+
+# AI & API KEYS
+GROQ_API_KEY="groq-key-here"
+GEMINI_API_KEY="gemini-key-here"
+
+# VERCEL SERVICES
+BLOB_READ_WRITE_TOKEN="vercel-blob-token"
+EDGE_CONFIG="https://edge-config.vercel.com/xxxxxxxx"
+
+# COMMUNICATION
+NEXT_PUBLIC_WHATSAPP_LINK="https://wa.me/628xxxxxxxxxx"
+TWILIO_ACCOUNT_SID="ACxxxxxxxxxxxx"
+TWILIO_AUTH_TOKEN="twilio-auth-token"
+TWILIO_PHONE_NUMBER="+628xxxxxxxxxx"
+
+# SITE CONFIGURATION
+NEXT_PUBLIC_SITE_URL="https://riznetofficial.com"
+
+# GOOGLE SERVICES
+GOOGLE_CLIENT_ID="google-client-id.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="google-client-secret"
+GOOGLE_SHEETS_SUBSCRIBE_ID="sheet-id-here"
+GOOGLE_SHEETS_FEEDBACK_ID="sheet-id-here"
+
+# ANALYTICS
+NEXT_PUBLIC_GA_ID="G-XXXXXXXXXX"
+NEXT_PUBLIC_VERCEL_ANALYTICS_ID="vercel-analytics-id"
+
+# SECURITY & AUTH
+NEXTAUTH_URL="https://riznetofficial.com"
+JWT_SECRET="generate-with-openssl-rand-base64-32"
+IP_HASH_SALT="random-salt-string"
+NEXT_PUBLIC_JWT_SECRET="public-jwt-secret"
+VAPID_PRIVATE_KEY="vapid-private-key"
+VAPID_SUBJECT="mailto:admin@riznetofficial.com"
+
+# PAYMENT (If applicable)
+STRIPE_SECRET_KEY="sk_live_xxxxxxxxxxxx"
+STRIPE_PUBLISHABLE_KEY="pk_live_xxxxxxxxxxxx"
+STRIPE_WEBHOOK_SECRET="whsec_xxxxxxxxxxxx"
+
+# EMAIL SERVICE
+RESEND_API_KEY="re_xxxxxxxxxxxx"
+SMTP_HOST="smtp.provider.com"
+SMTP_PORT="587"
+SMTP_USER="noreply@riznetofficial.com"
+SMTP_PASSWORD="smtp-password"
+
+# STORAGE
+UPLOADTHING_SECRET="ut_secret_xxxxxxxxxxxx"
+UPLOADTHING_APP_ID="ut_app_xxxxxxxxxxxx"
+
+# FEATURE FLAGS
+NODE_ENV="production"
+NEXT_PUBLIC_APP_NAME="Riz.Net Official"
+NEXT_PUBLIC_APP_VERSION="0.6.4"
+```
+
+## Development Conventions
+1. **Naming**: Components PascalCase, hooks useCamelCase, files kebab-case
+2. **Imports**: Absolute imports via `@/*` alias. Group: React → Next → Lib → Components → UI → Styles
+3. **Error Handling**: Try-catch in server actions. User-friendly error messages. Logging to Supabase audit table.
+4. **Testing**: Unit tests for utils/hooks. Integration tests for API routes. E2E for critical flows.
+5. **Git Commits**: Conventional commits format (`feat:`, `fix:`, `chore:`, etc.)
+
+## Deployment Pipeline
+1. Push to main → Vercel auto-deploy preview
+2. Manual approval → Production deploy
+3. Post-deploy: Run SEO generation script, verify sitemap, check GSC
+4. Rollback: Vercel instant rollback available
+
+---
+_Generated by `scripts/generate-llms-txt.js` on 03/09/2026, 23.35.18_
+© 2021–2026 Riz.Net Official. All rights reserved.
+⚠️ CONFIDENTIAL: Do not share outside authorized development team._

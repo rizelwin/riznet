@@ -1,19 +1,6 @@
 #!/usr/bin/env node
-/**
- * Service Worker Generator - Riz.Net Official
- * 
- * Generates production-ready service worker with:
- * - Version-based cache invalidation
- * - Smart caching strategies
- * - Offline fallback
- * - Cache size management
- * - Update notifications
- * 
- * Usage:
- *   node scripts/generate-sw.mjs [--force]
- */
 
-import { writeFile, mkdir, readFile } from 'fs/promises';
+import { writeFile, mkdir, readFile, readdir } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
@@ -35,12 +22,27 @@ const CONFIG = {
   coreAssets: [
     '/',
     '/offline',
+    '/not-found',
     '/favicon.ico',
-    '/favicon-192x192.png',
-    '/favicon-512x512.png',
+    '/favicon-16x16.png',
+    '/favicon-32x32.png',
+    '/android-chrome-192x192.png',
+    '/android-chrome-512x512.png',
+    '/android-icon-144x144.png',
     '/apple-touch-icon.png',
-    '/icon.svg',
-    '/og/default.jpg',
+    '/icon-512x512-maskable.webp',
+    '/icon-512x512.webp',
+    '/icon-light-32x32.webp',
+    '/logo.webp',
+    '/og.webp',
+    '/default.webp',
+    '/manifest.json',
+    '/assets/logo.webp',
+    '/placeholder.webp',
+    '/placeholder.svg',
+    '/placeholder-avatar.webp',
+    '/placeholder-logo.webp',
+    '/placeholder-user.webp',
   ],
   
   fontPatterns: [
@@ -48,9 +50,23 @@ const CONFIG = {
     '/fonts/GeistMono/webfonts/*.woff2',
   ],
   
+  ogImagePatterns: [
+    '/og/*.webp',
+  ],
+  
+  iconPatterns: [
+    '/icons/*.svg',
+    '/icons/*.webp',
+  ],
+  
   cacheFirstPatterns: [
     '/_next/static/',
     '/fonts/',
+    '/icons/',
+    '/assets/',
+    '/images/',
+    '/og/',
+    '/testimonials/',
     '.png',
     '.jpg',
     '.jpeg',
@@ -61,12 +77,17 @@ const CONFIG = {
     '.woff2',
     '.ttf',
     '.eot',
+    '.otf',
   ],
   
   networkFirstPatterns: [
     '/api/',
-    '/article/',
+    '/artikel/',
     '/blog/',
+    '/tutorials/',
+    '/reviews/',
+    '/community/',
+    '/docs/',
   ],
   
   swrPatterns: [
@@ -77,10 +98,33 @@ const CONFIG = {
     'fonts.googleapis.com',
     'fonts.gstatic.com',
     'pagead2.googlesyndication.com',
+    'googleads.g.doubleclick.net',
+    'adservice.google.com',
   ],
   
-  maxCacheSizeMB: 50,
-  maxItemsPerCache: 100,
+  authRoutes: [
+    '/login',
+    '/callback',
+    '/auth',
+    '/api/auth',
+    '/oauth',
+    '/signup',
+    '/register',
+    '/reset-password',
+  ],
+  
+  privateRoutes: [
+    '/account/',
+    '/dashboard/',
+    '/cart/',
+    '/checkout/',
+    '/orders/',
+    '/billing/',
+    '/admin/',
+  ],
+  
+  maxCacheSizeMB: 100,
+  maxItemsPerCache: 200,
   
   offlinePage: '/offline',
   
@@ -118,7 +162,6 @@ const log = {
   error: (msg) => console.error(`\x1b[31m✗\x1b[0m ${msg}`),
 };
 
-// ===== UTILITIES =====
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -133,107 +176,135 @@ function generatePatternRegex(patterns) {
   }).join(' || ');
 }
 
-async function detectFontFiles() {
-  const fonts = [];
+async function detectFilesInPattern(pattern) {
+  const files = [];
   const publicDir = join(ROOT, 'public');
   
-  for (const pattern of CONFIG.fontPatterns) {
-    const [basePath, filePattern] = pattern.split('*');
-    const fullPath = join(publicDir, basePath);
-    
-    if (existsSync(fullPath)) {
-      try {
-        const { readdir } = await import('fs/promises');
-        const files = await readdir(fullPath);
-        const ext = filePattern.replace('.', '');
-        
-        files
-          .filter(f => f.endsWith(ext))
-          .forEach(f => {
-            fonts.push(`/fonts/${basePath.split('/fonts/')[1]}${f}`);
-          });
-      } catch (err) {
-        log.warn(`Could not read font directory: ${basePath}`);
-      }
+  const [basePath, filePattern] = pattern.split('*');
+  const fullPath = join(publicDir, basePath);
+  
+  if (existsSync(fullPath)) {
+    try {
+      const dirFiles = await readdir(fullPath);
+      const ext = filePattern.replace('.', '');
+      
+      dirFiles
+        .filter(f => f.endsWith(ext))
+        .forEach(f => {
+          const cleanBase = basePath.startsWith('/') ? basePath : `/${basePath}`;
+          files.push(`${cleanBase}${f}`);
+        });
+    } catch (err) {
+      log.warn(`Could not read directory: ${basePath}`);
     }
   }
   
-  return fonts;
+  return files;
+}
+
+async function detectDynamicAssets() {
+  const allAssets = [];
+  
+  for (const pattern of CONFIG.fontPatterns) {
+    const fonts = await detectFilesInPattern(pattern);
+    allAssets.push(...fonts);
+  }
+  
+  for (const pattern of CONFIG.ogImagePatterns) {
+    const ogImages = await detectFilesInPattern(pattern);
+    allAssets.push(...ogImages);
+  }
+  
+  for (const pattern of CONFIG.iconPatterns) {
+    const icons = await detectFilesInPattern(pattern);
+    allAssets.push(...icons);
+  }
+  
+  return allAssets;
 }
 
 async function generateServiceWorker() {
   log.info('Generating Service Worker...');
   
   const version = await CONFIG.getVersion();
-  const fonts = await detectFontFiles();
-  const coreAssets = [...CONFIG.coreAssets, ...fonts];
+  const dynamicAssets = await detectDynamicAssets();
+  const coreAssets = [...CONFIG.coreAssets, ...dynamicAssets];
+  
+  const uniqueCoreAssets = [...new Set(coreAssets)];
   
   log.info(`Version: ${version}`);
-  log.info(`Core assets: ${coreAssets.length} files`);
+  log.info(`Core assets: ${uniqueCoreAssets.length} files`);
+  log.info(`  • Static: ${CONFIG.coreAssets.length}`);
+  log.info(`  • Dynamic: ${dynamicAssets.length}`);
   
   const cacheFirstConditions = generatePatternRegex(CONFIG.cacheFirstPatterns);
   const networkFirstConditions = generatePatternRegex(CONFIG.networkFirstPatterns);
   const swrConditions = generatePatternRegex(CONFIG.swrPatterns);
   
   const externalDomains = CONFIG.externalCacheDomains.map(d => `'${d}'`).join(', ');
+  const authRoutes = CONFIG.authRoutes.map(r => `'${r}'`).join(', ');
+  const privateRoutes = CONFIG.privateRoutes.map(r => `'${r}'`).join(', ');
   
-  const swContent = `/**
- * Service Worker - Riz.Net Official
- * Version: ${version}
- * Generated: ${new Date().toISOString()}
- * 
- * Caching Strategies:
- * - Cache-first: Static assets (images, fonts, CSS, JS)
- * - Network-first: API calls, dynamic content
- * - Stale-while-revalidate: Data that changes occasionally
- */
-
-const CACHE_VERSION = '${version}';
+  const swContent = `const CACHE_VERSION = '${version}';
 const CACHE_NAME = \`riznet-v\${CACHE_VERSION}\`;
 const RUNTIME_CACHE = 'riznet-runtime';
+const EXTERNAL_CACHE = 'riznet-external';
+const NOTIFICATION_CACHE = 'riznet-notifications';
 
-const CORE_ASSETS = ${JSON.stringify(coreAssets, null, 2)};
+const CORE_ASSETS = ${JSON.stringify(uniqueCoreAssets, null, 2)};
 
-const MAX_CACHE_SIZE = ${CONFIG.maxCacheSizeMB} * 1024 * 1024; // ${CONFIG.maxCacheSizeMB}MB
+const MAX_CACHE_SIZE = ${CONFIG.maxCacheSizeMB} * 1024 * 1024;
 const MAX_ITEMS_PER_CACHE = ${CONFIG.maxItemsPerCache};
 
 const EXTERNAL_CACHE_DOMAINS = [${externalDomains}];
 
-// ===== INSTALL =====
+const AUTH_ROUTES = [${authRoutes}];
+const PRIVATE_ROUTES = [${privateRoutes}];
+
 self.addEventListener('install', (event) => {
   console.log('[SW] Installing version', CACHE_VERSION);
-  self.skipWaiting(); // Activate immediately
+  self.skipWaiting();
   
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
-        console.log('[SW] Caching core assets');
-        return cache.addAll(CORE_ASSETS);
+        console.log('[SW] Caching ${uniqueCoreAssets.length} core assets');
+        const batchSize = 10;
+        const batches = [];
+        for (let i = 0; i < CORE_ASSETS.length; i += batchSize) {
+          batches.push(CORE_ASSETS.slice(i, i + batchSize));
+        }
+        
+        return batches.reduce((promise, batch) => {
+          return promise.then(() => cache.addAll(batch).catch((err) => {
+            console.warn('[SW] Failed to cache batch:', err);
+            return Promise.resolve();
+          }));
+        }, Promise.resolve());
       })
       .then(() => {
         console.log('[SW] Core assets cached successfully');
       })
       .catch((err) => {
         console.warn('[SW] Failed to cache some assets:', err);
-        // Continue even if some assets fail
         return Promise.resolve();
       })
   );
 });
 
-// ===== ACTIVATE =====
 self.addEventListener('activate', (event) => {
   console.log('[SW] Activating version', CACHE_VERSION);
   
   event.waitUntil(
     Promise.all([
-      // Clean up old caches
       caches.keys().then((cacheNames) => {
         return Promise.all(
           cacheNames
             .filter((cacheName) => {
               return cacheName !== CACHE_NAME && 
                      cacheName !== RUNTIME_CACHE &&
+                     cacheName !== EXTERNAL_CACHE &&
+                     cacheName !== NOTIFICATION_CACHE &&
                      cacheName.startsWith('riznet-');
             })
             .map((cacheName) => {
@@ -243,10 +314,8 @@ self.addEventListener('activate', (event) => {
         );
       }),
       
-      // Claim all clients immediately
       self.clients.claim(),
       
-      // Notify all clients about update
       self.clients.matchAll().then((clients) => {
         clients.forEach((client) => {
           client.postMessage({
@@ -259,35 +328,43 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// ===== CACHE SIZE MANAGEMENT =====
 async function limitCacheSize(cacheName, maxItems) {
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
   
   if (keys.length > maxItems) {
-    // Delete oldest entries
     const toDelete = keys.slice(0, keys.length - maxItems);
     await Promise.all(toDelete.map((key) => cache.delete(key)));
     console.log(\`[SW] Cleaned up \${toDelete.length} old entries from \${cacheName}\`);
   }
 }
 
-// ===== FETCH HANDLER =====
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   
-  // Only handle GET requests
   if (request.method !== 'GET') {
     return;
   }
   
-  // Ignore non-HTTP(S) requests
   if (!url.protocol.startsWith('http')) {
     return;
   }
   
-  // Handle external requests
+  const hasOAuthParams = url.searchParams.has('code') || 
+                         url.searchParams.has('error') || 
+                         url.searchParams.has('state');
+  
+  if (AUTH_ROUTES.some(route => url.pathname.startsWith(route)) || hasOAuthParams) {
+    console.log('[SW] Skipping auth/OAuth request:', url.pathname);
+    return;
+  }
+  
+  if (PRIVATE_ROUTES.some(route => url.pathname.startsWith(route))) {
+    console.log('[SW] Skipping private route:', url.pathname);
+    return;
+  }
+  
   if (url.origin !== self.location.origin) {
     if (EXTERNAL_CACHE_DOMAINS.includes(url.hostname)) {
       event.respondWith(cacheFirstExternal(request));
@@ -295,7 +372,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   
-  // Determine caching strategy based on URL
   if (${cacheFirstConditions}) {
     event.respondWith(cacheFirst(request));
   } else if (${networkFirstConditions}) {
@@ -303,14 +379,10 @@ self.addEventListener('fetch', (event) => {
   } else if (${swrConditions}) {
     event.respondWith(staleWhileRevalidate(request));
   } else {
-    // Default: network-first with offline fallback
     event.respondWith(networkFirstWithOffline(request));
   }
 });
 
-// ===== CACHING STRATEGIES =====
-
-// Cache-first: Try cache, fallback to network
 async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) {
@@ -328,7 +400,6 @@ async function cacheFirst(request) {
   } catch (err) {
     console.error('[SW] Cache-first failed:', err);
     
-    // Fallback to offline page for navigation requests
     if (request.destination === 'document') {
       return caches.match('${CONFIG.offlinePage}');
     }
@@ -337,7 +408,6 @@ async function cacheFirst(request) {
   }
 }
 
-// Network-first: Try network, fallback to cache
 async function networkFirst(request) {
   try {
     const networkResponse = await fetch(request);
@@ -357,7 +427,6 @@ async function networkFirst(request) {
       return cached;
     }
     
-    // Fallback to offline page for navigation requests
     if (request.destination === 'document') {
       return caches.match('${CONFIG.offlinePage}');
     }
@@ -366,7 +435,6 @@ async function networkFirst(request) {
   }
 }
 
-// Network-first with offline fallback
 async function networkFirstWithOffline(request) {
   try {
     const networkResponse = await fetch(request);
@@ -391,7 +459,6 @@ async function networkFirstWithOffline(request) {
   }
 }
 
-// Stale-while-revalidate: Return cache immediately, update in background
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(RUNTIME_CACHE);
   const cached = await cache.match(request);
@@ -406,12 +473,10 @@ async function staleWhileRevalidate(request) {
     return null;
   });
   
-  // Return cache immediately if available
   if (cached) {
     return cached;
   }
   
-  // Wait for network if no cache
   const networkResponse = await networkPromise;
   if (networkResponse) {
     return networkResponse;
@@ -424,9 +489,8 @@ async function staleWhileRevalidate(request) {
   return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
 }
 
-// Cache-first for external resources
 async function cacheFirstExternal(request) {
-  const cacheName = \`external-\${new URL(request.url).hostname}\`;
+  const cacheName = EXTERNAL_CACHE;
   const cached = await caches.match(request);
   
   if (cached) {
@@ -438,6 +502,7 @@ async function cacheFirstExternal(request) {
     if (response && response.status === 200) {
       const cache = await caches.open(cacheName);
       await cache.put(request, response.clone());
+      await limitCacheSize(cacheName, MAX_ITEMS_PER_CACHE);
     }
     return response;
   } catch (err) {
@@ -446,7 +511,231 @@ async function cacheFirstExternal(request) {
   }
 }
 
-// ===== MESSAGE HANDLER =====
+self.addEventListener('push', (event) => {
+  if (!event.data) {
+    console.warn('[SW] Push event has no data');
+    return;
+  }
+
+  let data;
+  try {
+    data = event.data.json();
+  } catch (err) {
+    console.error('[SW] Failed to parse push data:', err);
+    data = {
+      title: 'Notification',
+      body: event.data.text(),
+      type: 'info',
+    };
+  }
+
+  const notificationId = data.id || \`notif-\${Date.now()}\`;
+  const timestamp = new Date().toISOString();
+
+  const options = {
+    body: data.body || data.message || '',
+    icon: data.icon || '/icon-512x512.webp',
+    badge: data.badge || '/icon-512x512-maskable.webp',
+    vibrate: [200, 100, 200, 100, 200],
+    tag: data.tag || notificationId,
+    requireInteraction: data.require_interaction !== false,
+    silent: data.silent || false,
+    renotify: data.renotify || false,
+    data: {
+      ...data.data,
+      id: notificationId,
+      type: data.type || 'info',
+      link: data.link || data.url || '/dashboard',
+      timestamp: timestamp,
+    },
+    actions: data.actions || [
+      {
+        action: 'view',
+        title: 'View',
+        icon: '/icon-512x512.webp',
+      },
+      {
+        action: 'close',
+        title: 'Close',
+        icon: '/icon-512x512.webp',
+      },
+    ],
+  };
+
+  const notificationPromise = self.registration.showNotification(
+    data.title || 'New Notification',
+    options
+  );
+
+  const cachePromise = caches.open(NOTIFICATION_CACHE).then(async (cache) => {
+    await cache.put(
+      new Request(\`/notification/\${notificationId}\`),
+      new Response(JSON.stringify({
+        id: notificationId,
+        title: data.title || 'New Notification',
+        body: data.body || data.message || '',
+        type: data.type || 'info',
+        link: data.link || data.url || '/dashboard',
+        timestamp: timestamp,
+        is_read: false,
+      }))
+    );
+    await limitCacheSize(NOTIFICATION_CACHE, 50);
+  });
+
+  const broadcastPromise = self.clients.matchAll().then((clients) => {
+    clients.forEach((client) => {
+      client.postMessage({
+        type: 'NEW_NOTIFICATION',
+        notification: {
+          id: notificationId,
+          title: data.title || 'New Notification',
+          body: data.body || data.message || '',
+          type: data.type || 'info',
+          link: data.link || data.url || '/dashboard',
+          timestamp: timestamp,
+        },
+      });
+    });
+  });
+
+  event.waitUntil(
+    Promise.all([notificationPromise, cachePromise, broadcastPromise])
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+
+  const notificationData = event.notification.data || {};
+  const action = event.action || 'view';
+  const urlToOpen = notificationData.link || '/dashboard';
+  const notificationId = notificationData.id;
+
+  if (action === 'close') {
+    event.waitUntil(
+      trackNotificationAction(notificationId, 'closed')
+    );
+    return;
+  }
+
+  const clickPromise = trackNotificationAction(notificationId, 'clicked', urlToOpen);
+
+  const windowPromise = clients.matchAll({
+    type: 'window',
+    includeUncontrolled: true,
+  }).then((clientList) => {
+    for (let i = 0; i < clientList.length; i++) {
+      const client = clientList[i];
+      if (client.url && client.url.includes(urlToOpen) && 'focus' in client) {
+        return client.focus();
+      }
+    }
+    
+    for (let i = 0; i < clientList.length; i++) {
+      const client = clientList[i];
+      if ('focus' in client) {
+        client.postMessage({
+          type: 'NOTIFICATION_CLICKED',
+          notification: notificationData,
+          action: action,
+        });
+        return client.focus();
+      }
+    }
+    
+    if (clients.openWindow) {
+      return clients.openWindow(urlToOpen);
+    }
+  });
+
+  event.waitUntil(Promise.all([clickPromise, windowPromise]));
+});
+
+self.addEventListener('notificationclose', (event) => {
+  const notificationData = event.notification.data || {};
+  const notificationId = notificationData.id;
+
+  event.waitUntil(
+    trackNotificationAction(notificationId, 'dismissed')
+  );
+});
+
+async function trackNotificationAction(notificationId, action, url) {
+  if (!notificationId) return;
+
+  try {
+    const cache = await caches.open(NOTIFICATION_CACHE);
+    const request = new Request(\`/notification/\${notificationId}\`);
+    const response = await cache.match(request);
+    
+    if (response) {
+      const data = await response.json();
+      data.is_read = action === 'clicked';
+      data.action = action;
+      data.action_timestamp = new Date().toISOString();
+      if (url) data.clicked_url = url;
+      
+      await cache.put(
+        request,
+        new Response(JSON.stringify(data))
+      );
+    }
+
+    self.clients.matchAll().then((clients) => {
+      clients.forEach((client) => {
+        client.postMessage({
+          type: 'NOTIFICATION_ACTION',
+          notificationId: notificationId,
+          action: action,
+          url: url,
+        });
+      });
+    });
+  } catch (err) {
+    console.error('[SW] Failed to track notification action:', err);
+  }
+}
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  console.log('[SW] Push subscription changed');
+
+  const resubscribePromise = (async () => {
+    try {
+      const newSubscription = await self.registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: event.oldSubscription?.options?.applicationServerKey,
+      });
+
+      self.clients.matchAll().then((clients) => {
+        clients.forEach((client) => {
+          client.postMessage({
+            type: 'PUSH_SUBSCRIPTION_CHANGED',
+            subscription: newSubscription.toJSON(),
+          });
+        });
+      });
+
+      return newSubscription;
+    } catch (err) {
+      console.error('[SW] Failed to resubscribe:', err);
+      
+      self.clients.matchAll().then((clients) => {
+        clients.forEach((client) => {
+          client.postMessage({
+            type: 'PUSH_SUBSCRIPTION_FAILED',
+            error: err.message,
+          });
+        });
+      });
+      
+      throw err;
+    }
+  })();
+
+  event.waitUntil(resubscribePromise);
+});
+
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') {
     self.skipWaiting();
@@ -470,6 +759,75 @@ self.addEventListener('message', (event) => {
       })
     );
   }
+  
+  if (event.data === 'GET_VERSION') {
+    event.source.postMessage({
+      type: 'VERSION',
+      version: CACHE_VERSION,
+    });
+  }
+
+  if (event.data && event.data.type === 'GET_NOTIFICATIONS') {
+    event.waitUntil(
+      caches.open(NOTIFICATION_CACHE).then(async (cache) => {
+        const keys = await cache.keys();
+        const notifications = [];
+        
+        for (const key of keys) {
+          const response = await cache.match(key);
+          if (response) {
+            const data = await response.json();
+            notifications.push(data);
+          }
+        }
+        
+        event.source.postMessage({
+          type: 'NOTIFICATIONS_LIST',
+          notifications: notifications,
+        });
+      })
+    );
+  }
+
+  if (event.data && event.data.type === 'MARK_NOTIFICATION_READ') {
+    const notificationId = event.data.notificationId;
+    event.waitUntil(
+      caches.open(NOTIFICATION_CACHE).then(async (cache) => {
+        const request = new Request(\`/notification/\${notificationId}\`);
+        const response = await cache.match(request);
+        
+        if (response) {
+          const data = await response.json();
+          data.is_read = true;
+          data.read_timestamp = new Date().toISOString();
+          
+          await cache.put(
+            request,
+            new Response(JSON.stringify(data))
+          );
+        }
+      })
+    );
+  }
+
+  if (event.data && event.data.type === 'SHOW_NOTIFICATION') {
+    const data = event.data.notification;
+    event.waitUntil(
+      self.registration.showNotification(data.title, {
+        body: data.body,
+        icon: data.icon || '/icon-512x512.webp',
+        badge: data.badge || '/icon-512x512-maskable.webp',
+        tag: data.tag || \`local-\${Date.now()}\`,
+        data: {
+          ...data.data,
+          id: data.id || \`local-\${Date.now()}\`,
+          type: data.type || 'info',
+          link: data.link || '/dashboard',
+          timestamp: new Date().toISOString(),
+        },
+      })
+    );
+  }
 });
 
 console.log('[SW] Service Worker loaded, version:', CACHE_VERSION);
@@ -484,17 +842,21 @@ console.log('[SW] Service Worker loaded, version:', CACHE_VERSION);
   
   log.success(`Service Worker generated: ${CONFIG.outputPath}`);
   log.info(`  • Version: ${version}`);
-  log.info(`  • Core assets: ${coreAssets.length} files`);
+  log.info(`  • Core assets: ${uniqueCoreAssets.length} files`);
   log.info(`  • Max cache size: ${CONFIG.maxCacheSizeMB}MB`);
   log.info(`  • Max items per cache: ${CONFIG.maxItemsPerCache}`);
+  log.info(`  • Auth routes excluded: ${CONFIG.authRoutes.join(', ')}`);
+  log.info(`  • Private routes excluded: ${CONFIG.privateRoutes.join(', ')}`);
+  log.info(`  • Push notifications: enabled`);
+  log.info(`  • Notification cache: enabled`);
 }
 
 async function main() {
-  console.log('\n\x1b[1m⚙️  Service Worker Generator - Riz.Net Official\x1b[0m\n');
+  console.log('\n\x1b[1m  Service Worker Generator - Riz.Net Official\x1b[0m\n');
   
   await generateServiceWorker();
   
-  console.log(`\n\x1b[1m✅ Service Worker generation completed!\x1b[0m\n`);
+  console.log(`\n\x1b[1m Service Worker generation completed!\x1b[0m\n`);
 }
 
 main().catch((err) => {

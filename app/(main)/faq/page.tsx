@@ -170,7 +170,7 @@ export default function FAQPage() {
     "@id": `${BASE_URL}#organization`,
     name: "Riz.Net Official",
     url: BASE_URL,
-    logo: `${BASE_URL}assets/logo.png`,
+    logo: `${BASE_URL}assets/logo.webp`,
     image: `${BASE_URL}og/foto-teknisi.webp`,
     description:
       "Expert repair services for smartphones, laptops, and PCs in Jakarta and Greater Area.",

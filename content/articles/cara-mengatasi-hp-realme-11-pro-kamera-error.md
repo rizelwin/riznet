@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Mengatasi Hp Realme 11 Pro Kamera Error"
 slug: "cara-mengatasi-hp-realme-11-pro-kamera-error"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-mengatasi-hp-realme-11-pro-kamera-error.jpg"
+thumbnail: "/og/cara-mengatasi-hp-realme-11-pro-kamera-error.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-mengatasi-hp-realme-11-pro-kamera-error"

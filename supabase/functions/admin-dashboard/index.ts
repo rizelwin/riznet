@@ -12,7 +12,6 @@ serve(async (req) => {
     const user = await requireAdmin(req);
     const admin = createAdminClient();
 
-    // Get all stats in parallel
     const [
       usersResult,
       servicesResult,
@@ -20,32 +19,28 @@ serve(async (req) => {
       commentsResult,
       subscribersResult,
       feedbackResult,
+      pendingCommentsResult,
+      pendingReviewsResult,
     ] = await Promise.all([
       admin.from('profiles').select('id', { count: 'exact', head: true }),
       admin.from('service_bookings').select('id', { count: 'exact', head: true }),
       admin.from('reviews').select('id, rating', { count: 'exact' }).eq('is_deleted', false),
-      admin.from('comments').select('id', { count: 'exact', head: true }).eq('is_deleted', false),
+      admin.from('article_comments').select('id', { count: 'exact', head: true }).eq('is_deleted', false),
       admin.from('subscribers').select('id', { count: 'exact', head: true }).is('unsubscribed_at', null),
       admin.from('page_feedback').select('id', { count: 'exact', head: true }),
+      admin.from('article_comments').select('id', { count: 'exact', head: true }).eq('is_approved', false).eq('is_deleted', false),
+      admin.from('reviews').select('id', { count: 'exact', head: true }).eq('status', 'pending').eq('is_deleted', false),
     ]);
 
-    // Calculate average rating
     const avgRating = reviewsResult.data && reviewsResult.data.length > 0
-      ? reviewsResult.data.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewsResult.data.length
+      ? reviewsResult.data.reduce((sum: number, r: any) => sum + (r.rating || 0), 0) / reviewsResult.data.length
       : 0;
 
-    // Get recent activities
     const { data: recentActivities } = await admin
       .from('audit_logs')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(10);
-
-    // Get pending items
-    const [pendingComments, pendingReviews] = await Promise.all([
-      admin.from('comments').select('id').eq('is_approved', false).eq('is_deleted', false),
-      admin.from('reviews').select('id').eq('status', 'pending').eq('is_deleted', false),
-    ]);
 
     return new Response(
       JSON.stringify({
@@ -59,8 +54,8 @@ serve(async (req) => {
             totalSubscribers: subscribersResult.count ?? 0,
             totalFeedback: feedbackResult.count ?? 0,
             averageRating: Math.round(avgRating * 10) / 10,
-            pendingComments: pendingComments.data?.length ?? 0,
-            pendingReviews: pendingReviews.data?.length ?? 0,
+            pendingComments: pendingCommentsResult.count ?? 0,
+            pendingReviews: pendingReviewsResult.count ?? 0,
           },
           recentActivities: recentActivities || [],
         },

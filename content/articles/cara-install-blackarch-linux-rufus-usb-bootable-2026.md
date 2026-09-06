@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Install BlackArch Linux 2026 Lengkap - Tutorial Tanpa Error dari Riz.Net"
 slug: "cara-install-blackarch-linux-rufus-usb-bootable-2026"
 date: "2026-10-28"
 publishedAt: "2026-10-28T10:00:00+07:00"
 excerpt: "Panduan lengkap install BlackArch Linux menggunakan Rufus USB Bootable tanpa error. Tutorial step-by-step dari teknisi ATEI bersertifikat. Cocok untuk pemula & advanced user."
-thumbnail: "/og/cara-install-blackarch-linux-rufus-usb-bootable-2026.jpg"
+thumbnail: "/og/cara-install-blackarch-linux-rufus-usb-bootable-2026.webp"
 author: "Rizelwinhaner"
 readingTime: 25
 canonicalUrl: "https://riznetofficial.com/cara-install-blackarch-linux-rufus-usb-bootable-2026"
@@ -34,7 +34,7 @@ tags: [
 ]
 ---
 
-![BlackArch Linux Installation Banner](/images/blog/blackarch-install-banner.jpg)
+![BlackArch Linux Installation Banner](/images/blog/blackarch-install-banner.webp)
 
 > **📋 Informasi Artikel:**
 > *   **Tingkat Kesulitan:** Menengah (Intermediate)
@@ -2509,10 +2509,3 @@ Butuh bantuan? Jangan ragu untuk menghubungi Riz.Net. Kami siap membantu Anda!
 
 **Disclaimer:**  
 Artikel ini dibuat untuk tujuan edukasi dan pembelajaran. Penulis dan CV Rizelwinhaner Teknologi tidak bertanggung jawab atas penyalahgunaan informasi dalam artikel ini untuk aktivitas ilegal. Gunakan pengetahuan cybersecurity Anda secara etis dan legal.
-
-**Last Updated:** 28 Oktober 2026  
-**Author:** Rizelwinhaner (ATEI-Certified Electronics Technician)  
-**Company:** CV Rizelwinhaner Teknologi (Riz.Net Official)
-## 👨‍💻 Tentang Penulis
-
-**Rizelwinhaner** adalah ATEI-Certified Electronics Technician dengan pengalaman 5+ tahun di bidang IT security dan penetration testing. Beliau aktif sebagai teknisi di CV Rizelwinhaner Teknologi (Riz.Net) dan kontributor tetap untuk komunitas cybersecurity Indonesia.

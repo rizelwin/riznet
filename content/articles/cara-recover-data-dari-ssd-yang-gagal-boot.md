@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Recover Data Dari Ssd Yang Gagal Boot"
 slug: "cara-recover-data-dari-ssd-yang-gagal-boot"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/cara-recover-data-dari-ssd-yang-gagal-boot.jpg"
+thumbnail: "/og/cara-recover-data-dari-ssd-yang-gagal-boot.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/cara-recover-data-dari-ssd-yang-gagal-boot"

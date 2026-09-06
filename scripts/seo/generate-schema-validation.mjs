@@ -1,18 +1,5 @@
 #!/usr/bin/env node
-/**
- * Frontmatter Validator - Riz.Net Official
- * 
- * Validates article frontmatter with:
- * - Comprehensive field validation
- * - Severity levels (error, warning, info)
- * - Auto-fix capabilities
- * - CI/CD integration (exit codes)
- * - Duplicate detection
- * - Orphan asset detection
- * 
- * Usage:
- *   node scripts/seo/validate-frontmatter.mjs [--strict|--fix|--json|--verbose]
- */
+
 
 import fs from 'fs/promises';
 import fsSync from 'fs';
@@ -23,7 +10,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 
-// ===== CONFIGURATION =====
 const CONFIG = {
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://riznetofficial.com',
   paths: {
@@ -33,13 +19,10 @@ const CONFIG = {
     logs: 'logs',
   },
   
-  // Required fields
   required: ['title', 'date', 'category', 'excerpt', 'og_image'],
   
-  // Optional fields
   optional: ['description', 'tags', 'author', 'canonical_url', 'draft', 'keywords', 'publishedAt', 'updated', 'image', 'slug'],
   
-  // Validation rules
   rules: {
     title: {
       type: 'string',
@@ -127,14 +110,12 @@ const CONFIG = {
     },
   },
   
-  // Content validation
   content: {
     minLength: 300,
     mustHaveHeadings: true,
     minHeadings: 2,
   },
   
-  // Auto-fix options
   autoFix: {
     generateExcerpt: true,
     generateDescription: true,
@@ -146,7 +127,6 @@ const CONFIG = {
   },
 };
 
-// ===== CLI PARSING =====
 const args = process.argv.slice(2);
 const FLAGS = {
   strict: args.includes('--strict'),
@@ -182,7 +162,6 @@ Examples:
   process.exit(0);
 }
 
-// ===== LOGGING =====
 const log = {
   info: (msg) => !FLAGS.json && console.log(`\x1b[36mℹ\x1b[0m ${msg}`),
   success: (msg) => !FLAGS.json && console.log(`\x1b[32m✓\x1b[0m ${msg}`),
@@ -191,7 +170,6 @@ const log = {
   debug: (msg) => FLAGS.verbose && !FLAGS.json && console.log(`\x1b[90m  ${msg}\x1b[0m`),
 };
 
-// ===== UTILITIES =====
 function resolvePath(...segments) {
   return path.join(ROOT, ...segments);
 }
@@ -225,10 +203,8 @@ function isValidUrl(urlStr) {
 }
 
 function extractExcerpt(content, maxLength = 160) {
-  // Remove frontmatter
   const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, '');
   
-  // Remove headings, links, images
   const cleanContent = withoutFrontmatter
     .replace(/^#+\s+.+$/gm, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -245,7 +221,6 @@ function extractExcerpt(content, maxLength = 160) {
 }
 
 function extractKeywords(content, maxKeywords = 10) {
-  // Simple keyword extraction (can be improved with NLP)
   const words = content
     .toLowerCase()
     .replace(/[^\w\s]/g, '')
@@ -263,7 +238,6 @@ function extractKeywords(content, maxKeywords = 10) {
     .map(([word]) => word);
 }
 
-// ===== FRONTMATTER PARSER =====
 async function loadFrontmatterParser() {
   try {
     const mod = await import('gray-matter');
@@ -288,14 +262,11 @@ function parseFrontmatterRegex(content) {
     const key = line.slice(0, colonIdx).trim();
     let value = line.slice(colonIdx + 1).trim();
     
-    // Parse arrays
     if (value.startsWith('[') && value.endsWith(']')) {
       value = value.slice(1, -1).split(',').map(v => v.trim().replace(/^['"]|['"]$/g, ''));
     }
-    // Parse booleans
     else if (value === 'true') value = true;
     else if (value === 'false') value = false;
-    // Parse strings
     else if ((value.startsWith('"') && value.endsWith('"')) ||
              (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1);
@@ -309,7 +280,6 @@ function parseFrontmatterRegex(content) {
   return { data, content: bodyContent };
 }
 
-// ===== VALIDATION =====
 async function validateArticle(filePath, slug, matter) {
   const errors = [];
   const warnings = [];
@@ -322,7 +292,6 @@ async function validateArticle(filePath, slug, matter) {
   
   const originalFm = { ...fm };
   
-  // ===== TITLE =====
   if (!fm.title || typeof fm.title !== 'string') {
     errors.push({ field: 'title', message: 'missing or invalid title', severity: 'error' });
   } else {
@@ -334,28 +303,23 @@ async function validateArticle(filePath, slug, matter) {
     }
   }
   
-  // ===== DATE =====
   if (!fm.date) {
     errors.push({ field: 'date', message: 'missing date', severity: 'error' });
   } else {
     const dateStr = String(fm.date);
     
-    // Check format
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
       errors.push({ field: 'date', message: 'invalid date format (expected YYYY-MM-DD)', severity: 'error' });
     } else {
-      // Check if valid date
       if (!isValidDate(dateStr)) {
         errors.push({ field: 'date', message: 'invalid date value', severity: 'error' });
       }
-      // Check if future date
       else if (isFutureDate(dateStr)) {
         warnings.push({ field: 'date', message: 'date is in the future', severity: 'warning' });
       }
     }
   }
   
-  // ===== CATEGORY =====
   if (!fm.category || typeof fm.category !== 'string') {
     errors.push({ field: 'category', message: 'missing or invalid category', severity: 'error' });
   } else if (CONFIG.rules.category.enum && !CONFIG.rules.category.enum.includes(fm.category)) {
@@ -366,7 +330,6 @@ async function validateArticle(filePath, slug, matter) {
     });
   }
   
-  // ===== EXCERPT =====
   if (!fm.excerpt || typeof fm.excerpt !== 'string' || fm.excerpt.trim() === '') {
     if (FLAGS.fix && CONFIG.autoFix.generateExcerpt) {
       const generated = extractExcerpt(bodyContent || content, CONFIG.rules.excerpt.maxLength);
@@ -384,13 +347,11 @@ async function validateArticle(filePath, slug, matter) {
     }
   }
   
-  // ===== DESCRIPTION =====
   if (!fm.description && FLAGS.fix && CONFIG.autoFix.generateDescription) {
     fm.description = fm.excerpt || extractExcerpt(bodyContent || content, CONFIG.rules.description.maxLength);
     fixes.push({ field: 'description', message: 'auto-generated description', severity: 'fix' });
   }
   
-  // ===== OG IMAGE =====
   if (!fm.og_image || typeof fm.og_image !== 'string') {
     errors.push({ field: 'og_image', message: 'missing og_image', severity: 'error' });
   } else {
@@ -415,13 +376,11 @@ async function validateArticle(filePath, slug, matter) {
     }
   }
   
-  // ===== AUTHOR =====
   if (!fm.author && FLAGS.fix && CONFIG.autoFix.addDefaultAuthor) {
     fm.author = CONFIG.rules.author.default;
     fixes.push({ field: 'author', message: `added default author: ${fm.author}`, severity: 'fix' });
   }
   
-  // ===== TAGS =====
   if (fm.tags && !Array.isArray(fm.tags)) {
     warnings.push({ field: 'tags', message: 'tags should be an array', severity: 'warning' });
   } else if (Array.isArray(fm.tags)) {
@@ -433,13 +392,11 @@ async function validateArticle(filePath, slug, matter) {
     }
   }
   
-  // ===== KEYWORDS =====
   if (!fm.keywords && FLAGS.fix && CONFIG.autoFix.generateKeywords) {
     fm.keywords = extractKeywords(bodyContent || content, CONFIG.rules.keywords.maxItems);
     fixes.push({ field: 'keywords', message: `auto-generated ${fm.keywords.length} keywords`, severity: 'fix' });
   }
   
-  // ===== CANONICAL URL =====
   if (fm.canonical_url) {
     if (typeof fm.canonical_url !== 'string') {
       errors.push({ field: 'canonical_url', message: 'must be a string', severity: 'error' });
@@ -458,12 +415,10 @@ async function validateArticle(filePath, slug, matter) {
     }
   }
   
-  // ===== SLUG =====
   if (fm.slug && fm.slug !== slug) {
     warnings.push({ field: 'slug', message: `slug in frontmatter (${fm.slug}) doesn't match filename (${slug})`, severity: 'warning' });
   }
   
-  // ===== CONTENT VALIDATION =====
   if (bodyContent) {
     if (bodyContent.length < CONFIG.content.minLength) {
       warnings.push({ field: 'content', message: `content too short (<${CONFIG.content.minLength} chars)`, severity: 'warning' });
@@ -489,7 +444,6 @@ async function validateArticle(filePath, slug, matter) {
   };
 }
 
-// ===== DUPLICATE DETECTION =====
 function detectDuplicates(results) {
   const slugMap = new Map();
   const duplicates = [];
@@ -508,7 +462,6 @@ function detectDuplicates(results) {
   return duplicates;
 }
 
-// ===== ORPHAN DETECTION =====
 async function detectOrphanOgImages(usedImages) {
   const ogDir = resolvePath(CONFIG.paths.ogImages);
   
@@ -532,7 +485,6 @@ async function detectOrphanOgImages(usedImages) {
   return orphans;
 }
 
-// ===== AUTO-FIX =====
 async function applyFixes(filePath, result, matter) {
   if (result.fixes.length === 0) return;
   
@@ -544,7 +496,6 @@ async function applyFixes(filePath, result, matter) {
     const updatedData = { ...data, ...result.fm };
     newContent = matter.stringify(body, updatedData);
   } else {
-    // Manual frontmatter update
     const fmLines = Object.entries(result.fm)
       .map(([key, value]) => {
         if (Array.isArray(value)) {
@@ -563,9 +514,8 @@ async function applyFixes(filePath, result, matter) {
   await fs.writeFile(filePath, newContent, 'utf8');
 }
 
-// ===== MAIN =====
 async function main() {
-  console.log('\n\x1b[1m🔍 Frontmatter Validator - Riz.Net Official\x1b[0m\n');
+  console.log('\n\x1b[1m Frontmatter Validator - Riz.Net Official\x1b[0m\n');
   
   const matter = await loadFrontmatterParser();
   
@@ -596,20 +546,16 @@ async function main() {
       usedOgImages.add(result.fm.og_image);
     }
     
-    // Apply fixes if enabled
     if (FLAGS.fix && result.fixes.length > 0) {
       await applyFixes(fullPath, result, matter);
       log.success(`Fixed ${result.fixes.length} issue(s) in ${slug}`);
     }
   }
   
-  // Detect duplicates
   const duplicates = detectDuplicates(results);
   
-  // Detect orphan OG images
   const orphans = await detectOrphanOgImages(usedOgImages);
   
-  // Generate report
   const report = {
     timestamp: new Date().toISOString(),
     mode: FLAGS.strict ? 'strict' : 'normal',
@@ -635,7 +581,6 @@ async function main() {
     })),
   };
   
-  // Save report
   const logsDir = resolvePath(CONFIG.paths.logs);
   await fs.mkdir(logsDir, { recursive: true });
   await fs.writeFile(
@@ -643,11 +588,10 @@ async function main() {
     JSON.stringify(report, null, 2)
   );
   
-  // Output results
   if (FLAGS.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`\n\x1b[1m📊 Validation Summary\x1b[0m`);
+    console.log(`\n\x1b[1m Validation Summary\x1b[0m`);
     console.log(`  Total: ${report.summary.total}`);
     console.log(`  \x1b[32mValid: ${report.summary.valid}\x1b[0m`);
     console.log(`  \x1b[31mInvalid: ${report.summary.invalid}\x1b[0m`);
@@ -668,7 +612,6 @@ async function main() {
       orphans.forEach(o => console.log(`  - ${o}`));
     }
     
-    // Show invalid articles
     const invalidArticles = results.filter(r => !r.isValid && (!r.isDraft || FLAGS.draft));
     if (invalidArticles.length > 0) {
       console.log(`\n\x1b[31m❌ Invalid articles:\x1b[0m`);
@@ -683,7 +626,6 @@ async function main() {
       });
     }
     
-    // Show warnings
     const articlesWithWarnings = results.filter(r => r.warnings.length > 0 && r.isValid);
     if (articlesWithWarnings.length > 0) {
       console.log(`\n\x1b[33m⚠ Articles with warnings:\x1b[0m`);
@@ -696,15 +638,14 @@ async function main() {
     }
   }
   
-  // Exit code
   const hasErrors = report.summary.errors > 0;
   const hasWarnings = report.summary.warnings > 0;
   
   if (hasErrors || (FLAGS.strict && hasWarnings)) {
-    console.log(`\n\x1b[31m❌ Validation failed\x1b[0m`);
+    console.log(`\n\x1b[31m Validation failed\x1b[0m`);
     process.exit(1);
   } else {
-    console.log(`\n\x1b[32m✅ Validation passed\x1b[0m`);
+    console.log(`\n\x1b[32m Validation passed\x1b[0m`);
     process.exit(0);
   }
 }

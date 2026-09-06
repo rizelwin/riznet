@@ -7,7 +7,7 @@ const KB_MD_PATH = path.join(KB_DIR, 'riznet-ai-knowledge-base.md');
 const KB_TS_PATH = path.join(KB_DIR, 'knowledge-content.ts');
 
 async function main() {
-  console.log('🔍 Membaca artikel...');
+  console.log(' Membaca artikel...');
   
   await fs.mkdir(ARTICLES_DIR, { recursive: true });
   await fs.mkdir(KB_DIR, { recursive: true });
@@ -15,7 +15,7 @@ async function main() {
   const files = await fs.readdir(ARTICLES_DIR);
   const mdFiles = files.filter(f => f.endsWith('.md'));
 
-  let mdContent = `# 🧠 RIZ.NET AI KNOWLEDGE BASE  
+  let mdContent = `#  RIZ.NET AI KNOWLEDGE BASE  
 ## Database Pengetahuan Servis Elektronik  
 **Dibuat untuk AI Assistant RizBot**  
 *Oleh: RizelWinhaner*  
@@ -58,14 +58,14 @@ async function main() {
   tsContent += `];\n`;
 
   await fs.writeFile(KB_MD_PATH, mdContent, 'utf-8');
-  console.log(`✅ Berhasil! ${mdFiles.length} artikel terdeteksi (MD).`);
-  console.log(`📁 File MD disimpan di: ${KB_MD_PATH}`);
+  console.log(` Berhasil! ${mdFiles.length} artikel terdeteksi (MD).`);
+  console.log(` File MD disimpan di: ${KB_MD_PATH}`);
 
   await fs.writeFile(KB_TS_PATH, tsContent, 'utf-8');
-  console.log(`✅ File TS disimpan di: ${KB_TS_PATH}`);
+  console.log(` File TS disimpan di: ${KB_TS_PATH}`);
 }
 
 main().catch(err => {
-  console.error('❌ Error:', err.message);
+  console.error(' Error:', err.message);
   process.exit(1);
 });

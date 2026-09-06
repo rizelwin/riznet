@@ -1,6 +1,4 @@
 // Workspace API Client
-// Enterprise-grade API integration with error handling & caching
-
 import { createClient } from "@/lib/supabase/client";
 import {
   Workspace,
@@ -16,10 +14,6 @@ import {
 } from "../_types/workspace";
 
 const supabase = createClient();
-
-// ============================================================================
-// WORKSPACE MANAGEMENT
-// ============================================================================
 
 export async function getWorkspace(workspaceId: string): Promise<Workspace | null> {
   const { data, error } = await supabase
@@ -62,9 +56,6 @@ export async function updateWorkspaceSettings(
   return data.settings;
 }
 
-// ============================================================================
-// TEAM MEMBERS
-// ============================================================================
 
 export async function getTeamMembers(workspaceId: string): Promise<TeamMember[]> {
   const { data, error } = await supabase
@@ -99,7 +90,6 @@ export async function inviteTeamMember(
 
   if (error) throw error;
   
-  // Send invitation email
   await fetch("/api/invitations/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -135,10 +125,6 @@ export async function removeTeamMember(
 
   if (error) throw error;
 }
-
-// ============================================================================
-// SUBSCRIPTION & BILLING
-// ============================================================================
 
 export async function getSubscription(workspaceId: string): Promise<Subscription | null> {
   const { data, error } = await supabase
@@ -193,9 +179,6 @@ export async function createPortalSession(workspaceId: string): Promise<{ url: s
   return response.json();
 }
 
-// ============================================================================
-// CONNECTED APPS & INTEGRATIONS
-// ============================================================================
 
 export async function getConnectedApps(workspaceId: string): Promise<ConnectedApp[]> {
   const { data, error } = await supabase
@@ -236,9 +219,6 @@ export async function disconnectApp(
   if (error) throw error;
 }
 
-// ============================================================================
-// AUDIT LOGS
-// ============================================================================
 
 export async function getAuditLogs(
   workspaceId: string,
@@ -286,9 +266,6 @@ export async function exportAuditLogs(
   return await response.blob();
 }
 
-// ============================================================================
-// SESSION MANAGEMENT
-// ============================================================================
 
 export async function getActiveSessions(workspaceId: string): Promise<Session[]> {
   const { data, error } = await supabase
@@ -328,9 +305,6 @@ export async function revokeAllSessions(
   if (error) throw error;
 }
 
-// ============================================================================
-// ALERT CONFIGURATIONS
-// ============================================================================
 
 export async function getAlertConfigurations(
   workspaceId: string
@@ -391,9 +365,6 @@ export async function deleteAlertConfiguration(configId: string): Promise<void> 
   if (error) throw error;
 }
 
-// ============================================================================
-// USAGE METRICS
-// ============================================================================
 
 export async function getUsageMetrics(
   workspaceId: string,

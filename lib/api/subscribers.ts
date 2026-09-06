@@ -1,25 +1,25 @@
-export async function getSubscriberCount(): Promise<number> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/subscribers`
-  );
+import { createClient } from '@/lib/supabase/client';
 
-  if (!response.ok) throw new Error('Failed to fetch subscriber count');
-  const data = await response.json();
-  return data.data.count;
+export async function getSubscriberCount(): Promise<number> {
+  const supabase = createClient();
+  
+  const { data, error } = await supabase.rpc('get_active_subscriber_count');
+  
+  if (error) {
+    console.error('Error fetching subscriber count:', error);
+    return 0;
+  }
+  
+  return data || 0;
 }
 
-export async function subscribe(email: string): Promise<void> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/subscribers`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email }),
-    }
-  );
+export async function subscribe(email: string, name: string = 'Subscriber') {
+  const supabase = createClient();
+  
+  const { error } = await supabase
+    .from('subscribers')
+    .insert({ email, name, status: 'active', source: 'website' });
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error || 'Failed to subscribe');
-  }
+  if (error) throw error;
+  return { success: true };
 }

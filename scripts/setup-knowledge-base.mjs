@@ -10,25 +10,25 @@ const KNOWLEDGE_DIR = path.resolve(__dirname, '../knowledge');
 const KB_OUTPUT = path.resolve(KNOWLEDGE_DIR, 'riznet-ai-knowledge-base.md');
 const TEMPLATE_PATH = path.resolve(__dirname, './kb-template.md');
 
-const MINIMAL_KB = `# 🧠 RIZ.NET AI KNOWLEDGE BASE  
+const MINIMAL_KB = `#  RIZ.NET AI KNOWLEDGE BASE  
 ## Database Pengetahgan Servis Elektronik — Versi Auto-Generated  
 **Dibuat untuk AI Assistant RizBot**  
 *Oleh: Rizal Winhaner*  
 *Terakhir diperbarui: ${new Date().toLocaleString('id-ID')}*
 
-> 💡 File ini akan otomatis terisi saat Anda menjalankan:  
+>  File ini akan otomatis terisi saat Anda menjalankan:  
 > \`node scripts/update-knowledge-base.mjs\`
 
 ---
 
-## 📂 Struktur
+##  Struktur
 - \`knowledge/\` → tempat knowledge base  
 - \`scripts/update-knowledge-base.mjs\` → script update otomatis  
 - \`content/articles/\` → sumber data (36+ artikel)
 
 ---
 
-## ✅ Langkah Selanjutnya
+##  Langkah Selanjutnya
 1. Pastikan folder \`knowledge/\` sudah dibuat  
 2. Jalankan:  
    \`\`\`bash
@@ -40,16 +40,16 @@ const MINIMAL_KB = `# 🧠 RIZ.NET AI KNOWLEDGE BASE
 async function setup() {
   try {
     await fs.mkdir(KNOWLEDGE_DIR, { recursive: true });
-    console.log('✅ Folder knowledge/ dibuat');
+    console.log(' Folder knowledge/ dibuat');
 
     await fs.writeFile(KB_OUTPUT, MINIMAL_KB, 'utf-8');
-    console.log('✅ File knowledge/riznet-ai-knowledge-base.md dibuat');
+    console.log(' File knowledge/riznet-ai-knowledge-base.md dibuat');
 
 
     try {
       await fs.access(TEMPLATE_PATH);
     } catch {
-      const DEFAULT_TEMPLATE = `# 🧠 RIZ.NET AI KNOWLEDGE BASE  
+      const DEFAULT_TEMPLATE = `#  RIZ.NET AI KNOWLEDGE BASE  
 ## Database Pengetahuan Servis Elektronik  
 **Dibuat untuk AI Assistant RizBot**  
 *Terakhir diperbarui: {{GENERATED_AT}}*
@@ -83,13 +83,13 @@ async function setup() {
 ---
 `;
       await fs.writeFile(TEMPLATE_PATH, DEFAULT_TEMPLATE, 'utf-8');
-      console.log('✅ Template knowledge base dibuat: scripts/kb-template.md');
+      console.log(' Template knowledge base dibuat: scripts/kb-template.md');
     }
 
-    console.log('\n🎉 Setup selesai! Sekarang jalankan:');
+    console.log('\n Setup selesai! Sekarang jalankan:');
     console.log('   node scripts/update-knowledge-base.mjs');
   } catch (err) {
-    console.error('❌ Gagal setup:', err.message);
+    console.error(' Gagal setup:', err.message);
     process.exit(1);
   }
 }

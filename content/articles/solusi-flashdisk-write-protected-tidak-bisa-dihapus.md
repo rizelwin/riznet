@@ -1,10 +1,10 @@
----
+﻿---
 title: "Solusi Flashdisk Write Protected Tidak Bisa Dihapus"
 slug: "solusi-flashdisk-write-protected-tidak-bisa-dihapus"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Panduan lengkap dan solusi tuntas untuk masalah ini. Dapatkan bantuan profesional dari teknisi berpengalaman di Riz.Net."
-thumbnail: "/og/solusi-flashdisk-write-protected-tidak-bisa-dihapus.jpg"
+thumbnail: "/og/solusi-flashdisk-write-protected-tidak-bisa-dihapus.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com/solusi-flashdisk-write-protected-tidak-bisa-dihapus"

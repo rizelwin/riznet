@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: "Riz.Net Official",
     images: [
       {
-        url: "/og/default.jpg",
+        url: "/og/default.webp",
         width: 1200,
         height: 630,
       },

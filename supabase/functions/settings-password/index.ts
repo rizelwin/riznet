@@ -11,27 +11,62 @@ serve(async (req) => {
 
   try {
     const user = await getUser(req);
-    const admin = createAdminClient();
-
-    const body = await req.json();
-    const { new_password } = body;
-
-    if (!new_password || new_password.length < 8) {
-      throw new Error('Password must be at least 8 characters');
+    if (!user) {
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
-    const { error } = await admin.auth.admin.updateUserById(user.id, {
-      password: new_password,
-    });
+    const admin = createAdminClient();
 
-    if (error) throw error;
+    if (req.method === 'PUT') {
+      const body = await req.json();
+      const { new_password } = body;
 
-    await logAudit(user.id, 'change_password', {});
+      if (!new_password || typeof new_password !== 'string') {
+        return new Response(
+          JSON.stringify({ error: 'New password is required' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      if (new_password.length < 8) {
+        return new Response(
+          JSON.stringify({ error: 'Password must be at least 8 characters' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const { error: updateError } = await admin.auth.admin.updateUserById(
+        user.id,
+        { password: new_password }
+      );
+
+      if (updateError) {
+        console.error('[PASSWORD] Update error:', updateError);
+        throw new Error(`Failed to update password: ${updateError.message}`);
+      }
+
+      await logAudit(user.id, 'change_password', { 
+        success: true,
+        timestamp: new Date().toISOString()
+      });
+
+      return new Response(
+        JSON.stringify({ 
+          success: true,
+          message: 'Password updated successfully'
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     return new Response(
-      JSON.stringify({ success: true }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      JSON.stringify({ error: 'Method not allowed' }),
+      { status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
+
   } catch (error) {
     return handleError(error);
   }

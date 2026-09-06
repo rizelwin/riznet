@@ -1,5 +1,4 @@
-'use client';
-
+// components/schema/BusinessSchema.tsx
 import Script from 'next/script';
 
 const BASE_URL = 'https://riznetofficial.com';
@@ -128,7 +127,7 @@ export default function BusinessSchema() {
       '@id': `${BASE_URL}/subscribe#${tier.name.toLowerCase().replace(/\s+/g, '-')}`,
       name: tier.name,
       description: tier.description,
-      image: `${BASE_URL}/og/${tier.imageSlug}.jpg`,
+      image: `${BASE_URL}/og/${tier.imageSlug}.webp`,
       brand: {
         '@type': 'Brand',
         name: 'Riz.Net Official',

@@ -1,10 +1,10 @@
----
+﻿---
 title: "Cara Deteksi WiFi yang Diblokir oleh ISP atau Router — dan Solusi Mengatasinya"
 slug: "deteksi-wifi-diblokir-isp-router-solusi"
 date: "2026-12-23"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "WiFi terhubung tapi tidak bisa buka situs tertentu? Bisa jadi diblokir."
-thumbnail: "/og/deteksi-wifi-diblokir-isp-router-solusi.jpg"
+thumbnail: "/og/deteksi-wifi-diblokir-isp-router-solusi.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//deteksi-wifi-diblokir-isp-router-solusi"

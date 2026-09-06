@@ -1,10 +1,10 @@
----
+﻿---
 title: "Windows 11 25H2 Resmi Rilis — Fitur BitLocker 2.0, TPM 3.0 Virtual & NPU Orchestration"
 slug: "windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton"
 date: "2026-06-27"
 publishedAt: "2026-12-23T07:00:00+07:00"
 excerpt: "Windows 11 25H2 Resmi Rilis. Panduan teknis dari Riz.Net — CV Rizelwinhaner Teknologi."
-thumbnail: "/og/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.jpg"
+thumbnail: "/og/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.webp"
 author: "Rizelwinhaner"
 readingTime: 1
 canonicalUrl: "https://riznetofficial.com//windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton"
@@ -35,7 +35,7 @@ tags: [
 
 ---
 
-![Windows 11 25H2 Banner](/images/blog/win11-25h2-banner.jpg)
+![Windows 11 25H2 Banner](/images/blog/win11-25h2-banner.webp)
 
 > **⚠️ Status Rilis:**
 > *   **Early Access (Enterprise & Partner):** 20 Juni 2026

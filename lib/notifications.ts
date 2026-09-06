@@ -86,7 +86,7 @@ export async function createNotification(options: CreateNotificationOptions) {
 
 export async function notifyNewArticle(title: string, slug: string, excerpt?: string) {
   return createNotification({
-    title: `📰 Artikel Baru: ${title}`,
+    title: ` Artikel Baru: ${title}`,
     message: excerpt || `Baca artikel terbaru kami tentang ${title}`,
     link: `/artikel/${slug}`,
     type: 'article_new',
@@ -96,7 +96,7 @@ export async function notifyNewArticle(title: string, slug: string, excerpt?: st
 
 export async function notifyArticleUpdate(title: string, slug: string, changes?: string) {
   return createNotification({
-    title: `🔄 Artikel Diperbarui: ${title}`,
+    title: `Artikel Diperbarui: ${title}`,
     message: changes || `Artikel "${title}" telah diperbarui`,
     link: `/artikel/${slug}`,
     type: 'article_update',
@@ -106,7 +106,7 @@ export async function notifyArticleUpdate(title: string, slug: string, changes?:
 
 export async function notifyNewComment(articleTitle: string, articleSlug: string, commenterName: string) {
   return createNotification({
-    title: `💬 Komentar Baru`,
+    title: ` Komentar Baru`,
     message: `${commenterName} mengomentari "${articleTitle}"`,
     link: `/artikel/${articleSlug}#comments`,
     type: 'comment_new',
@@ -116,7 +116,7 @@ export async function notifyNewComment(articleTitle: string, articleSlug: string
 
 export async function notifyCommentReply(articleTitle: string, articleSlug: string, replierName: string) {
   return createNotification({
-    title: `↩️ Balasan Komentar`,
+    title: `↩ Balasan Komentar`,
     message: `${replierName} membalas komentar Anda di "${articleTitle}"`,
     link: `/artikel/${articleSlug}#comments`,
     type: 'comment_reply',
@@ -137,7 +137,7 @@ export async function notifyNewReview(serviceName: string, rating: number, revie
 
 export async function notifyServiceUpdate(serviceName: string, status: string, trackingId?: string) {
   return createNotification({
-    title: `🔧 Update Service: ${serviceName}`,
+    title: ` Update Service: ${serviceName}`,
     message: `Status service Anda: ${status}`,
     link: trackingId ? `/tracking?id=${trackingId}` : '/tracking',
     type: 'service_update',
@@ -157,7 +157,7 @@ export async function notifySystemAnnouncement(title: string, message: string, l
 
 export async function notifyWelcome(userName: string) {
   return createNotification({
-    title: `👋 Selamat Datang, ${userName}!`,
+    title: ` Selamat Datang, ${userName}!`,
     message: 'Terima kasih telah bergabung dengan Riz.Net. Jelajahi layanan dan artikel kami!',
     link: '/services',
     type: 'user_welcome',
@@ -178,7 +178,7 @@ export async function notifyPromo(title: string, message: string, link: string) 
 
 export async function notifyMaintenance(title: string, message: string, scheduledTime?: string) {
   return createNotification({
-    title: `🔧 ${title}`,
+    title: ` ${title}`,
     message: scheduledTime ? `${message}\n\nDijadwalkan: ${scheduledTime}` : message,
     type: 'maintenance',
     priority: 'high',

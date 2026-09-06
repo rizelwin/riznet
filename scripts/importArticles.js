@@ -1,19 +1,5 @@
 #!/usr/bin/env node
-/**
- * Article Importer - Riz.Net Official
- * 
- * Imports Markdown articles to Supabase with:
- * - Better markdown parsing
- * - Batch processing
- * - Dry-run mode
- * - Validation
- * - Retry logic
- * - Progress tracking
- * - Comprehensive reporting
- * 
- * Usage:
- *   node scripts/importArticles.mjs [--dry-run|--verbose|--batch-size=10]
- */
+
 
 import fs from 'fs/promises';
 import fsSync from 'fs';
@@ -26,7 +12,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-// ===== LOAD ENV =====
 const envPath = path.resolve(ROOT, '.env.local');
 const envResult = dotenv.config({ path: envPath });
 
@@ -36,14 +21,13 @@ if (envResult.error) {
 }
 
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  console.error('❌ Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
-  console.error('💡 Add to .env.local:');
+  console.error(' Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
+  console.error(' Add to .env.local:');
   console.error('   SUPABASE_URL=https://your-project.supabase.co');
   console.error('   SUPABASE_SERVICE_ROLE_KEY=ey...');
   process.exit(1);
 }
 
-// ===== CONFIGURATION =====
 const CONFIG = {
   paths: {
     articles: 'content/articles',
@@ -61,7 +45,7 @@ const CONFIG = {
     batchSize: 10,
     retryAttempts: 3,
     retryDelay: 1000,
-    rateLimitDelay: 100, // ms between requests
+    rateLimitDelay: 100,
   },
   
   validation: {
@@ -72,7 +56,6 @@ const CONFIG = {
   },
 };
 
-// ===== CLI PARSING =====
 const args = process.argv.slice(2);
 const FLAGS = {
   dryRun: args.includes('--dry-run'),
@@ -106,7 +89,6 @@ Examples:
   process.exit(0);
 }
 
-// ===== LOGGING =====
 const log = {
   info: (msg) => console.log(`\x1b[36mℹ\x1b[0m ${msg}`),
   success: (msg) => console.log(`\x1b[32m✓\x1b[0m ${msg}`),
@@ -115,7 +97,6 @@ const log = {
   debug: (msg) => FLAGS.verbose && console.log(`\x1b[90m  ${msg}\x1b[0m`),
 };
 
-// ===== SUPABASE CLIENT =====
 const supabase = createClient(
   CONFIG.supabase.url,
   CONFIG.supabase.key,
@@ -125,13 +106,12 @@ const supabase = createClient(
   }
 );
 
-// ===== UTILITIES =====
 function slugify(text) {
   return String(text)
     .toLowerCase()
     .trim()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\w\s-]/g, '')
     .replace(/[\s_-]+/g, '-')
     .replace(/^-+|-+$/g, '');
@@ -140,38 +120,29 @@ function slugify(text) {
 function mdToHtml(md) {
   let html = md;
   
-  // Headings
   html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
   html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
   html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
   
-  // Bold & Italic
   html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
   html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
   
-  // Links
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   
-  // Images
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />');
   
-  // Code blocks
   html = html.replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code class="language-$1">$2</code></pre>');
   html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
   
-  // Lists
   html = html.replace(/^\* (.+)$/gm, '<li>$1</li>');
   html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
   html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
   
-  // Blockquotes
   html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
   
-  // Horizontal rules
   html = html.replace(/^---$/gm, '<hr />');
   
-  // Paragraphs (split by double newlines)
   html = html
     .split(/\n\n+/)
     .map(block => {
@@ -196,16 +167,13 @@ function validateTag(tag) {
   const cleaned = String(tag).trim();
   if (cleaned.length === 0) return null;
   if (cleaned.length > 50) return null;
-  // Support Unicode letters, numbers, spaces, hyphens, underscores
   if (!/^[\w\s\-]+$/u.test(cleaned)) return null;
   return cleaned;
 }
 
 function extractExcerpt(content, maxLength = 160) {
-  // Remove frontmatter
   const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, '');
   
-  // Remove headings, links, images
   const cleanContent = withoutFrontmatter
     .replace(/^#+\s+.+$/gm, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -221,7 +189,6 @@ function extractExcerpt(content, maxLength = 160) {
   return cleanContent.substring(0, maxLength - 3) + '...';
 }
 
-// ===== VALIDATION =====
 function validateArticle(slug, frontmatter, content) {
   const errors = [];
   
@@ -244,14 +211,12 @@ function validateArticle(slug, frontmatter, content) {
   return errors;
 }
 
-// ===== ARTICLE PROCESSING =====
 async function processArticle(filePath, filename) {
   const slug = filename.replace(/\.(md|mdx)$/, '');
   log.debug(`Processing: ${slug}`);
   
   const rawContent = await fs.readFile(filePath, 'utf8');
   
-  // Parse frontmatter
   let frontmatter = {};
   let mdContent = rawContent;
   
@@ -260,7 +225,6 @@ async function processArticle(filePath, filename) {
     const fmText = fmMatch[1];
     mdContent = fmMatch[2];
     
-    // Simple YAML parser
     fmText.split('\n').forEach(line => {
       const colonIdx = line.indexOf(':');
       if (colonIdx === -1) return;
@@ -268,14 +232,11 @@ async function processArticle(filePath, filename) {
       const key = line.slice(0, colonIdx).trim();
       let value = line.slice(colonIdx + 1).trim();
       
-      // Parse arrays
       if (value.startsWith('[') && value.endsWith(']')) {
         value = value.slice(1, -1).split(',').map(v => v.trim().replace(/^['"]|['"]$/g, ''));
       }
-      // Parse booleans
       else if (value === 'true') value = true;
       else if (value === 'false') value = false;
-      // Parse strings
       else if ((value.startsWith('"') && value.endsWith('"')) ||
                (value.startsWith("'") && value.endsWith("'"))) {
         value = value.slice(1, -1);
@@ -285,7 +246,6 @@ async function processArticle(filePath, filename) {
     });
   }
   
-  // Validate
   if (!FLAGS.skipValidation) {
     const errors = validateArticle(slug, frontmatter, mdContent);
     if (errors.length > 0) {
@@ -298,7 +258,6 @@ async function processArticle(filePath, filename) {
     }
   }
   
-  // Extract data
   const title = (frontmatter.title || slug.replace(/-/g, ' ')).toString().trim();
   const articleSlug = frontmatter.slug || slugify(title);
   const excerpt = frontmatter.excerpt || extractExcerpt(rawContent);
@@ -306,7 +265,6 @@ async function processArticle(filePath, filename) {
   const thumbnail = frontmatter.og_image || frontmatter.thumbnail || `/og/${articleSlug}.jpg`;
   const isDraft = frontmatter.draft === true;
   
-  // Parse tags
   let tags = [];
   if (Array.isArray(frontmatter.tags)) {
     tags = frontmatter.tags.map(validateTag).filter(Boolean);
@@ -314,7 +272,6 @@ async function processArticle(filePath, filename) {
     tags = frontmatter.tags.split(',').map(validateTag).filter(Boolean);
   }
   
-  // Build article object
   const article = {
     title,
     slug: articleSlug,
@@ -338,7 +295,6 @@ async function processArticle(filePath, filename) {
   };
 }
 
-// ===== SUPABASE OPERATIONS =====
 async function upsertWithRetry(article, attempt = 1) {
   try {
     const { error } = await supabase
@@ -381,7 +337,6 @@ async function batchUpsert(articles) {
   return results;
 }
 
-// ===== REPORTING =====
 async function generateReport(results, duration) {
   const report = {
     timestamp: new Date().toISOString(),
@@ -399,7 +354,6 @@ async function generateReport(results, duration) {
     })),
   };
   
-  // Save report
   const logsDir = path.resolve(ROOT, CONFIG.paths.logs);
   await fs.mkdir(logsDir, { recursive: true });
   await fs.writeFile(
@@ -410,24 +364,21 @@ async function generateReport(results, duration) {
   return report;
 }
 
-// ===== MAIN =====
 async function main() {
   const startTime = Date.now();
   
-  console.log('\n\x1b[1m📥 Article Importer - Riz.Net Official\x1b[0m\n');
+  console.log('\n\x1b[1m Article Importer - Riz.Net Official\x1b[0m\n');
   
   if (FLAGS.dryRun) {
-    log.warn('🔍 DRY RUN MODE - No changes will be made\n');
+    log.warn(' DRY RUN MODE - No changes will be made\n');
   }
   
-  // Check articles directory
   const articlesDir = path.resolve(ROOT, CONFIG.paths.articles);
   if (!fsSync.existsSync(articlesDir)) {
     log.error(`Articles directory not found: ${CONFIG.paths.articles}`);
     process.exit(1);
   }
   
-  // Get all markdown files
   const files = (await fs.readdir(articlesDir)).filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
   log.info(`Found ${files.length} article(s)`);
   
@@ -436,7 +387,6 @@ async function main() {
     process.exit(0);
   }
   
-  // Process articles
   const processedArticles = [];
   
   for (const file of files) {
@@ -452,7 +402,7 @@ async function main() {
         log.warn(`✗ Failed to process ${file}: ${result.errors.join(', ')}`);
       }
     } catch (err) {
-      log.error(`💥 Fatal error processing ${file}: ${err.message}`);
+      log.error(` Fatal error processing ${file}: ${err.message}`);
       processedArticles.push({
         slug: file.replace(/\.(md|mdx)$/, ''),
         success: false,
@@ -462,12 +412,11 @@ async function main() {
     }
   }
   
-  // Filter successful articles
   const validArticles = processedArticles
     .filter(r => r.success && r.article)
     .map(r => r.article);
   
-  log.info(`\n📊 Processing summary:`);
+  log.info(`\n Processing summary:`);
   log.info(`  Total: ${processedArticles.length}`);
   log.info(`  \x1b[32mValid: ${validArticles.length}\x1b[0m`);
   log.info(`  \x1b[31mInvalid: ${processedArticles.length - validArticles.length}\x1b[0m`);
@@ -477,11 +426,10 @@ async function main() {
     process.exit(1);
   }
   
-  // Import to Supabase
   let importResults = [];
   
   if (FLAGS.dryRun) {
-    log.info('\n🔍 Dry run - would import:');
+    log.info('\n Dry run - would import:');
     validArticles.forEach(a => {
       log.info(`  - ${a.slug}: ${a.title}`);
     });
@@ -492,21 +440,18 @@ async function main() {
       error: null,
     }));
   } else {
-    log.info(`\n🚀 Importing ${validArticles.length} article(s) to Supabase...`);
+    log.info(`\n Importing ${validArticles.length} article(s) to Supabase...`);
     importResults = await batchUpsert(validArticles);
   }
   
-  // Generate report
   const duration = Date.now() - startTime;
   const report = await generateReport(importResults, duration);
   
-  // Show summary
-  console.log(`\n\x1b[1m📊 Import Summary\x1b[0m`);
+  console.log(`\n\x1b[1m Import Summary\x1b[0m`);
   console.log(`  Duration: ${report.duration}`);
   console.log(`  \x1b[32mSuccess: ${report.summary.success}\x1b[0m`);
   console.log(`  \x1b[31mFailed: ${report.summary.failed}\x1b[0m`);
   
-  // Show failed articles
   const failedArticles = importResults.filter(r => !r.success);
   if (failedArticles.length > 0) {
     console.log(`\n\x1b[31m❌ Failed imports:\x1b[0m`);
@@ -515,10 +460,9 @@ async function main() {
     });
   }
   
-  console.log(`\n\x1b[1m✅ Import completed!\x1b[0m`);
+  console.log(`\n\x1b[1m Import completed!\x1b[0m`);
   console.log(`   Report: ${path.relative(ROOT, path.join(CONFIG.paths.logs, 'import-report.json'))}\n`);
   
-  // Exit code
   if (report.summary.failed > 0) {
     process.exit(1);
   }

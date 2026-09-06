@@ -36,3 +36,15 @@ export const SUCCESS_MESSAGES = {
   REPORT_SENT: 'Laporan berhasil dikirim. Terima kasih.',
   REPLY_SENT: 'Balasan berhasil dikirim!',
 } as const;
+
+export const TOXIC_PREVIEW_WORDS = [
+  'anjing',
+  'babi',
+  'tolol',
+  'idiot',
+  'kontol',
+  'bangsat',
+  'goblok',
+  'setan',
+  'brengsek',
+] as const;

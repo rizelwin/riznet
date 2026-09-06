@@ -13,12 +13,7 @@ interface PaginationProps {
   itemName?: string;
 }
 
-/**
- * Generate array pagination dengan ellipsis
- * Pattern: [1] 2 3 4 5 ... 20
- * Pattern: 1 ... 8 9 [10] 11 12 ... 20
- * Pattern: 1 ... 16 17 18 19 [20]
- */
+
 function generatePagination(current: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);

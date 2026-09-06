@@ -1,10 +1,10 @@
----
+﻿---
 title: "Laptop Lemot Setelah Update Windows? Ini Penyebab & Solusi (2026)"
 slug: "laptop-lemot-setelah-update-windows"
 date: "2026-12-15"
 publishedAt: "2026-12-15T07:00:00+07:00"
 excerpt: "Update Windows sering picu kelambatan. Berdasarkan 327 kasus servis terakhir, ini 5 penyebab utama & solusi teknis."
-thumbnail: "/og/laptop-lemot-setelah-update-windows.jpg"
+thumbnail: "/og/laptop-lemot-setelah-update-windows.webp"
 author: "Rizelwinhaner"
 readingTime: 6
 canonicalUrl: "https://riznetofficial.com//laptop-lemot-setelah-update-windows."
