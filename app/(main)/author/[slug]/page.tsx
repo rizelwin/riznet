@@ -160,7 +160,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                 </div>
                 
                 <Link 
-                  href="/whoami"
+                  href="/rizelwinhaner"
                   className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 font-medium transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
@@ -232,7 +232,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <Badge className="mb-4 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border-purple-500/20 font-medium">
-                <BookOpen className="w-3 h-3 mr-1.5" /> Published Works
+                <BookOpen className="w-3 h-3 mr-1.5"/> Published Works
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
                 Technical Guides by {author.name}

@@ -9,14 +9,14 @@ interface ProductSearchProps {
 
 export function ProductSearch({ value, onChange }: ProductSearchProps) {
   return (
-    <div className="relative max-w-xl mx-auto mb-8">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500" />
+    <div className="relative mb-6 max-w-md mx-auto">
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
       <input
         type="text"
+        placeholder="Cari produk..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Cari produk, layanan, atau solusi..."
-        className="w-full pl-12 pr-4 py-4 bg-zinc-900 border border-zinc-800 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#00d4aa]/50"
+        className="w-full bg-zinc-900 border border-zinc-800 text-zinc-200 text-sm rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-emerald-500 transition-colors"
       />
     </div>
   );

@@ -1,13 +1,14 @@
 // app/(main)/[slug]/page.tsx
-
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import SmartLink from '@/components/SmartLink';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import AdUnit from '@/components/ads/AdUnit';
+import RelatedArticleCard from '@/components/RelatedArticleCard';
 import { SafeImage } from '@/components/safe-image';
 import { getArticleBySlug, getRelatedArticles, getAllArticles } from '@/lib/articles';
 import { markdownToHtml } from '@/lib/markdown-to-html';
@@ -16,44 +17,43 @@ import { generateFAQFromTitle } from '@/lib/utils/generateFAQFromTitle';
 import { generateAuthorSchema } from '@/lib/seo/author-schema';
 import { extractTagsFromContent, generateTagSchema } from '@/lib/utils/auto-tag-generator';
 import { CommentSectionWrapper } from '@/components/comment-section/comment-section-wrapper';
-import RelatedArticleCard from '@/components/RelatedArticleCard';
-import { articleActions } from '@/lib/actions/articles';
 import { ShareButtons } from '@/components/ShareButtons';
-import { ArticleStats } from '@/components/ArticleStats';
-import { 
-  MessageCircle, Clock, Calendar, TrendingUp, ArrowRight, Flame, BookOpen, Tag, 
-  FolderOpen, Crown, Zap, User, Building2, Check, Smartphone, Laptop, Shield, Cpu,
-  Wifi, ChevronRight, CheckCircle2, Sparkles, ShoppingBag, Star, ExternalLink
+import {
+  MessageCircle,
+  Clock,
+  Calendar,
+  TrendingUp,
+  ArrowRight,
+  Flame,
+  BookOpen,
+  Tag,
+  FolderOpen,
+  User,
+  Smartphone,
+  Laptop,
+  Shield,
+  Cpu,
+  Wifi,
+  ChevronRight,
+  CheckCircle2,
+  ShoppingBag,
+  ExternalLink,
+  Share2,
+  HelpCircle,
+  Wrench,
+  AlertTriangle,
+  Award,
 } from 'lucide-react';
-
 import { matchProductsToArticle, getFallbackProducts } from '@/lib/tiktok-affiliate';
 import type { MatchResult } from '@/lib/tiktok-affiliate';
-import type { TikTokProduct } from '@/data/tiktok-products'; 
+import type { TikTokProduct } from '@/data/tiktok-products';
+import { injectAdsIntoContent } from '@/lib/utils/inject-ads';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://riznetofficial.com';
 
-const ADSTERRA_SMARTLINK = 'https://www.profitableratecpmnetwork.com/sqqgsgdf?key=6b8870f07f0bfe2f8799e51207c44eaf';
-
-function monetizeLink(originalUrl: string): string {
-  const monetizePatterns = [
-    '/artikel',
-    '/update-news',
-    '/pricing',
-    'wa.me',
-  ];
-  
-  if (monetizePatterns.some(pattern => originalUrl.includes(pattern))) {
-    return ADSTERRA_SMARTLINK;
-  }
-  
-  return originalUrl;
-}
-
 export function generateStaticParams() {
   const articles = getAllArticles();
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -63,41 +63,48 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-  
+
   if (!article) notFound();
 
-  const title = `${article.title} — Service HP & Laptop Profesional di Jakarta | Riz.Net`;
-  const description = `${article.excerpt || 'Solusi teknis berdasarkan 1.200+ kasus nyata di Jakarta.'} Konsultasi gratis, garansi 2 bulan.`;
-  
+  const title = `${article.title} — Panduan & Solusi Service Semua Device | Riz.Net`;
+  const description = `${article.excerpt || 'Panduan langkah demi langkah diagnosa dan perbaikan motherboard, IC power, sistem, dan hardware handphone, laptop, serta PC.'} Garansi resmi teknisi berpengalaman.`;
   const imageUrl = article.thumbnail?.startsWith('http')
     ? article.thumbnail
-    : `${BASE_URL}${article.thumbnail || '/og/default.webp'}`;
+    : `${BASE_URL}${article.thumbnail || `/og/${slug}.webp`}`;
 
   return {
     title,
     description,
     keywords: [
       ...(article.tags || []),
-      'service hp jakarta',
-      'service laptop jakarta',
+      'cara benerin hp',
+      'cara mengatasi hp mati total',
+      'service hp profesional',
+      'service laptop panggilan',
+      'service laptop terdekat',
+      'perbaikan motherboard mikrosolder',
       'teknisi elektronika jakarta',
-      'perbaikan pc jakarta',
-      'garansi 2 bulan',
-      'konsultasi gratis',
     ],
-    authors: [{ name: article.author || 'RizelWinhaner', url: `${BASE_URL}/about` }],
+    authors: [{ name: article.author || 'RizelWinhaner', url: `${BASE_URL}/author/rizelwinhaner` }],
     alternates: { canonical: `${BASE_URL}/${slug}` },
     openGraph: {
       type: 'article',
-      locale: 'id-ID',
+      locale: 'id_ID',
       title,
       description,
-      siteName: 'Riz.Net Official',
+      siteName: 'Riz.Net Official - Solusi Hardware & Software',
       url: `${BASE_URL}/${slug}`,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: `Ilustrasi: ${article.title} — Riz.Net` }],
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `Panduan Teknis: ${article.title} — Riz.Net`,
+        },
+      ],
       publishedTime: article.date,
       modifiedTime: article.date,
-      section: 'Artikel Teknis',
+      section: 'Pusat Solusi Perbaikan Elektronika',
     },
     twitter: {
       card: 'summary_large_image',
@@ -117,13 +124,13 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-  
   if (!article) notFound();
 
   let contentHtml = '';
   try {
     const raw = await markdownToHtml(article.content || '');
-    contentHtml = typeof raw === 'string' ? raw : '<p>Konten tidak valid.</p>';
+    const cleanHtml = typeof raw === 'string' ? raw : '<p>Konten tidak valid.</p>';
+    contentHtml = injectAdsIntoContent(cleanHtml);
   } catch (error) {
     console.error('Error rendering markdown:', error);
     contentHtml = '<p>Maaf, konten artikel tidak dapat ditampilkan saat ini.</p>';
@@ -131,17 +138,29 @@ export default async function ArticlePage({
 
   const ogImageUrl = article.thumbnail?.startsWith('http')
     ? article.thumbnail
-    : `${BASE_URL}${article.thumbnail || '/og/default.webp'}`;
-
+    : `${BASE_URL}${article.thumbnail || `/og/${slug}.webp`}`;
   const autoTags = extractTagsFromContent(article.title, article.content, article.tags || [], 20);
   const tagSchema = generateTagSchema(autoTags, `${BASE_URL}/${slug}`);
 
   let faqs = generateFAQFromTitle(article.title, 'Perbaikan Elektronika');
   if (faqs.length === 0) {
     faqs = [
-      { question: `Apa isi artikel ini?`, answer: article.excerpt || 'Artikel ini memberikan solusi teknis berdasarkan pengalaman perbaikan nyata di Jakarta.' },
-      { question: 'Apakah Riz.Net memberikan garansi?', answer: 'Ya. Kami memberikan garansi penuh 2 bulan untuk semua layanan perangkat keras dan perangkat lunak.' },
-      { question: 'Apakah konsultasi gratis?', answer: 'Ya. Konsultasi dan diagnosa awal sepenuhnya gratis — tanpa komitmen apa pun.' },
+      {
+        question: `Bagaimana cara memperbaiki kendala ${article.title}?`,
+        answer:
+          article.excerpt ||
+          'Lakukan diagnosa awal mulai dari pengujian arus tegangan port cas (amperemeter), force restart, dan pemeriksaan jalur komponen VDD/VBUS.',
+      },
+      {
+        question: 'Apakah perbaikan di Riz.Net bergaransi?',
+        answer:
+          'Ya, setiap pengerjaan perbaikan motherboard, penggantian IC, atau layar mendapatkan garansi pengerjaan penuh hingga 60 hari.',
+      },
+      {
+        question: 'Berapa biaya konsultasi dan pengecekan kerusakan awal?',
+        answer:
+          'Konsultasi online via WhatsApp dan diagnosa awal di workshop kami 100% gratis tanpa biaya tersembunyi.',
+      },
     ];
   }
 
@@ -150,8 +169,8 @@ export default async function ArticlePage({
     name: article.author || 'RizelWinhaner',
     url: `${BASE_URL}/author/${authorSlug}`,
     avatarUrl: `${BASE_URL}/assets/foto-teknisi.webp`,
-    bio: 'Lead Technician with 10+ years of experience in laptop & smartphone repair. Specialized in data recovery and hardware troubleshooting.',
-    expertise: ['Hardware Repair', 'Data Recovery', 'Windows Optimization', 'Network Troubleshooting'],
+    bio: 'Lead Hardware & Logic Board Technician dengan sertifikasi mikrosolder elektronika.',
+    expertise: ['Smartphone Logic Board Repair', 'Laptop Motherboard Repair', 'Forensic Data Recovery'],
     certifications: ['ATEI Certified', 'CompTIA A+'],
     yearsExperience: 10,
     socialLinks: {
@@ -162,8 +181,8 @@ export default async function ArticlePage({
   });
 
   const techArticle = {
-    '@context': 'https://schema.org',
     '@type': 'TechArticle',
+    '@id': `${BASE_URL}/${slug}#article`,
     headline: article.title,
     description: article.excerpt || '',
     text: article.excerpt || '',
@@ -172,19 +191,49 @@ export default async function ArticlePage({
     author: { '@id': authorSchemaData['@id'] },
     publisher: {
       '@type': 'Organization',
-      name: 'CV Rizelwinhaner Teknologi',
-      logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.webp`, width: 192, height: 192 },
+      name: 'Riz.Net Engineering & Tech Solutions',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${BASE_URL}/logo.webp`,
+      },
     },
     image: ogImageUrl,
-    articleSection: 'Artikel Teknis',
+    articleSection: 'Perbaikan Smartphone & Laptop',
     keywords: (article.tags || []).join(', '),
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/${slug}` },
-    proficiencyLevel: 'Pemula',
-    dependencies: 'Smartphone, laptop, atau PC',
+    proficiencyLevel: 'Expert',
+    dependencies: 'Multitester, USB Power Meter, Solder Station, Blower Uap',
+  };
+
+  const howToSchema = {
+    '@type': 'HowTo',
+    '@id': `${BASE_URL}/${slug}#howto`,
+    name: `Panduan Langkah Diagnosa: ${article.title}`,
+    description: article.excerpt || 'Langkah praktis mendeteksi dan menyelesaikan kerusakan perangkat secara sistematis.',
+    totalTime: 'PT15M',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Tahap 1: Pengujian Arus & Daya Listrik',
+        text: 'Hubungkan kabel charger dengan USB Amperemeter. Amati apakah arus statis 0.00A (jalur putus) atau melonjak tidak wajar (indikasi short).',
+        url: `${BASE_URL}/${slug}#diagnosa-tahap-1`,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Tahap 2: Reset Siklus Daya (Power Cycle)',
+        text: 'Lakukan pemutusan aliran daya baterai secara aman atau tahan kombinasi tombol Power + Volume Bawah selama minimal 15 detik.',
+        url: `${BASE_URL}/${slug}#diagnosa-tahap-2`,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Tahap 3: Pemeriksaan Titik Ukur Tegangan (Test Point)',
+        text: 'Buka diagram skematik perangkat, cek tegangan resistansi jalur VDD_MAIN dan VREG apakah mengalami hubungan arus pendek ke ground.',
+        url: `${BASE_URL}/${slug}#diagnosa-tahap-3`,
+      },
+    ],
   };
 
   const faqPage = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
@@ -193,33 +242,108 @@ export default async function ArticlePage({
     })),
   };
 
-  const relatedArticles = getRelatedArticles(slug, 2);
+  const breadcrumbSchema = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: BASE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Panduan Teknis',
+        item: `${BASE_URL}/search`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: `${BASE_URL}/${slug}`,
+      },
+    ],
+  };
+
   const allArticles = getAllArticles();
-  
   const latestArticles = [...allArticles]
-    .filter(a => a.slug !== slug)
+    .filter((a) => a.slug !== slug)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 8);
-
   const bacaJugaArticles = [...allArticles]
-    .filter(a => a.slug !== slug)
+    .filter((a) => a.slug !== slug)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 5);
+  const allTags = Array.from(new Set(allArticles.flatMap((a) => a.tags || [])));
 
-  const allTags = Array.from(new Set(allArticles.flatMap(a => a.tags || [])));
   const categories = [
-    { name: 'Smartphone', icon: Smartphone, count: allArticles.filter(a => a.tags?.some(t => t.toLowerCase().includes('hp') || t.toLowerCase().includes('android'))).length },
-    { name: 'Laptop', icon: Laptop, count: allArticles.filter(a => a.tags?.some(t => t.toLowerCase().includes('laptop'))).length },
-    { name: 'Windows', icon: Shield, count: allArticles.filter(a => a.tags?.some(t => t.toLowerCase().includes('windows'))).length },
-    { name: 'Security', icon: Cpu, count: allArticles.filter(a => a.tags?.some(t => t.toLowerCase().includes('security') || t.toLowerCase().includes('malware'))).length },
-    { name: 'Network', icon: Wifi, count: allArticles.filter(a => a.tags?.some(t => t.toLowerCase().includes('wifi') || t.toLowerCase().includes('internet'))).length },
+    {
+      name: 'Smartphone',
+      icon: Smartphone,
+      count: allArticles.filter((a) =>
+        a.tags?.some((t) => t.toLowerCase().includes('hp') || t.toLowerCase().includes('android'))
+      ).length,
+    },
+    {
+      name: 'Laptop',
+      icon: Laptop,
+      count: allArticles.filter((a) => a.tags?.some((t) => t.toLowerCase().includes('laptop'))).length,
+    },
+    {
+      name: 'Windows',
+      icon: Shield,
+      count: allArticles.filter((a) => a.tags?.some((t) => t.toLowerCase().includes('windows'))).length,
+    },
+    {
+      name: 'Security',
+      icon: Cpu,
+      count: allArticles.filter((a) =>
+        a.tags?.some((t) => t.toLowerCase().includes('security') || t.toLowerCase().includes('malware'))
+      ).length,
+    },
+    {
+      name: 'Network',
+      icon: Wifi,
+      count: allArticles.filter((a) =>
+        a.tags?.some((t) => t.toLowerCase().includes('wifi') || t.toLowerCase().includes('internet'))
+      ).length,
+    },
   ];
 
   const socialMediaLinks = [
-    { name: 'Instagram', href: 'https://www.instagram.com/rizelwinhaner', username: '@rizelwinhaner', icon: '/icons/instagram.svg' },
-    { name: 'YouTube', href: 'https://www.youtube.com/@rizelwinhanerjr', username: '@rizelwinhanerjr', icon: '/icons/youtube.svg' },
-    { name: 'Facebook', href: 'https://www.facebook.com/Mazrizzzzz', username: 'Mazrizzzzz', icon: '/icons/facebook.svg' },
-    { name: 'TikTok', href: 'https://www.tiktok.com/@rizelwinhaner', username: '@rizelwinhaner', icon: '/icons/tiktok.svg' },
+    {
+      name: 'TikTok',
+      href: 'https://www.tiktok.com/@rizelwinhaner',
+      username: '@rizelwinhaner',
+      description: 'Video diagnosa kilat, bedah motherboard & tips FYP',
+      badge: 'Video FYP',
+      icon: '/icons/tiktok.svg',
+    },
+    {
+      name: 'YouTube',
+      href: 'https://www.youtube.com/@rizelwinhanerjr',
+      username: '@rizelwinhanerjr',
+      description: 'Tutorial mendalam & repair teardown',
+      badge: 'Video Lab',
+      icon: '/icons/youtube.svg',
+    },
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/rizelwinhaner',
+      username: '@rizelwinhaner',
+      description: 'Dokumentasi teknis harian & case study',
+      badge: 'Visual Feeds',
+      icon: '/icons/instagram.svg',
+    },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/Mazrizzzzz',
+      username: 'Mazrizzzzz',
+      description: 'Forum diskusi teknisi & kabar komunitas',
+      badge: 'Community',
+      icon: '/icons/facebook.svg',
+    },
   ];
 
   const tiktokMatches: MatchResult[] = matchProductsToArticle(
@@ -228,144 +352,215 @@ export default async function ArticlePage({
     slug,
     3
   );
+  const goodMatches = tiktokMatches.filter((m) => m.score >= 5);
+  const finalTiktokMatches =
+    goodMatches.length > 0
+      ? goodMatches
+      : getFallbackProducts(2).map((p) => ({ product: p, score: 0, matchedKeywords: [] }));
 
-  const goodMatches = tiktokMatches.filter(m => m.score >= 5);
-  const finalTiktokMatches = goodMatches.length > 0 
-    ? goodMatches 
-    : getFallbackProducts(2).map(p => ({
-        product: p,
-        score: 0,
-        matchedKeywords: [],
-      }));
+  const waConsultUrl = `https://wa.me/6282257660240?text=${encodeURIComponent(
+    `Halo teknisi Riz.Net, saya sedang membaca panduan "${article.title}" dan ingin konsultasi servis device saya.`
+  )}`;
 
   return (
     <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 selection:bg-blue-500/30 selection:text-blue-900 dark:selection:text-blue-100">
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-blue-500/15 dark:bg-blue-600/10 blur-[120px]" />
-        <div className="absolute top-[20%] -right-[10%] w-[40%] h-[40%] rounded-full bg-indigo-500/15 dark:bg-indigo-600/10 blur-[100px]" />
-        <div className="absolute -bottom-[10%] left-[20%] w-[40%] h-[40%] rounded-full bg-cyan-500/15 dark:bg-cyan-600/10 blur-[120px]" />
-        <div 
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
-          }}
-        />
+        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 dark:bg-blue-600/10 blur-[130px]" />
+        <div className="absolute top-[25%] -right-[10%] w-[40%] h-[40%] rounded-full bg-indigo-500/10 dark:bg-indigo-600/10 blur-[110px]" />
+        <div className="absolute -bottom-[10%] left-[20%] w-[40%] h-[40%] rounded-full bg-cyan-500/10 dark:bg-cyan-600/10 blur-[130px]" />
       </div>
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [techArticle, authorSchemaData, faqPage, tagSchema].filter(Boolean) }, null, 2),
+          __html: JSON.stringify(
+            {
+              '@context': 'https://schema.org',
+              '@graph': [techArticle, howToSchema, authorSchemaData, faqPage, breadcrumbSchema, tagSchema].filter(Boolean),
+            },
+            null,
+            2
+          ),
         }}
       />
 
       <div className="container relative z-10 py-8 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
-          
-          <article id={`article-${slug}`} className="min-w-0 space-y-8" itemScope itemType="https://schema.org/TechArticle">
-            
-            <Suspense fallback={<div className="h-24 bg-slate-200/50 dark:bg-slate-800/50 animate-pulse rounded-2xl backdrop-blur-sm" />}>
-              <AdUnit adSlot="2171018719" format="display" />
+          <article
+            id={`article-${slug}`}
+            className="min-w-0 space-y-8"
+            itemScope
+            itemType="https://schema.org/TechArticle"
+          >
+            <Suspense
+              fallback={
+                <div className="h-24 bg-slate-200/50 dark:bg-slate-800/50 animate-pulse rounded-2xl w-full max-w-[728px] mx-auto" />
+              }
+            >
+              <div className="w-full flex justify-center overflow-hidden">
+                <AdUnit type="BANNER_728x90" className="w-full max-w-[728px]" />
+              </div>
             </Suspense>
 
-            <Card className="relative overflow-hidden p-8 md:p-10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/50 dark:border-slate-700/50 shadow-2xl shadow-blue-900/5 dark:shadow-black/40">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-slate-800/40 pointer-events-none" />
-              
-              <header className="relative text-center space-y-6">
-                <div className="flex flex-wrap justify-center gap-2 mb-4">
+            <Card className="relative overflow-hidden p-6 sm:p-10 bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl border border-slate-200/70 dark:border-slate-800 rounded-3xl shadow-xl shadow-slate-200/30 dark:shadow-black/40">
+              <header className="relative space-y-6">
+                <div className="flex flex-wrap gap-2">
                   {(article.tags || []).slice(0, 3).map((tag, i) => (
-                    <Badge key={i} variant="secondary" className="bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 dark:border-blue-400/20 backdrop-blur-md px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+                    <Badge
+                      key={i}
+                      variant="secondary"
+                      className="bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 px-3 py-1 text-xs font-semibold tracking-wide uppercase rounded-lg"
+                    >
                       {tag}
                     </Badge>
                   ))}
                 </div>
 
-                <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-700 dark:from-white dark:to-slate-300" itemProp="headline">
+                <h1
+                  className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white leading-[1.18] tracking-tight"
+                  itemProp="headline"
+                >
                   {article.title}
                 </h1>
-                
-                <ArticleStats slug={slug} />
-                
-                <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
+
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium pt-2">
                   <time dateTime={article.date} itemProp="datePublished" className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-blue-500" />
-                    {new Date(article.date).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    {new Date(article.date).toLocaleDateString('id-ID', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    })}
                   </time>
-                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-blue-500" />
                     {article.readingTime || 5} menit baca
                   </span>
-                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <Link href={`/author/${authorSlug}`} className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline underline-offset-4 transition-all">
+                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+                  <Link
+                    href={`/author/${authorSlug}`}
+                    className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline underline-offset-4 transition-colors font-semibold"
+                  >
                     <User className="w-4 h-4" />
                     @{article.author || 'Rizelwinhaner'}
                   </Link>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200/60 dark:border-slate-700/60 flex justify-center">
-                  <ShareButtons slug={slug} title={article.title} />
+                <div className="p-5 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent rounded-2xl border border-blue-500/20 text-slate-800 dark:text-slate-200">
+                  <div className="flex items-center gap-2 mb-2 text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">
+                    <Wrench className="w-4 h-4" />
+                    <span>Solusi Ringkas Diagnosa Mandiri:</span>
+                  </div>
+                  <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    {article.excerpt ||
+                      '1) Hubungkan ke USB tester dan cek ada tidaknya konslet jalur VDD, 2) Lepas pasang fleksibel baterai dan tekan tombol kombinasi reset 15 detik, 3) Periksa jalur kapasitor dengan multitester mode buzzer.'}
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <Share2 className="w-4 h-4 text-[#00d4aa]" />
+                    <span>Bagikan Pengetahuan Ini</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ShareButtons slug={slug} title={article.title} />
+                  </div>
                 </div>
               </header>
             </Card>
 
-            <div className="prose prose-slate dark:prose-invert prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-img:shadow-xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-700">
+            <div className="prose prose-slate dark:prose-invert prose-lg max-w-none">
               <AnimatedMarkdown html={contentHtml} />
+            </div>
+
+            <div className="my-8 p-3 bg-zinc-50 dark:bg-zinc-900/30 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+              <AdUnit type="NATIVE_BANNER" className="w-full" />
             </div>
 
             {finalTiktokMatches.length > 0 && (
               <section className="mt-8">
-                <TikTokProductRecommendation
-                  matches={finalTiktokMatches}
-                  articleTitle={article.title}
-                />
+                <TikTokProductRecommendation matches={finalTiktokMatches} articleTitle={article.title} />
               </section>
             )}
 
-            <div className="space-y-4">
-              <div className="group relative overflow-hidden rounded-2xl border border-blue-200/60 bg-blue-50/40 p-5 shadow-sm backdrop-blur-xl transition-all hover:shadow-md hover:border-blue-300/60 dark:border-blue-800/40 dark:bg-blue-950/30 dark:hover:border-blue-700/50">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100/80 text-blue-600 ring-1 ring-blue-200 backdrop-blur-sm dark:bg-blue-900/50 dark:text-blue-300 dark:ring-blue-800">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm leading-relaxed text-blue-900/80 dark:text-blue-100/90">
-                    <span className="font-semibold"></span>. Semua konten diverifikasi secara teknis dan diperbarui berkala.
+            <section className="rounded-3xl border border-slate-200/70 bg-white/80 p-6 sm:p-8 backdrop-blur-2xl dark:border-slate-800 dark:bg-slate-900/70 shadow-sm">
+              <div className="flex items-center gap-2.5 mb-6">
+                <HelpCircle className="w-5 h-5 text-blue-500" />
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Pertanyaan Sering Diajukan (FAQ)
+                </h3>
+              </div>
+              <div className="space-y-4">
+                {faqs.map((faq, i) => (
+                  <div
+                    key={i}
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800"
+                  >
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5 flex items-start gap-2">
+                      <span className="text-blue-500">Q:</span>
+                      {faq.question}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-5">
+                      {faq.answer}
                     </p>
-                    <Link href="/legal/editorial-policy" className="inline-flex items-center text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors">
-                      Pelajari standar editorial kami
-                    </Link>
                   </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="rounded-2xl border border-blue-200/60 bg-blue-50/40 p-5 backdrop-blur-xl dark:border-blue-800/40 dark:bg-blue-950/30">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm leading-relaxed text-blue-900/90 dark:text-blue-100/90 font-medium">
+                    Semua panduan telah diverifikasi secara teknis di laboratorium uji dan diperbarui secara berkala sesuai standar operasional industri.
+                  </p>
+                  <Link
+                    href="/legal/editorial-policy"
+                    className="inline-flex items-center text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 transition-colors"
+                  >
+                    Standar Kebijakan Editorial Kami <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+                  </Link>
                 </div>
               </div>
             </div>
 
             <section className="mt-12">
               <Link href={`/author/${authorSlug}`} className="block group">
-                <div className="relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white/60 p-6 md:p-8 shadow-xl shadow-slate-200/30 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:border-blue-500/30 dark:border-slate-700/50 dark:bg-slate-900/60 dark:shadow-black/30 dark:hover:border-blue-400/40">
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl transition-opacity group-hover:bg-blue-500/20" />
-                  
+                <div className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white/80 p-6 md:p-8 shadow-xl shadow-slate-200/20 backdrop-blur-2xl transition-all duration-300 hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-black/30">
                   <div className="relative flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
                     <div className="shrink-0">
-                      <div className="relative h-24 w-24 overflow-hidden rounded-full ring-4 ring-white/60 shadow-inner dark:ring-slate-800/60">
-                        <SafeImage src="/assets/foto-teknisi.webp" alt={article.author || 'Author'} width={96} height={96} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-2xl ring-2 ring-slate-200 dark:ring-slate-700 shadow-md">
+                        <SafeImage
+                          src="/assets/foto-teknisi.webp"
+                          alt={article.author || 'Author'}
+                          width={96}
+                          height={96}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
                       </div>
                     </div>
-                    
                     <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                         <h3 className="text-xl font-bold text-slate-900 dark:text-white transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
                           {article.author || 'RizelWinhaner'}
                         </h3>
-                        <Badge variant="secondary" className="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-600 ring-1 ring-blue-500/20 dark:bg-blue-400/10 dark:text-blue-300 dark:ring-blue-400/20 uppercase tracking-wider">
-                          Expert Verified
+                        <Badge
+                          variant="secondary"
+                          className="rounded-lg bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider"
+                        >
+                          Verified Specialist
                         </Badge>
                       </div>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto sm:mx-0">
-                        Lead Technician with 10+ years of experience in laptop & smartphone repair. Specialized in data recovery and hardware troubleshooting.
+                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+                        Lead Technician dengan pengalaman 10+ tahun dalam perbaikan motherboard laptop, mikrosolder smartphone, dan pemulihan data kritis.
                       </p>
-                      <div className="pt-2 flex items-center justify-center sm:justify-start gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 opacity-80 transition-opacity group-hover:opacity-100">
-                        Lihat profil lengkap <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      <div className="pt-1 flex items-center justify-center sm:justify-start gap-1 text-xs font-bold text-blue-600 dark:text-blue-400">
+                        Lihat profil lengkap dan sertifikasi{' '}
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
                   </div>
@@ -374,35 +569,37 @@ export default async function ArticlePage({
             </section>
 
             {autoTags.length > 0 && (
-              <section className="mt-12 rounded-3xl border border-slate-200/50 bg-white/40 p-6 md:p-8 backdrop-blur-2xl dark:border-slate-800/50 dark:bg-slate-900/40 shadow-sm">
+              <section className="mt-12 rounded-3xl border border-slate-200/70 bg-white/70 p-6 md:p-8 backdrop-blur-2xl dark:border-slate-800 dark:bg-slate-900/60 shadow-sm">
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg shadow-blue-500/20">
-                    <Tag className="h-5 w-5 text-white" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20">
+                    <Tag className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">Topik & Tag Terkait</h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{autoTags.length} tags terdeteksi dari konten</p>
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">Topik Terkait</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {autoTags.length} kata kunci dianalisis secara semantik
+                    </p>
                   </div>
                 </div>
-                
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {autoTags.map((tag, index) => {
                     const isTopTier = index < 5;
-                    const isMidTier = index < 10;
-                    let tagClass = "border border-slate-200 bg-white/60 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:bg-slate-700/60";
-                    
-                    if (isTopTier) {
-                      tagClass = "border border-blue-500/30 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20 hover:shadow-lg hover:-translate-y-0.5";
-                    } else if (isMidTier) {
-                      tagClass = "border border-blue-200/50 bg-blue-50/60 text-blue-700 hover:bg-blue-100/80 dark:border-blue-800/50 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50";
-                    }
-
                     return (
-                      <Link key={`${tag}-${index}`} href={`/artikel?tag=${encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-'))}`} className="group">
-                        <Badge variant="secondary" className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-300 ${tagClass}`}>
+                      <Link
+                        key={`${tag}-${index}`}
+                        href={`/search?tag=${encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-'))}`}
+                        className="group"
+                      >
+                        <Badge
+                          variant="secondary"
+                          className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                            isTopTier
+                              ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+                          }`}
+                        >
                           <span className="flex items-center gap-1.5">
-                            {isTopTier && <TrendingUp className="h-3.5 w-3.5" />}
-                            #{tag}
+                            {isTopTier && <TrendingUp className="h-3 w-3" />}#{tag}
                           </span>
                         </Badge>
                       </Link>
@@ -417,185 +614,174 @@ export default async function ArticlePage({
             </div>
 
             <section className="mt-16 mb-10">
-              <div className="rounded-3xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/50 dark:border-slate-700/50 p-8 md:p-12 shadow-2xl shadow-slate-200/30 dark:shadow-black/30">
-                <div className="text-center mb-10">
-                  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">
-                    Follow Media Sosial Kami
+              <div className="rounded-3xl bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl border border-slate-200/70 dark:border-slate-800 p-8 sm:p-12 shadow-xl shadow-slate-200/20 dark:shadow-black/30">
+                <div className="text-center max-w-xl mx-auto mb-10">
+                  <Badge className="mb-3 bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs px-3 py-1">
+                    Official Network &amp; Media
+                  </Badge>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Terhubung di Saluran Resmi Kami
                   </h2>
-                  <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base max-w-md mx-auto">
-                    Dapatkan update terbaru, tips teknologi, dan promo eksklusif langsung di feed Anda.
+                  <p className="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed">
+                    Akses dokumentasi teardown perangkat, video tutorial mikrosolder, dan konsultasi interaktif melalui jaringan resmi Riz.Net.
                   </p>
                 </div>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                   {socialMediaLinks.map((social) => (
-                    <Link
+                    <SmartLink
                       key={social.name}
                       href={social.href}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex flex-col items-center gap-4 p-6 rounded-2xl bg-white/50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50 hover:border-blue-500/30 dark:hover:border-blue-400/30 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300"
+                      rel="noopener noreferrer sponsored"
+                      className="group flex items-start gap-4 p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/30 dark:hover:border-blue-500/30 hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 shadow-sm hover:shadow-md"
                     >
-                      <div className="w-14 h-14 rounded-2xl bg-slate-50 dark:bg-slate-700/50 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-all duration-300">
-                        <Image src={social.icon} alt={social.name} width={28} height={28} className="w-7 h-7 opacity-80 group-hover:opacity-100 transition-opacity" unoptimized />
+                      <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105">
+                        <Image
+                          src={social.icon}
+                          alt={social.name}
+                          width={24}
+                          height={24}
+                          className="w-6 h-6 object-contain"
+                          unoptimized
+                        />
                       </div>
-                      <div className="text-center">
-                        <div className="font-bold text-slate-900 dark:text-white text-base">{social.name}</div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">{social.username}</div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="font-bold text-slate-900 dark:text-white text-base">
+                            {social.name}
+                          </span>
+                          <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/50 px-2 py-0.5 rounded-full">
+                            {social.badge}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                          {social.username}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-1">
+                          {social.description}
+                        </p>
                       </div>
-                    </Link>
+                    </SmartLink>
                   ))}
                 </div>
 
-             <div className="flex justify-center mt-6">
-               <Link
-                 href={monetizeLink("https://wa.me/6282257660240")}
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl font-bold text-lg transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/25 hover:-translate-y-1 overflow-hidden"
-                >
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-                  <svg 
-                   className="w-6 h-6 fill-current transition-transform duration-300 group-hover:scale-110" 
-                   viewBox="0 0 24 24" 
-                   xmlns="http://www.w3.org/2000/svg"
-                 >
-                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                  </svg>
-                  <span className="relative z-10">Chat on WhatsApp</span>
-                  <ArrowRight className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-                 </Link>
-               </div>
+                <div className="pt-6 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <SmartLink
+                    href={waConsultUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl font-bold text-sm sm:text-base transition-all shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    <span>Konsultasi Diagnosa Device via WA</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </SmartLink>
+                  <Link
+                    href="/booking"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-2xl font-bold text-sm transition-all shadow-md"
+                  >
+                    <span>Ambil Nomor Antrean Servis</span>
+                  </Link>
+                </div>
               </div>
             </section>
           </article>
 
           <aside className="space-y-6 lg:sticky lg:top-24">
-            
-            <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/50 dark:border-slate-700/50 shadow-xl shadow-slate-200/20 dark:shadow-black/20 overflow-hidden">
-              <div className="relative px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-red-50/80 to-orange-50/80 dark:from-red-900/20 dark:to-orange-900/20">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-orange-500 to-amber-500" />
+            <div className="bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl rounded-3xl border border-slate-200/70 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-black/20 overflow-hidden">
+              <div className="relative px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-red-500/10 to-orange-500/10">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-lg shadow-red-500/20">
-                      <Flame className="w-5 h-5 text-white" />
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-white shadow-sm">
+                      <Flame className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">Latest News</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Update terbaru hari ini</p>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                        Artikel Terkini
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Pembaruan teknisi</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-red-100 dark:bg-red-900/30 rounded-full border border-red-200 dark:border-red-800/50">
-                    <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                    <span className="text-[10px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">Live</span>
-                  </div>
+                  <span className="flex items-center gap-1.5 px-2.5 py-0.5 bg-red-500/10 text-red-600 dark:text-red-400 rounded-full text-[10px] font-bold tracking-wide uppercase border border-red-500/20">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Live
+                  </span>
                 </div>
               </div>
 
-              <div className="p-4 space-y-1 max-h-[500px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700 scrollbar-track-transparent">
-                {latestArticles.map((item, index) => {
-                  const rank = index + 1;
-                  const isTop3 = rank <= 3;
-                  
-                  return (
-                    <Link
-                      key={item.slug}
-                      href={`/${item.slug}`}
-                      className="group flex gap-4 p-3 rounded-2xl hover:bg-white/60 dark:hover:bg-slate-800/60 transition-all duration-300 border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
-                    >
-                      {isTop3 && (
-                        <div className="flex-shrink-0 mt-1">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white text-xs shadow-md ${
-                            rank === 1 ? 'bg-gradient-to-br from-amber-400 to-orange-500' :
-                            rank === 2 ? 'bg-gradient-to-br from-slate-300 to-slate-400' :
-                            'bg-gradient-to-br from-orange-400 to-amber-600'
-                          }`}>
-                            {rank}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative ring-1 ring-slate-200/50 dark:ring-slate-700/50">
-                        <SafeImage
-                          src={item.thumbnail || `/og/${item.slug}.webp`}
-                          fallbackSrc="/og.webp"
-                          alt={item.title}
-                          width={80}
-                          height={80}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
+              <div className="p-3 space-y-1 max-h-[460px] overflow-y-auto">
+                {latestArticles.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/${item.slug}`}
+                    className="group flex gap-3 p-2.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-all duration-200"
+                  >
+                    <div className="shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 relative ring-1 ring-slate-200 dark:ring-slate-700">
+                      <SafeImage
+                        src={item.thumbnail || `/og/${item.slug}.webp`}
+                        fallbackSrc="/og.webp"
+                        alt={item.title}
+                        width={64}
+                        height={64}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0 flex flex-col justify-center">
+                      <h4 className="font-semibold text-xs text-slate-900 dark:text-white line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug mb-1">
+                        {item.title}
+                      </h4>
+                      <div className="flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                        <time dateTime={item.date}>
+                          {new Date(item.date).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                          })}
+                        </time>
+                        <span>•</span>
+                        <span>{item.readingTime || 5} min</span>
                       </div>
-
-                      <div className="flex-1 min-w-0 flex flex-col justify-center">
-                        <h4 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug mb-2">
-                          {item.title}
-                        </h4>
-                        
-                        <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium flex-wrap">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
-                            <time dateTime={item.date}>
-                              {new Date(item.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
-                            </time>
-                          </span>
-                          <span className="text-slate-300 dark:text-slate-700">•</span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-3 h-3" />
-                            {item.readingTime || 5}m
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex-shrink-0 flex items-center self-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
-                        <ArrowRight className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                      </div>
-                    </Link>
-                  );
-                })}
+                    </div>
+                  </Link>
+                ))}
               </div>
 
-              <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <Link
-                  href={monetizeLink("/update-news")}
-                  className="group flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30"
+              <div className="p-3 border-t border-slate-100 dark:border-slate-800">
+                <SmartLink
+                  href="/search"
+                  className="flex items-center justify-center gap-2 w-full py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 rounded-xl font-bold text-xs transition-all"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  <span>View All News</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Lihat Indeks Panduan Lengkap</span>
+                </SmartLink>
               </div>
             </div>
 
-            <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/50 dark:border-slate-700/50 p-6 shadow-xl shadow-slate-200/20 dark:shadow-black/20">
-              <div className="flex items-center gap-2 mb-5">
-                <FolderOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h3 className="font-bold text-slate-900 dark:text-white tracking-tight">Kategori</h3>
+            <div className="bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl rounded-3xl border border-slate-200/70 dark:border-slate-800 p-6 shadow-xl shadow-slate-200/20 dark:shadow-black/20">
+              <div className="flex items-center gap-2 mb-4">
+                <FolderOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Klasifikasi Device</h3>
               </div>
-              <div className="space-y-2">
-                {categories.map((cat, index) => {
+              <div className="space-y-1.5">
+                {categories.map((cat) => {
                   const Icon = cat.icon;
-                  const colors = [
-                    'from-blue-500 to-cyan-500',
-                    'from-indigo-500 to-blue-500',
-                    'from-slate-500 to-slate-600',
-                    'from-emerald-500 to-teal-500',
-                    'from-violet-500 to-purple-500',
-                  ];
                   return (
                     <Link
                       key={cat.name}
-                      href={`/artikel?category=${cat.name.toLowerCase()}`}
-                      className="group flex items-center justify-between p-3 rounded-xl hover:bg-white/60 dark:hover:bg-slate-800/60 transition-all duration-300 border border-transparent hover:border-slate-200/60 dark:hover:border-slate-700/60"
+                      href={`/search?q=${encodeURIComponent(cat.name.toLowerCase())}`}
+                      className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${colors[index]} flex items-center justify-center shadow-md shadow-slate-200/50 dark:shadow-black/20`}>
-                          <Icon className="w-4 h-4 text-white" />
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                          <Icon className="w-3.5 h-3.5" />
                         </div>
-                        <span className="font-semibold text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <span className="font-medium text-xs text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                           {cat.name}
                         </span>
                       </div>
-                      <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold border-0">
+                      <Badge
+                        variant="secondary"
+                        className="bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 border-0"
+                      >
                         {cat.count}
                       </Badge>
                     </Link>
@@ -604,214 +790,83 @@ export default async function ArticlePage({
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 text-white shadow-2xl shadow-blue-900/20 border border-blue-800/30">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/20 rounded-full blur-[80px]" />
-              <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-500/20 rounded-full blur-[80px]" />
-              
-              <div className="relative">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
-                    <Crown className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg tracking-tight">Fitur Langganan</h3>
-                    <p className="text-xs text-blue-200/80 font-medium">Upgrade untuk akses premium</p>
-                  </div>
-                </div>
-
-                <div className="space-y-3 mb-6">
-                  <div className="flex items-center justify-between p-3 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
-                    <div className="flex items-center gap-2">
-                      <User className="w-4 h-4 text-slate-300" />
-                      <span className="font-semibold text-sm">Free</span>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-sm font-bold">Rp 0</div>
-                      <div className="text-[10px] text-slate-400">Selamanya</div>
-                    </div>
-                  </div>
-
-                  <div className="relative p-3 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-md rounded-xl border border-cyan-400/40 shadow-lg shadow-cyan-500/10">
-                    <div className="absolute -top-2.5 right-4">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[10px] font-bold rounded-full shadow-lg uppercase tracking-wider">
-                        <Zap className="w-3 h-3 fill-white"/> POPULER
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Zap className="w-4 h-4 text-cyan-300 fill-cyan-300" />
-                        <span className="font-bold text-sm text-cyan-100">Pro</span>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-sm font-bold text-white">Rp 299K</div>
-                        <div className="text-[10px] text-cyan-200/70">/bulan</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between p-3 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-purple-300" />
-                      <span className="font-semibold text-sm">Enterprise</span>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-sm font-bold">Rp 999K</div>
-                      <div className="text-[10px] text-slate-400">/bulan</div>
-                    </div>
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 mb-6 text-xs font-medium">
-                  <li className="flex items-center gap-2.5 text-blue-100">
-                    <Check className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                    <span>Tanpa iklan (Ad-free experience)</span>
-                  </li>
-                  <li className="flex items-center gap-2.5 text-blue-100">
-                    <Check className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                    <span>Akses konten premium & eksklusif</span>
-                  </li>
-                  <li className="flex items-center gap-2.5 text-blue-100">
-                    <Check className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                    <span>Priority support 24/7 via WhatsApp</span>
-                  </li>
-                </ul>
-
-                <Link
-                  href={monetizeLink("/pricing")}
-                  className="group flex items-center justify-center gap-2 w-full py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5"
-                >
-                  <Crown className="w-4 h-4" />
-                  <span>Upgrade Sekarang</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-
-                <p className="text-[10px] text-center text-blue-200/60 mt-4 font-medium">
-                  30 hari uji coba gratis untuk Pro & Enterprise
-                </p>
+            <div className="bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl rounded-3xl border border-slate-200/70 dark:border-slate-800 p-6 shadow-xl shadow-slate-200/20 dark:shadow-black/20">
+              <div className="flex items-center gap-2 mb-4">
+                <Tag className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Tag Populer</h3>
               </div>
-            </div>
-
-            <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/50 dark:border-slate-700/50 p-6 shadow-xl shadow-slate-200/20 dark:shadow-black/20">
-              <div className="flex items-center gap-2 mb-5">
-                <Tag className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h3 className="font-bold text-slate-900 dark:text-white tracking-tight">Popular Tags</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {allTags.slice(0, 15).map((tag) => (
+              <div className="flex flex-wrap gap-1.5">
+                {allTags.slice(0, 12).map((tag) => (
                   <Link
                     key={tag}
-                    href={`/artikel?tag=${encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-'))}`}
-                    className="px-3.5 py-2 text-xs font-semibold bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/30 hover:text-blue-700 dark:hover:text-blue-300 hover:border-blue-200 dark:hover:border-blue-800 border border-transparent transition-all duration-300"
+                    href={`/search?tag=${encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-'))}`}
+                    className="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
                   >
                     #{tag}
                   </Link>
                 ))}
               </div>
             </div>
-
-            <div className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/50 dark:border-slate-700/50 p-4 shadow-xl shadow-slate-200/20 dark:shadow-black/20">
-              <Suspense fallback={<div className="h-64 bg-slate-200/50 dark:bg-slate-800/50 animate-pulse rounded-2xl" />}>
-                <AdUnit adSlot="2270417956" format="multiplex" />
-              </Suspense>
-            </div>
           </aside>
         </div>
 
-        <section className="mt-20 pt-16 border-t border-slate-200/60 dark:border-slate-800/60">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-1.5 h-10 bg-gradient-to-b from-blue-500 to-indigo-500 rounded-full shadow-lg shadow-blue-500/30" />
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3 tracking-tight">
-              <TrendingUp className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+        <div className="mt-20 pt-16 border-t border-slate-200/80 dark:border-slate-800">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1.5 h-8 bg-gradient-to-b from-blue-500 to-indigo-500 rounded-full" />
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5 tracking-tight">
+              <TrendingUp className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               Artikel Terkait Lainnya
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {bacaJugaArticles.slice(0, 3).map((item) => (
-              <Link key={item.slug} href={`/${item.slug}`} className="group block">
-                <Card className="p-0 h-full hover:shadow-2xl hover:shadow-blue-900/10 dark:hover:shadow-black/40 hover:-translate-y-1.5 transition-all duration-500 border border-slate-200/60 dark:border-slate-800/60 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl overflow-hidden rounded-3xl">
-                  <div className="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <SafeImage
-                      src={item.thumbnail || `/og/${item.slug}.webp`}
-                      fallbackSrc="/og.webp"
-                      alt={item.title}
-                      width={400}
-                      height={225}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 transition-colors mb-3 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">
-                      {item.excerpt}
-                    </p>
-                    <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5" />
-                        {item.readingTime || 5} menit
-                      </span>
-                      <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <time dateTime={item.date}>
-                          {new Date(item.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
-                        </time>
-                      </span>
-                    </div>
-                  </div>
-                </Card>
-              </Link>
+              <RelatedArticleCard key={item.slug} {...item} compact={false} />
             ))}
           </div>
 
           <div className="mt-12 text-center">
-            <Link
-              href={monetizeLink("/artikel")}
-              className="group inline-flex items-center gap-2.5 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 rounded-2xl font-bold transition-all duration-300 shadow-xl shadow-slate-900/10 dark:shadow-white/10 hover:-translate-y-0.5"
+            <SmartLink
+              href="/search"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 rounded-2xl font-bold text-sm transition-all shadow-md hover:-translate-y-0.5"
             >
-              <BookOpen className="w-5 h-5" />
-              <span>Lihat Semua Artikel</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <BookOpen className="w-4 h-4" />
+              <span>Jelajahi Seluruh Indeks Solusi</span>
+              <ChevronRight className="w-4 h-4" />
+            </SmartLink>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );
 }
 
-function TikTokProductRecommendation({ 
-  matches, 
-  articleTitle 
-}: { 
-  matches: MatchResult[]; 
+function TikTokProductRecommendation({
+  matches,
+  articleTitle,
+}: {
+  matches: MatchResult[];
   articleTitle: string;
 }) {
   if (matches.length === 0) return null;
-
   return (
-    <div className="my-8 p-6 bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-200 shadow-lg dark:from-pink-950/30 dark:via-purple-950/30 dark:to-blue-950/30 dark:border-purple-800/50">
+    <div className="my-8 p-6 bg-gradient-to-br from-pink-500/5 via-purple-500/5 to-blue-500/5 rounded-3xl border border-purple-200/60 dark:border-purple-900/50 shadow-sm">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-gradient-to-br from-pink-500 to-purple-600 rounded-lg">
-          <ShoppingBag className="h-5 w-5 text-white" />
+        <div className="p-2.5 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl text-white shadow-sm">
+          <ShoppingBag className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            Produk Rekomendasi TikTok Shop
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            Peralatan &amp; Komponen Rekomendasi
           </h3>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Solusi terbaik untuk masalah yang dibahas di artikel ini
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Suku cadang dan perkakas terverifikasi untuk mendukung pengerjaan artikel ini
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-1 text-xs text-pink-600 dark:text-pink-400 font-semibold">
-          <TrendingUp className="h-3 w-3" />
-          Sponsored
+        <div className="ml-auto flex items-center gap-1 text-[11px] text-pink-600 dark:text-pink-400 font-semibold bg-pink-500/10 px-2.5 py-1 rounded-full">
+          <TrendingUp className="h-3 w-3" /> Rekomendasi
         </div>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {matches.map(({ product, score, matchedKeywords }) => (
           <TikTokProductCard
@@ -822,28 +877,17 @@ function TikTokProductRecommendation({
           />
         ))}
       </div>
-
-      <div className="mt-4 pt-4 border-t border-purple-200 dark:border-purple-800/50">
-        <p className="relative flex items-start gap-3">
-                  <span>
-                    Artikel ini mungkin berisi tautan afiliasi. Baca{' '}
-                    <Link href="/legal/affiliate-disclosure" className="font-semibold text-amber-700 dark:text-amber-300 underline decoration-amber-500/30 hover:decoration-amber-500 transition-all">
-                      kebijakan pengungkapan kami
-                    </Link>.
-                  </span>
-                </p>
-      </div>
     </div>
   );
 }
 
-function TikTokProductCard({ 
-  product, 
-  score, 
-  matchedKeywords 
-}: { 
-  product: TikTokProduct; 
-  score: number; 
+function TikTokProductCard({
+  product,
+  score,
+  matchedKeywords,
+}: {
+  product: TikTokProduct;
+  score: number;
   matchedKeywords: string[];
 }) {
   return (
@@ -851,58 +895,24 @@ function TikTokProductCard({
       href={product.affiliateLink}
       target="_blank"
       rel="noopener noreferrer nofollow sponsored"
-      className="group relative bg-white dark:bg-slate-800 rounded-xl p-4 border-2 border-purple-100 dark:border-purple-900/50 hover:border-purple-300 dark:hover:border-purple-700 transition-all cursor-pointer hover:shadow-xl hover:-translate-y-1"
+      className="group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-600 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
     >
-      {score >= 10 && (
-        <div className="absolute -top-2 -right-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs px-2 py-1 rounded-full font-bold shadow-md z-10">
-          Best Match
-        </div>
-      )}
-
-      <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 dark:from-slate-700 dark:to-slate-600 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
-        <SafeImage 
-          src={product.image} 
+      <div className="aspect-square bg-slate-100 dark:bg-slate-800 rounded-xl mb-3 flex items-center justify-center overflow-hidden">
+        <SafeImage
+          src={product.image}
           alt={product.name}
           width={200}
           height={200}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform group-hover:scale-105"
         />
       </div>
-
       <div className="space-y-2">
-        <h4 className="font-semibold text-slate-900 dark:text-white text-sm line-clamp-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+        <h4 className="font-semibold text-slate-900 dark:text-white text-xs line-clamp-2 leading-snug">
           {product.name}
         </h4>
-
-        {product.rating && (
-          <div className="flex items-center gap-1">
-            <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-            <span className="text-xs text-slate-600 dark:text-slate-400">{product.rating}</span>
-            {product.sold && (
-              <span className="text-xs text-slate-400 dark:text-slate-500">• {product.sold} terjual</span>
-            )}
-          </div>
-        )}
-
-        <div className="text-lg font-bold text-pink-600 dark:text-pink-400">
-          {product.price}
-        </div>
-
-        {matchedKeywords.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {matchedKeywords.slice(0, 2).map(keyword => (
-              <span 
-                key={keyword}
-                className="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full"
-              >
-                {keyword}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div className="w-full mt-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-2 group-hover:from-pink-600 group-hover:to-purple-700 transition-all">
-          <span>Beli di TikTok</span>
+        <div className="text-sm font-bold text-pink-600 dark:text-pink-400">{product.price}</div>
+        <div className="w-full mt-2 bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 group-hover:bg-purple-600 transition-colors">
+          <span>Lihat Produk</span>
           <ExternalLink className="h-3 w-3" />
         </div>
       </div>

@@ -8,63 +8,13 @@ import { CookieConsent } from '@/components/cookie-consent';
 import { Toaster } from '@/components/ui/sonner';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
 import { ViewCounter } from '@/components/view-counter';
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense } from 'react';
 import { AnimatedContentWrapper } from '@/components/AnimatedContentWrapper';
 import AdUnit from '@/components/ads/AdUnit';
+import { useSmartLinkInterceptor } from '@/hooks/useSmartLinkInterceptor';
 
-const ADSTERRA_SMARTLINK = 'https://www.profitableratecpmnetwork.com/sqqgsgdf?key=6b8870f07f0bfe2f8799e51207c44eaf';
-
-function monetizeLink(url: string): string {
-  const monetizePatterns = [
-    '/artikel',
-    '/blog', 
-    '/download',
-    '/tutorials',
-    '#download',
-    '#whatsapp',
-  ];
-  
-  if (monetizePatterns.some(pattern => url.includes(pattern))) {
-    return ADSTERRA_SMARTLINK;
-  }
-  
-  return url;
-}
-
-if (typeof window !== 'undefined') {
-  (window as any).monetizeLink = monetizeLink;
-  (window as any).ADSTERRA_SMARTLINK = ADSTERRA_SMARTLINK;
-}
-
-export default function MainLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const adsterraInitRef = useRef(false);
-
-  useEffect(() => {
-    if (adsterraInitRef.current) return;
-    adsterraInitRef.current = true;
-
-    const timer = setTimeout(() => {
-      const sbScript = document.createElement('script');
-      sbScript.src = "https://pl31205736.profitableratecpmnetwork.com/95/8e/6b/958e6bb43deae4fbc22380ad034d37c7.js";
-      sbScript.async = true;
-      document.body.appendChild(sbScript);
-
-      const puScript = document.createElement('script');
-      puScript.src = "https://pl31205720.profitableratecpmnetwork.com/52/fa/22/52fa224cdd1a8ec8788db24588ce9878.js";
-      puScript.async = true;
-      document.head.appendChild(puScript);
-
-      if (process.env.NODE_ENV === 'development') {
-        console.log('[Adsterra] Social Bar & Popunder loaded');
-      }
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
+export default function MainLayout({ children }: { children: React.ReactNode }) {
+  useSmartLinkInterceptor();
 
   return (
     <>
@@ -72,14 +22,11 @@ export default function MainLayout({
       <Navbar/>
 
       <div className="w-full bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-900/40 dark:to-zinc-900/20 border-b border-zinc-200 dark:border-zinc-800 py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex justify-center">
-            <AdUnit 
-              adSlot="2171018719" 
-              format="display" 
-              className="w-full max-w-3xl" 
-            />
-          </div>
+        <div className="max-w-7xl mx-auto px-4 flex justify-center overflow-hidden">
+          <AdUnit 
+            type="BANNER_728x90" 
+            className="w-full max-w-[728px]" 
+          />
         </div>
       </div>
 

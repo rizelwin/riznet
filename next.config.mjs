@@ -1,7 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-//  output: 'export',
-  
+  allowedDevOrigins: [
+    '192.168.1.100',
+    '192.168.1.100:3000',
+    'localhost:3000',
+  ],
+
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+  },
+
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -17,13 +25,19 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: '*.ibyteimg.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
-  
+
   turbopack: {},
 };
 

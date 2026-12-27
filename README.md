@@ -163,6 +163,9 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── integration/
 │   │   │   └── page.tsx
+│   │   ├── jasa-website-murah-cepat-amanah/
+│   │   │   ├── JasaWebsiteClient.tsx
+│   │   │   └── page.tsx
 │   │   ├── marketing/
 │   │   │   └── page.tsx
 │   │   ├── not-found/
@@ -175,6 +178,9 @@ app/
 │   │   │   │   ├── order-detail-client.tsx
 │   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
+│   │   ├── portfolio/
+│   │   │   ├── page.tsx
+│   │   │   └── PortfolioClient.tsx
 │   │   ├── press/
 │   │   │   ├── page.tsx
 │   │   │   └── press-client.tsx
@@ -183,6 +189,9 @@ app/
 │   │   ├── reviews/
 │   │   │   ├── page.tsx
 │   │   │   └── ReviewsClient.tsx
+│   │   ├── rizelwinhaner/
+│   │   │   ├── page.tsx
+│   │   │   └── RizelwinhanerClient.tsx
 │   │   ├── search/
 │   │   │   ├── loading.tsx
 │   │   │   └── page.tsx
@@ -221,6 +230,8 @@ app/
 │   │   │   ├── page.tsx
 │   │   │   └── TroubleshootingClient.tsx
 │   │   ├── tutorials/
+│   │   │   ├── _data/
+│   │   │   │   └── tutorials-data.ts
 │   │   │   ├── [slug]/
 │   │   │   │   ├── loading.tsx
 │   │   │   │   ├── page.tsx
@@ -233,6 +244,18 @@ app/
 │   │   ├── why-choose-riznet/
 │   │   │   ├── page.tsx
 │   │   │   └── WhyChooseRizNetClient.tsx
+│   │   ├── world-news/
+│   │   │   ├── _data/
+│   │   │   │   ├── africa-news-data.ts
+│   │   │   │   ├── americas-news-data.ts
+│   │   │   │   ├── asia-news-data.ts
+│   │   │   │   ├── europe-news-data.ts
+│   │   │   │   ├── indonesia-news-data.ts
+│   │   │   │   ├── middle-east-news-data.ts
+│   │   │   │   ├── news-data.ts
+│   │   │   │   └── oceania-news-data.ts
+│   │   │   ├── page.tsx
+│   │   │   └── WorldNewsClient.tsx
 │   │   ├── HomeClient.tsx
 │   │   ├── layout.tsx
 │   │   ├── loading.tsx
@@ -457,6 +480,9 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── affiliate-disclosure/
 │   │   │   └── page.tsx
+│   │   ├── contact/
+│   │   │   ├── ContactClient.tsx
+│   │   │   └── page.tsx
 │   │   ├── cookie/
 │   │   │   └── page.tsx
 │   │   ├── copyright/
@@ -503,7 +529,6 @@ app/
 │   │   └── responsive.css
 │   ├── ClientPermissionsWrapper.tsx
 │   ├── globals.css
-│   ├── globals.css.backup
 │   └── layout.tsx
 assets/
 │   └── pricing/
@@ -520,8 +545,6 @@ components/
 │   │   ├── AccountLayout.tsx
 │   │   └── AccountSidebar.tsx
 │   ├── ads/
-│   │   ├── AdsterraAuto.tsx
-│   │   ├── AdsterraNative.tsx
 │   │   ├── AdUnit.tsx
 │   │   └── SmartButton.tsx
 │   ├── author/
@@ -632,9 +655,11 @@ components/
 │   │   ├── FAQPageSchema.tsx
 │   │   ├── GlobalSchema.tsx
 │   │   ├── LocalSchema.tsx
+│   │   ├── RizelwinhanerProfileSchema.tsx
 │   │   └── SchemaGate.tsx
 │   ├── shop/
 │   │   ├── ProductCard.tsx
+│   │   ├── ProductDetailModal.tsx
 │   │   ├── ProductFilter.tsx
 │   │   ├── ProductGallery.tsx
 │   │   ├── ProductGrid.tsx
@@ -770,6 +795,7 @@ components/
 │   ├── footer.tsx
 │   ├── header.tsx
 │   ├── helpful-button.tsx
+│   ├── LanguageSwitcher.tsx
 │   ├── latest-news.tsx
 │   ├── LeagueSwitcher.tsx
 │   ├── MainContentWrapper.tsx
@@ -915,10 +941,11 @@ content/
 │       └── windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.md
 data/
 │   ├── careers.ts
+│   ├── data-live-projects.ts
 │   ├── pricing-plans.ts
+│   ├── product-details.ts
 │   ├── products.ts
-│   ├── tiktok-products.ts
-│   └── tiktok-products.ts.backup-1788468296167
+│   └── tiktok-products.ts
 hooks/
 │   ├── use-mobile.ts
 │   ├── use-toast.ts
@@ -930,6 +957,7 @@ hooks/
 │   ├── useNotificationController.ts
 │   ├── useNotifications.ts
 │   ├── useOnScreen.ts
+│   ├── useSmartLinkInterceptor.ts
 │   ├── useSocialAuth.ts
 │   ├── useSocialFollowers.ts
 │   ├── useTheme.ts
@@ -989,6 +1017,7 @@ lib/
 │   │   ├── pricing.ts
 │   │   ├── roles.ts
 │   │   ├── routes.ts
+│   │   ├── seo-tags.ts
 │   │   ├── status.ts
 │   │   ├── ui.ts
 │   │   └── validation.ts
@@ -998,6 +1027,8 @@ lib/
 │   │   ├── useCountdown.ts
 │   │   ├── usePhoneNumberValidation.ts
 │   │   └── useSubscriberCount.ts
+│   ├── i18n/
+│   │   └── getLocale.ts
 │   ├── notifications/
 │   │   ├── cache/
 │   │   │   ├── index.ts
@@ -1071,6 +1102,7 @@ lib/
 │   │   ├── errors.ts
 │   │   ├── generateFAQFromTitle.ts
 │   │   ├── highlight-theme.ts
+│   │   ├── inject-ads.ts
 │   │   ├── ip-hash.ts
 │   │   ├── phoneFormatter.ts
 │   │   ├── sanitize.ts
@@ -1085,6 +1117,7 @@ lib/
 │   ├── auth-utils.ts
 │   ├── config.ts
 │   ├── dev-mode.ts
+│   ├── getLocaleServer.ts
 │   ├── legal-config.ts
 │   ├── markdown-to-html.ts
 │   ├── notifications-client.ts
@@ -1100,6 +1133,9 @@ lib/
 │   └── utils.ts
 logs/
 │   └── seo-report.json
+messages/
+│   ├── en.json
+│   └── id.json
 providers/
 │   ├── AuthProvider.tsx
 │   ├── index.ts
@@ -1113,11 +1149,26 @@ public/
 │   │   ├── business-pro.webp
 │   │   ├── business-web-app.webp
 │   │   ├── custom-enterprise.webp
+│   │   ├── def.png
+│   │   ├── def1.png
+│   │   ├── def2.png
+│   │   ├── def3.png
+│   │   ├── def4.png
+│   │   ├── def5.png
+│   │   ├── def6.png
+│   │   ├── def7.png
 │   │   ├── ecommerce-pro.webp
 │   │   ├── enterprise-platform.webp
 │   │   ├── foto-teknisi.webp
 │   │   ├── logo.png
 │   │   ├── logo.webp
+│   │   ├── per.png
+│   │   ├── per1.png
+│   │   ├── per2.png
+│   │   ├── per3.png
+│   │   ├── per4.png
+│   │   ├── per5.png
+│   │   ├── per6.png
 │   │   ├── personal-site.webp
 │   │   └── starter.webp
 │   ├── fonts/
@@ -1302,7 +1353,7 @@ public/
 │   │   ├── cara-bersihkan-ram-hp-agar-tidak-lemot.webp
 │   │   ├── cara-cek-keaslian-windows-office-laptop.webp
 │   │   ├── cara-fix-err-connection-reset-di-semua-browser.webp
-│   │   ├── cara-fix-err-ssl-protocol-error-website-tidak-bisa-dibuka.webp
+│   │   ├── cara-fix-err-ssl.webp
 │   │   ├── cara-fix-error-0x80070057-parameter-tidak-benar.webp
 │   │   ├── cara-fix-error-0x80070643-instalasi-gagal-total.webp
 │   │   ├── cara-fix-error-bsod-critical-process-died-windows-10-11.webp
@@ -1336,6 +1387,7 @@ public/
 │   │   ├── cara-undervolting-cpu-laptop-asus-rog-untuk-turunkan-suhu.webp
 │   │   ├── cek-keaslian-windows-office-laptop.webp
 │   │   ├── default.jpg
+│   │   ├── default.webp
 │   │   ├── deteksi-wifi-diblokir-isp-router-solusi.webp
 │   │   ├── dns-tidak-merespons-ganti-google-cloudflare.webp
 │   │   ├── emulator-ringan-untuk-pc-low-end-2025-link-resmi.webp
@@ -1411,6 +1463,7 @@ public/
 │   ├── llms.txt
 │   ├── logo.webp
 │   ├── manifest.json
+│   ├── og.jpg
 │   ├── og.webp
 │   ├── placeholder-avatar.webp
 │   ├── placeholder-logo.svg
@@ -1716,5 +1769,5 @@ npx cap open android
 
 ---
 
-_ This README was auto-generated by `scripts/generate-readme.mjs` on 06/09/2026, 07.27.37._  
+_ This README was auto-generated by `scripts/generate-readme.mjs` on 14/09/2026, 05.02.19._  
 © 2021–2026 Riz.Net Official. All rights reserved.

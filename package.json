@@ -6,7 +6,7 @@
   "scripts": {
     "analyze": "cross-env ANALYZE=true next build",
     "supabase:login": "supabase login",
-    "supabase:gen-types": "supabase gen types typescript --project-id naokscpvlzwuoonlkaeu > lib/supabase.ts",
+    "supabase:gen-types": "supabase gen types typescript --project-id naokscpvlzwuoonlkaeu > lib/types/supabase.ts",
     "dev": "next dev --turbopack",
     "build": "pnpm run seo:generate && next build",
     "start": "next start",
@@ -14,7 +14,7 @@
     "generate:articles-json": "node scripts/generate-articles-json.mjs",
     "seo:generate": "tsx scripts/seo/generate-all.mjs",
     "kb:generate": "node scripts/generate-kb.mjs",
-    "prebuild": "node scripts/generate-sw.mjs",
+    "prebuild": "node scripts/generate-sw.mjs && node scripts/generate-llms-txt.js",
     "seed:articles": "tsx scripts/seed-articles-direct.ts",
     "updater": "tsx scripts/simple-updater.mjs"
   },
@@ -144,6 +144,7 @@
     "use-debounce": "^10.1.0",
     "uuid": "^13.0.0",
     "vaul": "^1.1.2",
+    "vercel": "^69.7.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -151,6 +152,7 @@
     "@capacitor/cli": "^8.4.1",
     "@next/bundle-analyzer": "^16.1.3",
     "@next/eslint-plugin-next": "^16.1.2",
+    "@next/swc-wasm-nodejs": "16.1.2",
     "@radix-ui/react-icons": "^1.3.2",
     "@supabase/supabase-js": "^2.90.1",
     "@tailwindcss/typography": "latest",

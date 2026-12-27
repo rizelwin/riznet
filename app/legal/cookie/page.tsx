@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
-    canonical: `${BASE_URL}/cookie`,
+    canonical: `${BASE_URL}/legal/cookie`,
     languages: {
-      'en-US': `${BASE_URL}/cookie`,
-      'x-default': `${BASE_URL}/cookie`,
+      'en-US': `${BASE_URL}/legal/cookie`,
+      'x-default': `${BASE_URL}llegal/cookie`,
     },
   },
   openGraph: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         alt: 'Riz.Net Official — 24/7 Phone & Laptop Repair in Jakarta',
       },
     ],
-    url: `${BASE_URL}/cookie`,
+    url: `${BASE_URL}/legal/cookie`,
   },
   twitter: {
     card: 'summary_large_image',
@@ -55,7 +55,7 @@ export default function CookiePolicyPage() {
             '@type': 'WebPage',
             name: 'Cookie Policy',
             description: 'Cookie usage policy for Riz.Net Official',
-            url: `${BASE_URL}/cookie`,
+            url: `${BASE_URL}/llegal/cookie`,
             publisher: {
               '@type': 'Organization',
               name: 'Riz.Net Official',
@@ -180,7 +180,7 @@ export default function CookiePolicyPage() {
                 </li>
                 <li>
                   <a
-                    href="https://policies.google.com/privacy"
+                    href="https://policies.google.com/legal/privacy"
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     className="text-blue-600 hover:underline"
@@ -471,9 +471,9 @@ export default function CookiePolicyPage() {
                   Policies
                 </h3>
                 <ul className="text-sm space-y-1">
-                  <li><Link href="/privacy" className="text-blue-600 hover:underline dark:text-blue-400">Privacy Policy</Link></li>
-                  <li><Link href="/terms" className="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</Link></li>
-                  <li><Link href="/disclaimer" className="text-blue-600 hover:underline dark:text-blue-400">Disclaimer</Link></li>
+                  <li><Link href="/legal/privacy" className="text-blue-600 hover:underline dark:text-blue-400">Privacy Policy</Link></li>
+                  <li><Link href="/legal/terms" className="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</Link></li>
+                  <li><Link href="/legal/disclaimer" className="text-blue-600 hover:underline dark:text-blue-400">Disclaimer</Link></li>
                 </ul>
               </Card>
 

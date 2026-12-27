@@ -1,7 +1,7 @@
 'use client';
 
+import { Product } from '@/data/products';
 import { ProductCard } from './ProductCard';
-import type { Product } from '@/data/products';
 
 interface ProductGridProps {
   products: Product[];
@@ -10,14 +10,14 @@ interface ProductGridProps {
 export function ProductGrid({ products }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="text-center py-16">
-        <p className="text-zinc-500">Tidak ada produk ditemukan</p>
+      <div className="text-center py-20">
+        <p className="text-zinc-400 text-lg">Tidak ada produk yang ditemukan.</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

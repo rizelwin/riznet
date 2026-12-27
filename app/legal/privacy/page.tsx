@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Rizelwinhaner' }],
   robots: { index: true, follow: true },
   alternates: {
-    canonical: `${BASE_URL}/privacy`,
+    canonical: `${BASE_URL}/legal/privacy`,
     languages: {
-      'en-US': `${BASE_URL}/privacy`,
-      'x-default': `${BASE_URL}/privacy`,
+      'en-US': `${BASE_URL}legal/privacy`,
+      'x-default': `${BASE_URL}/legal/privacy`,
     },
   },
   openGraph: {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         alt: 'Riz.Net Official Privacy Policy',
       },
     ],
-    url: `${BASE_URL}/privacy`,
+    url: `${BASE_URL}/legal/privacy`,
   },
   twitter: {
     card: 'summary_large_image',
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             '@type': 'WebPage',
             name: 'Privacy Policy',
             description: 'Riz.Net Official privacy policy',
-            url: `${BASE_URL}/privacy`,
+            url: `${BASE_URL}/legal/privacy`,
             publisher: {
               '@type': 'Organization',
               name: 'Riz.Net Official',
@@ -201,9 +201,6 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
-        <div className="ads-wrapper my-12 flex justify-center">
-          <AdSlot adSlot="5780382954" format="rectangle"/>
-        </div>
 
         <section className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground flex items-center gap-3">
@@ -410,9 +407,6 @@ export default function PrivacyPage() {
           </Card>
         </section>
 
-        <div className="ads-wrapper mt-12 flex justify-center">
-          <AdSlot adSlot="5780382954" format="responsive"/>
-        </div>
       </main>
     </>
   );

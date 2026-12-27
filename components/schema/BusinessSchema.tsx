@@ -63,7 +63,7 @@ const PRODUCT_REVIEWS: Record<string, { author: string; rating: number; body: st
     { author: 'Sari Dewi', rating: 5, body: 'Our bakery website looks professional and the WhatsApp integration brings real customers.', datePublished: '2026-05-20' },
   ],
   'UMKM Pro': [
-    { author: 'Budi Santoso', rating: 5, body: 'The blog and booking system helped us scale. Excellent technical support.', datePublished: '2026-05-20' },
+    { author: 'Rizgates  ', rating: 5, body: 'The blog and booking system helped us scale. Excellent technical support.', datePublished: '2026-05-20' },
   ],
   'Business Web App': [
     { author: 'Rina Kusuma', rating: 5, body: 'Supabase backend with auth and admin dashboard — exactly what our startup needed.', datePublished: '2026-05-20' },

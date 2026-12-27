@@ -1136,7 +1136,7 @@ Semoga panduan ini membantu menyelesaikan masalah Anda. Jika ada pertanyaan atau
 2. Apple Support — [iPhone 13 Pro Max Specifications](https://support.apple.com/en-us/111841)
 3. Apple Support — [Maximize battery performance](https://support.apple.com/en-us/HT210631)
 4. HoYoverse — [Genshin Impact Official](https://genshin.hoyoverse.com)
-5. GSMArena — [iPhone 13 Pro Max Specs](https://www.gsmarena.com/apple_iphone_13_pro_max-11089.php)
+5.  Riznet  — [iPhone 13 Pro Max Specs](https://www.gsmarena.com/apple_iphone_13_pro_max-11089.php)
 6. Apple Support — [If you need to repair your iPhone](https://support.apple.com/en-us/iphone-repair)
 
 ---

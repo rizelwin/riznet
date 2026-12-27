@@ -441,13 +441,13 @@ export function DashboardLayout({
                 </button>
 
                 <a
-                  href="/privacy"
+                  href="/legal/privacy"
                   className="hover:text-[#00d4aa] transition-colors"
                 >
                   Privacy
                 </a>
                 <a
-                  href="/terms"
+                  href="/legal/terms"
                   className="hover:text-[#00d4aa] transition-colors"
                 >
                   Terms

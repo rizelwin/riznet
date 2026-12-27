@@ -1,4 +1,4 @@
-//components/schema/GlobalSchema.tsx
+// components/schema/GlobalSchema.tsx
 import Script from 'next/script';
 
 const BASE_URL = 'https://riznetofficial.com';
@@ -44,14 +44,14 @@ export default function GlobalSchema() {
       {
         '@type': 'ContactPoint',
         contactType: 'Technical Support',
-        email: 'tech@riznetofficial.com',
+        email: 'supportriznetofficial@gmail.com',
         availableLanguage: ['en', 'id'],
         areaServed: 'Global',
       },
       {
         '@type': 'ContactPoint',
         contactType: 'Sales',
-        email: 'sales@riznetofficial.com',
+        email: 'adminriznetofficial@gmail.com',
         availableLanguage: ['en', 'id'],
         areaServed: 'Global',
       },

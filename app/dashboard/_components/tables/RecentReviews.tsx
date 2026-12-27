@@ -18,7 +18,7 @@ interface Review {
 const mockReviews: Review[] = [
   { id: "1", userName: "Ahmad Rizki", rating: 5, comment: "Pelayanan sangat cepat dan profesional! Laptop saya kembali normal dalam 1 jam.", service: "Laptop Repair", timeAgo: "2 min ago", status: "approved" },
   { id: "2", userName: "Siti Nurhaliza", rating: 5, comment: "Data saya selamat semua, teknisi sangat ramah dan berpengalaman.", service: "Data Recovery", timeAgo: "15 min ago", status: "approved" },
-  { id: "3", userName: "Budi Santoso", rating: 4, comment: "HP saya mati total, setelah diservis bisa nyala lagi. Recommended!", service: "Smartphone Repair", timeAgo: "1 hour ago", status: "pending" },
+  { id: "3", userName: "Rizgates  ", rating: 4, comment: "HP saya mati total, setelah diservis bisa nyala lagi. Recommended!", service: "Smartphone Repair", timeAgo: "1 hour ago", status: "pending" },
   { id: "4", userName: "Dewi Lestari", rating: 5, comment: "Garansi 2 bulan, pelayanan 24 jam. Sangat memuaskan!", service: "PC Build", timeAgo: "3 hours ago", status: "approved" },
   { id: "5", userName: "Eko Prasetyo", rating: 5, comment: "Konsultasi via WhatsApp fast response, teknisi datang ke lokasi.", service: "On-Site Service", timeAgo: "5 hours ago", status: "approved" },
 ];

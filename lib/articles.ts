@@ -292,7 +292,6 @@ export function getRelatedArticles(currentSlug: string, limit: number = 4): Arti
         article.tags.some(tag => currentArticle.tags.includes(tag))
       )
       .sort((a, b) => {
-        // Sort by number of matching tags, then by date
         const aMatches = a.tags.filter(tag => currentArticle.tags.includes(tag)).length;
         const bMatches = b.tags.filter(tag => currentArticle.tags.includes(tag)).length;
         if (bMatches !== aMatches) return bMatches - aMatches;

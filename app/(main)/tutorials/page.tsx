@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { tutorialsData, type TutorialArticle } from "./_data/tutorials-data";
 import TutorialsClient from "./TutorialsClient";
 
 export const metadata: Metadata = {
@@ -13,25 +13,38 @@ export const metadata: Metadata = {
 };
 
 export default async function TutorialsPage() {
-  // ✅ PERBAIKAN: Tambahkan 'await' di sini karena createClient() sekarang async di Next.js 15
-  const supabase = await createClient();
+  const localTutorials = tutorialsData;
 
-  const { data: tutorials, error } = await supabase
-    .from("articles")
-    .select("*")
-    .eq("category", "tutorial")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
+  const formattedTutorials = localTutorials.map((item) => ({
+    id: item.id,
+    slug: item.id,
+    title: item.title,
+    excerpt: item.excerpt,
+    cover_image: item.thumbnail,
+    category: item.category,
+    tags: item.tags,
+    read_time: item.readTime,
+    views: item.views,
+    created_at: item.publishedAt,
+    author: {
+      name: item.author,
+      avatar: undefined,
+    },
+  }));
 
-  const { data: categories } = await supabase
-    .from("article_categories")
-    .select("*")
-    .order("name");
+  const uniqueCategories = Array.from(
+    new Set(localTutorials.map((t) => t.category))
+  ).map((cat) => ({
+    id: cat,
+    name: cat.charAt(0).toUpperCase() + cat.slice(1).replace("-", " "),
+    slug: cat,
+    icon: undefined,
+  }));
 
   return (
     <TutorialsClient 
-      initialTutorials={tutorials || []} 
-      categories={categories || []} 
+      initialTutorials={formattedTutorials} 
+      categories={uniqueCategories} 
     />
   );
 }

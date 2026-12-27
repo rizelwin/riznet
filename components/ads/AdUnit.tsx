@@ -1,90 +1,101 @@
+// components/ads/AdUnit.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
-
-declare global {
-  interface Window {
-    adsbygoogle?: any[];
-  }
-}
-
-type AdFormat = 'display' | 'in-article' | 'in-feed' | 'multiplex';
+import { useEffect, useRef, useState } from 'react';
+import { ADSTERRA_CONFIG, type AdUnitConfig } from '@/lib/ads-config';
 
 interface AdUnitProps {
-  adSlot: string;
-  format: AdFormat;
+  type: keyof typeof ADSTERRA_CONFIG.UNITS;
   className?: string;
 }
 
-export default function AdUnit({ adSlot, format, className = '' }: AdUnitProps) {
-  const [isMounted, setIsMounted] = useState(false);
-  const [hasConsent, setHasConsent] = useState(false);
+export default function AdUnit({ type, className = '' }: AdUnitProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  
+  const config: AdUnitConfig = ADSTERRA_CONFIG.UNITS[type];
 
   useEffect(() => {
-    setIsMounted(true);
+    if (!containerRef.current) return;
     
-    try {
-      const consentStr = localStorage.getItem('riznet_consent_v1');
-      if (consentStr) {
-        const consent = JSON.parse(consentStr);
-        if (consent?.marketing === true) {
-          setHasConsent(true);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
         }
-      }
-    } catch (e) {
-      console.warn('[AdUnit] Failed to parse consent:', e);
-    }
+      },
+      { rootMargin: '300px' }
+    );
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!isMounted || !hasConsent || typeof window === 'undefined') return;
+    if (!isVisible || !containerRef.current) return;
 
-    try {
-      if (window.adsbygoogle) {
-        window.adsbygoogle.push({});
+    const container = containerRef.current;
+    while (container.firstChild) container.removeChild(container.firstChild);
+
+    setTimeout(() => {
+      if (!containerRef.current) return;
+
+      window.atOptions = {
+        key: config.key,
+        format: config.isNative ? 'native' : 'iframe',
+        height: config.height ?? 0, 
+        width: config.width,
+        params: {}
+      };
+
+      if (config.isNative && config.containerId) {
+        const nativeDiv = document.createElement('div');
+        nativeDiv.id = config.containerId;
+        nativeDiv.style.width = '100%';
+        nativeDiv.style.maxWidth = `${config.width}px`;
+        container.appendChild(nativeDiv);
       }
-    } catch (error) {
-      console.error('AdSense initialization failed:', error);
-    }
-  }, [isMounted, hasConsent, adSlot]);
 
-  if (!isMounted) {
-    return <div className={`w-full bg-transparent animate-pulse rounded ${getPlaceholderHeight(format)} ${className}`} aria-hidden="true" />;
-  }
+      const script = document.createElement('script');
+      script.src = config.invokeUrl;
+      script.async = true;
+      
+      script.onerror = () => {
+        if (containerRef.current) {
+          containerRef.current.innerHTML = '<div class="p-4 text-center text-xs text-gray-500 border border-dashed rounded-lg">Advertisement Unavailable</div>';
+        }
+      };
 
-  if (!hasConsent) {
-    return null;
-  }
+      container.appendChild(script);
+    }, 0);
 
-  const formatAttributes = {
-    display: { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' },
-    'in-article': { 'data-ad-format': 'fluid', 'data-ad-layout': 'in-article' },
-    'in-feed': { 'data-ad-format': 'fluid', 'data-ad-layout-key': '-4j+cv+1j-g6+mf' },
-    multiplex: { 'data-ad-format': 'autorelaxed' }
-  };
+    return () => {
+      if (containerRef.current) containerRef.current.innerHTML = '';
+      delete window.atOptions; 
+    };
+  }, [isVisible, type, config]);
+
+  const minHeight = config.isNative ? 'auto' : `${config.height ?? 250}px`;
+  const maxWidth = config.isNative ? '100%' : `${config.width}px`;
 
   return (
-    <div className={`w-full flex justify-center overflow-hidden ${className}`}>
-      <ins
-        className="adsbygoogle"
-        style={{ display: 'block' }}
-        data-ad-client="ca-pub-6350201971499074"
-        data-ad-slot={adSlot}
-        {...formatAttributes[format]}
-      />
+    <div 
+      ref={containerRef}
+      className={`ad-unit-wrapper flex justify-center items-center overflow-hidden relative w-full ${className}`}
+      style={{ 
+        minHeight, 
+        maxWidth,
+        backgroundColor: isVisible ? 'transparent' : 'rgba(0,0,0,0.02)' 
+      }}
+      aria-label="Advertisement"
+    >
+      {!isVisible && (
+        <div 
+          className="animate-pulse bg-gray-100 dark:bg-gray-800 rounded absolute inset-0"
+          style={{ width: '100%', height: minHeight }}
+        />
+      )}
     </div>
   );
-}
-
-function getPlaceholderHeight(format: AdFormat): string {
-  switch (format) {
-    case 'in-article':
-      return 'h-64';
-    case 'in-feed':
-      return 'h-48';
-    case 'multiplex':
-      return 'h-96';
-    default:
-      return 'h-24';
-  }
 }

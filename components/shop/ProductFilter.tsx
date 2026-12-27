@@ -22,8 +22,8 @@ export function ProductFilter({
           onClick={() => onCategoryChange('all')}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
             activeCategory === 'all'
-              ? 'bg-[#00d4aa] text-black'
-              : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+              ? 'bg-emerald-500 text-black'
+              : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800 border border-zinc-800'
           }`}
         >
           Semua
@@ -34,25 +34,28 @@ export function ProductFilter({
             onClick={() => onCategoryChange(cat.slug)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               activeCategory === cat.slug
-                ? 'bg-[#00d4aa] text-black'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
+                ? 'bg-emerald-500 text-black'
+                : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800 border border-zinc-800'
             }`}
           >
-            {cat.name} <span className="opacity-60">({cat.count})</span>
+            {cat.name} ({cat.count})
           </button>
         ))}
       </div>
 
-      <select
-        value={sortBy}
-        onChange={(e) => onSortChange(e.target.value)}
-        className="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#00d4aa]/50"
-      >
-        <option value="popular">Most Popular</option>
-        <option value="price-low">Price: Low to High</option>
-        <option value="price-high">Price: High to Low</option>
-        <option value="name">Name: A-Z</option>
-      </select>
+      <div className="flex items-center gap-2">
+        <label className="text-sm text-zinc-400">Urutkan:</label>
+        <select
+          value={sortBy}
+          onChange={(e) => onSortChange(e.target.value)}
+          className="bg-zinc-900 border border-zinc-800 text-zinc-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500"
+        >
+          <option value="popular">Most Popular</option>
+          <option value="price-low">Harga: Rendah ke Tinggi</option>
+          <option value="price-high">Harga: Tinggi ke Rendah</option>
+          <option value="name">Nama: A-Z</option>
+        </select>
+      </div>
     </div>
   );
 }

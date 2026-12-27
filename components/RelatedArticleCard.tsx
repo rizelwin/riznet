@@ -1,15 +1,14 @@
+// components/RelatedArticleCard.tsx
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { SafeImage } from '@/components/safe-image';
 import { 
   Clock, 
   ArrowRight, 
   Flame, 
-  TrendingUp,
   Calendar,
-  ExternalLink
+  Sparkles
 } from 'lucide-react';
 
 interface RelatedArticleCardProps {
@@ -23,6 +22,7 @@ interface RelatedArticleCardProps {
   rank?: number;
   featured?: boolean;
   compact?: boolean;
+  isSponsored?: boolean;
 }
 
 export default function RelatedArticleCard({
@@ -36,8 +36,9 @@ export default function RelatedArticleCard({
   rank,
   featured = false,
   compact = false,
+  isSponsored = false,
 }: RelatedArticleCardProps) {
-  const isTopRanked = rank && rank <= 3;
+  const isTopRanked = rank !== undefined && rank <= 3;
 
   return (
     <Link
@@ -48,9 +49,18 @@ export default function RelatedArticleCard({
     >
       {featured && (
         <div className="absolute top-3 right-3 z-10">
-          <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs font-bold rounded-full shadow-lg">
+          <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs font-bold rounded-full shadow-lg backdrop-blur-sm">
             <Flame className="w-3 h-3" />
             Featured
+          </span>
+        </div>
+      )}
+
+      {isSponsored && (
+        <div className="absolute top-3 right-3 z-10">
+          <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold rounded-full shadow-lg backdrop-blur-sm">
+            <Sparkles className="w-3 h-3" />
+            Sponsored
           </span>
         </div>
       )}
@@ -97,7 +107,7 @@ export default function RelatedArticleCard({
         </h3>
 
         {!compact && excerpt && (
-          <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
+          <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">
             {excerpt}
           </p>
         )}
@@ -135,7 +145,7 @@ export default function RelatedArticleCard({
               </span>
             ))}
             {tags.length > 2 && (
-              <span className="text-[10px] px-2 py-0.5 text-slate-400">
+              <span className="text-[10px] px-2 py-0.5 text-slate-400 font-medium">
                 +{tags.length - 2}
               </span>
             )}

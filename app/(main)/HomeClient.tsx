@@ -1,8 +1,10 @@
+// app/(main)/page.tsx
 'use client';
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
+import SmartLink from '@/components/SmartLink';
 import { useState, useEffect, Suspense } from 'react';
 import { 
   Code2, Shield, Cloud, Database, Smartphone, Brain, 
@@ -205,6 +207,7 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
 
   return (
     <main className="min-h-screen bg-background text-foreground pb-20">
+      
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
         
@@ -247,7 +250,7 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link 
-                href="https://wa.me/6282257660240?text=Halo%20Riz.Net%2C%20saya%20ingin%20booking%20service"
+                href="/booking"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-3 group"
@@ -292,14 +295,15 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
       </section>
 
       <div className="w-full bg-zinc-50 dark:bg-zinc-900/20 border-y border-zinc-200 dark:border-zinc-800 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<div className="h-24 w-full bg-muted animate-pulse rounded-lg" />}>
-            <AdUnit adSlot="2171018719" format="display" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center overflow-hidden">
+          <Suspense fallback={<div className="h-24 w-full max-w-[728px] bg-muted animate-pulse rounded-lg" />}>
+            <AdUnit type="BANNER_728x90" className="w-full max-w-[728px]" />
           </Suspense>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         <motion.section className="py-20" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Vision & Mission</h2>
@@ -391,9 +395,9 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
           </div>
         </motion.section>
 
-        <div className="my-12 p-4 bg-zinc-50 dark:bg-zinc-900/30 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <div className="my-12 p-4 bg-zinc-50 dark:bg-zinc-900/30 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
           <Suspense fallback={<div className="h-64 w-full bg-muted animate-pulse rounded-xl"/>}>
-            <AdUnit adSlot="2270417956" format="multiplex"/>
+            <AdUnit type="NATIVE_BANNER" className="w-full" />
           </Suspense>
         </div>
 
@@ -514,6 +518,12 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
           </div>
         </motion.section>
 
+        <div className="my-12 p-4 bg-zinc-50 dark:bg-zinc-900/30 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex justify-center overflow-hidden">
+          <Suspense fallback={<div className="h-64 w-full max-w-[300px] bg-muted animate-pulse rounded-xl"/>}>
+            <AdUnit type="BANNER_300x250" className="w-full max-w-[300px] mx-auto"/>
+          </Suspense>
+        </div>
+
         <motion.section className="py-20" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-10 md:p-16 text-center text-white shadow-2xl">
             <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
@@ -521,10 +531,17 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
               <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.sectionTitles.cta}</h2>
               <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">Contact us today for free diagnostics and consultation. Our ATEI-certified technicians are ready to help.</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="https://wa.me/6282257660240?text=Halo%20Riz.Net%2C%20saya%20butuh%20bantuan" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-8 py-4 bg-white text-blue-600 font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-3 text-lg">
+                
+                <SmartLink 
+                  href="https://wa.me/6282257660240?text=Halo%20Riz.Net%2C%20saya%20butuh%20bantuan"
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="w-full sm:w-auto px-8 py-4 bg-white text-blue-600 font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-3 text-lg"
+                >
                   <Image src="/icons/whatsapp.svg" alt="WhatsApp" width={24} height={24}/>
                   Chat on WhatsApp
-                </Link>
+                </SmartLink>
+
                 <Link href="/artikel" className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/20 transition-all flex items-center justify-center gap-2">
                   Read Our Articles <ArrowUpRight className="w-5 h-5"/>
                 </Link>
@@ -532,6 +549,12 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
             </div>
           </div>
         </motion.section>
+
+        <div className="my-12 flex justify-center overflow-hidden">
+          <Suspense fallback={<div className="h-24 w-full max-w-[728px] bg-muted animate-pulse rounded-lg" />}>
+            <AdUnit type="BANNER_728x90" className="w-full max-w-[728px]" />
+          </Suspense>
+        </div>
 
         {topArticles.length > 0 && (
           <motion.section className="py-20" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
@@ -567,8 +590,7 @@ export default function HomeClient({ topArticles, latestNews }: HomeClientProps)
               
               {topArticles.length >= 2 && (
                 <div className="col-span-1 md:col-span-2">
-                  <Suspense fallback={<div className="h-48 w-full bg-muted animate-pulse rounded-2xl" />}>
-                    <AdUnit adSlot="5725628999" format="in-feed"/>
+                  <Suspense fallback={<div className="h-48 w-full bg-muted animate-pulse rounded-2xl"/>}>
                   </Suspense>
                 </div>
               )}

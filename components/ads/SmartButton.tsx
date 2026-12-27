@@ -1,60 +1,68 @@
-// components/ads/SmartButton.tsx
+// components/SmartLink.tsx
 'use client';
 
-import { ADSTERRA_CONFIG } from '@/lib/ads-config';
+import { useMemo } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ADSTERRA_CONFIG, getSmartlinkUrl } from '@/lib/ads-config';
 
-interface SmartButtonProps {
-  text: string;
-  icon?: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'whatsapp' | 'download';
-  className?: string;
-  originalLink?: string;
+interface SmartLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  children: React.ReactNode;
+  disabled?: boolean;
 }
 
-export default function SmartButton({
-  text,
-  icon,
-  variant = 'primary',
+export default function SmartLink({
+  href,
+  children,
   className = '',
-  originalLink,
-}: SmartButtonProps) {
-  const getVariantClasses = () => {
-    switch (variant) {
-      case 'whatsapp':
-        return 'bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white';
-      case 'download':
-        return 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white';
-      case 'secondary':
-        return 'bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 text-white';
-      default:
-        return 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white';
-    }
-  };
+  target = '_blank',
+  rel = 'noopener noreferrer sponsored',
+  onClick,
+  disabled = false,
+  ...rest
+}: SmartLinkProps) {
+  const pathname = usePathname();
 
-  const handleClick = () => {
-    if (typeof window !== 'undefined') {
-      window.open(ADSTERRA_CONFIG.SMARTLINK_URL, '_blank', 'noopener,noreferrer');
+  const finalHref = useMemo(() => {
+    if (disabled || typeof document === 'undefined') return href;
+
+    const hasThrottle = document.cookie.includes(`${ADSTERRA_CONFIG.SESSION_THROTTLE_COOKIE}=true`);
+    if (hasThrottle) return href;
+
+    const smartUrl = getSmartlinkUrl(href, pathname);
+    
+    if (smartUrl !== href) {
+      const expiry = new Date(Date.now() + ADSTERRA_CONFIG.THROTTLE_EXPIRY_HOURS * 3600000).toUTCString();
+      document.cookie = `${ADSTERRA_CONFIG.SESSION_THROTTLE_COOKIE}=true; expires=${expiry}; path=/`;
+    }
+
+    return smartUrl;
+  }, [href, pathname, disabled]);
+
+  const isSmartLink = finalHref === ADSTERRA_CONFIG.SMARTLINK_URL;
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onClick) onClick(e);
+
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'smartlink_click', {
+        event_category: 'engagement',
+        event_label: href,
+      });
     }
   };
 
   return (
-    <button
+    <Link
+      href={finalHref}
+      target={isSmartLink ? '_blank' : target}
+      rel={isSmartLink ? 'noopener noreferrer sponsored' : rel}
+      className={className}
       onClick={handleClick}
-      className={`
-        inline-flex items-center justify-center gap-2 
-        px-8 py-4 rounded-xl font-semibold 
-        transition-all duration-300 
-        shadow-lg hover:shadow-xl 
-        hover:scale-105 active:scale-95
-        ${getVariantClasses()}
-        ${className}
-      `}
+      {...rest}
     >
-      {icon && <span className="w-5 h-5">{icon}</span>}
-      <span>{text}</span>
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/>
-      </svg>
-    </button>
+      {children}
+    </Link>
   );
 }

@@ -216,7 +216,7 @@ Here's the technical flow:
 
 📊 Jakarta Field Data
 
-Across 150 apartment-based clients in South Jakarta (Kuningan, Setia Budi, Menteng area), **38% of "no internet" complaints** were resolved by this single DHCP renewal fix. The root cause? Consumer-grade routers (TP-Link, Xiaomi, Tenda) that fail to handle DHCP renewals when 20+ devices are connected simultaneously.
+Across 150 apartment-based clients in South Jakarta (Kuningan, Setia Rizgates, Menteng area), **38% of "no internet" complaints** were resolved by this single DHCP renewal fix. The root cause? Consumer-grade routers (TP-Link, Xiaomi, Tenda) that fail to handle DHCP renewals when 20+ devices are connected simultaneously.
 
 ### Advanced: Custom NCSI Probes
 

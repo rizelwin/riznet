@@ -1099,7 +1099,7 @@ Semoga panduan ini membantu menyelesaikan masalah Anda. Jika ada pertanyaan atau
 3. Apple Support — [Use Face ID with a mask](https://support.apple.com/en-us/HT212783)
 4. Apple Support — [iPhone 12 Specifications](https://support.apple.com/en-us/111840)
 5. Apple Support — [If you need to repair your iPhone](https://support.apple.com/en-us/iphone-repair)
-6. GSMArena — [iPhone 12 Specs](https://www.gsmarena.com/apple_iphone_12-10509.php)
+6.  Riznet  — [iPhone 12 Specs](https://www.gsmarena.com/apple_iphone_12-10509.php)
 
 ---
 

@@ -1,6 +1,6 @@
 # riznet-project - Enterprise LLM Context File
 
-> Auto-generated on 03/09/2026, 23.35.18
+> Auto-generated on 22/12/2026, 21.35.31
 > Version: 0.6.4
 > ⚠️ This file contains ARCHITECTURAL CONTEXT only. NO secrets or credentials are included.
 
@@ -95,6 +95,9 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── blog/
 │   │   │   └── page.tsx
+│   │   ├── booking/
+│   │   │   ├── BookingClient.tsx
+│   │   │   └── page.tsx
 │   │   ├── careers/
 │   │   │   ├── CareersClient.tsx
 │   │   │   └── page.tsx
@@ -185,6 +188,9 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── integration/
 │   │   │   └── page.tsx
+│   │   ├── jasa-website-murah-cepat-amanah/
+│   │   │   ├── JasaWebsiteClient.tsx
+│   │   │   └── page.tsx
 │   │   ├── marketing/
 │   │   │   └── page.tsx
 │   │   ├── not-found/
@@ -197,6 +203,9 @@ app/
 │   │   │   │   ├── order-detail-client.tsx
 │   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
+│   │   ├── portfolio/
+│   │   │   ├── page.tsx
+│   │   │   └── PortfolioClient.tsx
 │   │   ├── press/
 │   │   │   ├── page.tsx
 │   │   │   └── press-client.tsx
@@ -205,9 +214,13 @@ app/
 │   │   ├── reviews/
 │   │   │   ├── page.tsx
 │   │   │   └── ReviewsClient.tsx
+│   │   ├── rizelwinhaner/
+│   │   │   ├── page.tsx
+│   │   │   └── RizelwinhanerClient.tsx
 │   │   ├── search/
 │   │   │   ├── loading.tsx
-│   │   │   └── page.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── SearchClient.tsx
 │   │   ├── services/
 │   │   │   └── page.tsx
 │   │   ├── shop/
@@ -218,11 +231,17 @@ app/
 │   │   │   ├── product/
 │   │   │   │   └── [slug]/
 │   │   │   │       └── page.tsx
+│   │   │   ├── project/
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx
 │   │   │   ├── search/
 │   │   │   │   └── page.tsx
 │   │   │   ├── wishlist/
 │   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
+│   │   ├── spesifikasi-hp/
+│   │   │   ├── page.tsx
+│   │   │   └── SpecsClient.tsx
 │   │   ├── status/
 │   │   │   ├── page.tsx
 │   │   │   └── status-client.tsx
@@ -243,6 +262,8 @@ app/
 │   │   │   ├── page.tsx
 │   │   │   └── TroubleshootingClient.tsx
 │   │   ├── tutorials/
+│   │   │   ├── _data/
+│   │   │   │   └── tutorials-data.ts
 │   │   │   ├── [slug]/
 │   │   │   │   ├── loading.tsx
 │   │   │   │   ├── page.tsx
@@ -255,10 +276,24 @@ app/
 │   │   ├── why-choose-riznet/
 │   │   │   ├── page.tsx
 │   │   │   └── WhyChooseRizNetClient.tsx
+│   │   ├── world-news/
+│   │   │   ├── _data/
+│   │   │   │   ├── africa-news-data.ts
+│   │   │   │   ├── americas-news-data.ts
+│   │   │   │   ├── asia-news-data.ts
+│   │   │   │   ├── europe-news-data.ts
+│   │   │   │   ├── indonesia-news-data.ts
+│   │   │   │   ├── middle-east-news-data.ts
+│   │   │   │   ├── news-data.ts
+│   │   │   │   └── oceania-news-data.ts
+│   │   │   ├── page.tsx
+│   │   │   └── WorldNewsClient.tsx
 │   │   ├── HomeClient.tsx
 │   │   ├── layout.tsx
 │   │   ├── loading.tsx
 │   │   └── page.tsx
+│   ├── atom.xml/
+│   │   └── route.ts
 │   ├── auth/
 │   │   ├── _components/
 │   │   │   ├── AuthContainer.tsx
@@ -474,6 +509,9 @@ app/
 │   │   │   └── page.tsx
 │   │   ├── affiliate-disclosure/
 │   │   │   └── page.tsx
+│   │   ├── contact/
+│   │   │   ├── ContactClient.tsx
+│   │   │   └── page.tsx
 │   │   ├── cookie/
 │   │   │   └── page.tsx
 │   │   ├── copyright/
@@ -507,10 +545,12 @@ app/
 │   ├── login/
 │   │   ├── layout.tsx
 │   │   └── page.tsx
+│   ├── rss.xml/
+│   │   └── route.ts
 │   ├── signup/
 │   │   ├── layout.tsx
 │   │   └── page.tsx
-│   ├── sitemap/
+│   ├── site-map/
 │   │   ├── page.tsx
 │   │   └── SitemapClient.tsx
 │   ├── styles/
@@ -520,8 +560,9 @@ app/
 │   │   └── responsive.css
 │   ├── ClientPermissionsWrapper.tsx
 │   ├── globals.css
-│   ├── globals.css.backup
-│   └── layout.tsx
+│   ├── layout.tsx
+│   ├── robots.ts
+│   └── sitemap.ts
 assets/
 │   └── pricing/
 │       ├── icons/
@@ -536,7 +577,8 @@ components/
 │   │   ├── AccountLayout.tsx
 │   │   └── AccountSidebar.tsx
 │   ├── ads/
-│   │   └── AdUnit.tsx
+│   │   ├── AdUnit.tsx
+│   │   └── SmartButton.tsx
 │   ├── author/
 │   │   ├── AuthorBio.tsx
 │   │   └── FollowButton.tsx
@@ -645,9 +687,11 @@ components/
 │   │   ├── FAQPageSchema.tsx
 │   │   ├── GlobalSchema.tsx
 │   │   ├── LocalSchema.tsx
+│   │   ├── RizelwinhanerProfileSchema.tsx
 │   │   └── SchemaGate.tsx
 │   ├── shop/
 │   │   ├── ProductCard.tsx
+│   │   ├── ProductDetailModal.tsx
 │   │   ├── ProductFilter.tsx
 │   │   ├── ProductGallery.tsx
 │   │   ├── ProductGrid.tsx
@@ -783,6 +827,7 @@ components/
 │   ├── footer.tsx
 │   ├── header.tsx
 │   ├── helpful-button.tsx
+│   ├── LanguageSwitcher.tsx
 │   ├── latest-news.tsx
 │   ├── LeagueSwitcher.tsx
 │   ├── MainContentWrapper.tsx
@@ -800,11 +845,13 @@ components/
 │   ├── search-form.tsx
 │   ├── SearchWithSuggestions.tsx
 │   ├── ShareButtons.tsx
+│   ├── SmartLink.tsx
 │   ├── StorePromoCard.tsx
 │   ├── SubscribeButton.tsx
 │   ├── SubscribeSection.tsx
 │   ├── testimonials-world-client.tsx
 │   ├── theme-toggle.tsx
+│   ├── TikTokProductRecommendation.tsx
 │   ├── view-counter.tsx
 │   └── whatsapp-float.tsx
 content/
@@ -926,8 +973,12 @@ content/
 │       └── windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.md
 data/
 │   ├── careers.ts
+│   ├── data-live-projects.ts
 │   ├── pricing-plans.ts
-│   └── products.ts
+│   ├── product-details.ts
+│   ├── products.ts
+│   ├── smartphone-specs.ts
+│   └── tiktok-products.ts
 hooks/
 │   ├── use-mobile.ts
 │   ├── use-toast.ts
@@ -939,6 +990,7 @@ hooks/
 │   ├── useNotificationController.ts
 │   ├── useNotifications.ts
 │   ├── useOnScreen.ts
+│   ├── useSmartLinkInterceptor.ts
 │   ├── useSocialAuth.ts
 │   ├── useSocialFollowers.ts
 │   ├── useTheme.ts
@@ -963,6 +1015,7 @@ lib/
 │   │   └── riznet-knowledge.ts
 │   ├── api/
 │   │   ├── admin.ts
+│   │   ├── affiliate.ts
 │   │   ├── ai-chat.ts
 │   │   ├── articles.ts
 │   │   ├── careers.ts
@@ -997,6 +1050,7 @@ lib/
 │   │   ├── pricing.ts
 │   │   ├── roles.ts
 │   │   ├── routes.ts
+│   │   ├── seo-tags.ts
 │   │   ├── status.ts
 │   │   ├── ui.ts
 │   │   └── validation.ts
@@ -1006,6 +1060,8 @@ lib/
 │   │   ├── useCountdown.ts
 │   │   ├── usePhoneNumberValidation.ts
 │   │   └── useSubscriberCount.ts
+│   ├── i18n/
+│   │   └── getLocale.ts
 │   ├── notifications/
 │   │   ├── cache/
 │   │   │   ├── index.ts
@@ -1079,6 +1135,7 @@ lib/
 │   │   ├── errors.ts
 │   │   ├── generateFAQFromTitle.ts
 │   │   ├── highlight-theme.ts
+│   │   ├── inject-ads.ts
 │   │   ├── ip-hash.ts
 │   │   ├── phoneFormatter.ts
 │   │   ├── sanitize.ts
@@ -1087,11 +1144,13 @@ lib/
 │   ├── admin-guard.ts
 │   ├── admin.ts
 │   ├── admob.ts
+│   ├── ads-config.ts
 │   ├── api-error.ts
 │   ├── articles.ts
 │   ├── auth-utils.ts
 │   ├── config.ts
 │   ├── dev-mode.ts
+│   ├── getLocaleServer.ts
 │   ├── legal-config.ts
 │   ├── markdown-to-html.ts
 │   ├── notifications-client.ts
@@ -1101,9 +1160,13 @@ lib/
 │   ├── software-image-service.ts
 │   ├── storage.ts
 │   ├── subscription.ts
+│   ├── tiktok-affiliate.ts
 │   ├── toxic-filter.ts
 │   ├── trending.ts
 │   └── utils.ts
+messages/
+│   ├── en.json
+│   └── id.json
 providers/
 │   ├── AuthProvider.tsx
 │   ├── index.ts
@@ -1117,11 +1180,25 @@ public/
 │   │   ├── business-pro.webp
 │   │   ├── business-web-app.webp
 │   │   ├── custom-enterprise.webp
+│   │   ├── def.png
+│   │   ├── def1.png
+│   │   ├── def2.png
+│   │   ├── def3.png
+│   │   ├── def4.png
+│   │   ├── def5.png
+│   │   ├── def6.png
+│   │   ├── def7.png
 │   │   ├── ecommerce-pro.webp
 │   │   ├── enterprise-platform.webp
 │   │   ├── foto-teknisi.webp
 │   │   ├── logo.png
 │   │   ├── logo.webp
+│   │   ├── per.png
+│   │   ├── per1.png
+│   │   ├── per2.png
+│   │   ├── per4.png
+│   │   ├── per5.png
+│   │   ├── per6.png
 │   │   ├── personal-site.webp
 │   │   └── starter.webp
 │   ├── fonts/
@@ -1306,7 +1383,7 @@ public/
 │   │   ├── cara-bersihkan-ram-hp-agar-tidak-lemot.webp
 │   │   ├── cara-cek-keaslian-windows-office-laptop.webp
 │   │   ├── cara-fix-err-connection-reset-di-semua-browser.webp
-│   │   ├── cara-fix-err-ssl-protocol-error-website-tidak-bisa-dibuka.webp
+│   │   ├── cara-fix-err-ssl.webp
 │   │   ├── cara-fix-error-0x80070057-parameter-tidak-benar.webp
 │   │   ├── cara-fix-error-0x80070643-instalasi-gagal-total.webp
 │   │   ├── cara-fix-error-bsod-critical-process-died-windows-10-11.webp
@@ -1340,6 +1417,7 @@ public/
 │   │   ├── cara-undervolting-cpu-laptop-asus-rog-untuk-turunkan-suhu.webp
 │   │   ├── cek-keaslian-windows-office-laptop.webp
 │   │   ├── default.jpg
+│   │   ├── default.webp
 │   │   ├── deteksi-wifi-diblokir-isp-router-solusi.webp
 │   │   ├── dns-tidak-merespons-ganti-google-cloudflare.webp
 │   │   ├── emulator-ringan-untuk-pc-low-end-2025-link-resmi.webp
@@ -1398,7 +1476,6 @@ public/
 │   ├── android-icon-144x144.png
 │   ├── app-ads.txt
 │   ├── apple-touch-icon.png
-│   ├── atom.xml
 │   ├── BingSiteAuth.xml
 │   ├── browserconfig.xml
 │   ├── default.webp
@@ -1415,6 +1492,7 @@ public/
 │   ├── llms.txt
 │   ├── logo.webp
 │   ├── manifest.json
+│   ├── og.jpg
 │   ├── og.webp
 │   ├── placeholder-avatar.webp
 │   ├── placeholder-logo.svg
@@ -1423,9 +1501,6 @@ public/
 │   ├── placeholder.svg
 │   ├── placeholder.webp
 │   ├── profiles.webp
-│   ├── robots.txt
-│   ├── rss.xml
-│   ├── sitemap.xml
 │   ├── sw.js
 │   ├── tiktok.svg
 │   ├── whatsapp.svg
@@ -1445,6 +1520,7 @@ scripts/
 │   ├── auto-index-articles.ts
 │   ├── check-articles.ps1
 │   ├── compress-images.js
+│   ├── extract-tokopedia-images.mjs
 │   ├── generate-kb.mjs
 │   ├── generate-llms-txt.js
 │   ├── generate-readme.mjs
@@ -1600,6 +1676,7 @@ types/
 .vercelignore
 capacitor.config.ts
 components.json
+core
 deno.json
 fix-auth.ps1
 middleware.ts
@@ -1610,8 +1687,8 @@ pnpm-lock.yaml
 pnpm-workspace.yaml
 postcss.config.js
 README.md
-supabase.exe
 tailwind.config.ts
+tsconfig (1).json
 tsconfig.json
 tsconfig.tsbuildinfo
 vercel.json
@@ -1624,386 +1701,394 @@ _No migrations detected. Check supabase/migrations/ folder._
 Base URL: `https://<project-ref>.supabase.co/functions/v1/`
 
 ### `admin-analytics`
-- File: `supabase\functions\admin-analytics\index.ts`
+- File: `supabase/functions/admin-analytics/index.ts`
 - Endpoint: `/functions/v1/admin-analytics`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `admin-comments`
-- File: `supabase\functions\admin-comments\index.ts`
+- File: `supabase/functions/admin-comments/index.ts`
 - Endpoint: `/functions/v1/admin-comments`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `admin-dashboard`
-- File: `supabase\functions\admin-dashboard\index.ts`
+- File: `supabase/functions/admin-dashboard/index.ts`
 - Endpoint: `/functions/v1/admin-dashboard`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `admin-reviews`
-- File: `supabase\functions\admin-reviews\index.ts`
+- File: `supabase/functions/admin-reviews/index.ts`
 - Endpoint: `/functions/v1/admin-reviews`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `admin-services`
-- File: `supabase\functions\admin-services\index.ts`
+- File: `supabase/functions/admin-services/index.ts`
 - Endpoint: `/functions/v1/admin-services`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `admin-users`
-- File: `supabase\functions\admin-users\index.ts`
+- File: `supabase/functions/admin-users/index.ts`
 - Endpoint: `/functions/v1/admin-users`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `ai-chat`
-- File: `supabase\functions\ai-chat\index.ts`
+- File: `supabase/functions/ai-chat/index.ts`
 - Endpoint: `/functions/v1/ai-chat`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `careers-api`
-- File: `supabase\functions\careers-api\index.ts`
+- File: `supabase/functions/careers-api/index.ts`
 - Endpoint: `/functions/v1/careers-api`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `comments`
-- File: `supabase\functions\comments\index.ts`
+- File: `supabase/functions/comments/index.ts`
 - Endpoint: `/functions/v1/comments`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `community-chat`
-- File: `supabase\functions\community-chat\index.ts`
+- File: `supabase/functions/community-chat/index.ts`
 - Endpoint: `/functions/v1/community-chat`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `community-discussions`
-- File: `supabase\functions\community-discussions\index.ts`
+- File: `supabase/functions/community-discussions/index.ts`
 - Endpoint: `/functions/v1/community-discussions`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `feedback`
-- File: `supabase\functions\feedback\index.ts`
+- File: `supabase/functions/feedback/index.ts`
 - Endpoint: `/functions/v1/feedback`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `fetch-software-image`
-- File: `supabase\functions\fetch-software-image\index.ts`
+- File: `supabase/functions/fetch-software-image/index.ts`
 - Endpoint: `/functions/v1/fetch-software-image`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `interactions`
-- File: `supabase\functions\interactions\index.ts`
+- File: `supabase/functions/interactions/index.ts`
 - Endpoint: `/functions/v1/interactions`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `notifications`
-- File: `supabase\functions\notifications\index.ts`
+- File: `supabase/functions/notifications/index.ts`
 - Endpoint: `/functions/v1/notifications`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `notify-followers`
-- File: `supabase\functions\notify-followers\index.ts`
+- File: `supabase/functions/notify-followers/index.ts`
 - Endpoint: `/functions/v1/notify-followers`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `reviews-api`
-- File: `supabase\functions\reviews-api\index.ts`
+- File: `supabase/functions/reviews-api/index.ts`
 - Endpoint: `/functions/v1/reviews-api`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `service-testimonials`
-- File: `supabase\functions\service-testimonials\index.ts`
+- File: `supabase/functions/service-testimonials/index.ts`
 - Endpoint: `/functions/v1/service-testimonials`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `services`
-- File: `supabase\functions\services\index.ts`
+- File: `supabase/functions/services/index.ts`
 - Endpoint: `/functions/v1/services`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `services-api`
-- File: `supabase\functions\services-api\index.ts`
+- File: `supabase/functions/services-api/index.ts`
 - Endpoint: `/functions/v1/services-api`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings`
-- File: `supabase\functions\settings\index.ts`
+- File: `supabase/functions/settings/index.ts`
 - Endpoint: `/functions/v1/settings`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-api-keys`
-- File: `supabase\functions\settings-api-keys\index.ts`
+- File: `supabase/functions/settings-api-keys/index.ts`
 - Endpoint: `/functions/v1/settings-api-keys`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-appearance`
-- File: `supabase\functions\settings-appearance\index.ts`
+- File: `supabase/functions/settings-appearance/index.ts`
 - Endpoint: `/functions/v1/settings-appearance`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-avatar`
-- File: `supabase\functions\settings-avatar\index.ts`
+- File: `supabase/functions/settings-avatar/index.ts`
 - Endpoint: `/functions/v1/settings-avatar`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-check-payment`
-- File: `supabase\functions\settings-check-payment\index.ts`
+- File: `supabase/functions/settings-check-payment/index.ts`
 - Endpoint: `/functions/v1/settings-check-payment`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-create-payment`
-- File: `supabase\functions\settings-create-payment\index.ts`
+- File: `supabase/functions/settings-create-payment/index.ts`
 - Endpoint: `/functions/v1/settings-create-payment`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-delete-account`
-- File: `supabase\functions\settings-delete-account\index.ts`
+- File: `supabase/functions/settings-delete-account/index.ts`
 - Endpoint: `/functions/v1/settings-delete-account`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-export-data`
-- File: `supabase\functions\settings-export-data\index.ts`
+- File: `supabase/functions/settings-export-data/index.ts`
 - Endpoint: `/functions/v1/settings-export-data`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-invoice`
-- File: `supabase\functions\settings-invoice\index.ts`
+- File: `supabase/functions/settings-invoice/index.ts`
 - Endpoint: `/functions/v1/settings-invoice`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-notifications`
-- File: `supabase\functions\settings-notifications\index.ts`
+- File: `supabase/functions/settings-notifications/index.ts`
 - Endpoint: `/functions/v1/settings-notifications`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-password`
-- File: `supabase\functions\settings-password\index.ts`
+- File: `supabase/functions/settings-password/index.ts`
 - Endpoint: `/functions/v1/settings-password`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-privacy`
-- File: `supabase\functions\settings-privacy\index.ts`
+- File: `supabase/functions/settings-privacy/index.ts`
 - Endpoint: `/functions/v1/settings-privacy`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-profile`
-- File: `supabase\functions\settings-profile\index.ts`
+- File: `supabase/functions/settings-profile/index.ts`
 - Endpoint: `/functions/v1/settings-profile`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-sessions`
-- File: `supabase\functions\settings-sessions\index.ts`
+- File: `supabase/functions/settings-sessions/index.ts`
 - Endpoint: `/functions/v1/settings-sessions`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-team`
-- File: `supabase\functions\settings-team\index.ts`
+- File: `supabase/functions/settings-team/index.ts`
 - Endpoint: `/functions/v1/settings-team`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `settings-verify-subscription`
-- File: `supabase\functions\settings-verify-subscription\index.ts`
+- File: `supabase/functions/settings-verify-subscription/index.ts`
 - Endpoint: `/functions/v1/settings-verify-subscription`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `smooth-action`
-- File: `supabase\functions\smooth-action\index.ts`
+- File: `supabase/functions/smooth-action/index.ts`
 - Endpoint: `/functions/v1/smooth-action`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ### `subscribers`
-- File: `supabase\functions\subscribers\index.ts`
+- File: `supabase/functions/subscribers/index.ts`
 - Endpoint: `/functions/v1/subscribers`
 - Auth: Requires valid JWT (except public endpoints)
 - Rate Limit: Applied per IP/user
 
 ## Page Routes (Next.js App Router)
-- `/` → `app\(main)\page.tsx`
-- `/[slug]` → `app\(main)\[slug]\page.tsx`
-- `/about` → `app\(main)\about\page.tsx`
-- `/account` → `app\(main)\account\page.tsx`
-- `/account/addresses` → `app\(main)\account\addresses\page.tsx`
-- `/account/api` → `app\(main)\account\api\page.tsx`
-- `/account/appearance` → `app\(main)\account\appearance\page.tsx`
-- `/account/billing` → `app\(main)\account\billing\page.tsx`
-- `/account/notifications` → `app\(main)\account\notifications\page.tsx`
-- `/account/privacy` → `app\(main)\account\privacy\page.tsx`
-- `/account/profile` → `app\(main)\account\profile\page.tsx`
-- `/account/security` → `app\(main)\account\security\page.tsx`
-- `/account/sessions` → `app\(main)\account\sessions\page.tsx`
-- `/account/settings` → `app\(main)\account\settings\page.tsx`
-- `/account/team` → `app\(main)\account\team\page.tsx`
-- `/affiliate` → `app\(main)\affiliate\page.tsx`
-- `/artikel` → `app\(main)\artikel\page.tsx`
-- `/artikel/page` → `app\(main)\artikel\page\page.tsx`
-- `/artikel/page/[pageNumber]` → `app\(main)\artikel\page\[pageNumber]\page.tsx`
-- `/auth` → `app\auth\page.tsx`
-- `/auth/verify` → `app\auth\verify\page.tsx`
-- `/auth/verify-email` → `app\auth\verify-email\page.tsx`
-- `/author/[slug]` → `app\(main)\author\[slug]\page.tsx`
-- `/billing` → `app\(main)\billing\page.tsx`
-- `/billing/invoices` → `app\(main)\billing\invoices\page.tsx`
-- `/billing/payment-method` → `app\(main)\billing\payment-method\page.tsx`
-- `/billing/subscription` → `app\(main)\billing\subscription\page.tsx`
-- `/blog` → `app\(main)\blog\page.tsx`
-- `/careers` → `app\(main)\careers\page.tsx`
-- `/cart` → `app\(main)\cart\page.tsx`
-- `/checkout` → `app\(main)\checkout\page.tsx`
-- `/checkout/address` → `app\(main)\checkout\address\page.tsx`
-- `/checkout/payment` → `app\(main)\checkout\payment\page.tsx`
-- `/checkout/review` → `app\(main)\checkout\review\page.tsx`
-- `/checkout/success` → `app\(main)\checkout\success\page.tsx`
-- `/community` → `app\(main)\community\page.tsx`
-- `/contact` → `app\(main)\contact\page.tsx`
-- `/dashboard` → `app\dashboard\page.tsx`
-- `/dashboard/admin` → `app\dashboard\admin\page.tsx`
-- `/dashboard/admin/activity` → `app\dashboard\admin\activity\page.tsx`
-- `/dashboard/admin/analytics` → `app\dashboard\admin\analytics\page.tsx`
-- `/dashboard/admin/announcements` → `app\dashboard\admin\announcements\page.tsx`
-- `/dashboard/admin/careers` → `app\dashboard\admin\careers\page.tsx`
-- `/dashboard/admin/comments` → `app\dashboard\admin\comments\page.tsx`
-- `/dashboard/admin/database` → `app\dashboard\admin\database\page.tsx`
-- `/dashboard/admin/feedback` → `app\dashboard\admin\feedback\page.tsx`
-- `/dashboard/admin/maintenance` → `app\dashboard\admin\maintenance\page.tsx`
-- `/dashboard/admin/notifications` → `app\dashboard\admin\notifications\page.tsx`
-- `/dashboard/admin/orders` → `app\dashboard\admin\orders\page.tsx`
-- `/dashboard/admin/promos` → `app\dashboard\admin\promos\page.tsx`
-- `/dashboard/admin/revenue` → `app\dashboard\admin\revenue\page.tsx`
-- `/dashboard/admin/reviews` → `app\dashboard\admin\reviews\page.tsx`
-- `/dashboard/admin/services` → `app\dashboard\admin\services\page.tsx`
-- `/dashboard/admin/settings` → `app\dashboard\admin\settings\page.tsx`
-- `/dashboard/admin/subscriptions` → `app\dashboard\admin\subscriptions\page.tsx`
-- `/dashboard/admin/users` → `app\dashboard\admin\users\page.tsx`
-- `/dashboard/billing` → `app\dashboard\billing\page.tsx`
-- `/dashboard/notifications/permissions` → `app\dashboard\notifications\permissions\page.tsx`
-- `/dashboard/orders` → `app\dashboard\orders\page.tsx`
-- `/dashboard/subscriptions` → `app\dashboard\subscriptions\page.tsx`
-- `/dashboard/tracking` → `app\dashboard\tracking\page.tsx`
-- `/dashboard/workspace` → `app\dashboard\workspace\page.tsx`
-- `/demo` → `app\(main)\demo\page.tsx`
-- `/demo/ecommerce-pro` → `app\(main)\demo\ecommerce-pro\page.tsx`
-- `/demo/personal-site` → `app\(main)\demo\personal-site\page.tsx`
-- `/demo/saas-platform` → `app\(main)\demo\saas-platform\page.tsx`
-- `/docs` → `app\(main)\docs\page.tsx`
-- `/docs/api` → `app\(main)\docs\api\page.tsx`
-- `/docs/api/auth` → `app\(main)\docs\api\auth\page.tsx`
-- `/docs/api/endpoints` → `app\(main)\docs\api\endpoints\page.tsx`
-- `/docs/booking` → `app\(main)\docs\booking\page.tsx`
-- `/docs/quick-start` → `app\(main)\docs\quick-start\page.tsx`
-- `/docs/services` → `app\(main)\docs\services\page.tsx`
-- `/docs/services/data-recovery` → `app\(main)\docs\services\data-recovery\page.tsx`
-- `/docs/services/laptop` → `app\(main)\docs\services\laptop\page.tsx`
-- `/docs/services/smartphone` → `app\(main)\docs\services\smartphone\page.tsx`
-- `/docs/support` → `app\(main)\docs\support\page.tsx`
-- `/docs/troubleshooting` → `app\(main)\docs\troubleshooting\page.tsx`
-- `/docs/warranty` → `app\(main)\docs\warranty\page.tsx`
-- `/downloads` → `app\(main)\downloads\page.tsx`
-- `/faq` → `app\(main)\faq\page.tsx`
-- `/features` → `app\(main)\features\page.tsx`
-- `/follow` → `app\(main)\follow\page.tsx`
-- `/garansi` → `app\(main)\garansi\page.tsx`
-- `/help` → `app\(main)\help\page.tsx`
-- `/id` → `app\(main)\id\page.tsx`
-- `/integration` → `app\(main)\integration\page.tsx`
-- `/legal` → `app\legal\page.tsx`
-- `/legal/accessibility` → `app\legal\accessibility\page.tsx`
-- `/legal/affiliate-disclosure` → `app\legal\affiliate-disclosure\page.tsx`
-- `/legal/cookie` → `app\legal\cookie\page.tsx`
-- `/legal/copyright` → `app\legal\copyright\page.tsx`
-- `/legal/disclaimer` → `app\legal\disclaimer\page.tsx`
-- `/legal/dmca` → `app\legal\dmca\page.tsx`
-- `/legal/editorial-policy` → `app\legal\editorial-policy\page.tsx`
-- `/legal/privacy` → `app\legal\privacy\page.tsx`
-- `/legal/refund-policy` → `app\legal\refund-policy\page.tsx`
-- `/legal/security` → `app\legal\security\page.tsx`
-- `/legal/terms` → `app\legal\terms\page.tsx`
-- `/login` → `app\login\page.tsx`
-- `/marketing` → `app\(main)\marketing\page.tsx`
-- `/not-found` → `app\(main)\not-found\page.tsx`
-- `/offline` → `app\(main)\offline\page.tsx`
-- `/orders` → `app\(main)\orders\page.tsx`
-- `/orders/[id]` → `app\(main)\orders\[id]\page.tsx`
-- `/press` → `app\(main)\press\page.tsx`
-- `/pricing` → `app\(main)\pricing\page.tsx`
-- `/reviews` → `app\(main)\reviews\page.tsx`
-- `/search` → `app\(main)\search\page.tsx`
-- `/services` → `app\(main)\services\page.tsx`
-- `/shop` → `app\(main)\shop\page.tsx`
-- `/shop/category/[slug]` → `app\(main)\shop\category\[slug]\page.tsx`
-- `/shop/product/[slug]` → `app\(main)\shop\product\[slug]\page.tsx`
-- `/shop/search` → `app\(main)\shop\search\page.tsx`
-- `/shop/wishlist` → `app\(main)\shop\wishlist\page.tsx`
-- `/signup` → `app\signup\page.tsx`
-- `/sitemap` → `app\sitemap\page.tsx`
-- `/status` → `app\(main)\status\page.tsx`
-- `/subscribe` → `app\(main)\subscribe\page.tsx`
-- `/support` → `app\(main)\support\page.tsx`
-- `/testimoni` → `app\(main)\testimoni\page.tsx`
-- `/testimonials-world` → `app\(main)\testimonials-world\page.tsx`
-- `/tracking` → `app\(main)\tracking\page.tsx`
-- `/troubleshooting` → `app\(main)\troubleshooting\page.tsx`
-- `/tutorials` → `app\(main)\tutorials\page.tsx`
-- `/tutorials/[slug]` → `app\(main)\tutorials\[slug]\page.tsx`
-- `/update-news` → `app\(main)\update-news\page.tsx`
-- `/why-choose-riznet` → `app\(main)\why-choose-riznet\page.tsx`
+- `/` → `app/(main)/page.tsx`
+- `/[slug]` → `app/(main)/[slug]/page.tsx`
+- `/about` → `app/(main)/about/page.tsx`
+- `/account` → `app/(main)/account/page.tsx`
+- `/account/addresses` → `app/(main)/account/addresses/page.tsx`
+- `/account/api` → `app/(main)/account/api/page.tsx`
+- `/account/appearance` → `app/(main)/account/appearance/page.tsx`
+- `/account/billing` → `app/(main)/account/billing/page.tsx`
+- `/account/notifications` → `app/(main)/account/notifications/page.tsx`
+- `/account/privacy` → `app/(main)/account/privacy/page.tsx`
+- `/account/profile` → `app/(main)/account/profile/page.tsx`
+- `/account/security` → `app/(main)/account/security/page.tsx`
+- `/account/sessions` → `app/(main)/account/sessions/page.tsx`
+- `/account/settings` → `app/(main)/account/settings/page.tsx`
+- `/account/team` → `app/(main)/account/team/page.tsx`
+- `/affiliate` → `app/(main)/affiliate/page.tsx`
+- `/artikel` → `app/(main)/artikel/page.tsx`
+- `/artikel/page` → `app/(main)/artikel/page/page.tsx`
+- `/artikel/page/[pageNumber]` → `app/(main)/artikel/page/[pageNumber]/page.tsx`
+- `/auth` → `app/auth/page.tsx`
+- `/auth/verify` → `app/auth/verify/page.tsx`
+- `/auth/verify-email` → `app/auth/verify-email/page.tsx`
+- `/author/[slug]` → `app/(main)/author/[slug]/page.tsx`
+- `/billing` → `app/(main)/billing/page.tsx`
+- `/billing/invoices` → `app/(main)/billing/invoices/page.tsx`
+- `/billing/payment-method` → `app/(main)/billing/payment-method/page.tsx`
+- `/billing/subscription` → `app/(main)/billing/subscription/page.tsx`
+- `/blog` → `app/(main)/blog/page.tsx`
+- `/booking` → `app/(main)/booking/page.tsx`
+- `/careers` → `app/(main)/careers/page.tsx`
+- `/cart` → `app/(main)/cart/page.tsx`
+- `/checkout` → `app/(main)/checkout/page.tsx`
+- `/checkout/address` → `app/(main)/checkout/address/page.tsx`
+- `/checkout/payment` → `app/(main)/checkout/payment/page.tsx`
+- `/checkout/review` → `app/(main)/checkout/review/page.tsx`
+- `/checkout/success` → `app/(main)/checkout/success/page.tsx`
+- `/community` → `app/(main)/community/page.tsx`
+- `/contact` → `app/(main)/contact/page.tsx`
+- `/dashboard` → `app/dashboard/page.tsx`
+- `/dashboard/admin` → `app/dashboard/admin/page.tsx`
+- `/dashboard/admin/activity` → `app/dashboard/admin/activity/page.tsx`
+- `/dashboard/admin/analytics` → `app/dashboard/admin/analytics/page.tsx`
+- `/dashboard/admin/announcements` → `app/dashboard/admin/announcements/page.tsx`
+- `/dashboard/admin/careers` → `app/dashboard/admin/careers/page.tsx`
+- `/dashboard/admin/comments` → `app/dashboard/admin/comments/page.tsx`
+- `/dashboard/admin/database` → `app/dashboard/admin/database/page.tsx`
+- `/dashboard/admin/feedback` → `app/dashboard/admin/feedback/page.tsx`
+- `/dashboard/admin/maintenance` → `app/dashboard/admin/maintenance/page.tsx`
+- `/dashboard/admin/notifications` → `app/dashboard/admin/notifications/page.tsx`
+- `/dashboard/admin/orders` → `app/dashboard/admin/orders/page.tsx`
+- `/dashboard/admin/promos` → `app/dashboard/admin/promos/page.tsx`
+- `/dashboard/admin/revenue` → `app/dashboard/admin/revenue/page.tsx`
+- `/dashboard/admin/reviews` → `app/dashboard/admin/reviews/page.tsx`
+- `/dashboard/admin/services` → `app/dashboard/admin/services/page.tsx`
+- `/dashboard/admin/settings` → `app/dashboard/admin/settings/page.tsx`
+- `/dashboard/admin/subscriptions` → `app/dashboard/admin/subscriptions/page.tsx`
+- `/dashboard/admin/users` → `app/dashboard/admin/users/page.tsx`
+- `/dashboard/billing` → `app/dashboard/billing/page.tsx`
+- `/dashboard/notifications/permissions` → `app/dashboard/notifications/permissions/page.tsx`
+- `/dashboard/orders` → `app/dashboard/orders/page.tsx`
+- `/dashboard/subscriptions` → `app/dashboard/subscriptions/page.tsx`
+- `/dashboard/tracking` → `app/dashboard/tracking/page.tsx`
+- `/dashboard/workspace` → `app/dashboard/workspace/page.tsx`
+- `/demo` → `app/(main)/demo/page.tsx`
+- `/demo/ecommerce-pro` → `app/(main)/demo/ecommerce-pro/page.tsx`
+- `/demo/personal-site` → `app/(main)/demo/personal-site/page.tsx`
+- `/demo/saas-platform` → `app/(main)/demo/saas-platform/page.tsx`
+- `/docs` → `app/(main)/docs/page.tsx`
+- `/docs/api` → `app/(main)/docs/api/page.tsx`
+- `/docs/api/auth` → `app/(main)/docs/api/auth/page.tsx`
+- `/docs/api/endpoints` → `app/(main)/docs/api/endpoints/page.tsx`
+- `/docs/booking` → `app/(main)/docs/booking/page.tsx`
+- `/docs/quick-start` → `app/(main)/docs/quick-start/page.tsx`
+- `/docs/services` → `app/(main)/docs/services/page.tsx`
+- `/docs/services/data-recovery` → `app/(main)/docs/services/data-recovery/page.tsx`
+- `/docs/services/laptop` → `app/(main)/docs/services/laptop/page.tsx`
+- `/docs/services/smartphone` → `app/(main)/docs/services/smartphone/page.tsx`
+- `/docs/support` → `app/(main)/docs/support/page.tsx`
+- `/docs/troubleshooting` → `app/(main)/docs/troubleshooting/page.tsx`
+- `/docs/warranty` → `app/(main)/docs/warranty/page.tsx`
+- `/downloads` → `app/(main)/downloads/page.tsx`
+- `/faq` → `app/(main)/faq/page.tsx`
+- `/features` → `app/(main)/features/page.tsx`
+- `/follow` → `app/(main)/follow/page.tsx`
+- `/garansi` → `app/(main)/garansi/page.tsx`
+- `/help` → `app/(main)/help/page.tsx`
+- `/id` → `app/(main)/id/page.tsx`
+- `/integration` → `app/(main)/integration/page.tsx`
+- `/jasa-website-murah-cepat-amanah` → `app/(main)/jasa-website-murah-cepat-amanah/page.tsx`
+- `/legal` → `app/legal/page.tsx`
+- `/legal/accessibility` → `app/legal/accessibility/page.tsx`
+- `/legal/affiliate-disclosure` → `app/legal/affiliate-disclosure/page.tsx`
+- `/legal/contact` → `app/legal/contact/page.tsx`
+- `/legal/cookie` → `app/legal/cookie/page.tsx`
+- `/legal/copyright` → `app/legal/copyright/page.tsx`
+- `/legal/disclaimer` → `app/legal/disclaimer/page.tsx`
+- `/legal/dmca` → `app/legal/dmca/page.tsx`
+- `/legal/editorial-policy` → `app/legal/editorial-policy/page.tsx`
+- `/legal/privacy` → `app/legal/privacy/page.tsx`
+- `/legal/refund-policy` → `app/legal/refund-policy/page.tsx`
+- `/legal/security` → `app/legal/security/page.tsx`
+- `/legal/terms` → `app/legal/terms/page.tsx`
+- `/login` → `app/login/page.tsx`
+- `/marketing` → `app/(main)/marketing/page.tsx`
+- `/not-found` → `app/(main)/not-found/page.tsx`
+- `/offline` → `app/(main)/offline/page.tsx`
+- `/orders` → `app/(main)/orders/page.tsx`
+- `/orders/[id]` → `app/(main)/orders/[id]/page.tsx`
+- `/portfolio` → `app/(main)/portfolio/page.tsx`
+- `/press` → `app/(main)/press/page.tsx`
+- `/pricing` → `app/(main)/pricing/page.tsx`
+- `/reviews` → `app/(main)/reviews/page.tsx`
+- `/rizelwinhaner` → `app/(main)/rizelwinhaner/page.tsx`
+- `/search` → `app/(main)/search/page.tsx`
+- `/services` → `app/(main)/services/page.tsx`
+- `/shop` → `app/(main)/shop/page.tsx`
+- `/shop/category/[slug]` → `app/(main)/shop/category/[slug]/page.tsx`
+- `/shop/product/[slug]` → `app/(main)/shop/product/[slug]/page.tsx`
+- `/shop/project/[slug]` → `app/(main)/shop/project/[slug]/page.tsx`
+- `/shop/search` → `app/(main)/shop/search/page.tsx`
+- `/shop/wishlist` → `app/(main)/shop/wishlist/page.tsx`
+- `/signup` → `app/signup/page.tsx`
+- `/site-map` → `app/site-map/page.tsx`
+- `/spesifikasi-hp` → `app/(main)/spesifikasi-hp/page.tsx`
+- `/status` → `app/(main)/status/page.tsx`
+- `/subscribe` → `app/(main)/subscribe/page.tsx`
+- `/support` → `app/(main)/support/page.tsx`
+- `/testimoni` → `app/(main)/testimoni/page.tsx`
+- `/testimonials-world` → `app/(main)/testimonials-world/page.tsx`
+- `/tracking` → `app/(main)/tracking/page.tsx`
+- `/troubleshooting` → `app/(main)/troubleshooting/page.tsx`
+- `/tutorials` → `app/(main)/tutorials/page.tsx`
+- `/tutorials/[slug]` → `app/(main)/tutorials/[slug]/page.tsx`
+- `/update-news` → `app/(main)/update-news/page.tsx`
+- `/why-choose-riznet` → `app/(main)/why-choose-riznet/page.tsx`
+- `/world-news` → `app/(main)/world-news/page.tsx`
 
 ## API Routes
 _No API routes detected._
 
 ## Key UI Components
-- `admin-badge` → `components\admin-badge.tsx`
-- `AdminGuard` → `components\AdminGuard.tsx`
-- `AuthGuard` → `components\AuthGuard.tsx`
-- `AuthorBio` → `components\author\AuthorBio.tsx`
-- `ClientNavbar` → `components\ClientNavbar.tsx`
-- `comment-section-dynamic` → `components\comment-section\comment-section-dynamic.tsx`
-- `comment-section-wrapper` → `components\comment-section\comment-section-wrapper.tsx`
-- `comment-section` → `components\comment-section\comment-section.tsx`
-- `CommentCard` → `components\comment-section\CommentCard.tsx`
-- `CommentForm` → `components\comment-section\CommentForm.tsx`
-- `CommentList` → `components\comment-section\CommentList.tsx`
-- `useCommentActions` → `components\comment-section\hooks\useCommentActions.ts`
-- `useComments` → `components\comment-section\hooks\useComments.ts`
-- `Footer` → `components\common\Footer.tsx`
-- `Navbar` → `components\common\Navbar.tsx`
-- `DashboardLayout` → `components\dashboard\layout\DashboardLayout.tsx`
-- `footer` → `components\footer.tsx`
-- `navbar` → `components\navbar.tsx`
-- `PricingFooter` → `components\pricing\PricingFooter.tsx`
+- `AdminGuard` → `components/AdminGuard.tsx`
+- `AuthGuard` → `components/AuthGuard.tsx`
+- `ClientNavbar` → `components/ClientNavbar.tsx`
+- `admin-badge` → `components/admin-badge.tsx`
+- `AuthorBio` → `components/author/AuthorBio.tsx`
+- `CommentCard` → `components/comment-section/CommentCard.tsx`
+- `CommentForm` → `components/comment-section/CommentForm.tsx`
+- `CommentList` → `components/comment-section/CommentList.tsx`
+- `comment-section-dynamic` → `components/comment-section/comment-section-dynamic.tsx`
+- `comment-section-wrapper` → `components/comment-section/comment-section-wrapper.tsx`
+- `comment-section` → `components/comment-section/comment-section.tsx`
+- `useCommentActions` → `components/comment-section/hooks/useCommentActions.ts`
+- `useComments` → `components/comment-section/hooks/useComments.ts`
+- `Footer` → `components/common/Footer.tsx`
+- `Navbar` → `components/common/Navbar.tsx`
+- `DashboardLayout` → `components/dashboard/layout/DashboardLayout.tsx`
+- `footer` → `components/footer.tsx`
+- `navbar` → `components/navbar.tsx`
+- `PricingFooter` → `components/pricing/PricingFooter.tsx`
 
 ## Core System Architecture
 
@@ -2131,6 +2216,6 @@ NEXT_PUBLIC_APP_VERSION="0.6.4"
 4. Rollback: Vercel instant rollback available
 
 ---
-_Generated by `scripts/generate-llms-txt.js` on 03/09/2026, 23.35.18_
+_Generated by `scripts/generate-llms-txt.js` on 22/12/2026, 21.35.31_
 © 2021–2026 Riz.Net Official. All rights reserved.
 ⚠️ CONFIDENTIAL: Do not share outside authorized development team._

@@ -1,294 +1,468 @@
+// app/(main)/demo/page.tsx
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { 
-  ArrowRight, 
-  CheckCircle2, 
+  ExternalLink, 
+  Github, 
   Globe, 
-  ShoppingCart, 
-  LayoutDashboard, 
-  Server, 
-  ShieldCheck, 
-  ExternalLink,
-  Code2,
-  PlayCircle
+  Layout, 
+  Zap, 
+  Code2, 
+  Palette, 
+  Smartphone,
+  ArrowRight,
+  CheckCircle2,
+  Play
 } from 'lucide-react';
+import { Badge } from '@/components/common/Badge';
+import { Button } from '@/components/common/Button';
 
-const products = [
+const demoProjects = [
   {
-    id: 'personal',
-    category: 'Website',
-    name: 'Personal Site',
-    price: 'Gratis',
-    desc: 'Perfect for personal branding and online portfolios.',
-    features: ['1-page personal website', 'Free subdomain (.vercel.app)', 'Free hosting', 'Basic templates'],
-    icon: <Globe className="w-6 h-6" />,
-    tier: 'starter',
-    demoLink: '/demo/personal-site'
+    id: 'defense-studio',
+    name: 'Defense Studio',
+    category: 'Creative Agency',
+    url: 'https://defensestudio.vercel.app',
+    description: 'Website portofolio studio kreatif dengan desain modern, dark aesthetic, dan animasi smooth. Dilengkapi dengan CMS untuk manajemen konten.',
+    longDescription: 'Defense Studio adalah platform digital premium untuk agency kreatif. Website ini menampilkan portofolio dengan gallery interaktif, animasi entrance yang elegan, dan sistem manajemen konten yang powerful.',
+    image: '/assets/def.png',
+    gallery: [
+      '/assets/def1.png',
+      '/assets/def2.png',
+      '/assets/def3.png'
+    ],
+    techStack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Supabase'],
+    features: [
+      'Dark/Light mode toggle',
+      'Portfolio gallery dengan filter',
+      'Smooth scroll animations',
+      'Contact form dengan validation',
+      'SEO optimized',
+      '100% Responsive'
+    ],
+    metrics: {
+      performance: '98',
+      accessibility: '100',
+      seo: '100'
+    },
+    status: 'live'
   },
   {
-    id: 'starter',
-    category: 'Website',
-    name: 'Starter Business',
-    price: 'Rp 150.000/bln',
-    desc: 'A cost-effective package for small businesses going digital.',
-    features: ['3-5 page website', 'Custom domain setup', 'Unlimited hosting', 'WhatsApp integration'],
-    icon: <Globe className="w-6 h-6" />,
-    tier: 'starter',
-    demoLink: '/demo/personal-site'
+    id: 'rizel-personal',
+    name: 'Rizelwinhaner',
+    category: 'Personal Branding',
+    url: 'https://rizelwinhaner.vercel.app',
+    description: 'Website personal branding profesional dengan CV builder interaktif dan portfolio showcase. Perfect untuk freelancer dan profesional.',
+    longDescription: 'Platform personal branding yang dilengkapi dengan CV builder, portfolio projects, dan sistem contact yang terintegrasi. Desain clean dan modern untuk memaksimalkan personal branding.',
+    image: '/assets/per.png',
+    gallery: [
+      '/assets/per1.png',
+      '/assets/per2.png',
+      '/assets/per3.png',
+      '/assets/per4.png'
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    features: [
+      'CV builder dengan PDF export',
+      'Portfolio showcase',
+      'Skills visualization',
+      'Contact form',
+      'Fast loading (<1s)',
+      'Mobile-first design'
+    ],
+    metrics: {
+      performance: '95',
+      accessibility: '98',
+      seo: '95'
+    },
+    status: 'live'
   },
   {
-    id: 'pro',
-    category: 'Website',
-    name: 'Business Pro',
-    price: 'Rp 350.000/bln',
-    desc: 'A complete solution for growing small businesses.',
-    features: ['5-10 page website', 'Premium domain included', 'Basic e-commerce store', 'Payment gateway'],
-    icon: <LayoutDashboard className="w-6 h-6" />,
-    tier: 'starter',
-    popular: true,
-    demoLink: '/demo/personal-site'
-  },
-  {
-    id: 'webapp',
-    category: 'Web App',
-    name: 'Business Web App',
-    price: 'Rp 750.000/bln',
-    desc: 'Scalable web applications tailored for your business.',
-    features: ['Custom web application', 'Database design', 'User authentication', 'Admin dashboard'],
-    icon: <Code2 className="w-6 h-6" />,
-    tier: 'enterprise',
-    demoLink: '/demo/saas-platform'
-  },
-  {
-    id: 'ecommerce',
+    id: 'ecommerce-demo',
+    name: 'E-Commerce Platform',
     category: 'E-Commerce',
-    name: 'E-Commerce Pro',
-    price: 'Rp 1.250.000/bln',
-    desc: 'Advanced online store features to maximize your sales.',
-    features: ['Unlimited products', 'Inventory management', 'Multi-payment integration', 'Sales analytics'],
-    icon: <ShoppingCart className="w-6 h-6" />,
-    tier: 'enterprise',
-    demoLink: '/demo/ecommerce-pro'
-  },
-  {
-    id: 'saas',
-    category: 'SaaS',
-    name: 'Advanced SaaS',
-    price: 'Rp 2.500.000/bln',
-    desc: 'Enterprise-grade SaaS platform for startups.',
-    features: ['Multi-tenant architecture', 'Subscription billing', 'Role-based access', 'API & webhooks'],
-    icon: <Server className="w-6 h-6" />,
-    tier: 'enterprise',
-    demoLink: '/demo/saas-platform'
-  },
-  {
-    id: 'custom',
-    category: 'Enterprise',
-    name: 'Custom Enterprise',
-    price: 'Custom',
-    desc: 'Tailor-made solutions for enterprise needs.',
-    features: ['Microservices architecture', 'High availability', 'Security audit', 'Dedicated support'],
-    icon: <ShieldCheck className="w-6 h-6"/>,
-    tier: 'enterprise',
-    demoLink: '/cart'
-  },
-  {
-    id: 'platform',
-    category: 'Enterprise',
-    name: 'Enterprise Platform',
-    price: 'Custom',
-    desc: 'Comprehensive platform for large corporations.',
-    features: ['Full-stack platform', 'Custom integrations', 'Multi-region deployment', 'Disaster recovery'],
-    icon: <Server className="w-6 h-6" />,
-    tier: 'enterprise',
-    demoLink: '/cart'
+    url: '/demo/ecommerce',
+    description: 'Platform e-commerce modern dengan fitur lengkap: katalog produk, keranjang belanja, checkout, dan dashboard admin.',
+    longDescription: 'Solusi e-commerce komprehensif dengan sistem manajemen produk, inventory tracking, payment gateway integration, dan analytics dashboard.',
+    image: '/assets/ecommerce-pro.webp',
+    gallery: [
+      '/assets/ecommerce-pro.webp',
+      '/assets/ecommerce-pro-2.webp'
+    ],
+    techStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Stripe', 'Tailwind CSS'],
+    features: [
+      'Product catalog & search',
+      'Shopping cart & checkout',
+      'Payment gateway',
+      'Order management',
+      'Admin dashboard',
+      'Inventory tracking'
+    ],
+    metrics: {
+      performance: '92',
+      accessibility: '95',
+      seo: '98'
+    },
+    status: 'demo'
   }
 ];
 
-function CTASection() {
-  return (
-    <section className="py-20 border-t border-zinc-800/60 bg-zinc-950">
-      <div className="container mx-auto px-4">
-        <div className="bg-gradient-to-br from-[#00d4aa]/10 via-cyan-500/5 to-blue-500/10 border border-[#00d4aa]/20 rounded-2xl p-12 text-center max-w-4xl mx-auto relative overflow-hidden shadow-2xl shadow-[#00d4aa]/5">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#00d4aa]/5 to-transparent pointer-events-none" />
-          <div className="relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Siap memulai project Anda?</h2>
-            <p className="text-zinc-400 mb-8 max-w-xl mx-auto text-lg">
-              Konsultasi gratis dengan tim expert kami. Dapatkan solusi terbaik untuk bisnis Anda.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/cart">
-                <button className="px-8 py-4 bg-[#00d4aa] hover:bg-[#00b894] text-black font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#00d4aa]/20">
-                  Mulai Sekarang <ArrowRight className="w-5 h-5 ml-2" />
-                </button>
-              </Link>
-              <Link href="https://wa.me/6282257660240" target="_blank">
-                <button className="px-8 py-4 bg-transparent border border-zinc-600 hover:border-[#00d4aa] text-white hover:text-[#00d4aa] font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
-                  Jadwalkan Demo
-                </button>
-              </Link>
-            </div>
-            <p className="text-xs text-zinc-500 mt-6">
-              Free consultation • No credit card required • Cancel anytime
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function DemoPage() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'starter' | 'enterprise'>('all');
-
-  const filteredProducts = products.filter(p => 
-    activeFilter === 'all' ? true : p.tier === activeFilter
-  );
+  const [selectedProject, setSelectedProject] = useState<typeof demoProjects[0] | null>(null);
+  const [activeImage, setActiveImage] = useState(0);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 selection:bg-blue-500/20 font-sans">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
       
-      <main>
-        <section className="relative pt-24 pb-16 overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/50 via-white to-white dark:from-blue-900/20 dark:via-zinc-950 dark:to-zinc-950" />
-          
-          <div className="container mx-auto px-4 text-center max-w-4xl">
-            
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">
-              Shop All Products
-            </h1>
-            
-            <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Temukan solusi digital yang tepat untuk bisnis Anda. Jelajahi demo website yang berfungsi penuh untuk setiap tingkatan layanan.
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-2 mb-12">
-              {[
-                { id: 'all', label: 'Semua' },
-                { id: 'starter', label: 'Website & Bisnis Kecil (< Rp 1jt)' },
-                { id: 'enterprise', label: 'Web App & Enterprise (> Rp 2jt)' }
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveFilter(tab.id as any)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                    activeFilter === tab.id 
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
-                      : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
+      <section className="relative pt-24 pb-16 overflow-hidden border-b border-zinc-800">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-zinc-950 to-zinc-950" />
+        <div className="container mx-auto px-4 text-center max-w-4xl relative z-10">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-zinc-400">
+            Explore Our Work
+          </h1>
+          <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Jelajahi demo project yang telah kami bangun. Setiap project dirancang dengan standar enterprise dan performa tinggi.
+          </p>
+        </div>
+      </section>
 
-        <section id="showcase" className="py-12 bg-zinc-50 dark:bg-zinc-900/30 border-y border-zinc-200 dark:border-zinc-800">
-          <div className="container mx-auto px-4">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProducts.map((product) => (
-                <div 
-                  key={product.id} 
-                  className="group bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:shadow-xl hover:shadow-blue-900/5 hover:-translate-y-1 transition-all duration-300 flex flex-col"
-                >
-                  <div className="p-6 border-b border-zinc-100 dark:border-zinc-900">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-blue-600 dark:text-blue-400">
-                        {product.icon}
-                      </div>
-                      {product.popular && (
-                        <span className="bg-yellow-400 text-black text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">
-                          Most Popular
-                        </span>
-                      )}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {demoProjects.map((project) => (
+              <div 
+                key={project.id}
+                className="group bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-300"
+              >
+                <div className="relative aspect-video bg-zinc-950 overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
+                  
+                  <div className="absolute top-4 left-4">
+                    <Badge variant={project.status === 'live' ? 'success' : 'default'}>
+                      {project.status === 'live' ? 'Live' : 'Demo'}
+                    </Badge>
+                  </div>
+
+                  <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button
+                      onClick={() => {
+                        setSelectedProject(project);
+                        setActiveImage(0);
+                      }}
+                      className="p-2 bg-white/10 backdrop-blur-md hover:bg-white/20 rounded-lg transition-colors"
+                    >
+                      <Play size={16} className="text-white" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <div className="text-xs font-mono text-emerald-400 mb-2 uppercase">
+                    {project.category}
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2">{project.name}</h3>
+                  <p className="text-sm text-zinc-400 mb-4 line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.techStack.slice(0, 3).map((tech, i) => (
+                      <span 
+                        key={i}
+                        className="px-2 py-1 bg-zinc-800 text-zinc-300 rounded text-xs"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.techStack.length > 3 && (
+                      <span className="px-2 py-1 bg-zinc-800 text-zinc-400 rounded text-xs">
+                        +{project.techStack.length - 3}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 mb-6 pt-4 border-t border-zinc-800">
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-emerald-400">{project.metrics.performance}</div>
+                      <div className="text-[10px] text-zinc-500 uppercase">Performance</div>
                     </div>
-                    <div className="text-xs font-mono text-zinc-400 mb-2">{product.category}</div>
-                    <h3 className="text-xl font-bold mb-2">{product.name}</h3>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4 min-h-[40px]">
-                      {product.desc}
-                    </p>
-                    <div className="text-2xl font-bold text-zinc-900 dark:text-white">
-                      {product.price}
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-blue-400">{project.metrics.accessibility}</div>
+                      <div className="text-[10px] text-zinc-500 uppercase">A11y</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-purple-400">{project.metrics.seo}</div>
+                      <div className="text-[10px] text-zinc-500 uppercase">SEO</div>
                     </div>
                   </div>
 
-                  <div className="p-6 flex-1">
-                    <ul className="space-y-3 mb-8">
-                      {product.features.map((feat, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300">
-                          <CheckCircle2 size={16} className="text-green-500 shrink-0 mt-0.5" />
-                          <span>{feat}</span>
+                  <div className="flex gap-3">
+                    <Link
+                      href={project.url}
+                      target="_blank"
+                      className="flex-1"
+                    >
+                      <Button variant="outline" className="w-full border-zinc-700 hover:bg-zinc-800">
+                        <Globe size={16} className="mr-2" />
+                        Visit
+                      </Button>
+                    </Link>
+                    <button
+                      onClick={() => {
+                        setSelectedProject(project);
+                        setActiveImage(0);
+                      }}
+                      className="flex-1"
+                    >
+                      <Button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black">
+                        <Play size={16} className="mr-2" />
+                        Demo
+                      </Button>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-zinc-800 bg-zinc-950">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Why Choose Our Solutions</h2>
+            <p className="text-zinc-400 max-w-2xl mx-auto">
+              Setiap project dibangun dengan standar industri terbaik dan teknologi modern
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: <Zap className="w-6 h-6 text-yellow-400" />,
+                title: 'Lightning Fast',
+                description: 'Optimized untuk performa maksimal dengan loading time <2 detik'
+              },
+              {
+                icon: <Smartphone className="w-6 h-6 text-emerald-400" />,
+                title: 'Fully Responsive',
+                description: 'Tampilan sempurna di semua device: desktop, tablet, dan mobile'
+              },
+              {
+                icon: <Code2 className="w-6 h-6 text-blue-400" />,
+                title: 'Clean Code',
+                description: 'Codebase yang terstruktur, maintainable, dan scalable'
+              },
+              {
+                icon: <Palette className="w-6 h-6 text-purple-400" />,
+                title: 'Modern Design',
+                description: 'UI/UX yang modern, clean, dan user-friendly'
+              }
+            ].map((feature, i) => (
+              <div 
+                key={i}
+                className="p-6 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-emerald-500/30 transition-colors"
+              >
+                <div className="mb-4">{feature.icon}</div>
+                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-sm text-zinc-400">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 border-t border-zinc-800">
+        <div className="container mx-auto px-4">
+          <div className="bg-gradient-to-br from-emerald-500/10 via-cyan-500/5 to-blue-500/10 border border-emerald-500/20 rounded-2xl p-12 text-center max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+              Ready to Start Your Project?
+            </h2>
+            <p className="text-zinc-400 mb-8 max-w-xl mx-auto text-lg">
+              Konsultasikan ide project Anda dengan tim expert kami
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/shop">
+                <Button className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-8 py-4">
+                  View Packages
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <Link href="https://wa.me/6282257660240" target="_blank">
+                <Button variant="outline" className="border-zinc-600 hover:border-emerald-500 px-8 py-4">
+                  Contact Us
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {selectedProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          <div 
+            className="absolute inset-0 bg-black/90 backdrop-blur-sm" 
+            onClick={() => setSelectedProject(null)}
+          />
+          
+          <div className="relative w-full max-w-5xl bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-zinc-900 border-b border-zinc-800">
+              <div>
+                <h2 className="text-2xl font-bold text-white">{selectedProject.name}</h2>
+                <p className="text-sm text-zinc-400">{selectedProject.category}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <Link
+                  href={selectedProject.url}
+                  target="_blank"
+                >
+                  <Button variant="outline" size="sm" className="border-zinc-700">
+                    <ExternalLink size={16} className="mr-2" />
+                    Live Site
+                  </Button>
+                </Link>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="p-2 hover:bg-zinc-800 rounded-lg transition-colors"
+                >
+                  <span className="sr-only">Close</span>
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto">
+              <div className="grid lg:grid-cols-2 gap-0">
+                
+                <div className="p-6 border-b lg:border-b-0 lg:border-r border-zinc-800">
+                  <div className="relative aspect-video rounded-xl overflow-hidden bg-zinc-950 mb-4">
+                    <Image
+                      src={selectedProject.gallery[activeImage]}
+                      alt={`${selectedProject.name} - Preview ${activeImage + 1}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  
+                  {selectedProject.gallery.length > 1 && (
+                    <div className="flex gap-2 overflow-x-auto">
+                      {selectedProject.gallery.map((img, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => setActiveImage(idx)}
+                          className={`relative flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                            activeImage === idx 
+                              ? 'border-emerald-500 ring-2 ring-emerald-500/20' 
+                              : 'border-zinc-800 opacity-60 hover:opacity-100'
+                          }`}
+                        >
+                          <Image
+                            src={img}
+                            alt={`Thumbnail ${idx + 1}`}
+                            fill
+                            className="object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-6 space-y-6">
+                  
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-3">About This Project</h3>
+                    <p className="text-zinc-400 leading-relaxed">
+                      {selectedProject.longDescription}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-3">Technology Stack</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.techStack.map((tech, i) => (
+                        <span 
+                          key={i}
+                          className="px-3 py-1.5 bg-zinc-800 text-zinc-300 rounded-lg text-sm font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-3">Key Features</h3>
+                    <ul className="space-y-2">
+                      {selectedProject.features.map((feature, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
+                          <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                          {feature}
                         </li>
                       ))}
                     </ul>
-
-                    {product.demoLink.startsWith('/demo') ? (
-                      <Link 
-                        href={product.demoLink}
-                        className="w-full py-3 rounded-xl font-semibold text-sm text-center transition-colors bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 flex items-center justify-center gap-2"
-                      >
-                        View Live Demo <ExternalLink size={16} />
-                      </Link>
-                    ) : (
-                      <Link 
-                        href={product.demoLink}
-                        className="w-full py-3 rounded-xl font-semibold text-sm text-center transition-colors border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center justify-center gap-2"
-                      >
-                        Mulai Sekarang <ArrowRight size={16} />
-                      </Link>
-                    )}
                   </div>
+
+                  <div className="pt-4 border-t border-zinc-800">
+                    <h3 className="text-lg font-semibold text-white mb-3">Performance Metrics</h3>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="p-3 bg-zinc-950 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-emerald-400 mb-1">
+                          {selectedProject.metrics.performance}%
+                        </div>
+                        <div className="text-xs text-zinc-500">Performance</div>
+                      </div>
+                      <div className="p-3 bg-zinc-950 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-blue-400 mb-1">
+                          {selectedProject.metrics.accessibility}%
+                        </div>
+                        <div className="text-xs text-zinc-500">Accessibility</div>
+                      </div>
+                      <div className="p-3 bg-zinc-950 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-purple-400 mb-1">
+                          {selectedProject.metrics.seo}%
+                        </div>
+                        <div className="text-xs text-zinc-500">SEO</div>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        </section>
 
-        <section id="comparison" className="py-20 container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Perbandingan Fitur Utama</h2>
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <table className="w-full text-left border-collapse bg-white dark:bg-zinc-950">
-                <thead>
-                  <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-                    <th className="py-4 px-6 font-semibold text-zinc-500">Fitur</th>
-                    <th className="py-4 px-6 font-bold text-blue-600">Personal / Starter</th>
-                    <th className="py-4 px-6 font-bold text-purple-600">Enterprise / Web App</th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  <tr className="border-b border-zinc-100 dark:border-zinc-900">
-                    <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300 font-medium">Hosting & Domain</td>
-                    <td className="py-4 px-6 text-zinc-500">Shared Hosting / Subdomain</td>
-                    <td className="py-4 px-6 text-zinc-900 dark:text-zinc-100">VPS Dedicated / Custom Domain</td>
-                  </tr>
-                  <tr className="border-b border-zinc-100 dark:border-zinc-900">
-                    <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300 font-medium">Database</td>
-                    <td className="py-4 px-6 text-zinc-500">Basic (CMS Bawaan)</td>
-                    <td className="py-4 px-6 text-zinc-900 dark:text-zinc-100">Custom SQL/NoSQL Design</td>
-                  </tr>
-                  <tr className="border-b border-zinc-100 dark:border-zinc-900">
-                    <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300 font-medium">Support</td>
-                    <td className="py-4 px-6 text-zinc-500">Email / WhatsApp</td>
-                    <td className="py-4 px-6 text-zinc-900 dark:text-zinc-100">Priority SLA / Dedicated Manager</td>
-                  </tr>
-                  <tr>
-                    <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300 font-medium">Keamanan</td>
-                    <td className="py-4 px-6 text-zinc-500">SSL Standard</td>
-                    <td className="py-4 px-6 text-zinc-900 dark:text-zinc-100">Audit, WAF, & Role-based Access</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div className="border-t border-zinc-800 p-6 bg-zinc-900">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href={selectedProject.url} target="_blank" className="flex-1">
+                  <Button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold">
+                    <Globe size={18} className="mr-2" />
+                    Visit Live Site
+                  </Button>
+                </Link>
+                <Link href="/shop" className="flex-1">
+                  <Button variant="outline" className="w-full border-zinc-700 hover:bg-zinc-800">
+                    <Layout size={18} className="mr-2" />
+                    View Similar Package
+                  </Button>
+                </Link>
+              </div>
             </div>
+
           </div>
-        </section>
-
-        <CTASection />
-
-      </main>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 
 import { ProductGrid } from '@/components/shop/ProductGrid';
 import { products, categories } from '@/data/products';
+import { liveProjects } from '@/data/data-live-projects'; 
 
 export function ShopCategoryClient({ slug }: { slug: string }) {
   const category = categories.find((c) => c.slug === slug);

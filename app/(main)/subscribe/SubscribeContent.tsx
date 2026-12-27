@@ -19,7 +19,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { subscribeToNewsletter } from '@/lib/actions/subscribe';
 
-// ... (Interface definitions tetap sama seperti kode asli Anda) ...
 interface SocialPlatform {
   name: string; url: string; icon: string; followers: number; description: string; color: string; isLive?: boolean;
 }
@@ -403,9 +402,7 @@ export default function SubscribeContent() {
 
 
   return (
-    // FIX 1: Hapus overflow-hidden dari main agar tombol tidak terpotong di mobile
     <main className="min-h-screen bg-background text-foreground relative">
-      {/* FIX 2: Tambahkan pointer-events-none agar background tidak mencuri klik */}
       <div className="fixed inset-0 -z-10 pointer-events-none select-none">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/20 via-background to-emerald-950/20" />
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse" />
@@ -547,7 +544,7 @@ export default function SubscribeContent() {
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                 <Lock className="w-4 h-4" /><span>{t.privacyNote}</span>
               </div>
-              <Link href="/privacy" className="block text-center text-sm text-indigo-400 hover:text-indigo-300 underline">{t.privacyPolicy}</Link>
+              <Link href="/legal/privacy" className="block text-center text-sm text-indigo-400 hover:text-indigo-300 underline">{t.privacyPolicy}</Link>
             </div>
           </div>
         </motion.section>

@@ -1,8 +1,11 @@
+// components/RelatedArticles.tsx
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
+import SmartLink from '@/components/SmartLink';
 import { SafeImage } from '@/components/safe-image';
+import AdUnit from '@/components/ads/AdUnit';
 import { 
   TrendingUp, 
   Clock, 
@@ -64,7 +67,13 @@ export default function RelatedArticles({
           </div>
         </div>
       </div>
+      
       <div className={`divide-y divide-slate-100 dark:divide-slate-800 ${compact ? 'p-3' : 'p-4'}`}>
+        
+        <div className="mb-4 w-full flex justify-center">
+          <AdUnit type="NATIVE_BANNER" className="w-full" />
+        </div>
+
         <ul className="space-y-1">
           {displayArticles.map((item, index) => {
             const rank = index + 1;
@@ -150,6 +159,12 @@ export default function RelatedArticles({
                     <ArrowRight className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
+
+                {index === 1 && displayArticles.length > 2 && (
+                  <div className="py-4 flex justify-center border-y border-slate-100 dark:border-slate-800 my-2">
+                    <AdUnit type="BANNER_300x250" className="w-full max-w-[300px]" />
+                  </div>
+                )}
               </li>
             );
           })}
@@ -158,14 +173,14 @@ export default function RelatedArticles({
 
       {showViewAll && (
         <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <Link
+          <SmartLink
             href={viewAllLink}
             className="group flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-semibold text-sm transition-all shadow-sm hover:shadow-md"
           >
             <BookOpen className="w-4 h-4" />
             <span>Lihat Semua Artikel</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </SmartLink>
         </div>
       )}
     </div>

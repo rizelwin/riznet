@@ -1,8 +1,11 @@
+// components/LatestNews.tsx
 import Link from 'next/link';
+import SmartLink from '@/components/SmartLink';
 import Image from 'next/image';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { getAllArticles } from '@/lib/articles';
+import AdUnit from '@/components/ads/AdUnit';
 import { 
   TrendingUp, 
   Calendar, 
@@ -77,7 +80,11 @@ export default async function LatestNews({
         </div>
       </div>
 
-      <div className="p-4">
+      <div className="p-4 space-y-4">
+        <div className="w-full flex justify-center">
+          <AdUnit type="NATIVE_BANNER" className="w-full" />
+        </div>
+
         <ul className="space-y-1">
           {latestArticles.map((article, index) => {
             const rank = index + 1;
@@ -163,6 +170,12 @@ export default async function LatestNews({
                     <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-700 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
                   </div>
                 </Link>
+
+                {index === 1 && latestArticles.length > 2 && (
+                  <div className="py-3 flex justify-center border-y border-slate-100 dark:border-slate-800 my-2">
+                    <AdUnit type="BANNER_300x250" className="w-full max-w-[300px]" />
+                  </div>
+                )}
               </li>
             );
           })}
@@ -171,14 +184,14 @@ export default async function LatestNews({
 
       {showViewAll && (
         <div className="px-4 pb-4">
-          <Link
+          <SmartLink
             href="/update-news"
             className="group flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-semibold text-sm transition-all shadow-sm hover:shadow-md"
           >
             <Eye className="w-4 h-4" />
             <span>View All News</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </SmartLink>
         </div>
       )}
     </Card>

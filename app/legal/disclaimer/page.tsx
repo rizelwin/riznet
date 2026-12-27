@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: 'Riz.Net provides educational content only. No guarantees. Google AdSense compliant.',
     images: [
       {
-        url: `${BASE_URL}/og.webp`, // Menggunakan og.webp sesuai struktur folder public Anda
+        url: `${BASE_URL}/og.webp`,
         width: 1200,
         height: 630,
         alt: 'Riz.Net Official — Disclaimer',
@@ -89,7 +89,6 @@ export default function DisclaimerPage() {
           </header>
 
           <div className="mb-10 overflow-hidden rounded-xl border border-[#eff3f4] dark:border-[#2f3336] bg-[#f7f7f7] dark:bg-white/[0.03] p-2">
-             <AdSlot adSlot="5780382954" format="horizontal"/>
           </div>
 
           <section className="mb-10">
@@ -200,7 +199,6 @@ export default function DisclaimerPage() {
               </h2>
               
               <div className="grid md:grid-cols-3 gap-4">
-                {/* Contact Card */}
                 <div className="p-4 rounded-lg border border-[#eff3f4] dark:border-[#2f3336] hover:border-emerald-500 dark:hover:border-emerald-500 transition-colors group">
                   <h3 className="font-semibold mb-3 text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
                     <Mail className="w-4 h-4" />

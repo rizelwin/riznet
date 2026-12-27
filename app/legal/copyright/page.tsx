@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${BASE_URL}/copyright`,
     languages: {
-      'en-US': `${BASE_URL}/copyright`,
-      'id-ID': `${BASE_URL}/copyright`,
-      'x-default': `${BASE_URL}/copyright`,
+      'en-US': `${BASE_URL}/legal/copyright`,
+      'id-ID': `${BASE_URL}/legal/copyright`,
+      'x-default': `${BASE_URL}/legal/copyright`,
     },
   },
   openGraph: {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         alt: 'Riz.Net Official Copyright Declaration',
       },
     ],
-    url: `${BASE_URL}/copyright`,
+    url: `${BASE_URL}/legal/copyright`,
   },
 };
 

@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "home": "Home",
+    "articles": "Articles",
+    "contact": "Contact",
+    "downloads": "Software Downloads",
+    "privacy": "Privacy",
+    "copyright": "Copyright",
+    "docs": "Documentations",
+    "more": "More",
+    "signIn": "Sign In",
+    "dashboard": "Dashboard",
+    "getApp": "Get App",
+    "downloadApp": "Download Android App (v1.0)",
+    "searchPlaceholder": "Search articles...",
+    "changeLang": "Change language"
+  },
+  "services": {
+    "laptopPcRepair": "Laptop & PC Repair",
+    "ramSsdHddUpgrades": "RAM / SSD / HDD Upgrades",
+    "keyboardDisplayFanReplacement": "Keyboard, display, or fan replacement",
+    "motherboardChipsetGpuRepair": "Motherboard, chipset, or GPU repair",
+    "windowsLinuxInstallation": "Windows or Linux installation"
+  }
+}

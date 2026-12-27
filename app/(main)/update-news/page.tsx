@@ -1,6 +1,9 @@
+// app/(main)/update-news/page.tsx
+
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import SmartLink from '@/components/SmartLink';
 import { Suspense } from 'react';
 import { getAllArticles } from '@/lib/articles';
 import { SafeImage } from '@/components/safe-image';
@@ -285,6 +288,7 @@ export default function UpdateNewsPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          
           <section className="mb-12">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
@@ -384,8 +388,8 @@ export default function UpdateNewsPage() {
             </Link>
           </section>
 
-          <div className="my-10">
-            <Suspense fallback={<div className="h-24 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
+          <div className="my-10 flex justify-center">
+            <Suspense fallback={<div className="w-full max-w-4xl h-32 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
               <AdSlot adSlot="5725628999" format="fluid" />
             </Suspense>
           </div>
@@ -415,11 +419,12 @@ export default function UpdateNewsPage() {
             </div>
           </section>
 
-          <div className="my-10">
-            <Suspense fallback={<div className="h-64 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
+          <div className="my-10 flex justify-center">
+            <Suspense fallback={<div className="w-full max-w-md h-64 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
               <AdSlot adSlot="5725628999" format="rectangle" />
             </Suspense>
           </div>
+
           {moreArticles.length > 0 && (
             <section className="mb-12">
               <div className="flex items-center gap-3 mb-6">
@@ -437,8 +442,8 @@ export default function UpdateNewsPage() {
             </section>
           )}
 
-          <div className="my-10">
-            <Suspense fallback={<div className="h-48 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
+          <div className="my-10 flex justify-center">
+            <Suspense fallback={<div className="w-full max-w-4xl h-48 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
               <AdSlot adSlot="5725628999" format="responsive" />
             </Suspense>
           </div>
@@ -447,21 +452,26 @@ export default function UpdateNewsPage() {
             <SubscriptionSection />
           </section>
 
-          <div className="text-center">
-            <Link
+          <div className="my-10 flex justify-center">
+            <Suspense fallback={<div className="w-full max-w-4xl h-32 bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl" />}>
+              <AdSlot adSlot="5725628999" format="fluid" />
+            </Suspense>
+          </div>
+
+          <div className="text-center pb-12">
+            <SmartLink
               href="/artikel"
               className="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-semibold hover:bg-slate-800 dark:hover:bg-slate-100 hover:shadow-xl hover:-translate-y-0.5 transition-all group"
             >
               View All Articles
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </SmartLink>
           </div>
         </div>
       </main>
     </>
   );
 }
-
 
 function ArticleCard({ article, priority = false, rank }: { article: Article; priority?: boolean; rank?: number }) {
   return (
@@ -704,14 +714,14 @@ function SubscriptionSection() {
         </div>
 
         <div className="text-center">
-          <Link
+          <SmartLink
             href="/pricing"
             className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-xl font-semibold text-lg transition-all shadow-lg hover:shadow-cyan-500/30 hover:scale-105"
           >
             <Crown className="w-5 h-5" />
             <span>Upgrade Sekarang</span>
             <ArrowRight className="w-5 h-5" />
-          </Link>
+          </SmartLink>
           <p className="text-xs text-blue-200 mt-4">
             <Shield className="w-3 h-3 inline mr-1" />
             30 hari uji coba gratis untuk Pro & Enterprise. Tanpa komitmen.

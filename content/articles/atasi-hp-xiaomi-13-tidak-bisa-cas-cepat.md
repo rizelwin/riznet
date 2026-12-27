@@ -1106,7 +1106,7 @@ Semoga panduan ini membantu menyelesaikan masalah Anda. Jika ada pertanyaan atau
 ## Referensi dan Sumber
 
 1. Xiaomi Official — [Xiaomi 13 Specifications](https://www.mi.com/xiaomi-13)
-2. GSMArena — [Xiaomi 13 Specs](https://www.gsmarena.com/xiaomi_13-12098.php)
+2.  Riznet  — [Xiaomi 13 Specs](https://www.gsmarena.com/xiaomi_13-12098.php)
 3. Xiaomi Support — [How to Use Fast Charging](https://www.mi.com/support)
 4. MIUI Official — [MIUI Updates](https://miui.com)
 5. Qualcomm — [Quick Charge Technology](https://www.qualcomm.com/products/features/quick-charge)

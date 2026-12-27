@@ -10,7 +10,6 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   
-  // ✅ PERBAIKAN: Tambahkan 'await' di sini
   const supabase = await createClient();
 
   const { data: tutorial } = await supabase
@@ -37,7 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TutorialPage({ params }: Props) {
   const { slug } = await params;
   
-  // ✅ PERBAIKAN: Tambahkan 'await' di sini
   const supabase = await createClient();
 
   const { data: tutorial, error } = await supabase
@@ -51,7 +49,6 @@ export default async function TutorialPage({ params }: Props) {
     notFound();
   }
 
-  // Fetch related tutorials
   const { data: related } = await supabase
     .from("articles")
     .select("*")
@@ -61,7 +58,6 @@ export default async function TutorialPage({ params }: Props) {
     .order("created_at", { ascending: false })
     .limit(3);
 
-  // Increment view count
   await supabase
     .from("articles")
     .update({ views: (tutorial.views || 0) + 1 })

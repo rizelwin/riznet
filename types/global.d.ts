@@ -1,9 +1,9 @@
-// CSS Modules
+// types/global.d.ts
+
 declare module "*.module.css" {
   const classes: { [key: string]: string };
   export default classes;
 }
-
 
 declare module "*.css" {
   const content: any;
@@ -11,35 +11,35 @@ declare module "*.css" {
 }
 
 declare module "*.svg" {
-  const content: string;
-  export default content;
+  import React from "react";
+  const SVG: React.VFC<React.SVGProps<SVGSVGElement>>;
+  export default SVG;
 }
 
 declare module "*.png" {
-  const content: string;
+  const content: import("next/image").StaticImageData;
   export default content;
 }
 
 declare module "*.jpg" {
-  const content: string;
+  const content: import("next/image").StaticImageData;
   export default content;
 }
 
 declare module "*.jpeg" {
-  const content: string;
+  const content: import("next/image").StaticImageData;
   export default content;
 }
 
 declare module "*.gif" {
-  const content: string;
+  const content: import("next/image").StaticImageData;
   export default content;
 }
 
 declare module "*.webp" {
-  const content: string;
+  const content: import("next/image").StaticImageData;
   export default content;
 }
-
 
 declare module "*.woff" {
   const content: string;
@@ -66,5 +66,15 @@ export {};
 declare global {
   interface Window {
     adsbygoogle?: any[];
+    
+    atOptions?: {
+      key: string;
+      format: 'iframe' | 'native';
+      height: number;
+      width: number;
+      params?: Record<string, any>;
+    };
+
+    __adsterra_loaded__?: boolean; 
   }
 }

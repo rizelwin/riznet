@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "articles": "Artikel",
+    "contact": "Kontak",
+    "downloads": "Unduh Software",
+    "privacy": "Privasi",
+    "copyright": "Hak Cipta",
+    "docs": "Dokumentasi",
+    "more": "Lainnya",
+    "signIn": "Masuk",
+    "dashboard": "Dashboard",
+    "getApp": "Unduh App",
+    "downloadApp": "Unduh Aplikasi Android (v1.0)",
+    "searchPlaceholder": "Cari artikel...",
+    "changeLang": "Ganti bahasa"
+  },
+  "services": {
+    "laptopPcRepair": "Perbaikan Laptop & PC",
+    "ramSsdHddUpgrades": "Upgrade RAM / SSD / HDD",
+    "keyboardDisplayFanReplacement": "Penggantian keyboard, layar, atau kipas",
+    "motherboardChipsetGpuRepair": "Perbaikan motherboard, chipset, atau GPU",
+    "windowsLinuxInstallation": "Instalasi Windows atau Linux"
+  }
+}

@@ -17,7 +17,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-// Data Masalah
 const issuesData = [
   {
     category: "smartphone",

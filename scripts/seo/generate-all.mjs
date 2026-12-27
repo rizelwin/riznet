@@ -9,9 +9,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 
 const CONFIG = {
-    baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 
-             process.env.VERCEL_URL || 
-             'https://riznetofficial.com',
+    baseUrl: 'https://riznetofficial.com',
   siteName: 'Riz.Net Official',
   siteDescription: 'Tips teknologi, update layanan, dan panduan perbaikan dari teknisi bersertifikat ATEI.',
   locale: 'id-ID',
@@ -32,14 +30,19 @@ const CONFIG = {
     { path: '/services', priority: 0.9, changeFreq: 'weekly' },
     { path: '/pricing', priority: 0.8, changeFreq: 'weekly' },
     { path: '/about', priority: 0.7, changeFreq: 'monthly' },
-    { path: '/whoami', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/booking', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/rizelwinhaner', priority: 0.7, changeFreq: 'monthly' },
     { path: '/contact', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/portfolio', priority: 0.7, changeFreq: 'monthly' },
+    { path: '/demo', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/jasa-website-murah-cepat-amanah', priority: 0.6, changeFreq: 'monthly' },
     { path: '/faq', priority: 0.6, changeFreq: 'monthly' },
     { path: '/careers', priority: 0.5, changeFreq: 'monthly' },
     { path: '/community', priority: 0.7, changeFreq: 'daily' },
     { path: '/docs', priority: 0.8, changeFreq: 'weekly' },
     { path: '/tutorials', priority: 0.8, changeFreq: 'weekly' },
     { path: '/blog', priority: 0.9, changeFreq: 'daily' },
+    { path: '/spesifikasi-hp', priority: 0.9, changeFreq: 'daily' },   
     { path: '/artikel', priority: 0.9, changeFreq: 'daily' },
     { path: '/shop', priority: 0.8, changeFreq: 'daily' },
     { path: '/reviews', priority: 0.7, changeFreq: 'weekly' },
@@ -49,6 +52,7 @@ const CONFIG = {
     { path: '/downloads', priority: 0.6, changeFreq: 'weekly' },
     { path: '/features', priority: 0.7, changeFreq: 'monthly' },
     { path: '/why-choose-riznet', priority: 0.6, changeFreq: 'monthly' },
+    { path: '/world-news', priority: 0.6, changeFreq: 'daily' },
     { path: '/affiliate', priority: 0.5, changeFreq: 'monthly' },
     { path: '/sitemap', priority: 0.4, changeFreq: 'monthly' },
     { path: '/api-docs', priority: 0.4, changeFreq: 'monthly' },

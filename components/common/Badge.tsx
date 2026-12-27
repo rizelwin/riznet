@@ -1,9 +1,10 @@
+// components/common/Badge.tsx
 'use client';
 
 import { HTMLAttributes } from 'react';
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'accent';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'popular';
   size?: 'sm' | 'md';
 }
 
@@ -21,6 +22,7 @@ export function Badge({
     danger: 'bg-red-500/10 text-red-400 border-red-500/20',
     info: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     accent: 'bg-[#00d4aa]/10 text-[#00d4aa] border-[#00d4aa]/20',
+    popular: 'bg-yellow-400 text-black border-yellow-400 font-bold',
   };
 
   const sizes = {

@@ -79,3 +79,12 @@ public/images/blog/*.png
 public/og/*.jpg
 .vercel
 .env*
+
+.env.local
+.env.*
+keys/
+.vercel/
+node_modules/
+.next/
+logs/
+backups/

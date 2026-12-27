@@ -30,7 +30,6 @@ export function ArticleSearch({ initialArticles }: { initialArticles: Article[] 
 
   return (
     <div className="max-w-4xl mx-auto">
-      {/* Search Bar */}
       <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-grow">
@@ -71,7 +70,7 @@ export function ArticleSearch({ initialArticles }: { initialArticles: Article[] 
         </div>
       ) : (
         <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <div className="text-5xl mb-4">🔍</div>
+          <div className="text-5xl mb-4"></div>
           <p className="text-slate-900 dark:text-white font-semibold text-lg">Artikel tidak ditemukan</p>
           <p className="text-slate-500 text-sm mt-1">Coba gunakan kata kunci lain</p>
         </div>

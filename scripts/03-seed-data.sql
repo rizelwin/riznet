@@ -8,7 +8,7 @@ INSERT INTO public.articles (slug, title, excerpt, content, category, tags, stat
 INSERT INTO public.testimonials (author_name, author_title, content, rating, featured, status) VALUES
 ('Ahmad Fauzi', 'Mahasiswa', 'Service laptop sangat cepat dan profesional. Laptop saya yang mati total bisa hidup lagi dalam 2 hari!', 5, true, 'approved'),
 ('Siti Nurhaliza', 'Karyawan Swasta', 'Harga terjangkau, pelayanan ramah, hasil memuaskan. Sangat recommended!', 5, true, 'approved'),
-('Budi Santoso', 'Pengusaha', 'Teknisi sangat ahli dan menjelaskan dengan detail masalah laptop saya. Terima kasih Riz.Net!', 5, false, 'approved');
+('Rizgates  ', 'Pengusaha', 'Teknisi sangat ahli dan menjelaskan dengan detail masalah laptop saya. Terima kasih Riz.Net!', 5, false, 'approved');
 
 -- Insert sample reviews
 INSERT INTO public.reviews (author_name, author_email, rating, service_type, content, status) VALUES

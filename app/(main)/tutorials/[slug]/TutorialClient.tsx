@@ -53,7 +53,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
   const [activeSection, setActiveSection] = useState<string>("");
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  // Extract TOC from content
   useEffect(() => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(tutorial.content, "text/html");
@@ -65,7 +64,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
     }));
     setToc(items);
 
-    // Add IDs to headings in content
     const contentEl = document.getElementById("tutorial-content");
     if (contentEl) {
       const headings = contentEl.querySelectorAll("h2, h3");
@@ -77,7 +75,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
     }
   }, [tutorial.content]);
 
-  // Scroll spy
   useEffect(() => {
     const handleScroll = () => {
       const headings = toc.map((item) => document.getElementById(item.id)).filter(Boolean);
@@ -113,7 +110,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Hero Section */}
       <section className="relative py-16 border-b border-zinc-800/60 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#00d4aa]/5 via-transparent to-transparent pointer-events-none" />
         {tutorial.cover_image && (
@@ -124,7 +120,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
         )}
 
         <div className="container mx-auto px-4 max-w-4xl relative z-10">
-          {/* Breadcrumbs */}
           <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
@@ -153,7 +148,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
             {tutorial.excerpt}
           </p>
 
-          {/* Meta Info */}
           <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-500 pb-6 border-b border-zinc-800/60">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#00d4aa] to-[#00b894] flex items-center justify-center text-white text-xs font-bold">
@@ -205,13 +199,10 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
         </div>
       </section>
 
-      {/* Content with TOC */}
       <section className="py-12">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid lg:grid-cols-[1fr_280px] gap-12">
-            {/* Main Content */}
             <article className="min-w-0">
-              {/* Cover Image */}
               {tutorial.cover_image && (
                 <div className="relative aspect-video rounded-xl overflow-hidden mb-8 border border-zinc-800/60">
                   <Image
@@ -224,14 +215,12 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
                 </div>
               )}
 
-              {/* Tutorial Content */}
               <div
                 id="tutorial-content"
                 className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-headings:font-bold prose-headings:scroll-mt-24 prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-zinc-800/60 prose-h2:pb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-zinc-300 prose-p:leading-relaxed prose-p:mb-6 prose-a:text-[#00d4aa] prose-a:no-underline hover:prose-a:underline prose-strong:text-white prose-code:text-[#00d4aa] prose-code:bg-zinc-900/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-[''] prose-code:after:content-[''] prose-pre:bg-zinc-900/80 prose-pre:border prose-pre:border-zinc-800/60 prose-pre:rounded-xl prose-img:rounded-xl prose-img:border prose-img:border-zinc-800/60 prose-li:text-zinc-300 prose-blockquote:border-[#00d4aa]/50 prose-blockquote:text-zinc-300"
                 dangerouslySetInnerHTML={{ __html: tutorial.content }}
               />
 
-              {/* Tags */}
               {tutorial.tags && tutorial.tags.length > 0 && (
                 <div className="mt-12 pt-8 border-t border-zinc-800/60">
                   <div className="flex items-center gap-2 mb-4">
@@ -248,7 +237,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
                 </div>
               )}
 
-              {/* Author Card */}
               <div className="mt-12 p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/60 backdrop-blur-xl">
                 <div className="flex items-start gap-4">
                   <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#00d4aa] to-[#00b894] flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
@@ -269,7 +257,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
                 </div>
               </div>
 
-              {/* Related Tutorials */}
               {related.length > 0 && (
                 <div className="mt-12">
                   <h3 className="text-2xl font-bold text-white mb-6">Related Tutorials</h3>
@@ -316,7 +303,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
                 </div>
               )}
 
-              {/* CTA */}
               <div className="mt-12 p-8 rounded-xl bg-gradient-to-br from-[#00d4aa]/10 to-blue-500/10 border border-[#00d4aa]/20 text-center">
                 <h3 className="text-2xl font-bold text-white mb-3">Need Professional Help?</h3>
                 <p className="text-zinc-400 mb-6 max-w-xl mx-auto">
@@ -341,7 +327,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
               </div>
             </article>
 
-            {/* Table of Contents Sidebar */}
             <aside className="hidden lg:block">
               <div className="sticky top-24">
                 <div className="p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/60 backdrop-blur-xl">
@@ -368,7 +353,6 @@ export default function TutorialClient({ tutorial, related }: TutorialClientProp
                   </nav>
                 </div>
 
-                {/* Quick Info */}
                 <div className="mt-6 p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/60 backdrop-blur-xl">
                   <h4 className="text-sm font-semibold text-white mb-4">Tutorial Info</h4>
                   <div className="space-y-3 text-sm">

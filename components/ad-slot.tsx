@@ -1,4 +1,4 @@
-// components/AdSlot.tsx (bagian import saja yang berubah)
+// components/AdSlot.tsx 
 'use client';
 
 import { useEffect, useState } from 'react';

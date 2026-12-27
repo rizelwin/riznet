@@ -56,10 +56,10 @@ export function Header() {
   const extraNavLinks = [
     { href: "/about", label: "Tentang" },
     { href: "/garansi", label: "Garansi" },
-    { href: "/privacy", label: "Privasi" },
-    { href: "/terms", label: "Syarat" },
-    { href: "/disclaimer", label: "Disclaimer" },
-    { href: "/cookie", label: "Cookie" },
+    { href: "/legal/privacy", label: "Privasi" },
+    { href: "/legal/terms", label: "Syarat" },
+    { href: "/legal/disclaimer", label: "Disclaimer" },
+    { href: "/legal/cookie", label: "Cookie" },
     { href: "/sitemap.xml", label: "Sitemap" },
   ];
 

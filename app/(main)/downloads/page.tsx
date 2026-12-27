@@ -1032,13 +1032,13 @@ export default function DownloadsPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
-                  <Link href="/privacy" className="hover:text-green-400 transition-colors">
+                  <Link href="/legal/privacy" className="hover:text-green-400 transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li className="flex items-start gap-2">
                   <FileText className="h-3 w-3 text-green-400 flex-shrink-0 mt-0.5"/>
-                  <Link href="/terms" className="hover:text-green-400 transition-colors">
+                  <Link href="/legal/terms" className="hover:text-green-400 transition-colors">
                     Terms of Service
                   </Link>
                 </li>
@@ -1083,29 +1083,29 @@ export default function DownloadsPage() {
               <span>2021-2026 CV Rizelwinhaner Teknologi. All rights reserved.</span>
             </Link>
             <div className="flex items-center gap-4">
-              <Link href="/terms" className="hover:text-green-400 transition-colors">
+              <Link href="/legal/terms" className="hover:text-green-400 transition-colors">
                 Terms
               </Link>
-              <Link href="/privacy" className="hover:text-green-400 transition-colors">
+              <Link href="/legal/privacy" className="hover:text-green-400 transition-colors">
                 Privacy
               </Link>
-              <Link href="/cookie" className="hover:text-green-400 transition-colors">
+              <Link href="/legal/cookie" className="hover:text-green-400 transition-colors">
                 Cookies
               </Link>
-              <Link href="/disclaimer" className="hover:text-green-400 transition-colors">
+              <Link href="/legal/disclaimer" className="hover:text-green-400 transition-colors">
                 Disclaimer
               </Link>
-              <Link href="/copyright" className="hover:text-green-400 transition-colors font-semibold">
+              <Link href="/legal/copyright" className="hover:text-green-400 transition-colors font-semibold">
                 Copyright
               </Link>
-              <Link href="/contact" className="hover:text-green-400 transition-colors">
+              <Link href="/legal/contact" className="hover:text-green-400 transition-colors">
                 Contact
               </Link>
             </div>
           </div>
           <div className="text-center mt-4">
             <p className="text-[10px] text-green-500/40 font-mono italic">
-              <Link href="/copyright" className="hover:text-green-400 transition-colors underline decoration-dotted">
+              <Link href="/legal/copyright" className="hover:text-green-400 transition-colors underline decoration-dotted">
                 View Full Copyright Declaration →
               </Link>
             </p>

@@ -12,11 +12,11 @@ export const ROUTES = {
   SEARCH: '/search',
   SUBSCRIBE: '/subscribe',
   HELP: '/help',
-  PRIVACY: '/privacy',
-  TERMS: '/terms',
-  DISCLAIMER: '/disclaimer',
-  COOKIE: '/cookie',
-  COPYRIGHT: '/copyright',
+  PRIVACY: '/legal/privacy',
+  TERMS: '/legal/terms',
+  DISCLAIMER: '/legal/disclaimer',
+  COOKIE: '/legal/cookie',
+  COPYRIGHT: '/legal/copyright',
   
   LOGIN: '/login',
   SIGNUP: '/signup',
@@ -50,7 +50,6 @@ export const ROUTES = {
   ADMIN_DATABASE: '/dashboard/admin/database',
   ADMIN_SETTINGS: '/dashboard/admin/settings',
   
-  // Workspace routes
   WORKSPACE: '/dashboard/workspace',
   WORKSPACE_TEAM: '/dashboard/workspace/team',
   WORKSPACE_BILLING: '/dashboard/workspace/billing',

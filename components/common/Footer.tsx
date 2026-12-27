@@ -45,9 +45,9 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-white mb-4 text-sm">Legal</h4>
             <ul className="space-y-2 text-sm text-zinc-400">
-              <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
-              <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
-              <li><Link href="/cookie" className="hover:text-white">Cookies</Link></li>
+              <li><Link href="/legal/privacy" className="hover:text-white">Privacy</Link></li>
+              <li><Link href="/legal/terms" className="hover:text-white">Terms</Link></li>
+              <li><Link href="/llegal/cookie" className="hover:text-white">Cookies</Link></li>
             </ul>
           </div>
         </div>

@@ -23,7 +23,6 @@ import ini from 'highlight.js/lib/languages/ini';
 import yaml from 'highlight.js/lib/languages/yaml';
 import python from 'highlight.js/lib/languages/python';
 
-
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('js', javascript);
 hljs.registerLanguage('typescript', typescript);
@@ -52,49 +51,56 @@ function highlight(code: string, lang: string) {
   try {
     const result = hljs.highlight(code, { language: lang });
     return result.value;
-  } catch (err) {
-    console.warn(`Failed to highlight code block with language: ${lang}`);
+  } catch {
     return code;
   }
 }
 
 const processor = unified()
- 
   .use(remarkParse)
-  
- 
   .use(remarkGfm)
-  
- 
   .use(remarkRehype, { allowDangerousHtml: true })
-  
- 
   .use(rehypeSlug)
-  
- 
   .use(rehypeAutolinkHeadings, {
-    behavior: 'wrap',
+    behavior: 'append',
     properties: {
-      className: ['heading-anchor'],
-      ariaHidden: 'true',
-      tabIndex: -1,
+      className: [
+        'heading-anchor',
+        'no-underline',
+        'ml-2',
+        'text-slate-400',
+        'hover:text-blue-500',
+        'opacity-0',
+        'group-hover:opacity-100',
+        'transition-opacity',
+      ],
+      ariaLabel: 'Tautan ke bagian ini',
+    },
+    content: {
+      type: 'text',
+      value: '#',
     },
   })
-  
-  
   .use(rehypeExternalLinks, {
     target: '_blank',
     rel: ['noopener', 'noreferrer', 'nofollow'],
+    properties: {
+      className: [
+        'text-blue-600',
+        'dark:text-blue-400',
+        'underline',
+        'underline-offset-4',
+        'hover:text-blue-700',
+        'dark:hover:text-blue-300',
+        'transition-colors',
+      ],
+    },
   })
-  
-
   .use(rehypeHighlight, {
     detect: false,
     ignoreMissing: true,
     highlight,
   })
-  
-  
   .use(rehypeStringify, {
     allowDangerousHtml: true,
     closeSelfClosing: true,
@@ -104,64 +110,74 @@ const processor = unified()
 export async function markdownToHtml(markdown: string): Promise<string> {
   try {
     if (!markdown || markdown.trim() === '') {
-      return '<p class="text-gray-500 italic">Konten tidak tersedia.</p>';
+      return '<p class="text-zinc-500 italic text-center py-8">Konten artikel tidak tersedia.</p>';
     }
 
     const result = await processor.process(markdown);
     let html = String(result.value);
 
-  
     html = html.replace(
-      /<iframe([^>]*?)src="https:\/\/www\.youtube\.com\/embed\/([^"]+)"([^>]*?)><\/iframe>/g,
-      (match, before, videoId, after) => {
-        return `<div class="youtube-embed-wrapper">
-          <iframe${before}src="https://www.youtube.com/embed/${videoId}"${after} loading="lazy"></iframe>
-        </div>`;
+      /<iframe([^>]*?)src="https:\/\/(?:www\.)?youtube\.com\/embed\/([^"]+)"([^>]*?)><\/iframe>/gi,
+      (_match, before, videoId, after) => {
+        return `
+          <div class="my-8 w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-lg">
+            <div class="relative w-full aspect-video">
+              <iframe
+                ${before}
+                src="https://www.youtube.com/embed/${videoId}"
+                ${after}
+                class="absolute inset-0 w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+                title="YouTube video player"
+              ></iframe>
+            </div>
+          </div>
+        `;
       }
     );
 
-   
     html = html.replace(
-      /<iframe([^>]*?)src="https:\/\/youtube\.com\/embed\/([^"]+)"([^>]*?)><\/iframe>/g,
-      (match, before, videoId, after) => {
-        return `<div class="youtube-embed-wrapper">
-          <iframe${before}src="https://www.youtube.com/embed/${videoId}"${after} loading="lazy"></iframe>
-        </div>`;
-      }
+      /<table(\s*[^>]*)>/gi,
+      `<div class="my-8 w-full overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/60 shadow-sm">
+        <table class="w-full text-left text-sm border-collapse" $1>`
+    );
+    html = html.replace(/<\/table>/gi, '</table></div>');
+
+    html = html.replace(
+      /<blockquote(\s*[^>]*)>/gi,
+      `<blockquote class="my-6 pl-4 border-l-4 border-blue-500 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20 py-3 pr-4 rounded-r-xl italic text-zinc-700 dark:text-zinc-300" $1>`
     );
 
-  
-    html = html.replace(/<table>/g, '<table class="markdown-table">');
+    html = html.replace(
+      /<pre(\s*[^>]*)><code/gi,
+      `<pre class="my-6 overflow-x-auto rounded-2xl bg-zinc-900 p-4 sm:p-5 text-sm font-mono text-zinc-100 border border-zinc-800 shadow-md leading-relaxed" $1><code`
+    );
 
-   
-    html = html.replace(/<blockquote>/g, '<blockquote class="markdown-blockquote">');
+    html = html.replace(
+      /<code(?! class)/gi,
+      '<code class="px-1.5 py-0.5 rounded-md text-xs font-mono bg-zinc-100 dark:bg-zinc-800 text-pink-600 dark:text-pink-400 border border-zinc-200 dark:border-zinc-700"'
+    );
 
-    
-    html = html.replace(/<pre><code/g, '<pre class="markdown-code-block"><code');
-
-   
-    html = html.replace(/<code(?! class)/g, '<code class="markdown-inline-code"');
-
-   
-    html = html.replace(/<img /g, '<img class="markdown-image" loading="lazy" ');
-
- 
-    html = html.replace(/<a /g, '<a class="markdown-link" ');
-
- 
-    html = html.replace(/<ul>/g, '<ul class="markdown-list">');
-    html = html.replace(/<ol>/g, '<ol class="markdown-list-ordered">');
-
- 
-    html = html.replace(/<p>/g, '<p class="markdown-paragraph">');
+    html = html.replace(
+      /<img(\s+[^>]*?)>/gi,
+      `<figure class="my-8 flex flex-col items-center">
+        <img $1 loading="lazy" decoding="async" class="rounded-2xl max-w-full h-auto border border-zinc-200 dark:border-zinc-800 shadow-md transition-all hover:scale-[1.01]" />
+      </figure>`
+    );
 
     return html;
   } catch (error) {
     console.error('Error in markdownToHtml:', error);
-    return '<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800"><p class="font-semibold">Error:</p><p>Maaf, konten tidak dapat ditampilkan. Silakan refresh halaman.</p></div>';
+    return `
+      <div class="my-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-center text-red-600 dark:text-red-400">
+        <p class="font-semibold text-base mb-1">Gagal Menampilkan Format Artikel</p>
+        <p class="text-sm opacity-90">Terjadi kesalahan rendering teks. Silakan muat ulang halaman.</p>
+      </div>
+    `;
   }
 }
-
 
 export function extractYouTubeVideoId(url: string): string | null {
   const patterns = [
@@ -179,22 +195,27 @@ export function extractYouTubeVideoId(url: string): string | null {
   return null;
 }
 
-
 export function createYouTubeEmbed(videoId: string, title: string = 'YouTube video'): string {
-  return `<div class="youtube-embed-wrapper">
-    <iframe 
-      src="https://www.youtube.com/embed/${videoId}" 
-      title="${title}"
-      frameborder="0" 
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-      allowfullscreen
-      loading="lazy"
-    ></iframe>
-  </div>`;
+  return `
+    <div class="my-8 w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-lg">
+      <div class="relative w-full aspect-video">
+        <iframe 
+          src="https://www.youtube.com/embed/${videoId}" 
+          title="${title}"
+          class="absolute inset-0 w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  `;
 }
-
 
 export function autolinkUrls(text: string): string {
   const urlPattern = /(https?:\/\/[^\s<]+)/g;
-  return text.replace(urlPattern, '<a href="$1" class="markdown-link" target="_blank" rel="noopener noreferrer">$1</a>');
+  return text.replace(
+    urlPattern,
+    '<a href="$1" class="text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
 }

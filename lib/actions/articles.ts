@@ -41,8 +41,8 @@ export async function getTopArticlesAction(limit: number = 6) {
       views: article.views || 0,
       change: index === 0 ? 5.2 : (Math.random() * 5).toFixed(2), 
       category: article.category || 'General',
-      icon: article.category?.toLowerCase().includes('linux') ? '🐧' : 
-            article.category?.toLowerCase().includes('windows') ? '💻' : '📄'
+      icon: article.category?.toLowerCase().includes('linux') ? '' : 
+            article.category?.toLowerCase().includes('windows') ? '' : ''
     })) || [];
 
     return { success: true, data: formattedData };

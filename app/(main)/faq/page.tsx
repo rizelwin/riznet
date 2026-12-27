@@ -392,7 +392,7 @@ export default function FAQPage() {
                 desc: "Read our terms & conditions",
               },
               {
-                href: "/privacy",
+                href: "/lprivacy",
                 label: "Privacy Policy",
                 icon: Shield,
                 desc: "How we handle your data",

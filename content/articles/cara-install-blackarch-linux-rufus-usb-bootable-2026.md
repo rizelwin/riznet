@@ -2462,7 +2462,7 @@ Live chat tersedia
 — Andi Wijaya, Security Researcher
 
 "Dari pada pusing install sendiri, mending pakai jasa Riz.Net. Garansi pula. Mantap!"  
-— Budi Santoso, IT Consultant
+— Rizgates  , IT Consultant
 
 "Training BlackArch-nya sangat bermanfaat. Materinya lengkap dan mudah dipahami."  
 — Cindy Lim, Mahasiswa Cybersecurity

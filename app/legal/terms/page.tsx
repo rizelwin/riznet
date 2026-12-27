@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { AdSlot } from '@/components/ad-slot';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com/';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com';
 const ADSTERRA_LINK = 'https://www.profitableratecpmnetwork.com/sqqgssdf?key=6b8870f07f0bfe2f8799e51207c44eaf';
 
 const getAdsterraLink = (url: string) => {

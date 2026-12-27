@@ -6,7 +6,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://riznetofficial.com
 export const metadata: Metadata = {
   title: 'Press & Media — Riz.Net Official Newsroom',
   description: 'Official press releases, media assets, brand guidelines, and company news for CV Rizelwinhaner Teknologi.',
-  keywords: 'press release, media kit, brand assets, riz.net news, company updates',
+  keywords: 'press release, i'm media kit, brand assets, riz.net news, company updates',
   robots: { index: true, follow: true },
   alternates: { canonical: `${BASE_URL}/press` },
   openGraph: {

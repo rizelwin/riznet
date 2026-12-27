@@ -13,10 +13,10 @@ const DISABLED_PATHS = [
   '/api',
   '/offline',
   '/not-found',
-  '/terms',
-  '/privacy',
-  '/cookie',
-  '/disclaimer',
+  '/legal/terms',
+  '/legal/privacy',
+  '/legal/cookie',
+  '/legal/disclaimer',
 ];
 
 export interface ViewCounterProps {

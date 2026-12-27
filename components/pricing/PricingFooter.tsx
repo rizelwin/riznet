@@ -44,9 +44,9 @@ export function PricingFooter() {
           <div>
             <h4 className="font-bold text-white mb-4 text-sm">Legal</h4>
             <ul className="space-y-2 text-sm text-zinc-400">
-              <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
-              <li><Link href="/cookies" className="hover:text-white">Cookie Policy</Link></li>
+              <li><Link href="/legal/privacy" className="hover:text-white">Privacy Policy</Link></li>
+              <li><Link href="/legal/terms" className="hover:text-white">Terms of Service</Link></li>
+              <li><Link href="/legal/cookies" className="hover:text-white">Cookie Policy</Link></li>
             </ul>
           </div>
         </div>

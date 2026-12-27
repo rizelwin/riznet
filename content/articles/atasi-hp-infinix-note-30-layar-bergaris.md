@@ -1069,7 +1069,7 @@ Semoga panduan ini membantu menyelesaikan masalah Anda. Jika ada pertanyaan atau
 ## Referensi dan Sumber
 
 1. Infinix Official — [Infinix Note 30 Specifications](https://www.infinixmobility.com/note-30)
-2. GSMArena — [Infinix Note 30 Specs](https://www.gsmarena.com/infinix_note_30-12351.php)
+2.  Riznet  — [Infinix Note 30 Specs](https://www.gsmarena.com/infinix_note_30-12351.php)
 3. Infinix Support — [How to Update XOS](https://www.infinixmobility.com/support)
 4. XDA Developers — [Infinix Note 30 Forums](https://forum.xda-developers.com/f/infinix-note-30.12533/)
 5. Android Central — [How to Fix Screen Issues](https://www.androidcentral.com/how-fix-screen-issues-android)

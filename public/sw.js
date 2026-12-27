@@ -104,7 +104,7 @@ const CORE_ASSETS = [
   "/og/cara-bersihkan-ram-hp-agar-tidak-lemot.webp",
   "/og/cara-cek-keaslian-windows-office-laptop.webp",
   "/og/cara-fix-err-connection-reset-di-semua-browser.webp",
-  "/og/cara-fix-err-ssl-protocol-error-website-tidak-bisa-dibuka.webp",
+  "/og/cara-fix-err-ssl.webp",
   "/og/cara-fix-error-0x80070057-parameter-tidak-benar.webp",
   "/og/cara-fix-error-0x80070643-instalasi-gagal-total.webp",
   "/og/cara-fix-error-bsod-critical-process-died-windows-10-11.webp",
@@ -137,6 +137,7 @@ const CORE_ASSETS = [
   "/og/cara-setting-dns-cloudflare-1-1-1-1-di-windows-11.webp",
   "/og/cara-undervolting-cpu-laptop-asus-rog-untuk-turunkan-suhu.webp",
   "/og/cek-keaslian-windows-office-laptop.webp",
+  "/og/default.webp",
   "/og/deteksi-wifi-diblokir-isp-router-solusi.webp",
   "/og/dns-tidak-merespons-ganti-google-cloudflare.webp",
   "/og/emulator-ringan-untuk-pc-low-end-2025-link-resmi.webp",
@@ -186,10 +187,10 @@ const CORE_ASSETS = [
   "/og/wifi-terhubung-tapi-tidak-ada-internet-windows.webp",
   "/og/windows-11-24h2-fitur-resmi-microsoft.webp",
   "/og/windows-11-25h2-harus-upgrade-cek-syarat-tpm-npu-pluton.webp",
+  "/icons/Twitter.svg",
   "/icons/facebook.svg",
   "/icons/instagram.svg",
   "/icons/tiktok.svg",
-  "/icons/Twitter.svg",
   "/icons/whatsapp.svg",
   "/icons/youtube.svg",
   "/icons/feedback.webp",
@@ -211,7 +212,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
-        console.log('[SW] Caching 189 core assets');
+        console.log('[SW] Caching 190 core assets');
         const batchSize = 10;
         const batches = [];
         for (let i = 0; i < CORE_ASSETS.length; i += batchSize) {
