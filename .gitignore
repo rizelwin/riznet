@@ -88,3 +88,5 @@ node_modules/
 .next/
 logs/
 backups/
+public/RiznetV1.0.apk
+supabase.exe
