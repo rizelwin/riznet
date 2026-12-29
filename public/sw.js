@@ -1,4 +1,4 @@
-const CACHE_VERSION = '0.6.4';
+const CACHE_VERSION = '0.6.5';
 const CACHE_NAME = `riznet-v${CACHE_VERSION}`;
 const RUNTIME_CACHE = 'riznet-runtime';
 const EXTERNAL_CACHE = 'riznet-external';
@@ -316,15 +316,43 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/images/') || url.pathname.startsWith('/og/') || url.pathname.startsWith('/testimonials/') || url.pathname.toLowerCase().includes('.png') || url.pathname.toLowerCase().includes('.jpg') || url.pathname.toLowerCase().includes('.jpeg') || url.pathname.toLowerCase().includes('.svg') || url.pathname.toLowerCase().includes('.ico') || url.pathname.toLowerCase().includes('.webp') || url.pathname.toLowerCase().includes('.woff') || url.pathname.toLowerCase().includes('.woff2') || url.pathname.toLowerCase().includes('.ttf') || url.pathname.toLowerCase().includes('.eot') || url.pathname.toLowerCase().includes('.otf')) {
+  if (url.pathname.startsWith('/_next/static/')) {
+  event.respondWith(fetch(request));
+  return;
+}
+
+  if (
+    url.pathname.startsWith('/fonts/') ||
+    url.pathname.startsWith('/icons/') ||
+    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/images/') ||
+    url.pathname.startsWith('/og/') ||
+    url.pathname.startsWith('/testimonials/') ||
+    /\.(png|jpe?g|svg|ico|webp|woff2?|ttf|eot|otf)$/i.test(url.pathname)
+  ) {
     event.respondWith(cacheFirst(request));
-  } else if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/artikel/') || url.pathname.startsWith('/blog/') || url.pathname.startsWith('/tutorials/') || url.pathname.startsWith('/reviews/') || url.pathname.startsWith('/community/') || url.pathname.startsWith('/docs/')) {
-    event.respondWith(networkFirst(request));
-  } else if (url.pathname.startsWith('/_next/data/')) {
-    event.respondWith(staleWhileRevalidate(request));
-  } else {
-    event.respondWith(networkFirstWithOffline(request));
+    return;
   }
+
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/artikel/') ||
+    url.pathname.startsWith('/blog/') ||
+    url.pathname.startsWith('/tutorials/') ||
+    url.pathname.startsWith('/reviews/') ||
+    url.pathname.startsWith('/community/') ||
+    url.pathname.startsWith('/docs/')
+  ) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
+  if (url.pathname.startsWith('/_next/data/')) {
+    event.respondWith(staleWhileRevalidate(request));
+    return;
+  }
+
+  event.respondWith(networkFirstWithOffline(request));
 });
 
 async function cacheFirst(request) {
