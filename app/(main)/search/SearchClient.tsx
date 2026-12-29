@@ -216,9 +216,6 @@ function SearchInner({
           </nav>
 
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <Badge className="mb-3 bg-emerald-500/10 text-emerald-600 dark:text-[#00d4aa] border-emerald-500/20 px-3 py-1 text-xs">
-              <Sparkles className="w-3.5 h-3.5 mr-1.5" /> Sistem Pencarian Solusi &amp; Diagnosa
-            </Badge>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
               {query ? (
                 <>
