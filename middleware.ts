@@ -30,6 +30,7 @@ const PUBLIC_ROUTES = [
   '/',
   '/about',
   '/contact',
+  '/legal',
   '/pricing',
   '/features',
   '/blog',
