@@ -5,7 +5,6 @@ import {
   useState,
   useEffect,
   useCallback,
-  useMemo,
 } from 'react';
 
 import { createClient } from '@/lib/supabase/client';
@@ -37,22 +36,24 @@ export interface ConsentSaveResult {
   databaseSaved: boolean;
 }
 
+interface GdprConsentRow {
+  id: string;
+  user_id: string | null;
+  consent_version: string;
+  necessary: boolean | null;
+  analytics: boolean | null;
+  marketing: boolean | null;
+  preferences: boolean | null;
+  granted_at: string | null;
+  updated_at: string | null;
+  withdrawn_at: string | null;
+}
+
 interface LocalConsentRecord {
   version: string;
   consents: ConsentState;
   updatedAt: string;
-  withdrawn?: boolean;
-}
-
-interface GdprConsentRow {
-  id: string;
-  consent_version: string;
-  necessary: boolean;
-  analytics: boolean;
-  marketing: boolean;
-  preferences: boolean;
-  granted_at: string;
-  updated_at: string;
+  withdrawn: boolean;
 }
 
 const CONSENT_VERSION = '1.0';
@@ -65,8 +66,13 @@ const DEFAULT_CONSENT: ConsentState = {
   preferences: false,
 };
 
+const supabase = createClient();
+
 function normalizeConsent(value: unknown): ConsentState | null {
-  if (typeof value !== 'object' || value === null) {
+  if (
+    typeof value !== 'object' ||
+    value === null
+  ) {
     return null;
   }
 
@@ -102,8 +108,9 @@ function readLocalConsent(
   }
 
   try {
-    const key = getStorageKey(userId);
-    let stored = localStorage.getItem(key);
+    let stored = localStorage.getItem(
+      getStorageKey(userId)
+    );
 
     if (!stored && !userId) {
       stored = localStorage.getItem(CONSENT_KEY);
@@ -134,7 +141,7 @@ function readLocalConsent(
     return normalizeConsent(record.consents);
   } catch (error) {
     console.warn(
-      '[GDPR] Unable to read local consent:',
+      '[GDPR] Local consent read failed:',
       error
     );
 
@@ -167,7 +174,7 @@ function writeLocalConsent(
     return true;
   } catch (error) {
     console.error(
-      '[GDPR] Unable to save local consent:',
+      '[GDPR] Local consent save failed:',
       error
     );
 
@@ -178,11 +185,6 @@ function writeLocalConsent(
 export function useGdprConsent() {
   const { user } = useAuth();
   const userId = user?.id ?? undefined;
-
-  const supabase = useMemo(
-    () => createClient(),
-    []
-  );
 
   const [consent, setConsent] =
     useState<ConsentState>(DEFAULT_CONSENT);
@@ -201,13 +203,12 @@ export function useGdprConsent() {
 
       try {
         let loadedConsent: ConsentState | null = null;
-        let databaseFailed = false;
 
         if (userId) {
           const { data, error } = await supabase
             .from('gdpr_consents')
             .select(
-              'id, consent_version, necessary, analytics, marketing, preferences, granted_at, updated_at'
+              'id, user_id, consent_version, necessary, analytics, marketing, preferences, granted_at, updated_at, withdrawn_at'
             )
             .eq('user_id', userId)
             .is('withdrawn_at', null)
@@ -218,27 +219,25 @@ export function useGdprConsent() {
             .maybeSingle();
 
           if (error) {
-            databaseFailed = true;
-
-            console.warn(
+            console.error(
               '[GDPR] Database load failed:',
               error.message
             );
+
+            // Use local fallback only if database failed.
+            loadedConsent = readLocalConsent(userId);
           } else if (data) {
             const row = data as unknown as GdprConsentRow;
 
-            if (row.consent_version === CONSENT_VERSION) {
+            if (
+              row.consent_version === CONSENT_VERSION
+            ) {
               loadedConsent = normalizeConsent({
-                necessary: row.necessary,
                 analytics: row.analytics,
                 marketing: row.marketing,
                 preferences: row.preferences,
               });
             }
-          }
-
-          if (databaseFailed) {
-            loadedConsent = readLocalConsent(userId);
           }
         } else {
           loadedConsent = readLocalConsent();
@@ -255,7 +254,7 @@ export function useGdprConsent() {
         }
       } catch (error) {
         console.error(
-          '[GDPR] Unexpected consent loading error:',
+          '[GDPR] Consent loading failed:',
           error
         );
 
@@ -263,13 +262,8 @@ export function useGdprConsent() {
 
         const fallback = readLocalConsent(userId);
 
-        if (fallback) {
-          setConsent(fallback);
-          setHasConsented(true);
-        } else {
-          setConsent(DEFAULT_CONSENT);
-          setHasConsented(false);
-        }
+        setConsent(fallback ?? DEFAULT_CONSENT);
+        setHasConsented(Boolean(fallback));
       } finally {
         if (active) {
           setLoading(false);
@@ -282,7 +276,7 @@ export function useGdprConsent() {
     return () => {
       active = false;
     };
-  }, [supabase, userId]);
+  }, [userId]);
 
   const saveConsent = useCallback(
     async (
@@ -322,7 +316,7 @@ export function useGdprConsent() {
 
           if (error) {
             console.error(
-              '[GDPR] Database consent save failed:',
+              '[GDPR] Consent insert failed:',
               error.message
             );
           } else {
@@ -330,7 +324,7 @@ export function useGdprConsent() {
           }
         } catch (error) {
           console.error(
-            '[GDPR] Unexpected database save error:',
+            '[GDPR] Consent insert exception:',
             error
           );
         }
@@ -341,7 +335,7 @@ export function useGdprConsent() {
         databaseSaved,
       };
     },
-    [supabase, userId]
+    [userId]
   );
 
   const withdrawConsent = useCallback(
@@ -373,7 +367,7 @@ export function useGdprConsent() {
 
           if (error) {
             console.error(
-              '[GDPR] Database withdrawal failed:',
+              '[GDPR] Consent withdrawal failed:',
               error.message
             );
           } else {
@@ -381,7 +375,7 @@ export function useGdprConsent() {
           }
         } catch (error) {
           console.error(
-            '[GDPR] Unexpected withdrawal error:',
+            '[GDPR] Withdrawal exception:',
             error
           );
         }
@@ -392,7 +386,7 @@ export function useGdprConsent() {
         databaseSaved,
       };
     },
-    [supabase, userId]
+    [userId]
   );
 
   const isAllowed = useCallback(
