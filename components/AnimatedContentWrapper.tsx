@@ -1,42 +1,46 @@
-// components/AnimatedContentWrapper.tsx
+
 'use client';
 
-import { useEffect, useRef } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 
 interface AnimatedContentWrapperProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-export function AnimatedContentWrapper({ children }: AnimatedContentWrapperProps) {
+export function AnimatedContentWrapper({
+  children,
+}: AnimatedContentWrapperProps) {
   const contentRef = useRef<HTMLDivElement>(null);
 
+  const [isVisible, setIsVisible] = useState(false);
+
   useEffect(() => {
-    if (!contentRef.current) return;
+    const element = contentRef.current;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
+    if (!element) return;
 
-    observer.observe(contentRef.current);
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
 
-    return () => observer.disconnect();
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
+    setIsVisible(true);
   }, []);
 
   return (
     <div
       ref={contentRef}
-      className="fade-in-up"
-      style={{
-        opacity: 0,
-        transform: 'translateY(24px) scale(0.98)',
-        transition: 'opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1)',
-      }}
+      className="w-full min-w-0"
+      data-content-ready={isVisible}
     >
       {children}
     </div>
