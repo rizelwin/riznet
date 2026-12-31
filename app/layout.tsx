@@ -26,6 +26,7 @@ import { ClientPermissionsWrapper } from './ClientPermissionsWrapper';
 
 
 const BASE_URL = 'https://riznetofficial.com';
+const WWW_BASE_URL = 'https://www.riznetofficial.com';
 
 const SITE_NAME = 'Riz.Net Official';
 
