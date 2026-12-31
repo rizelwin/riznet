@@ -37,8 +37,25 @@ export interface ConsentSaveResult {
   databaseSaved: boolean;
 }
 
-const CONSENT_VERSION = '1.0';
+interface LocalConsentRecord {
+  version: string;
+  consents: ConsentState;
+  updatedAt: string;
+  withdrawn?: boolean;
+}
 
+interface GdprConsentRow {
+  id: string;
+  consent_version: string;
+  necessary: boolean;
+  analytics: boolean;
+  marketing: boolean;
+  preferences: boolean;
+  granted_at: string;
+  updated_at: string;
+}
+
+const CONSENT_VERSION = '1.0';
 const CONSENT_KEY = 'riznet_consent_v1';
 
 const DEFAULT_CONSENT: ConsentState = {
@@ -49,10 +66,7 @@ const DEFAULT_CONSENT: ConsentState = {
 };
 
 function normalizeConsent(value: unknown): ConsentState | null {
-  if (
-    typeof value !== 'object' ||
-    value === null
-  ) {
+  if (typeof value !== 'object' || value === null) {
     return null;
   }
 
@@ -102,23 +116,22 @@ function readLocalConsent(
     const parsed: unknown = JSON.parse(stored);
 
     if (
-      typeof parsed === 'object' &&
-      parsed !== null &&
-      'consents' in parsed
+      typeof parsed !== 'object' ||
+      parsed === null
     ) {
-      const record = parsed as {
-        version?: unknown;
-        consents?: unknown;
-      };
-
-      if (record.version !== CONSENT_VERSION) {
-        return null;
-      }
-
-      return normalizeConsent(record.consents);
+      return null;
     }
 
-    return normalizeConsent(parsed);
+    const record = parsed as Partial<LocalConsentRecord>;
+
+    if (
+      record.version !== CONSENT_VERSION ||
+      record.withdrawn === true
+    ) {
+      return null;
+    }
+
+    return normalizeConsent(record.consents);
   } catch (error) {
     console.warn(
       '[GDPR] Unable to read local consent:',
@@ -131,17 +144,19 @@ function readLocalConsent(
 
 function writeLocalConsent(
   consent: ConsentState,
-  userId?: string
+  userId?: string,
+  withdrawn = false
 ): boolean {
   if (typeof window === 'undefined') {
     return false;
   }
 
   try {
-    const payload = {
+    const payload: LocalConsentRecord = {
       version: CONSENT_VERSION,
       consents: consent,
       updatedAt: new Date().toISOString(),
+      withdrawn,
     };
 
     localStorage.setItem(
@@ -160,28 +175,8 @@ function writeLocalConsent(
   }
 }
 
-function removeLocalConsent(userId?: string): void {
-  if (typeof window === 'undefined') {
-    return;
-  }
-
-  try {
-    localStorage.removeItem(getStorageKey(userId));
-
-    if (!userId) {
-      localStorage.removeItem(CONSENT_KEY);
-    }
-  } catch (error) {
-    console.warn(
-      '[GDPR] Unable to remove local consent:',
-      error
-    );
-  }
-}
-
 export function useGdprConsent() {
   const { user } = useAuth();
-
   const userId = user?.id ?? undefined;
 
   const supabase = useMemo(
@@ -198,7 +193,6 @@ export function useGdprConsent() {
   const [loading, setLoading] =
     useState(true);
 
-  
   useEffect(() => {
     let active = true;
 
@@ -207,21 +201,13 @@ export function useGdprConsent() {
 
       try {
         let loadedConsent: ConsentState | null = null;
+        let databaseFailed = false;
 
         if (userId) {
           const { data, error } = await supabase
             .from('gdpr_consents')
             .select(
-              [
-                'id',
-                'consent_version',
-                'necessary',
-                'analytics',
-                'marketing',
-                'preferences',
-                'granted_at',
-                'updated_at',
-              ].join(',')
+              'id, consent_version, necessary, analytics, marketing, preferences, granted_at, updated_at'
             )
             .eq('user_id', userId)
             .is('withdrawn_at', null)
@@ -232,24 +218,26 @@ export function useGdprConsent() {
             .maybeSingle();
 
           if (error) {
+            databaseFailed = true;
+
             console.warn(
               '[GDPR] Database load failed:',
               error.message
             );
           } else if (data) {
-            if (
-              data.consent_version === CONSENT_VERSION
-            ) {
+            const row = data as unknown as GdprConsentRow;
+
+            if (row.consent_version === CONSENT_VERSION) {
               loadedConsent = normalizeConsent({
-                necessary: data.necessary,
-                analytics: data.analytics,
-                marketing: data.marketing,
-                preferences: data.preferences,
+                necessary: row.necessary,
+                analytics: row.analytics,
+                marketing: row.marketing,
+                preferences: row.preferences,
               });
             }
           }
 
-          if (!loadedConsent && error) {
+          if (databaseFailed) {
             loadedConsent = readLocalConsent(userId);
           }
         } else {
@@ -289,14 +277,13 @@ export function useGdprConsent() {
       }
     }
 
-    loadConsent();
+    void loadConsent();
 
     return () => {
       active = false;
     };
   }, [supabase, userId]);
 
-  
   const saveConsent = useCallback(
     async (
       newConsent: ConsentState
@@ -317,7 +304,7 @@ export function useGdprConsent() {
       setConsent(normalized);
       setHasConsented(true);
 
-      let databaseSaved = false;
+      let databaseSaved = !userId;
 
       if (userId) {
         try {
@@ -357,7 +344,6 @@ export function useGdprConsent() {
     [supabase, userId]
   );
 
-  
   const withdrawConsent = useCallback(
     async (): Promise<ConsentSaveResult> => {
       const withdrawn: ConsentState = {
@@ -366,7 +352,8 @@ export function useGdprConsent() {
 
       const localSaved = writeLocalConsent(
         withdrawn,
-        userId
+        userId,
+        true
       );
 
       setConsent(withdrawn);
@@ -408,7 +395,6 @@ export function useGdprConsent() {
     [supabase, userId]
   );
 
-  
   const isAllowed = useCallback(
     (category: ConsentCategory): boolean => {
       if (category === 'necessary') {
