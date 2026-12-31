@@ -442,3 +442,16 @@
     line-height: 1.5;
   }
 }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .premium-card {
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-3px);
+  }
+}
