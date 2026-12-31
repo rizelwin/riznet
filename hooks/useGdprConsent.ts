@@ -66,9 +66,20 @@ const DEFAULT_CONSENT: ConsentState = {
   preferences: false,
 };
 
-const supabase = createClient();
 
-function normalizeConsent(value: unknown): ConsentState | null {
+function getBrowserSupabase() {
+  if (typeof window === 'undefined') {
+    throw new Error(
+      '[GDPR] Supabase client is only available in browser.'
+    );
+  }
+
+  return createClient();
+}
+
+function normalizeConsent(
+  value: unknown
+): ConsentState | null {
   if (
     typeof value !== 'object' ||
     value === null
@@ -129,7 +140,8 @@ function readLocalConsent(
       return null;
     }
 
-    const record = parsed as Partial<LocalConsentRecord>;
+    const record =
+      parsed as Partial<LocalConsentRecord>;
 
     if (
       record.version !== CONSENT_VERSION ||
@@ -195,6 +207,7 @@ export function useGdprConsent() {
   const [loading, setLoading] =
     useState(true);
 
+  
   useEffect(() => {
     let active = true;
 
@@ -205,39 +218,54 @@ export function useGdprConsent() {
         let loadedConsent: ConsentState | null = null;
 
         if (userId) {
-          const { data, error } = await supabase
-            .from('gdpr_consents')
-            .select(
-              'id, user_id, consent_version, necessary, analytics, marketing, preferences, granted_at, updated_at, withdrawn_at'
-            )
-            .eq('user_id', userId)
-            .is('withdrawn_at', null)
-            .order('granted_at', {
-              ascending: false,
-            })
-            .limit(1)
-            .maybeSingle();
+          try {
+            const supabase = getBrowserSupabase();
 
-          if (error) {
+            const { data, error } = await supabase
+              .from('gdpr_consents')
+              .select(
+                'id, user_id, consent_version, necessary, analytics, marketing, preferences, granted_at, updated_at, withdrawn_at'
+              )
+              .eq('user_id', userId)
+              .is('withdrawn_at', null)
+              .order('granted_at', {
+                ascending: false,
+              })
+              .limit(1)
+              .maybeSingle();
+
+            if (error) {
+              console.error(
+                '[GDPR] Database load failed:',
+                error.message
+              );
+
+              loadedConsent =
+                readLocalConsent(userId);
+            } else if (data) {
+              const row =
+                data as unknown as GdprConsentRow;
+
+              if (
+                row.consent_version ===
+                CONSENT_VERSION
+              ) {
+                loadedConsent =
+                  normalizeConsent({
+                    analytics: row.analytics,
+                    marketing: row.marketing,
+                    preferences: row.preferences,
+                  });
+              }
+            }
+          } catch (error) {
             console.error(
-              '[GDPR] Database load failed:',
-              error.message
+              '[GDPR] Database initialization failed:',
+              error
             );
 
-            // Use local fallback only if database failed.
-            loadedConsent = readLocalConsent(userId);
-          } else if (data) {
-            const row = data as unknown as GdprConsentRow;
-
-            if (
-              row.consent_version === CONSENT_VERSION
-            ) {
-              loadedConsent = normalizeConsent({
-                analytics: row.analytics,
-                marketing: row.marketing,
-                preferences: row.preferences,
-              });
-            }
+            loadedConsent =
+              readLocalConsent(userId);
           }
         } else {
           loadedConsent = readLocalConsent();
@@ -260,7 +288,8 @@ export function useGdprConsent() {
 
         if (!active) return;
 
-        const fallback = readLocalConsent(userId);
+        const fallback =
+          readLocalConsent(userId);
 
         setConsent(fallback ?? DEFAULT_CONSENT);
         setHasConsented(Boolean(fallback));
@@ -278,11 +307,13 @@ export function useGdprConsent() {
     };
   }, [userId]);
 
+  
   const saveConsent = useCallback(
     async (
       newConsent: ConsentState
     ): Promise<ConsentSaveResult> => {
-      const normalized = normalizeConsent(newConsent);
+      const normalized =
+        normalizeConsent(newConsent);
 
       if (!normalized) {
         throw new Error(
@@ -295,13 +326,12 @@ export function useGdprConsent() {
         userId
       );
 
-      setConsent(normalized);
-      setHasConsented(true);
-
-      let databaseSaved = !userId;
+      let databaseSaved = false;
 
       if (userId) {
         try {
+          const supabase = getBrowserSupabase();
+
           const { error } = await supabase
             .from('gdpr_consents')
             .insert({
@@ -330,6 +360,11 @@ export function useGdprConsent() {
         }
       }
 
+      if (localSaved || databaseSaved) {
+        setConsent(normalized);
+        setHasConsented(true);
+      }
+
       return {
         localSaved,
         databaseSaved,
@@ -337,6 +372,7 @@ export function useGdprConsent() {
     },
     [userId]
   );
+
 
   const withdrawConsent = useCallback(
     async (): Promise<ConsentSaveResult> => {
@@ -350,13 +386,12 @@ export function useGdprConsent() {
         true
       );
 
-      setConsent(withdrawn);
-      setHasConsented(false);
-
-      let databaseSaved = !userId;
+      let databaseSaved = false;
 
       if (userId) {
         try {
+          const supabase = getBrowserSupabase();
+
           const { error } = await supabase
             .from('gdpr_consents')
             .update({
@@ -381,6 +416,11 @@ export function useGdprConsent() {
         }
       }
 
+      if (localSaved || databaseSaved) {
+        setConsent(withdrawn);
+        setHasConsented(false);
+      }
+
       return {
         localSaved,
         databaseSaved,
@@ -389,8 +429,11 @@ export function useGdprConsent() {
     [userId]
   );
 
+  
   const isAllowed = useCallback(
-    (category: ConsentCategory): boolean => {
+    (
+      category: ConsentCategory
+    ): boolean => {
       if (category === 'necessary') {
         return true;
       }
