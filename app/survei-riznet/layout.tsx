@@ -1,6 +1,5 @@
 
 import type { Metadata } from "next";
-import "./SurveyClient.module.css";
 
 export const metadata: Metadata = {
   title: "RizNet Survey Portal",
