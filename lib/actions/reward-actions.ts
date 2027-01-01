@@ -12,16 +12,21 @@ import { createAdminClient } from '@/lib/supabase/admin';
 
 const CONSENT_VERSION = '2027-01';
 
-const rewardSchema = z.object({
+ const rewardSchema = z.object({
   title: z.string().trim().min(2).max(150),
   description: z.string().trim().max(2000).default(''),
-  reward_type: z.enum([
-    'voucher',
-    'game_code',
-    'app_code',
-    'apk',
-    'digital',
-    'other',
+  reward_type: z.string().trim().min(2).max(80),
+  image_url: z.string().url().optional().or(z.literal('')),
+  file_path: z.string().max(500).optional().or(z.literal('')),
+  brand: z.string().max(100).optional().default(''),
+  platform: z.string().max(100).optional().default(''),
+  region: z.string().max(100).optional().default(''),
+  denomination: z.string().max(100).optional().default(''),
+  redemption_instructions: z.string().max(2000).optional().default(''),
+  quantity: z.number().int().min(0).max(100000),
+  is_active: z.boolean().default(false),
+  starts_at: z.string().datetime().nullable().optional(),
+  ends_at: z.string().datetime().nullable().optional(),
   ]),
   image_url: z.string().url().optional().or(z.literal('')),
   file_path: z.string().max(500).optional().or(z.literal('')),
