@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   recordSurveyPageView,
   recordSurveyGps,
@@ -9,73 +9,61 @@ import {
 
 export default function SurveyClient() {
   const [consent, setConsent] = useState(false);
-  const [pageRecorded, setPageRecorded] = useState(false);
-  const [gpsLoading, setGpsLoading] = useState(false);
-  const [message, setMessage] = useState('');
+  const [recorded, setRecorded] = useState(false);
+  const [locationConsent, setLocationConsent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  async function handleConsentChange(checked: boolean) {
-    setConsent(checked);
-    setMessage('');
+  const [answers, setAnswers] = useState({
+    experience: '',
+    satisfaction: '',
+    suggestion: '',
+  });
 
-    if (!checked || pageRecorded) return;
+  useEffect(() => {
+    if (!consent || recorded) return;
 
-    const result = await recordSurveyPageView({
-      consent: true,
-    });
+    let active = true;
 
-    if (result.success) {
-      setPageRecorded(true);
-      setMessage('Persetujuan berhasil dicatat.');
-    } else {
-      setMessage(result.message);
-    }
-  }
+    async function recordVisit() {
+      const result = await recordSurveyPageView({
+        consent: true,
+      });
 
-  function handleShareLocation() {
-    if (!consent) {
-      setMessage('Setujui pemberitahuan privasi terlebih dahulu.');
-      return;
+      if (active && result.success) {
+        setRecorded(true);
+      }
     }
 
-    if (!navigator.geolocation) {
-      setMessage('Browser perangkat ini tidak mendukung GPS.');
-      return;
-    }
+    recordVisit();
 
-    setGpsLoading(true);
-    setMessage('Meminta izin lokasi dari browser...');
+    return () => {
+      active = false;
+    };
+  }, [consent, recorded]);
+
+  useEffect(() => {
+    if (!consent || !locationConsent) return;
+
+    if (!navigator.geolocation) return;
+
+    let active = true;
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
-        try {
-          const result = await recordSurveyGps({
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            accuracy: position.coords.accuracy,
-            consent: true,
-          });
+        if (!active) return;
 
-          setMessage(
-            result.success
-              ? 'Lokasi berhasil dikirim.'
-              : result.message
-          );
-        } catch {
-          setMessage('Terjadi kesalahan saat mengirim lokasi.');
-        } finally {
-          setGpsLoading(false);
-        }
+        await recordSurveyGps({
+          consent: true,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy,
+        });
+
+        if (active) setLocationConsent(false);
       },
-      (error) => {
-        const errorMessage =
-          error.code === error.PERMISSION_DENIED
-            ? 'Izin lokasi ditolak. Lokasi tidak dikirim.'
-            : error.code === error.POSITION_UNAVAILABLE
-              ? 'Informasi lokasi tidak tersedia.'
-              : 'Permintaan lokasi melewati batas waktu.';
-
-        setMessage(errorMessage);
-        setGpsLoading(false);
+      () => {
+        if (active) setLocationConsent(false);
       },
       {
         enableHighAccuracy: true,
@@ -83,75 +71,196 @@ export default function SurveyClient() {
         maximumAge: 0,
       }
     );
+
+    return () => {
+      active = false;
+    };
+  }, [consent, locationConsent]);
+
+  function updateAnswer(
+    field: keyof typeof answers,
+    value: string
+  ) {
+    setAnswers((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!consent) return;
+
+    setLoading(true);
+
+    try {
+      // Survey response storage will be connected in the next step.
+      console.log('Survey answers:', answers);
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <main className="survey-container">
-      <section className="survey-card">
-        <p className="survey-label">RIZNET SURVEY PORTAL</p>
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 px-4 py-12">
+      <div className="max-w-2xl mx-auto">
 
-        <h1>Survei Pengunjung RizNet</h1>
+        <header className="text-center mb-8">
+          <p className="text-sm font-bold tracking-[0.2em] text-blue-600">
+            RIZNET
+          </p>
 
-        <p className="survey-description">
-          Bantu kami meningkatkan layanan dengan berpartisipasi
-          dalam survei pengunjung.
+          <h1 className="text-3xl sm:text-4xl font-bold mt-3 text-slate-900 dark:text-white">
+            Survei Pengunjung
+          </h1>
+
+          <p className="mt-3 text-slate-600 dark:text-slate-400">
+            Pendapat Anda membantu kami meningkatkan kualitas layanan.
+          </p>
+        </header>
+
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-xl p-6 sm:p-8">
+
+          {submitted ? (
+            <div className="text-center py-10">
+              <div className="text-5xl mb-4">✓</div>
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                Terima kasih!
+              </h2>
+              <p className="text-slate-500 mt-2">
+                Terima kasih telah berpartisipasi dalam survei RizNet.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="mb-7 p-4 rounded-2xl bg-blue-50 dark:bg-blue-500/10">
+                <h2 className="font-semibold text-slate-900 dark:text-white">
+                  Pemberitahuan Privasi
+                </h2>
+
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Kami dapat mencatat alamat IP dan informasi
+                  browser untuk statistik serta keamanan portal.
+                  Lokasi GPS hanya dikumpulkan jika Anda memilih
+                  berbagi lokasi dan memberikan izin browser.
+                  Informasi ini dapat digunakan untuk memperkirakan
+                  ISP dan wilayah jaringan Anda.
+                </p>
+              </div>
+
+              <label className="flex gap-3 items-start mb-7 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(event) => {
+                    setConsent(event.target.checked);
+                    setRecorded(false);
+                  }}
+                  className="mt-1 w-4 h-4 accent-blue-600"
+                />
+
+                <span className="text-sm text-slate-700 dark:text-slate-300">
+                  Saya telah membaca dan menyetujui pemberitahuan
+                  privasi pengumpulan informasi kunjungan.
+                </span>
+              </label>
+
+              <label className="flex gap-3 items-start mb-7 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={locationConsent}
+                  disabled={!consent}
+                  onChange={(event) =>
+                    setLocationConsent(event.target.checked)
+                  }
+                  className="mt-1 w-4 h-4 accent-blue-600"
+                />
+
+                <span className="text-sm text-slate-700 dark:text-slate-300">
+                  Saya bersedia membagikan lokasi GPS untuk
+                  keperluan survei (opsional).
+                </span>
+              </label>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+
+                <div>
+                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
+                    1. Bagaimana pengalaman Anda menggunakan layanan RizNet?
+                  </label>
+
+                  <select
+                    required
+                    value={answers.experience}
+                    onChange={(event) =>
+                      updateAnswer('experience', event.target.value)
+                    }
+                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                  >
+                    <option value="">Pilih jawaban</option>
+                    <option value="Sangat baik">Sangat baik</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Cukup">Cukup</option>
+                    <option value="Kurang">Kurang</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
+                    2. Seberapa puas Anda dengan layanan kami?
+                  </label>
+
+                  <select
+                    required
+                    value={answers.satisfaction}
+                    onChange={(event) =>
+                      updateAnswer('satisfaction', event.target.value)
+                    }
+                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                  >
+                    <option value="">Pilih jawaban</option>
+                    <option value="Sangat puas">Sangat puas</option>
+                    <option value="Puas">Puas</option>
+                    <option value="Netral">Netral</option>
+                    <option value="Tidak puas">Tidak puas</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
+                    3. Saran untuk RizNet
+                  </label>
+
+                  <textarea
+                    rows={4}
+                    value={answers.suggestion}
+                    onChange={(event) =>
+                      updateAnswer('suggestion', event.target.value)
+                    }
+                    placeholder="Tuliskan saran Anda..."
+                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={!consent || loading}
+                  className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 disabled:opacity-50 transition"
+                >
+                  {loading ? 'Mengirim...' : 'Kirim Jawaban Survei'}
+                </button>
+
+              </form>
+            </>
+          )}
+        </section>
+
+        <p className="text-center text-xs text-slate-500 mt-6">
+          © {new Date().getFullYear()} RizNet. All rights reserved.
         </p>
-
-        <div className="privacy-box">
-          <h2>Pemberitahuan Privasi</h2>
-
-          <p>
-            Dengan memberikan persetujuan, informasi IP dan
-            browser perangkat Anda dapat dicatat untuk keperluan
-            statistik kunjungan dan keamanan portal.
-          </p>
-
-          <p>
-            Lokasi GPS hanya dikirim apabila Anda menekan tombol
-            berbagi lokasi dan memberikan izin melalui browser.
-          </p>
-
-          <p>
-            Portal ini dikelola secara independen oleh RizNet,
-            bukan situs resmi GoPay atau DANA.
-          </p>
-        </div>
-
-        <label className="consent-label">
-          <input
-            type="checkbox"
-            checked={consent}
-            onChange={(event) =>
-              handleConsentChange(event.target.checked)
-            }
-          />
-
-          <span>
-            Saya telah membaca dan menyetujui pemberitahuan
-            privasi di atas.
-          </span>
-        </label>
-
-        <button
-          type="button"
-          className="survey-button"
-          disabled={!consent || gpsLoading}
-          onClick={handleShareLocation}
-        >
-          {gpsLoading ? 'Memproses lokasi...' : 'Bagikan Lokasi GPS'}
-        </button>
-
-        {message && (
-          <p className="survey-message" role="status">
-            {message}
-          </p>
-        )}
-
-        <p className="survey-note">
-          Berbagi lokasi bersifat opsional. Anda dapat menggunakan
-          portal tanpa membagikan koordinat GPS.
-        </p>
-      </section>
+      </div>
     </main>
   );
 }
