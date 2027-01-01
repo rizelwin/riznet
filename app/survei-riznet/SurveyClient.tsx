@@ -60,7 +60,7 @@ export default function SurveyClient() {
         });
 
         if (!result.success) {
-          setMessage(result.message);
+          setMessage(result.message ?? "Gagal mencatat kunjungan. Silakan coba lagi.");
         }
       },
       () => {
