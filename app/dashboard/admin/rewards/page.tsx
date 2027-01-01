@@ -1,16 +1,19 @@
-
-import type { Metadata } from 'next';
+import { getRewardItems } from '@/lib/actions/reward-actions';
 import RewardsDashboardClient from './RewardsDashboardClient';
 
-export const metadata: Metadata = {
-  title: 'RizNet Rewards | Admin Dashboard',
-  description: 'Kelola hadiah, kode redeem, dan tiket undian RizNet.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const dynamic = 'force-dynamic';
 
-export default function RewardsAdminPage() {
-  return <RewardsDashboardClient />;
+export default async function RewardsAdminPage() {
+  const result = await getRewardItems();
+
+  return (
+    <RewardsDashboardClient
+      initialRewards={result.success ? result.data ?? [] : []}
+      initialError={
+        result.success
+          ? ''
+          : result.message ?? 'Gagal memuat hadiah.'
+      }
+    />
+  );
 }
