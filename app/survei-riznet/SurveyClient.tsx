@@ -1,265 +1,296 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
 import {
   recordSurveyPageView,
   recordSurveyGps,
 } from '@/lib/actions/visitor-actions';
 
+import {
+  submitSurvey,
+} from '@/lib/actions/survey-response-actions';
+
 export default function SurveyClient() {
   const [consent, setConsent] = useState(false);
-  const [recorded, setRecorded] = useState(false);
   const [locationConsent, setLocationConsent] = useState(false);
+
+  const [experience, setExperience] = useState('');
+  const [satisfaction, setSatisfaction] = useState('');
+  const [suggestion, setSuggestion] = useState('');
+
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [message, setMessage] = useState('');
 
-  const [answers, setAnswers] = useState({
-    experience: '',
-    satisfaction: '',
-    suggestion: '',
-  });
+  const pageViewRecorded = useRef(false);
+  const gpsRequested = useRef(false);
 
   useEffect(() => {
-    if (!consent || recorded) return;
+    if (!consent || pageViewRecorded.current) return;
 
-    let active = true;
+    pageViewRecorded.current = true;
 
-    async function recordVisit() {
-      const result = await recordSurveyPageView({
-        consent: true,
-      });
-
-      if (active && result.success) {
-        setRecorded(true);
+    recordSurveyPageView({ consent: true }).then((result) => {
+      if (!result.success) {
+        console.error('Gagal mencatat kunjungan:', result.message);
       }
+    });
+  }, [consent]);
+
+  useEffect(() => {
+    if (!locationConsent || gpsRequested.current) return;
+
+    if (!navigator.geolocation) {
+      setLocationConsent(false);
+      setMessage('Browser perangkat ini tidak mendukung GPS.');
+      return;
     }
 
-    recordVisit();
-
-    return () => {
-      active = false;
-    };
-  }, [consent, recorded]);
-
-  useEffect(() => {
-    if (!consent || !locationConsent) return;
-
-    if (!navigator.geolocation) return;
-
-    let active = true;
+    gpsRequested.current = true;
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
-        if (!active) return;
-
-        await recordSurveyGps({
+        const result = await recordSurveyGps({
           consent: true,
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
           accuracy: position.coords.accuracy,
         });
 
-        if (active) setLocationConsent(false);
+        if (!result.success) {
+          setMessage(result.message);
+        }
       },
       () => {
-        if (active) setLocationConsent(false);
+        setLocationConsent(false);
+        gpsRequested.current = false;
+        setMessage('Izin lokasi tidak diberikan. Survei tetap bisa dilanjutkan.');
       },
       {
-        enableHighAccuracy: true,
+        enableHighAccuracy: false,
         timeout: 15000,
-        maximumAge: 0,
+        maximumAge: 60000,
       }
     );
+  }, [locationConsent]);
 
-    return () => {
-      active = false;
-    };
-  }, [consent, locationConsent]);
-
-  function updateAnswer(
-    field: keyof typeof answers,
-    value: string
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
   ) {
-    setAnswers((previous) => ({
-      ...previous,
-      [field]: value,
-    }));
-  }
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!consent) return;
+    if (!consent) {
+      setMessage('Mohon setujui pemberitahuan privasi terlebih dahulu.');
+      return;
+    }
+
+    if (!experience || !satisfaction) {
+      setMessage('Mohon lengkapi pilihan survei terlebih dahulu.');
+      return;
+    }
 
     setLoading(true);
+    setMessage('');
 
     try {
-      // Survey response storage will be connected in the next step.
-      console.log('Survey answers:', answers);
+      const result = await submitSurvey({
+        consent: true,
+        experience,
+        satisfaction,
+        suggestion,
+      });
+
+      if (!result.success) {
+        setMessage(result.message);
+        return;
+      }
+
       setSubmitted(true);
+      setMessage(result.message);
+    } catch {
+      setMessage('Terjadi kesalahan. Silakan coba kembali.');
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 px-4 py-12">
-      <div className="max-w-2xl mx-auto">
+    <main className="min-h-screen bg-slate-950 px-4 py-12 text-white">
+      <div className="mx-auto w-full max-w-2xl">
 
-        <header className="text-center mb-8">
-          <p className="text-sm font-bold tracking-[0.2em] text-blue-600">
+        <header className="mb-8 text-center">
+          <p className="mb-3 text-sm font-semibold tracking-widest text-blue-400">
             RIZNET
           </p>
 
-          <h1 className="text-3xl sm:text-4xl font-bold mt-3 text-slate-900 dark:text-white">
-            Survei Pengunjung
+          <h1 className="text-3xl font-bold sm:text-4xl">
+            Survei Pengalaman Pengunjung
           </h1>
 
-          <p className="mt-3 text-slate-600 dark:text-slate-400">
-            Pendapat Anda membantu kami meningkatkan kualitas layanan.
+          <p className="mt-3 text-sm leading-6 text-slate-400">
+            Bantu kami meningkatkan kualitas layanan dan pengalaman
+            pengunjung RizNet melalui survei singkat ini.
           </p>
         </header>
 
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-xl p-6 sm:p-8">
+        <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl sm:p-8">
 
-          {submitted ? (
-            <div className="text-center py-10">
-              <div className="text-5xl mb-4">✓</div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                Terima kasih!
-              </h2>
-              <p className="text-slate-500 mt-2">
-                Terima kasih telah berpartisipasi dalam survei RizNet.
-              </p>
-            </div>
-          ) : (
+          {!submitted ? (
             <>
-              <div className="mb-7 p-4 rounded-2xl bg-blue-50 dark:bg-blue-500/10">
-                <h2 className="font-semibold text-slate-900 dark:text-white">
+              <div className="mb-7 rounded-xl border border-blue-400/20 bg-blue-400/10 p-4">
+                <h2 className="mb-2 font-semibold text-blue-300">
                   Pemberitahuan Privasi
                 </h2>
 
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                  Kami dapat mencatat alamat IP dan informasi
-                  browser untuk statistik serta keamanan portal.
-                  Lokasi GPS hanya dikumpulkan jika Anda memilih
-                  berbagi lokasi dan memberikan izin browser.
-                  Informasi ini dapat digunakan untuk memperkirakan
-                  ISP dan wilayah jaringan Anda.
+                <p className="text-sm leading-6 text-slate-300">
+                  Dengan menyetujui, Anda mengizinkan RizNet mencatat
+                  alamat IP dan informasi browser/perangkat untuk
+                  keamanan, analisis kunjungan, serta peningkatan layanan.
+                  Informasi tersebut tidak ditampilkan kepada pengunjung
+                  lain.
                 </p>
+
+                <p className="mt-2 text-xs leading-5 text-slate-400">
+                  Jangan mengirimkan kata sandi, PIN, OTP, atau informasi
+                  keuangan melalui formulir ini.
+                </p>
+
+                <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                    className="mt-1 h-4 w-4 accent-blue-500"
+                  />
+
+                  <span>
+                    Saya telah membaca dan menyetujui pemberitahuan
+                    pengumpulan data di atas.
+                  </span>
+                </label>
               </div>
 
-              <label className="flex gap-3 items-start mb-7 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={consent}
-                  onChange={(event) => {
-                    setConsent(event.target.checked);
-                    setRecorded(false);
-                  }}
-                  className="mt-1 w-4 h-4 accent-blue-600"
-                />
+              <div className="mb-7 rounded-xl border border-white/10 p-4">
+                <label className="flex cursor-pointer items-start gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={locationConsent}
+                    onChange={(event) =>
+                      setLocationConsent(event.target.checked)
+                    }
+                    className="mt-1 h-4 w-4 accent-blue-500"
+                  />
 
-                <span className="text-sm text-slate-700 dark:text-slate-300">
-                  Saya telah membaca dan menyetujui pemberitahuan
-                  privasi pengumpulan informasi kunjungan.
-                </span>
-              </label>
+                  <span>
+                    <strong className="block text-white">
+                      Bagikan lokasi GPS (opsional)
+                    </strong>
 
-              <label className="flex gap-3 items-start mb-7 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={locationConsent}
-                  disabled={!consent}
-                  onChange={(event) =>
-                    setLocationConsent(event.target.checked)
-                  }
-                  className="mt-1 w-4 h-4 accent-blue-600"
-                />
-
-                <span className="text-sm text-slate-700 dark:text-slate-300">
-                  Saya bersedia membagikan lokasi GPS untuk
-                  keperluan survei (opsional).
-                </span>
-              </label>
+                    <span className="mt-1 block leading-5 text-slate-400">
+                      Jika dipilih, browser akan meminta izin lokasi.
+                      Lokasi hanya dikirim setelah Anda memberikan izin.
+                    </span>
+                  </span>
+                </label>
+              </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
 
                 <div>
-                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
+                  <label className="mb-2 block text-sm font-medium">
                     1. Bagaimana pengalaman Anda menggunakan layanan RizNet?
                   </label>
 
                   <select
+                    value={experience}
+                    onChange={(event) => setExperience(event.target.value)}
                     required
-                    value={answers.experience}
-                    onChange={(event) =>
-                      updateAnswer('experience', event.target.value)
-                    }
-                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
                   >
                     <option value="">Pilih jawaban</option>
-                    <option value="Sangat baik">Sangat baik</option>
-                    <option value="Baik">Baik</option>
-                    <option value="Cukup">Cukup</option>
-                    <option value="Kurang">Kurang</option>
+                    <option value="sangat_baik">Sangat baik</option>
+                    <option value="baik">Baik</option>
+                    <option value="cukup">Cukup</option>
+                    <option value="kurang">Kurang</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
-                    2. Seberapa puas Anda dengan layanan kami?
+                  <label className="mb-2 block text-sm font-medium">
+                    2. Seberapa puas Anda dengan pengalaman tersebut?
                   </label>
 
                   <select
+                    value={satisfaction}
+                    onChange={(event) => setSatisfaction(event.target.value)}
                     required
-                    value={answers.satisfaction}
-                    onChange={(event) =>
-                      updateAnswer('satisfaction', event.target.value)
-                    }
-                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
                   >
                     <option value="">Pilih jawaban</option>
-                    <option value="Sangat puas">Sangat puas</option>
-                    <option value="Puas">Puas</option>
-                    <option value="Netral">Netral</option>
-                    <option value="Tidak puas">Tidak puas</option>
+                    <option value="sangat_puas">Sangat puas</option>
+                    <option value="puas">Puas</option>
+                    <option value="netral">Netral</option>
+                    <option value="tidak_puas">Tidak puas</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-semibold mb-2 text-slate-900 dark:text-white">
-                    3. Saran untuk RizNet
+                  <label className="mb-2 block text-sm font-medium">
+                    3. Saran atau masukan untuk RizNet (opsional)
                   </label>
 
                   <textarea
-                    rows={4}
-                    value={answers.suggestion}
-                    onChange={(event) =>
-                      updateAnswer('suggestion', event.target.value)
-                    }
-                    placeholder="Tuliskan saran Anda..."
-                    className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-transparent p-3 text-slate-800 dark:text-white"
+                    value={suggestion}
+                    onChange={(event) => setSuggestion(event.target.value)}
+                    maxLength={2000}
+                    rows={5}
+                    placeholder="Tuliskan saran atau masukan Anda..."
+                    className="w-full resize-y rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-blue-500"
                   />
+
+                  <p className="mt-1 text-right text-xs text-slate-500">
+                    {suggestion.length}/2000
+                  </p>
                 </div>
+
+                {message && (
+                  <p role="alert" className="text-sm text-amber-300">
+                    {message}
+                  </p>
+                )}
 
                 <button
                   type="submit"
-                  disabled={!consent || loading}
-                  className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 disabled:opacity-50 transition"
+                  disabled={loading || !consent}
+                  className="w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {loading ? 'Mengirim...' : 'Kirim Jawaban Survei'}
+                  {loading ? 'Mengirim...' : 'Kirim Survei'}
                 </button>
 
               </form>
             </>
+          ) : (
+            <div className="py-10 text-center">
+              <div className="mb-4 text-4xl">✓</div>
+
+              <h2 className="text-2xl font-bold">
+                Terima Kasih!
+              </h2>
+
+              <p className="mt-3 text-sm text-slate-400">
+                Jawaban survei Anda berhasil disimpan.
+              </p>
+            </div>
           )}
+
         </section>
 
-        <p className="text-center text-xs text-slate-500 mt-6">
+        <footer className="mt-6 text-center text-xs text-slate-500">
           © {new Date().getFullYear()} RizNet. All rights reserved.
-        </p>
+        </footer>
+
       </div>
     </main>
   );
