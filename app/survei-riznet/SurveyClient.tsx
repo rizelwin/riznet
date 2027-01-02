@@ -1,6 +1,6 @@
 
 'use client';
-
+import './survey.css';
 import { useEffect, useRef, useState } from 'react';
 
 import {
