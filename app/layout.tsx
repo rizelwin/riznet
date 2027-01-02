@@ -4,6 +4,8 @@ import { ThemeProvider } from 'next-themes';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 
+import GlobalPageViewTracker from '@/components/analytics/GlobalPageViewTracker';
+
 import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -382,6 +384,8 @@ export default function RootLayout({
             <NotificationProvider>
 
               <FloatingNotifications />
+              
+              <GlobalPageViewTracker />
 
               <SchemaGate>
                 <BusinessSchema />
