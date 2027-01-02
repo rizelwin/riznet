@@ -3,87 +3,87 @@
 
 import 'server-only';
 
-import { headers } from 'next/headers';
-import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-const NOTICE_VERSION = '2027-01';
+export type SurveyDashboardResponse = {
+  id: string;
+  experience: string;
+  satisfaction: string;
+  suggestion: string | null;
+  consent_version: string | null;
+  created_at: string;
+};
 
-const surveySchema = z.object({
-  experience: z.enum([
-    'sangat_baik',
-    'baik',
-    'cukup',
-    'kurang',
-  ]),
-  satisfaction: z.enum([
-    'sangat_puas',
-    'puas',
-    'netral',
-    'tidak_puas',
-  ]),
-  suggestion: z.string().trim().max(2000).default(''),
-});
+export type SurveyDashboardVisitor = {
+  id: string;
+  event_type: string;
+  page_path: string | null;
+  ip_address: string | null;
+  user_agent: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  accuracy_m: number | null;
+  consent_version: string | null;
+  created_at: string;
+};
 
-export async function submitSurvey(input: unknown) {
-  const parsed = surveySchema.safeParse(input);
+export type SurveyDashboardResult = {
+  success: boolean;
+  message: string;
+  responses: SurveyDashboardResponse[];
+  visitors: SurveyDashboardVisitor[];
+};
 
-  if (!parsed.success) {
-    return {
-      success: false,
-      message: 'Jawaban survei tidak valid.',
-    };
-  }
-
+export async function getSurveyDashboardData(): Promise<SurveyDashboardResult> {
   try {
-    const requestHeaders = await headers();
-    const origin = requestHeaders.get('origin');
-
-    const allowedOrigins = [
-      'https://riznetofficial.com',
-      'https://www.riznetofficial.com',
-    ];
-
-    if (origin && !allowedOrigins.includes(origin)) {
-      return {
-        success: false,
-        message: 'Permintaan tidak diizinkan.',
-      };
-    }
-
     const admin = createAdminClient();
 
-    const { error } = await admin
-      .from('survey_responses')
-      .insert({
-        experience: parsed.data.experience,
-        satisfaction: parsed.data.satisfaction,
-        suggestion: parsed.data.suggestion || null,
+    const [responsesResult, visitorsResult] = await Promise.all([
+      admin
+        .from('survey_responses')
+        .select(
+          'id, experience, satisfaction, suggestion, consent_version, created_at'
+        )
+        .order('created_at', { ascending: false })
+        .limit(100),
 
-        // Legacy database field: stores the displayed
-        // privacy notice version, not a consent assertion.
-        consent_version: NOTICE_VERSION,
+      admin
+        .from('visitor_events')
+        .select(
+          'id, event_type, page_path, ip_address, user_agent, latitude, longitude, accuracy_m, consent_version, created_at'
+        )
+        .order('created_at', { ascending: false })
+        .limit(100),
+    ]);
+
+    if (responsesResult.error || visitorsResult.error) {
+      console.error('[Survey Dashboard]', {
+        responsesError: responsesResult.error,
+        visitorsError: visitorsResult.error,
       });
-
-    if (error) {
-      console.error('[Survey] Save error:', error);
 
       return {
         success: false,
-        message: 'Jawaban belum berhasil disimpan.',
+        message: 'Gagal mengambil data dashboard.',
+        responses: [],
+        visitors: [],
       };
     }
 
     return {
       success: true,
-      message: 'Terima kasih. Jawaban survei berhasil dikirim.',
+      message: 'Data dashboard berhasil dimuat.',
+      responses: responsesResult.data ?? [],
+      visitors: visitorsResult.data ?? [],
     };
   } catch (error) {
-    console.error('[Survey] Submit error:', error);
+    console.error('[Survey Dashboard Error]', error);
 
     return {
       success: false,
       message: 'Terjadi kesalahan pada server.',
+      responses: [],
+      visitors: [],
     };
   }
 }
