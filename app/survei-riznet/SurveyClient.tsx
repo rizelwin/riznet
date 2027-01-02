@@ -36,7 +36,6 @@ export default function SurveyClient() {
   const pageViewRecorded = useRef(false);
   const gpsRequested = useRef(false);
 
-  // Automatically record the page visit.
   useEffect(() => {
     if (pageViewRecorded.current) return;
 
@@ -53,7 +52,6 @@ export default function SurveyClient() {
       });
   }, []);
 
-  // GPS is requested only after an explicit user action.
   function handleShareLocation() {
     if (gpsRequested.current || gpsLoading) return;
 
@@ -255,7 +253,6 @@ export default function SurveyClient() {
         </div>
       </section>
 
-      {/* Survey */}
       <section id="survey" className={styles.surveySection}>
         <div className={styles.surveyContainer}>
           {!submitted ? (
@@ -318,7 +315,6 @@ export default function SurveyClient() {
 
                 <div className={styles.separator} />
 
-                {/* Satisfaction */}
                 <fieldset className={styles.fieldset}>
                   <legend className={styles.question}>
                     02. Seberapa puas kamu terhadap layanan kami?
@@ -351,7 +347,6 @@ export default function SurveyClient() {
 
                 <div className={styles.separator} />
 
-                {/* Suggestion */}
                 <div className={styles.fieldset}>
                   <label
                     htmlFor="suggestion"
@@ -380,7 +375,6 @@ export default function SurveyClient() {
                   </p>
                 </div>
 
-                {/* Privacy notice */}
                 <div className={styles.privacy}>
                   <h3 className={styles.privacyTitle}>
                     Privasi dan pengelolaan data
@@ -408,7 +402,6 @@ export default function SurveyClient() {
                   </a>
                 </div>
 
-                {/* Optional GPS */}
                 <div className={styles.locationPanel}>
                   <div>
                     <h3 className={styles.locationTitle}>
@@ -489,7 +482,6 @@ export default function SurveyClient() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
