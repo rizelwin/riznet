@@ -1,51 +1,69 @@
 
 'use client';
-import styles from './survei.module.css';
-import { useEffect, useRef, useState } from 'react';
 
+import { useEffect, useRef, useState } from 'react';
+import styles from './survei.module.css';
+
+import { submitSurvey } from '@/lib/actions/survey-actions';
 import {
   recordSurveyPageView,
   recordSurveyGps,
 } from '@/lib/actions/visitor-actions';
 
-import {
-  registerRewardEntry,
-} from '@/lib/actions/reward-actions';
+type Experience =
+  | 'sangat_baik'
+  | 'baik'
+  | 'cukup'
+  | 'kurang';
+
+type Satisfaction =
+  | 'sangat_puas'
+  | 'puas'
+  | 'netral'
+  | 'tidak_puas';
 
 export default function SurveyClient() {
-  const [consent, setConsent] = useState(false);
-  const [locationConsent, setLocationConsent] = useState(false);
-  const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
+  const [experience, setExperience] =
+    useState<Experience | ''>('');
+
+  const [satisfaction, setSatisfaction] =
+    useState<Satisfaction | ''>('');
+
+  const [suggestion, setSuggestion] = useState('');
   const [loading, setLoading] = useState(false);
-  const [ticket, setTicket] = useState('');
   const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [gpsStatus, setGpsStatus] = useState('');
 
   const pageViewRecorded = useRef(false);
   const gpsRequested = useRef(false);
 
+  // Automatically record the page visit.
   useEffect(() => {
-    if (!consent || pageViewRecorded.current) return;
+    if (pageViewRecorded.current) return;
 
     pageViewRecorded.current = true;
 
-    recordSurveyPageView({ consent: true }).then((result) => {
+    recordSurveyPageView().then((result) => {
       if (!result.success) {
-        console.error('Visitor recording failed:', result.message);
+        console.error('[RizNet] Visitor recording failed');
       }
+    }).catch((error) => {
+      console.error('[RizNet] Visitor recording error:', error);
     });
-  }, [consent]);
+  }, []);
 
-  useEffect(() => {
-    if (!locationConsent || gpsRequested.current) return;
+  // GPS is requested only after an explicit user action.
+  function handleShareLocation() {
+    if (gpsRequested.current) return;
 
     if (!navigator.geolocation) {
-      setMessage('Browser tidak mendukung GPS.');
-      setLocationConsent(false);
+      setGpsStatus('Browser tidak mendukung GPS.');
       return;
     }
 
     gpsRequested.current = true;
+    setGpsStatus('Mengambil lokasi...');
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
@@ -57,40 +75,42 @@ export default function SurveyClient() {
             accuracy: position.coords.accuracy,
           });
 
-          setMessage(
+          setGpsStatus(
             result.success
               ? 'Lokasi berhasil dicatat.'
               : result.message ?? 'Gagal menyimpan lokasi.'
           );
         } catch {
-          setMessage('Gagal mengirim informasi lokasi.');
+          setGpsStatus('Terjadi kesalahan saat menyimpan lokasi.');
+          gpsRequested.current = false;
         }
       },
-      () => {
+      (error) => {
         gpsRequested.current = false;
-        setLocationConsent(false);
-        setMessage('Izin lokasi tidak diberikan. Pendaftaran tetap tersedia.');
+
+        if (error.code === error.PERMISSION_DENIED) {
+          setGpsStatus('Izin lokasi tidak diberikan.');
+        } else if (error.code === error.TIMEOUT) {
+          setGpsStatus('Pengambilan lokasi melewati batas waktu.');
+        } else {
+          setGpsStatus('Lokasi tidak dapat ditemukan.');
+        }
       },
       {
-        enableHighAccuracy: false,
-        timeout: 15000,
+        enableHighAccuracy: true,
+        timeout: 20000,
         maximumAge: 60000,
       }
     );
-  }, [locationConsent]);
+  }
 
-  async function handleRegister(
+  async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
 
-    if (!consent) {
-      setMessage('Silakan setujui pemberitahuan privasi.');
-      return;
-    }
-
-    if (name.trim().length < 2 || contact.trim().length < 5) {
-      setMessage('Periksa kembali informasi pendaftaran.');
+    if (!experience || !satisfaction) {
+      setMessage('Silakan lengkapi seluruh pertanyaan wajib.');
       return;
     }
 
@@ -98,19 +118,19 @@ export default function SurveyClient() {
     setMessage('');
 
     try {
-      const result = await registerRewardEntry({
-        participant_name: name.trim(),
-        contact: contact.trim(),
-        consent: true,
+      const result = await submitSurvey({
+        experience,
+        satisfaction,
+        suggestion: suggestion.trim(),
       });
 
-      if (!result.success || !result.ticket_code) {
-        setMessage(result.message ?? 'Pendaftaran gagal.');
+      if (!result.success) {
+        setMessage(result.message ?? 'Gagal mengirim survei.');
         return;
       }
 
-      setTicket(result.ticket_code);
-      setMessage('Registrasi berhasil.');
+      setSubmitted(true);
+      setMessage(result.message);
     } catch {
       setMessage('Terjadi kesalahan. Silakan coba kembali.');
     } finally {
@@ -118,356 +138,399 @@ export default function SurveyClient() {
     }
   }
 
+  const experienceOptions: {
+    value: Experience;
+    label: string;
+    description: string;
+  }[] = [
+    {
+      value: 'sangat_baik',
+      label: 'Sangat baik',
+      description: 'Pengalaman sangat memuaskan',
+    },
+    {
+      value: 'baik',
+      label: 'Baik',
+      description: 'Sesuai dengan harapan',
+    },
+    {
+      value: 'cukup',
+      label: 'Cukup',
+      description: 'Masih dapat ditingkatkan',
+    },
+    {
+      value: 'kurang',
+      label: 'Kurang',
+      description: 'Belum memenuhi harapan',
+    },
+  ];
+
+  const satisfactionOptions: {
+    value: Satisfaction;
+    label: string;
+  }[] = [
+    { value: 'sangat_puas', label: 'Sangat puas' },
+    { value: 'puas', label: 'Puas' },
+    { value: 'netral', label: 'Netral' },
+    { value: 'tidak_puas', label: 'Tidak puas' },
+  ];
+
   return (
-    <main className="min-h-screen bg-white text-[#1d1d1f] selection:bg-blue-200">
+    <main className={styles.page}>
 
+      {/* Navigation */}
 
-      <nav className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-          <a href="/" className="text-lg font-bold tracking-tight">
-            RIZNET
+      <nav className={styles.navigation}>
+        <div className={styles.navInner}>
+          <a href="/" className={styles.brand}>
+            Riz<span>.</span>Net
           </a>
 
-          <span className="text-xs font-medium text-gray-500">
-            REWARDS PROGRAM
+          <span className={styles.navLabel}>
+            COMMUNITY SURVEY
           </span>
 
-          <a
-            href="#register"
-            className="rounded-full bg-[#0071e3] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#0077ed]"
-          >
-            Daftar
+          <a href="#survey" className={styles.navLink}>
+            Mulai survei
           </a>
         </div>
       </nav>
 
+      {/* Hero */}
 
-      <section className="overflow-hidden bg-[#f5f5f7] px-6 pb-20 pt-20 text-center sm:pb-28 sm:pt-28">
-
-        <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-[#6e6e73]">
-          RIZNET COMMUNITY PRESENTS
+      <section className={styles.hero}>
+        <p className={styles.eyebrow}>
+          RIZ.NET COMMUNITY EXPERIENCE
         </p>
 
-        <h1 className="mx-auto max-w-4xl text-5xl font-semibold tracking-[-0.055em] sm:text-7xl lg:text-8xl">
-          Sesuatu yang
-          <span className="block text-[#0071e3]">
-            istimewa.
-          </span>
+        <h1 className={styles.heroTitle}>
+          Pendapatmu.
+          <span> Perubahan kami.</span>
         </h1>
 
-        <p className="mx-auto mt-7 max-w-xl text-base leading-7 text-[#6e6e73] sm:text-xl sm:leading-8">
-          Bergabung dengan RizNet Rewards.
-          Nikmati kesempatan mendapatkan hadiah digital
-          menarik setiap bulannya.
+        <p className={styles.heroDescription}>
+          Kami ingin mengetahui pengalamanmu menggunakan
+          layanan Riz.Net. Setiap masukan membantu kami
+          menghadirkan layanan yang lebih baik.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#register"
-            className="rounded-full bg-[#0071e3] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#0077ed]"
-          >
-            Ikuti sekarang
-          </a>
+        <a href="#survey" className={styles.primaryButton}>
+          Mulai memberikan pendapat
+        </a>
 
-          <a
-            href="#rewards"
-            className="px-5 py-3 text-sm font-semibold text-[#0071e3] hover:underline"
-          >
-            Lihat hadiah →
-          </a>
-        </div>
-
-        <div className="mx-auto mt-16 flex max-w-3xl justify-center">
-          <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#dcecff] via-[#e8edff] to-[#d6e8ff] shadow-xl sm:rounded-[3rem]">
-            <div className="absolute h-48 w-48 rounded-full bg-white/60 blur-3xl sm:h-80 sm:w-80" />
-
-            <div className="relative text-center">
-              <div className="text-6xl sm:text-8xl">🎁</div>
-              <p className="mt-5 text-sm font-semibold tracking-[0.25em] text-[#263f68] sm:text-lg">
-                RIZNET REWARDS
-              </p>
-              <p className="mt-2 text-xs text-[#526b91] sm:text-sm">
-                A little something special.
-              </p>
-            </div>
+        <div className={styles.heroVisual}>
+          <div className={styles.visualOrb} />
+          <div className={styles.visualContent}>
+            <span className={styles.visualBrand}>RIZ.NET</span>
+            <span className={styles.visualText}>
+              Better experiences
+              <br />
+              start with you.
+            </span>
           </div>
         </div>
       </section>
 
+      {/* Information */}
 
-      <section id="rewards" className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
+      <section className={styles.intro}>
+        <div className={styles.introInner}>
+          <p className={styles.eyebrow}>YOUR VOICE MATTERS</p>
 
-        <div className="mb-12 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#0071e3]">
-            THE REWARDS
-          </p>
-
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Hadiah pilihan.
+          <h2 className={styles.sectionTitle}>
+            Singkat. Jujur. Berarti.
           </h2>
 
-          <p className="mt-4 text-base text-[#6e6e73]">
-            Kesempatan menarik untuk komunitas RizNet.
+          <p className={styles.sectionDescription}>
+            Isi beberapa pertanyaan berikut berdasarkan
+            pengalamanmu sendiri. Tidak ada jawaban benar
+            atau salah.
           </p>
         </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-          {[
-            { icon: '💳', title: 'GoPay', detail: 'Saldo digital' },
-            { icon: '🎮', title: 'Google Play', detail: 'Gift card' },
-            { icon: '🛍️', title: 'Alfamart', detail: 'Voucher belanja' },
-            { icon: '🎁', title: 'Digital Rewards', detail: 'Hadiah pilihan' },
-          ].map((item) => (
-            <article
-              key={item.title}
-              className="group rounded-3xl bg-[#f5f5f7] p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div className="mb-10 text-5xl transition group-hover:scale-110">
-                {item.icon}
-              </div>
-
-              <h3 className="text-xl font-semibold">
-                {item.title}
-              </h3>
-
-              <p className="mt-2 text-sm text-[#6e6e73]">
-                {item.detail}
-              </p>
-            </article>
-          ))}
-
-        </div>
-
-        <p className="mt-7 text-center text-xs text-[#86868b]">
-          Hadiah mengikuti ketersediaan dan ketentuan program.
-          Tidak ada klaim sponsorship dari merek yang disebutkan.
-        </p>
       </section>
 
+      {/* Survey */}
 
-      <section id="register" className="bg-[#f5f5f7] px-5 py-20 sm:py-28">
+      <section id="survey" className={styles.surveySection}>
+        <div className={styles.surveyContainer}>
 
-        <div className="mx-auto max-w-2xl">
+          {!submitted ? (
+            <>
+              <div className={styles.formHeader}>
+                <p className={styles.eyebrow}>RIZ.NET SURVEY</p>
 
-          <div className="mb-10 text-center">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#0071e3]">
-              REGISTRATION
-            </p>
+                <h2 className={styles.formTitle}>
+                  Bagikan pengalamanmu.
+                </h2>
 
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-              {ticket ? 'Selamat!' : 'Mulai dari sini.'}
-            </h2>
+                <p className={styles.formDescription}>
+                  Jawab pertanyaan berikut dengan jujur.
+                  Kolom bertanda wajib harus diisi.
+                </p>
+              </div>
 
-            <p className="mt-4 text-sm leading-7 text-[#6e6e73]">
-              {ticket
-                ? 'Pendaftaran kamu berhasil.'
-                : 'Daftarkan diri untuk mendapatkan tiket RizNet Rewards.'}
-            </p>
-          </div>
+              <form
+                onSubmit={handleSubmit}
+                className={styles.form}
+              >
 
-          <div className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-10">
+                {/* Experience */}
 
-            {!ticket ? (
+                <fieldset className={styles.fieldset}>
+                  <legend className={styles.question}>
+                    01. Bagaimana pengalamanmu menggunakan
+                    layanan Riz.Net?
+                  </legend>
 
-              <>
-                {/* Privacy */}
+                  <div className={styles.optionList}>
+                    {experienceOptions.map((option) => (
+                      <label
+                        key={option.value}
+                        className={`${styles.option} ${
+                          experience === option.value
+                            ? styles.optionActive
+                            : ''
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="experience"
+                          value={option.value}
+                          checked={experience === option.value}
+                          onChange={() =>
+                            setExperience(option.value)
+                          }
+                          required
+                        />
 
-                <div className="rounded-2xl bg-[#f5f5f7] p-5">
+                        <span className={styles.optionContent}>
+                          <span className={styles.optionTitle}>
+                            {option.label}
+                          </span>
 
-                  <h3 className="font-semibold">
-                    Privasi dan keamanan
-                  </h3>
+                          <span className={styles.optionDescription}>
+                            {option.description}
+                          </span>
+                        </span>
 
-                  <p className="mt-3 text-sm leading-7 text-[#6e6e73]">
-                    Informasi pendaftaran, alamat IP, informasi
-                    browser dan perangkat dapat diproses untuk
-                    keamanan serta pengelolaan layanan. GPS
-                    hanya dikirim setelah kamu memberikan
-                    persetujuan dan izin browser.
-                  </p>
+                        <span className={styles.optionIndicator} />
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-                  <label className="mt-5 flex cursor-pointer items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 accent-[#0071e3]"
-                    />
+                <div className={styles.separator} />
 
-                    <span className="text-sm leading-6 text-[#424245]">
-                      Saya telah membaca dan menyetujui
-                      pemberitahuan privasi serta pemrosesan
-                      data untuk pendaftaran dan keamanan.
-                    </span>
+                {/* Satisfaction */}
+
+                <fieldset className={styles.fieldset}>
+                  <legend className={styles.question}>
+                    02. Seberapa puas kamu terhadap layanan kami?
+                  </legend>
+
+                  <div className={styles.satisfactionGrid}>
+                    {satisfactionOptions.map((option) => (
+                      <label
+                        key={option.value}
+                        className={`${styles.satisfactionOption} ${
+                          satisfaction === option.value
+                            ? styles.satisfactionActive
+                            : ''
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="satisfaction"
+                          value={option.value}
+                          checked={satisfaction === option.value}
+                          onChange={() =>
+                            setSatisfaction(option.value)
+                          }
+                          required
+                        />
+
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div className={styles.separator} />
+
+                {/* Suggestion */}
+
+                <div className={styles.fieldset}>
+                  <label
+                    htmlFor="suggestion"
+                    className={styles.question}
+                  >
+                    03. Apa saran atau masukan untuk Riz.Net?
                   </label>
 
-                  <div className="mt-5 border-t border-black/5 pt-5">
+                  <p className={styles.fieldDescription}>
+                    Ceritakan apa yang perlu kami tingkatkan.
+                    Pertanyaan ini opsional.
+                  </p>
 
-                    <label className="flex cursor-pointer items-start gap-3">
-                      <input
-                        type="checkbox"
-                        checked={locationConsent}
-                        disabled={!consent}
-                        onChange={(e) => {
-                          setMessage('');
-                          setLocationConsent(e.target.checked);
-                        }}
-                        className="mt-1 h-4 w-4 accent-[#0071e3]"
-                      />
+                  <textarea
+                    id="suggestion"
+                    value={suggestion}
+                    onChange={(event) =>
+                      setSuggestion(event.target.value)
+                    }
+                    maxLength={2000}
+                    rows={5}
+                    placeholder="Tuliskan pendapatmu di sini..."
+                    className={styles.textarea}
+                  />
 
-                      <span className="text-sm leading-6 text-[#424245]">
-                        Saya mengizinkan RizNet mengambil
-                        lokasi GPS saya untuk keperluan
-                        program. (Opsional)
-                      </span>
-                    </label>
-
-                  </div>
+                  <p className={styles.characterCount}>
+                    {suggestion.length}/2000
+                  </p>
                 </div>
 
-                {/* Form */}
+                {/* Privacy notice */}
 
-                <form onSubmit={handleRegister} className="mt-8 space-y-6">
+                <div className={styles.privacy}>
+                  <h3 className={styles.privacyTitle}>
+                    Privasi dan pengelolaan data
+                  </h3>
 
+                  <p className={styles.privacyText}>
+                    Riz.Net memproses jawaban survei untuk
+                    evaluasi dan peningkatan layanan.
+                    Informasi teknis seperti alamat IP dan
+                    browser dapat dicatat secara otomatis
+                    untuk keamanan, pencegahan penyalahgunaan,
+                    serta pengelolaan sistem sesuai kebijakan
+                    privasi yang berlaku.
+                  </p>
+
+                  <p className={styles.privacyText}>
+                    Informasi lokasi GPS hanya dikirim jika
+                    kamu secara terpisah memilih fitur berbagi
+                    lokasi dan memberikan izin melalui browser.
+                    GPS bukan persyaratan pengiriman survei.
+                  </p>
+
+                  <a href="/privacy" className={styles.privacyLink}>
+                    Baca kebijakan privasi →
+                  </a>
+                </div>
+
+                {/* Optional GPS */}
+
+                <div className={styles.locationPanel}>
                   <div>
-                    <label
-                      htmlFor="participant-name"
-                      className="mb-2 block text-sm font-semibold"
-                    >
-                      Nama lengkap
-                    </label>
+                    <h3 className={styles.locationTitle}>
+                      Informasi lokasi
+                    </h3>
 
-                    <input
-                      id="participant-name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      minLength={2}
-                      maxLength={100}
-                      autoComplete="name"
-                      placeholder="Nama kamu"
-                      className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-4 text-sm outline-none transition placeholder:text-[#86868b] focus:border-[#0071e3] focus:ring-2 focus:ring-blue-100"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="participant-contact"
-                      className="mb-2 block text-sm font-semibold"
-                    >
-                      Email atau WhatsApp
-                    </label>
-
-                    <input
-                      id="participant-contact"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      required
-                      minLength={5}
-                      maxLength={150}
-                      autoComplete="email"
-                      placeholder="Kontak aktif kamu"
-                      className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-4 text-sm outline-none transition placeholder:text-[#86868b] focus:border-[#0071e3] focus:ring-2 focus:ring-blue-100"
-                    />
-
-                    <p className="mt-2 text-xs text-[#86868b]">
-                      Untuk pemberitahuan hasil undian.
+                    <p className={styles.locationDescription}>
+                      Bagikan lokasi GPS untuk membantu
+                      analisis wilayah layanan. Fitur ini
+                      bersifat opsional.
                     </p>
+
+                    {gpsStatus && (
+                      <p
+                        role="status"
+                        className={styles.locationStatus}
+                      >
+                        {gpsStatus}
+                      </p>
+                    )}
                   </div>
-
-                  {message && (
-                    <div
-                      role="status"
-                      className="rounded-xl bg-[#f5f5f7] p-4 text-sm text-[#424245]"
-                    >
-                      {message}
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading || !consent}
-                    className="w-full rounded-full bg-[#0071e3] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {loading
-                      ? 'Memproses pendaftaran...'
-                      : 'Daftar RizNet Rewards →'}
-                  </button>
-
-                  <p className="text-center text-xs leading-6 text-[#86868b]">
-                    Pendaftaran gratis. Syarat dan ketentuan program berlaku.
-                  </p>
-
-                </form>
-              </>
-
-            ) : (
-
-              <div className="py-8 text-center">
-
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#e8f5ec] text-4xl text-[#24834a]">
-                  ✓
-                </div>
-
-                <h3 className="mt-7 text-2xl font-semibold">
-                  Registrasi berhasil.
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-[#6e6e73]">
-                  Terima kasih sudah bergabung dengan
-                  komunitas RizNet Rewards.
-                </p>
-
-                <div className="mt-8 rounded-2xl bg-[#f5f5f7] p-6">
-
-                  <p className="text-xs font-semibold tracking-widest text-[#86868b]">
-                    YOUR REWARD TICKET
-                  </p>
-
-                  <p className="mt-4 break-all text-2xl font-bold tracking-wider">
-                    {ticket}
-                  </p>
 
                   <button
                     type="button"
-                    onClick={() => {
-                      void navigator.clipboard?.writeText(ticket);
-                    }}
-                    className="mt-6 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0077ed]"
+                    onClick={handleShareLocation}
+                    disabled={gpsRequested.current}
+                    className={styles.locationButton}
                   >
-                    Salin tiket
+                    Bagikan lokasi
                   </button>
-
                 </div>
 
-              </div>
+                {message && (
+                  <p
+                    role="alert"
+                    className={styles.message}
+                  >
+                    {message}
+                  </p>
+                )}
 
-            )}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={styles.submitButton}
+                >
+                  {loading
+                    ? 'Mengirim jawaban...'
+                    : 'Kirim jawaban survei'}
+                </button>
 
-          </div>
+                <p className={styles.formFootnote}>
+                  Dengan mengirim jawaban, kamu mengonfirmasi
+                  bahwa informasi yang diberikan merupakan
+                  pendapat berdasarkan pengalamanmu.
+                </p>
+
+              </form>
+            </>
+          ) : (
+            <div className={styles.successPanel}>
+              <p className={styles.eyebrow}>
+                RIZ.NET COMMUNITY SURVEY
+              </p>
+
+              <h2 className={styles.successTitle}>
+                Terima kasih.
+                <span> Pendapatmu berarti.</span>
+              </h2>
+
+              <p className={styles.successDescription}>
+                Jawaban surveimu telah berhasil diterima.
+                Masukanmu menjadi bagian dari evaluasi
+                peningkatan layanan Riz.Net.
+              </p>
+
+              <a href="/" className={styles.primaryButton}>
+                Kembali ke Riz.Net
+              </a>
+            </div>
+          )}
+
         </div>
       </section>
 
+      {/* Footer */}
 
-      <footer className="border-t border-black/[0.06] bg-white px-5 py-10">
-
-        <div className="mx-auto max-w-6xl">
-
-          <p className="text-lg font-bold tracking-tight">
-            RIZNET
-          </p>
-
-          <p className="mt-3 text-xs leading-6 text-[#86868b]">
-            RizNet Rewards adalah program hadiah independen.
-            Tidak berafiliasi dengan Apple maupun merek hadiah
-            yang disebutkan.
-          </p>
-
-          <div className="mt-7 border-t border-black/[0.06] pt-5 text-xs text-[#86868b]">
-            © {new Date().getFullYear()} RizNet. All rights reserved.
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <div className={styles.footerBrand}>
+            Riz<span>.</span>Net
           </div>
 
+          <p className={styles.footerDescription}>
+            Community. Technology. Better experiences.
+          </p>
+
+          <div className={styles.footerLinks}>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/contact">Contact</a>
+          </div>
+
+          <div className={styles.footerBottom}>
+            <span>
+              © {new Date().getFullYear()} Riz.Net.
+              All rights reserved.
+            </span>
+
+            <span>Official Community Survey</span>
+          </div>
         </div>
       </footer>
 
