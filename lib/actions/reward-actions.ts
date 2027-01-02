@@ -10,9 +10,7 @@ import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-const CONSENT_VERSION = '2027-01';
-
- const rewardSchema = z.object({
+const rewardSchema = z.object({
   title: z.string().trim().min(2).max(150),
   description: z.string().trim().max(2000).default(''),
   reward_type: z.string().trim().min(2).max(80),
@@ -30,13 +28,6 @@ const CONSENT_VERSION = '2027-01';
   quantity: z.number().int().min(0).max(100000),
   is_active: z.boolean().default(false),
 
-  starts_at: z.string().datetime().nullable().optional(),
-  ends_at: z.string().datetime().nullable().optional(),
-});
-  image_url: z.string().url().optional().or(z.literal('')),
-  file_path: z.string().max(500).optional().or(z.literal('')),
-  quantity: z.number().int().min(0).max(100000),
-  is_active: z.boolean().default(false),
   starts_at: z.string().datetime().nullable().optional(),
   ends_at: z.string().datetime().nullable().optional(),
 });
@@ -129,7 +120,8 @@ export async function registerRewardEntry(input: unknown) {
         .toString('hex')
         .toUpperCase();
 
-      const ticketCode = `RZN-${period.slice(0, 7).replace('-', '')}-${suffix}`;
+      const ticketCode =
+        `RZN-${period.slice(0, 7).replace('-', '')}-${suffix}`;
 
       const { data, error } = await admin
         .from('reward_entries')
@@ -182,7 +174,10 @@ export async function getRewardItems() {
 
     if (error) throw error;
 
-    return { success: true, data };
+    return {
+      success: true,
+      data,
+    };
   } catch (error) {
     console.error('[Rewards] Get items:', error);
 
@@ -197,7 +192,10 @@ export async function createRewardItem(input: unknown) {
   const parsed = rewardSchema.safeParse(input);
 
   if (!parsed.success) {
-    return { success: false, message: 'Data hadiah tidak valid.' };
+    return {
+      success: false,
+      message: 'Data hadiah tidak valid.',
+    };
   }
 
   try {
@@ -209,7 +207,10 @@ export async function createRewardItem(input: unknown) {
 
     if (error) throw error;
 
-    return { success: true, message: 'Hadiah berhasil ditambahkan.' };
+    return {
+      success: true,
+      message: 'Hadiah berhasil ditambahkan.',
+    };
   } catch (error) {
     console.error('[Rewards] Create item:', error);
 
@@ -225,13 +226,19 @@ export async function updateRewardItem(
   input: unknown
 ) {
   if (!z.string().uuid().safeParse(id).success) {
-    return { success: false, message: 'ID hadiah tidak valid.' };
+    return {
+      success: false,
+      message: 'ID hadiah tidak valid.',
+    };
   }
 
   const parsed = rewardSchema.safeParse(input);
 
   if (!parsed.success) {
-    return { success: false, message: 'Data hadiah tidak valid.' };
+    return {
+      success: false,
+      message: 'Data hadiah tidak valid.',
+    };
   }
 
   try {
@@ -247,7 +254,10 @@ export async function updateRewardItem(
 
     if (error) throw error;
 
-    return { success: true, message: 'Hadiah berhasil diperbarui.' };
+    return {
+      success: true,
+      message: 'Hadiah berhasil diperbarui.',
+    };
   } catch (error) {
     console.error('[Rewards] Update item:', error);
 
@@ -260,7 +270,10 @@ export async function updateRewardItem(
 
 export async function deleteRewardItem(id: string) {
   if (!z.string().uuid().safeParse(id).success) {
-    return { success: false, message: 'ID hadiah tidak valid.' };
+    return {
+      success: false,
+      message: 'ID hadiah tidak valid.',
+    };
   }
 
   try {
@@ -273,7 +286,10 @@ export async function deleteRewardItem(id: string) {
 
     if (error) throw error;
 
-    return { success: true, message: 'Hadiah berhasil dihapus.' };
+    return {
+      success: true,
+      message: 'Hadiah berhasil dihapus.',
+    };
   } catch (error) {
     console.error('[Rewards] Delete item:', error);
 
@@ -340,7 +356,10 @@ export async function addRewardCodes(input: unknown) {
 
 export async function getRewardCodeInventory(rewardId: string) {
   if (!z.string().uuid().safeParse(rewardId).success) {
-    return { success: false, message: 'ID hadiah tidak valid.' };
+    return {
+      success: false,
+      message: 'ID hadiah tidak valid.',
+    };
   }
 
   try {
@@ -354,7 +373,10 @@ export async function getRewardCodeInventory(rewardId: string) {
 
     if (error) throw error;
 
-    return { success: true, data };
+    return {
+      success: true,
+      data,
+    };
   } catch (error) {
     console.error('[Rewards] Code inventory:', error);
 
