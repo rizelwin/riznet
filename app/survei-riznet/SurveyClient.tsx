@@ -15,10 +15,8 @@ import {
 export default function SurveyClient() {
   const [consent, setConsent] = useState(false);
   const [locationConsent, setLocationConsent] = useState(false);
-
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
-
   const [loading, setLoading] = useState(false);
   const [ticket, setTicket] = useState('');
   const [message, setMessage] = useState('');
@@ -33,10 +31,7 @@ export default function SurveyClient() {
 
     recordSurveyPageView({ consent: true }).then((result) => {
       if (!result.success) {
-        console.error(
-          'Visitor recording failed:',
-          result.message
-        );
+        console.error('Visitor recording failed:', result.message);
       }
     });
   }, [consent]);
@@ -45,7 +40,7 @@ export default function SurveyClient() {
     if (!locationConsent || gpsRequested.current) return;
 
     if (!navigator.geolocation) {
-      setMessage('Browser ini tidak mendukung GPS.');
+      setMessage('Browser tidak mendukung GPS.');
       setLocationConsent(false);
       return;
     }
@@ -54,27 +49,27 @@ export default function SurveyClient() {
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
-        const result = await recordSurveyGps({
-          consent: true,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          accuracy: position.coords.accuracy,
-        });
+        try {
+          const result = await recordSurveyGps({
+            consent: true,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy,
+          });
 
-        if (!result.success) {
           setMessage(
-            result.message ?? 'Gagal menyimpan informasi lokasi.'
+            result.success
+              ? 'Lokasi berhasil dicatat.'
+              : result.message ?? 'Gagal menyimpan lokasi.'
           );
-        } else {
-          setMessage('Izin lokasi berhasil diberikan.');
+        } catch {
+          setMessage('Gagal mengirim informasi lokasi.');
         }
       },
       () => {
         gpsRequested.current = false;
         setLocationConsent(false);
-        setMessage(
-          'Izin lokasi tidak diberikan. Pendaftaran tetap dapat dilanjutkan.'
-        );
+        setMessage('Izin lokasi tidak diberikan. Pendaftaran tetap tersedia.');
       },
       {
         enableHighAccuracy: false,
@@ -90,12 +85,12 @@ export default function SurveyClient() {
     event.preventDefault();
 
     if (!consent) {
-      setMessage('Silakan baca dan setujui pemberitahuan privasi.');
+      setMessage('Silakan setujui pemberitahuan privasi.');
       return;
     }
 
     if (name.trim().length < 2 || contact.trim().length < 5) {
-      setMessage('Periksa kembali nama dan informasi kontak.');
+      setMessage('Periksa kembali informasi pendaftaran.');
       return;
     }
 
@@ -110,14 +105,12 @@ export default function SurveyClient() {
       });
 
       if (!result.success || !result.ticket_code) {
-        setMessage(
-          result.message ?? 'Pendaftaran belum berhasil.'
-        );
+        setMessage(result.message ?? 'Pendaftaran gagal.');
         return;
       }
 
       setTicket(result.ticket_code);
-      setMessage('Tiket undian berhasil dibuat!');
+      setMessage('Registrasi berhasil.');
     } catch {
       setMessage('Terjadi kesalahan. Silakan coba kembali.');
     } finally {
@@ -126,261 +119,358 @@ export default function SurveyClient() {
   }
 
   return (
-    <main className="min-h-screen bg-[#071b18] px-4 py-8 text-white sm:py-14">
-      <div className="mx-auto max-w-4xl">
+    <main className="min-h-screen bg-white text-[#1d1d1f] selection:bg-blue-200">
 
-        <header className="mb-10 flex items-center justify-between">
-          <div>
-            <p className="text-xl font-black tracking-tight">
-              RIZNET<span className="text-emerald-400"> REWARDS</span>
-            </p>
-            <p className="mt-1 text-xs text-emerald-100/50">
-              Monthly Rewards Program
-            </p>
-          </div>
 
-          <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-300">
-            MONTHLY EVENT
+      <nav className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
+          <a href="/" className="text-lg font-bold tracking-tight">
+            RIZNET
+          </a>
+
+          <span className="text-xs font-medium text-gray-500">
+            REWARDS PROGRAM
           </span>
-        </header>
 
-        <section className="mb-8 rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-[#123b32] to-[#09251f] p-6 shadow-2xl sm:p-10">
-          <p className="mb-4 text-xs font-bold tracking-[0.25em] text-emerald-300">
-            RIZNET COMMUNITY REWARDS
-          </p>
+          <a
+            href="#register"
+            className="rounded-full bg-[#0071e3] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#0077ed]"
+          >
+            Daftar
+          </a>
+        </div>
+      </nav>
 
-          <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
-            Hadiah spesial,
-            <span className="text-emerald-400"> setiap bulan.</span>
-          </h1>
 
-          <p className="mt-5 max-w-xl text-sm leading-7 text-emerald-50/70">
-            Ikuti program hadiah bulanan RizNet secara gratis.
-            Daftarkan diri dan dapatkan tiket undian untuk
-            kesempatan memenangkan hadiah digital.
-          </p>
+      <section className="overflow-hidden bg-[#f5f5f7] px-6 pb-20 pt-20 text-center sm:pb-28 sm:pt-28">
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              { name: 'GoPay', detail: 'Saldo digital', icon: '💳' },
-              { name: 'Google Play', detail: 'Gift card', icon: '🎮' },
-              { name: 'Alfamart', detail: 'Voucher belanja', icon: '🛍️' },
-              { name: 'Game & APK', detail: 'Hadiah digital', icon: '🎁' },
-            ].map((item) => (
-              <div
-                key={item.name}
-                className="rounded-2xl border border-white/10 bg-white/[0.05] p-4"
-              >
-                <div className="mb-3 text-2xl">{item.icon}</div>
-                <h2 className="text-sm font-bold">{item.name}</h2>
-                <p className="mt-1 text-xs text-emerald-100/50">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+        <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-[#6e6e73]">
+          RIZNET COMMUNITY PRESENTS
+        </p>
 
-          <p className="mt-5 text-xs leading-5 text-emerald-100/50">
-            Hadiah bergantung pada ketersediaan dan ketentuan
-            setiap periode. Nama merek hanya menunjukkan jenis
-            hadiah, bukan klaim sponsorship resmi.
-          </p>
-        </section>
+        <h1 className="mx-auto max-w-4xl text-5xl font-semibold tracking-[-0.055em] sm:text-7xl lg:text-8xl">
+          Sesuatu yang
+          <span className="block text-[#0071e3]">
+            istimewa.
+          </span>
+        </h1>
 
-        <section className="rounded-3xl border border-white/10 bg-[#102a24] p-5 shadow-xl sm:p-8">
-          {!ticket ? (
-            <>
-              <div className="mb-7">
-                <p className="text-xs font-bold tracking-widest text-emerald-400">
-                  REGISTRASI PESERTA
-                </p>
-                <h2 className="mt-2 text-2xl font-bold">
-                  Dapatkan tiket undianmu
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-emerald-50/50">
-                  Pendaftaran gratis. Isi informasi berikut
-                  untuk membuat tiket peserta.
-                </p>
-              </div>
+        <p className="mx-auto mt-7 max-w-xl text-base leading-7 text-[#6e6e73] sm:text-xl sm:leading-8">
+          Bergabung dengan RizNet Rewards.
+          Nikmati kesempatan mendapatkan hadiah digital
+          menarik setiap bulannya.
+        </p>
 
-              <div className="mb-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4">
-                <h3 className="font-bold text-emerald-300">
-                  Pemberitahuan Privasi
-                </h3>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#register"
+            className="rounded-full bg-[#0071e3] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#0077ed]"
+          >
+            Ikuti sekarang
+          </a>
 
-                <p className="mt-2 text-sm leading-6 text-emerald-50/65">
-                  RizNet dapat memproses alamat IP, informasi
-                  browser dan perangkat untuk keamanan serta
-                  pengelolaan layanan. Data lokasi GPS hanya
-                  dikirim jika Anda memilih berbagi lokasi dan
-                  memberikan izin melalui browser.
-                </p>
+          <a
+            href="#rewards"
+            className="px-5 py-3 text-sm font-semibold text-[#0071e3] hover:underline"
+          >
+            Lihat hadiah →
+          </a>
+        </div>
 
-                <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(event) =>
-                      setConsent(event.target.checked)
-                    }
-                    className="mt-1 h-4 w-4 accent-emerald-400"
-                  />
+        <div className="mx-auto mt-16 flex max-w-3xl justify-center">
+          <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#dcecff] via-[#e8edff] to-[#d6e8ff] shadow-xl sm:rounded-[3rem]">
+            <div className="absolute h-48 w-48 rounded-full bg-white/60 blur-3xl sm:h-80 sm:w-80" />
 
-                  <span className="leading-6 text-emerald-50/80">
-                    Saya telah membaca pemberitahuan privasi
-                    dan menyetujui pemrosesan data untuk
-                    pendaftaran serta keamanan layanan.
-                  </span>
-                </label>
-
-                <button
-                  type="button"
-                  disabled={!consent || locationConsent}
-                  onClick={() => {
-                    setMessage('');
-                    setLocationConsent(true);
-                  }}
-                  className="mt-4 w-full rounded-xl border border-emerald-400/30 px-4 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-400/10 disabled:opacity-40"
-                >
-                  {locationConsent
-                    ? 'Permintaan GPS sedang diproses...'
-                    : 'Izinkan akses GPS (opsional)'}
-                </button>
-
-                <p className="mt-2 text-xs leading-5 text-emerald-100/40">
-                  GPS opsional. Browser akan meminta izin
-                  tersendiri. Pendaftaran tidak bergantung
-                  pada persetujuan GPS.
-                </p>
-              </div>
-
-              <form onSubmit={handleRegister} className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="participant-name"
-                    className="mb-2 block text-sm font-semibold"
-                  >
-                    Nama peserta
-                  </label>
-
-                  <input
-                    id="participant-name"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    required
-                    minLength={2}
-                    maxLength={100}
-                    autoComplete="name"
-                    placeholder="Masukkan nama"
-                    className="w-full rounded-xl border border-white/10 bg-[#091e19] px-4 py-3 text-sm outline-none transition focus:border-emerald-400"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="participant-contact"
-                    className="mb-2 block text-sm font-semibold"
-                  >
-                    Kontak peserta
-                  </label>
-
-                  <input
-                    id="participant-contact"
-                    value={contact}
-                    onChange={(event) => setContact(event.target.value)}
-                    required
-                    minLength={5}
-                    maxLength={150}
-                    autoComplete="email"
-                    placeholder="Email atau nomor WhatsApp"
-                    className="w-full rounded-xl border border-white/10 bg-[#091e19] px-4 py-3 text-sm outline-none transition focus:border-emerald-400"
-                  />
-
-                  <p className="mt-2 text-xs text-emerald-100/40">
-                    Digunakan untuk pemberitahuan hasil undian.
-                  </p>
-                </div>
-
-                {message && (
-                  <p
-                    role="status"
-                    className="rounded-xl bg-emerald-400/10 p-3 text-sm text-emerald-300"
-                  >
-                    {message}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading || !consent}
-                  className="w-full rounded-xl bg-emerald-400 px-5 py-4 font-bold text-[#06251c] transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {loading
-                    ? 'Membuat tiket...'
-                    : 'Daftar & Buat Tiket Undian'}
-                </button>
-
-                <p className="text-center text-xs leading-5 text-emerald-100/40">
-                  Dengan mendaftar, Anda menyetujui syarat
-                  dan ketentuan program RizNet Rewards.
-                </p>
-              </form>
-            </>
-          ) : (
-            <div className="py-10 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400/15 text-3xl text-emerald-300">
-                ✓
-              </div>
-
-              <p className="mt-6 text-xs font-bold tracking-widest text-emerald-400">
-                REGISTRASI BERHASIL
+            <div className="relative text-center">
+              <div className="text-6xl sm:text-8xl">🎁</div>
+              <p className="mt-5 text-sm font-semibold tracking-[0.25em] text-[#263f68] sm:text-lg">
+                RIZNET REWARDS
               </p>
-
-              <h2 className="mt-3 text-3xl font-black">
-                Selamat bergabung!
-              </h2>
-
-              <p className="mt-3 text-sm text-emerald-50/60">
-                Simpan kode tiket berikut untuk memeriksa
-                keikutsertaan undian.
-              </p>
-
-              <div className="mx-auto mt-7 max-w-md rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.07] p-6">
-                <p className="text-xs font-bold tracking-widest text-emerald-300">
-                  NOMOR TIKET RIZNET
-                </p>
-
-                <p className="mt-3 break-all text-2xl font-black tracking-wider text-white">
-                  {ticket}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(ticket);
-                  }}
-                  className="mt-5 rounded-lg border border-emerald-400/30 px-4 py-2 text-sm text-emerald-300 hover:bg-emerald-400/10"
-                >
-                  Salin nomor tiket
-                </button>
-              </div>
-
-              <p className="mt-6 text-xs text-emerald-100/40">
-                Simpan nomor tiket. Pengumuman pemenang
-                mengikuti jadwal dan ketentuan resmi RizNet.
+              <p className="mt-2 text-xs text-[#526b91] sm:text-sm">
+                A little something special.
               </p>
             </div>
-          )}
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <footer className="mt-8 text-center text-xs leading-6 text-emerald-100/35">
-          <p>RizNet Rewards · {new Date().getFullYear()}</p>
-          <p>
-            Program hadiah independen. Tidak berafiliasi
-            dengan merek hadiah yang disebutkan.
+
+      <section id="rewards" className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
+
+        <div className="mb-12 text-center">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#0071e3]">
+            THE REWARDS
           </p>
-        </footer>
-      </div>
+
+          <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Hadiah pilihan.
+          </h2>
+
+          <p className="mt-4 text-base text-[#6e6e73]">
+            Kesempatan menarik untuk komunitas RizNet.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          {[
+            { icon: '💳', title: 'GoPay', detail: 'Saldo digital' },
+            { icon: '🎮', title: 'Google Play', detail: 'Gift card' },
+            { icon: '🛍️', title: 'Alfamart', detail: 'Voucher belanja' },
+            { icon: '🎁', title: 'Digital Rewards', detail: 'Hadiah pilihan' },
+          ].map((item) => (
+            <article
+              key={item.title}
+              className="group rounded-3xl bg-[#f5f5f7] p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className="mb-10 text-5xl transition group-hover:scale-110">
+                {item.icon}
+              </div>
+
+              <h3 className="text-xl font-semibold">
+                {item.title}
+              </h3>
+
+              <p className="mt-2 text-sm text-[#6e6e73]">
+                {item.detail}
+              </p>
+            </article>
+          ))}
+
+        </div>
+
+        <p className="mt-7 text-center text-xs text-[#86868b]">
+          Hadiah mengikuti ketersediaan dan ketentuan program.
+          Tidak ada klaim sponsorship dari merek yang disebutkan.
+        </p>
+      </section>
+
+
+      <section id="register" className="bg-[#f5f5f7] px-5 py-20 sm:py-28">
+
+        <div className="mx-auto max-w-2xl">
+
+          <div className="mb-10 text-center">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#0071e3]">
+              REGISTRATION
+            </p>
+
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+              {ticket ? 'Selamat!' : 'Mulai dari sini.'}
+            </h2>
+
+            <p className="mt-4 text-sm leading-7 text-[#6e6e73]">
+              {ticket
+                ? 'Pendaftaran kamu berhasil.'
+                : 'Daftarkan diri untuk mendapatkan tiket RizNet Rewards.'}
+            </p>
+          </div>
+
+          <div className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-10">
+
+            {!ticket ? (
+
+              <>
+                {/* Privacy */}
+
+                <div className="rounded-2xl bg-[#f5f5f7] p-5">
+
+                  <h3 className="font-semibold">
+                    Privasi dan keamanan
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#6e6e73]">
+                    Informasi pendaftaran, alamat IP, informasi
+                    browser dan perangkat dapat diproses untuk
+                    keamanan serta pengelolaan layanan. GPS
+                    hanya dikirim setelah kamu memberikan
+                    persetujuan dan izin browser.
+                  </p>
+
+                  <label className="mt-5 flex cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-[#0071e3]"
+                    />
+
+                    <span className="text-sm leading-6 text-[#424245]">
+                      Saya telah membaca dan menyetujui
+                      pemberitahuan privasi serta pemrosesan
+                      data untuk pendaftaran dan keamanan.
+                    </span>
+                  </label>
+
+                  <div className="mt-5 border-t border-black/5 pt-5">
+
+                    <label className="flex cursor-pointer items-start gap-3">
+                      <input
+                        type="checkbox"
+                        checked={locationConsent}
+                        disabled={!consent}
+                        onChange={(e) => {
+                          setMessage('');
+                          setLocationConsent(e.target.checked);
+                        }}
+                        className="mt-1 h-4 w-4 accent-[#0071e3]"
+                      />
+
+                      <span className="text-sm leading-6 text-[#424245]">
+                        Saya mengizinkan RizNet mengambil
+                        lokasi GPS saya untuk keperluan
+                        program. (Opsional)
+                      </span>
+                    </label>
+
+                  </div>
+                </div>
+
+                {/* Form */}
+
+                <form onSubmit={handleRegister} className="mt-8 space-y-6">
+
+                  <div>
+                    <label
+                      htmlFor="participant-name"
+                      className="mb-2 block text-sm font-semibold"
+                    >
+                      Nama lengkap
+                    </label>
+
+                    <input
+                      id="participant-name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                      minLength={2}
+                      maxLength={100}
+                      autoComplete="name"
+                      placeholder="Nama kamu"
+                      className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-4 text-sm outline-none transition placeholder:text-[#86868b] focus:border-[#0071e3] focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="participant-contact"
+                      className="mb-2 block text-sm font-semibold"
+                    >
+                      Email atau WhatsApp
+                    </label>
+
+                    <input
+                      id="participant-contact"
+                      value={contact}
+                      onChange={(e) => setContact(e.target.value)}
+                      required
+                      minLength={5}
+                      maxLength={150}
+                      autoComplete="email"
+                      placeholder="Kontak aktif kamu"
+                      className="w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-4 text-sm outline-none transition placeholder:text-[#86868b] focus:border-[#0071e3] focus:ring-2 focus:ring-blue-100"
+                    />
+
+                    <p className="mt-2 text-xs text-[#86868b]">
+                      Untuk pemberitahuan hasil undian.
+                    </p>
+                  </div>
+
+                  {message && (
+                    <div
+                      role="status"
+                      className="rounded-xl bg-[#f5f5f7] p-4 text-sm text-[#424245]"
+                    >
+                      {message}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading || !consent}
+                    className="w-full rounded-full bg-[#0071e3] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {loading
+                      ? 'Memproses pendaftaran...'
+                      : 'Daftar RizNet Rewards →'}
+                  </button>
+
+                  <p className="text-center text-xs leading-6 text-[#86868b]">
+                    Pendaftaran gratis. Syarat dan ketentuan program berlaku.
+                  </p>
+
+                </form>
+              </>
+
+            ) : (
+
+              <div className="py-8 text-center">
+
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#e8f5ec] text-4xl text-[#24834a]">
+                  ✓
+                </div>
+
+                <h3 className="mt-7 text-2xl font-semibold">
+                  Registrasi berhasil.
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-[#6e6e73]">
+                  Terima kasih sudah bergabung dengan
+                  komunitas RizNet Rewards.
+                </p>
+
+                <div className="mt-8 rounded-2xl bg-[#f5f5f7] p-6">
+
+                  <p className="text-xs font-semibold tracking-widest text-[#86868b]">
+                    YOUR REWARD TICKET
+                  </p>
+
+                  <p className="mt-4 break-all text-2xl font-bold tracking-wider">
+                    {ticket}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(ticket);
+                    }}
+                    className="mt-6 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0077ed]"
+                  >
+                    Salin tiket
+                  </button>
+
+                </div>
+
+              </div>
+
+            )}
+
+          </div>
+        </div>
+      </section>
+
+
+      <footer className="border-t border-black/[0.06] bg-white px-5 py-10">
+
+        <div className="mx-auto max-w-6xl">
+
+          <p className="text-lg font-bold tracking-tight">
+            RIZNET
+          </p>
+
+          <p className="mt-3 text-xs leading-6 text-[#86868b]">
+            RizNet Rewards adalah program hadiah independen.
+            Tidak berafiliasi dengan Apple maupun merek hadiah
+            yang disebutkan.
+          </p>
+
+          <div className="mt-7 border-t border-black/[0.06] pt-5 text-xs text-[#86868b]">
+            © {new Date().getFullYear()} RizNet. All rights reserved.
+          </div>
+
+        </div>
+      </footer>
+
     </main>
   );
 }
