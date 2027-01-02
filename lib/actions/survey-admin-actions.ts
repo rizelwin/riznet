@@ -3,95 +3,87 @@
 
 import 'server-only';
 
-import { createClient } from '@/lib/supabase/server';
+import { headers } from 'next/headers';
+import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-export async function getSurveyDashboardData() {
+const NOTICE_VERSION = '2027-01';
+
+const surveySchema = z.object({
+  experience: z.enum([
+    'sangat_baik',
+    'baik',
+    'cukup',
+    'kurang',
+  ]),
+  satisfaction: z.enum([
+    'sangat_puas',
+    'puas',
+    'netral',
+    'tidak_puas',
+  ]),
+  suggestion: z.string().trim().max(2000).default(''),
+});
+
+export async function submitSurvey(input: unknown) {
+  const parsed = surveySchema.safeParse(input);
+
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: 'Jawaban survei tidak valid.',
+    };
+  }
+
   try {
-    const supabase = await createClient();
+    const requestHeaders = await headers();
+    const origin = requestHeaders.get('origin');
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+    const allowedOrigins = [
+      'https://riznetofficial.com',
+      'https://www.riznetofficial.com',
+    ];
 
-    if (authError || !user) {
+    if (origin && !allowedOrigins.includes(origin)) {
       return {
         success: false,
-        message: 'Silakan login terlebih dahulu.',
-        responses: [],
-        visitors: [],
-      };
-    }
-
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (
-      profileError ||
-      !profile ||
-      !['admin', 'super_admin'].includes(profile.role)
-    ) {
-      return {
-        success: false,
-        message: 'Anda tidak memiliki akses ke dashboard ini.',
-        responses: [],
-        visitors: [],
+        message: 'Permintaan tidak diizinkan.',
       };
     }
 
     const admin = createAdminClient();
 
-    const [responsesResult, visitorsResult] = await Promise.all([
-      admin
-        .from('survey_responses')
-        .select(
-          'id, created_at, experience, satisfaction, suggestion'
-        )
-        .order('created_at', { ascending: false })
-        .limit(100),
+    const { error } = await admin
+      .from('survey_responses')
+      .insert({
+        experience: parsed.data.experience,
+        satisfaction: parsed.data.satisfaction,
+        suggestion: parsed.data.suggestion || null,
 
-      admin
-        .from('visitor_events')
-        .select(
-          'id, created_at, event_type, ip_address, user_agent, isp_name, country, city, device_type, browser_name, os_name, latitude, longitude, accuracy_m'
-        )
-        .order('created_at', { ascending: false })
-        .limit(100),
-    ]);
+        // Legacy database field: stores the displayed
+        // privacy notice version, not a consent assertion.
+        consent_version: NOTICE_VERSION,
+      });
 
-    if (responsesResult.error || visitorsResult.error) {
-      console.error(
-        '[Survey Dashboard]',
-        responsesResult.error,
-        visitorsResult.error
-      );
+    if (error) {
+      console.error('[Survey] Save error:', error);
 
       return {
         success: false,
-        message: 'Gagal mengambil data dashboard.',
-        responses: [],
-        visitors: [],
+        message: 'Jawaban belum berhasil disimpan.',
       };
     }
 
     return {
       success: true,
-      message: 'Data berhasil dimuat.',
-      responses: responsesResult.data ?? [],
-      visitors: visitorsResult.data ?? [],
+      message: 'Terima kasih. Jawaban survei berhasil dikirim.',
     };
   } catch (error) {
-    console.error('[Survey Dashboard Error]', error);
+    console.error('[Survey] Submit error:', error);
 
     return {
       success: false,
       message: 'Terjadi kesalahan pada server.',
-      responses: [],
-      visitors: [],
     };
   }
 }
