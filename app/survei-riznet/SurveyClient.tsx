@@ -2,11 +2,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+
 import styles from './survey.module.css';
+
 import {
   recordSurveyPageView,
   recordSurveyGps,
 } from '@/lib/actions/visitor-actions';
+
+import {
+  submitSurvey,
+} from '@/lib/actions/survey-response-actions';
 
 type Experience =
   | 'sangat_baik'
@@ -31,6 +38,7 @@ export default function SurveyClient() {
 
   const [gpsStatus, setGpsStatus] = useState('');
   const [gpsLoading, setGpsLoading] = useState(false);
+  const [gpsShared, setGpsShared] = useState(false);
 
   const pageViewRecorded = useRef(false);
   const gpsRequested = useRef(false);
@@ -40,10 +48,13 @@ export default function SurveyClient() {
 
     pageViewRecorded.current = true;
 
-    recordSurveyPageView()
+    recordSurveyPageView({ consent: true })
       .then((result) => {
         if (!result.success) {
-          console.error('[RizNet] Visitor recording failed');
+          console.error(
+            '[RizNet] Visitor recording failed:',
+            result.message
+          );
         }
       })
       .catch((error) => {
@@ -52,16 +63,16 @@ export default function SurveyClient() {
   }, []);
 
   function handleShareLocation() {
-    if (gpsRequested.current || gpsLoading) return;
+    if (gpsRequested.current || gpsLoading || gpsShared) return;
 
     if (!navigator.geolocation) {
-      setGpsStatus('Browser tidak mendukung GPS.');
+      setGpsStatus('Browser tidak mendukung layanan lokasi.');
       return;
     }
 
     gpsRequested.current = true;
     setGpsLoading(true);
-    setGpsStatus('Mengambil lokasi...');
+    setGpsStatus('Menunggu izin dan mengambil lokasi GPS...');
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
@@ -73,19 +84,20 @@ export default function SurveyClient() {
             accuracy: position.coords.accuracy,
           });
 
-          setGpsStatus(
-            result.success
-              ? 'Lokasi berhasil dicatat.'
-              : result.message ?? 'Gagal menyimpan lokasi.'
-          );
-
-          if (!result.success) {
+          if (result.success) {
+            setGpsShared(true);
+            setGpsStatus('Lokasi berhasil dibagikan.');
+          } else {
             gpsRequested.current = false;
+            setGpsStatus(
+              result.message ?? 'Gagal menyimpan lokasi.'
+            );
           }
         } catch (error) {
           console.error('[RizNet] GPS save error:', error);
-          setGpsStatus('Terjadi kesalahan saat menyimpan lokasi.');
+
           gpsRequested.current = false;
+          setGpsStatus('Terjadi kesalahan saat menyimpan lokasi.');
         } finally {
           setGpsLoading(false);
         }
@@ -120,6 +132,8 @@ export default function SurveyClient() {
       return;
     }
 
+    if (loading) return;
+
     setLoading(true);
     setMessage('');
 
@@ -136,7 +150,14 @@ export default function SurveyClient() {
       }
 
       setSubmitted(true);
-      setMessage(result.message ?? 'Jawaban survei berhasil dikirim.');
+      setMessage(
+        result.message ?? 'Jawaban survei berhasil dikirim.'
+      );
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
     } catch (error) {
       console.error('[RizNet] Survey submission error:', error);
       setMessage('Terjadi kesalahan. Silakan coba kembali.');
@@ -184,20 +205,20 @@ export default function SurveyClient() {
 
   return (
     <main className={styles.page}>
-      {/* Navigation */}
+      {/* Enterprise Navigation */}
       <nav className={styles.navigation}>
         <div className={styles.navInner}>
-          <a href="/" className={styles.brand}>
+          <Link href="/" className={styles.brand}>
             Riz<span>.</span>Net
-          </a>
+          </Link>
 
           <span className={styles.navLabel}>
-            COMMUNITY SURVEY
+            COMMUNITY EXPERIENCE
           </span>
 
-          <a href="#survey" className={styles.navLink}>
+          <Link href="#survey" className={styles.navLink}>
             Mulai survei
-          </a>
+          </Link>
         </div>
       </nav>
 
@@ -213,19 +234,23 @@ export default function SurveyClient() {
         </h1>
 
         <p className={styles.heroDescription}>
-          Kami ingin mengetahui pengalamanmu menggunakan
-          layanan Riz.Net. Setiap masukan membantu kami
-          menghadirkan layanan yang lebih baik.
+          Kami percaya pengalaman terbaik dimulai dengan
+          mendengarkan komunitas. Bagikan pendapatmu dan
+          bantu Riz.Net terus berkembang.
         </p>
 
-        <a href="#survey" className={styles.primaryButton}>
+        <Link href="#survey" className={styles.primaryButton}>
           Mulai memberikan pendapat
-        </a>
+        </Link>
 
         <div className={styles.heroVisual}>
           <div className={styles.visualOrb} />
+
           <div className={styles.visualContent}>
-            <span className={styles.visualBrand}>RIZ.NET</span>
+            <span className={styles.visualBrand}>
+              RIZ.NET
+            </span>
+
             <span className={styles.visualText}>
               Better experiences
               <br />
@@ -235,29 +260,34 @@ export default function SurveyClient() {
         </div>
       </section>
 
-      {/* Information */}
+      {/* Introduction */}
       <section className={styles.intro}>
         <div className={styles.introInner}>
-          <p className={styles.eyebrow}>YOUR VOICE MATTERS</p>
+          <p className={styles.eyebrow}>
+            YOUR VOICE MATTERS
+          </p>
 
           <h2 className={styles.sectionTitle}>
             Singkat. Jujur. Berarti.
           </h2>
 
           <p className={styles.sectionDescription}>
-            Isi beberapa pertanyaan berikut berdasarkan
-            pengalamanmu sendiri. Tidak ada jawaban benar
-            atau salah.
+            Luangkan sedikit waktu untuk menjawab beberapa
+            pertanyaan berdasarkan pengalamanmu sendiri.
+            Setiap masukan memiliki arti bagi kami.
           </p>
         </div>
       </section>
 
+      {/* Survey */}
       <section id="survey" className={styles.surveySection}>
         <div className={styles.surveyContainer}>
           {!submitted ? (
             <>
               <div className={styles.formHeader}>
-                <p className={styles.eyebrow}>RIZ.NET SURVEY</p>
+                <p className={styles.eyebrow}>
+                  RIZ.NET COMMUNITY SURVEY
+                </p>
 
                 <h2 className={styles.formTitle}>
                   Bagikan pengalamanmu.
@@ -265,12 +295,15 @@ export default function SurveyClient() {
 
                 <p className={styles.formDescription}>
                   Jawab pertanyaan berikut dengan jujur.
-                  Kolom bertanda wajib harus diisi.
+                  Pertanyaan bertanda wajib harus diisi.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className={styles.form}>
-                {/* Experience */}
+              <form
+                onSubmit={handleSubmit}
+                className={styles.form}
+              >
+                {/* Question 01 */}
                 <fieldset className={styles.fieldset}>
                   <legend className={styles.question}>
                     01. Bagaimana pengalamanmu menggunakan
@@ -292,7 +325,9 @@ export default function SurveyClient() {
                           name="experience"
                           value={option.value}
                           checked={experience === option.value}
-                          onChange={() => setExperience(option.value)}
+                          onChange={() =>
+                            setExperience(option.value)
+                          }
                           required
                         />
 
@@ -314,6 +349,7 @@ export default function SurveyClient() {
 
                 <div className={styles.separator} />
 
+                {/* Question 02 */}
                 <fieldset className={styles.fieldset}>
                   <legend className={styles.question}>
                     02. Seberapa puas kamu terhadap layanan kami?
@@ -334,7 +370,9 @@ export default function SurveyClient() {
                           name="satisfaction"
                           value={option.value}
                           checked={satisfaction === option.value}
-                          onChange={() => setSatisfaction(option.value)}
+                          onChange={() =>
+                            setSatisfaction(option.value)
+                          }
                           required
                         />
 
@@ -346,6 +384,7 @@ export default function SurveyClient() {
 
                 <div className={styles.separator} />
 
+                {/* Question 03 */}
                 <div className={styles.fieldset}>
                   <label
                     htmlFor="suggestion"
@@ -362,7 +401,9 @@ export default function SurveyClient() {
                   <textarea
                     id="suggestion"
                     value={suggestion}
-                    onChange={(event) => setSuggestion(event.target.value)}
+                    onChange={(event) =>
+                      setSuggestion(event.target.value)
+                    }
                     maxLength={2000}
                     rows={5}
                     placeholder="Tuliskan pendapatmu di sini..."
@@ -374,6 +415,7 @@ export default function SurveyClient() {
                   </p>
                 </div>
 
+                {/* Privacy */}
                 <div className={styles.privacy}>
                   <h3 className={styles.privacyTitle}>
                     Privasi dan pengelolaan data
@@ -381,36 +423,39 @@ export default function SurveyClient() {
 
                   <p className={styles.privacyText}>
                     Riz.Net memproses jawaban survei untuk
-                    evaluasi dan peningkatan layanan.
-                    Informasi teknis seperti alamat IP dan
-                    browser dapat dicatat secara otomatis
-                    untuk keamanan, pencegahan penyalahgunaan,
-                    serta pengelolaan sistem sesuai kebijakan
-                    privasi yang berlaku.
+                    evaluasi dan peningkatan layanan. Informasi
+                    teknis seperti alamat IP dan informasi browser
+                    dapat diproses untuk keamanan, pencegahan
+                    penyalahgunaan, serta pengelolaan sistem
+                    berdasarkan kebijakan privasi yang berlaku.
                   </p>
 
                   <p className={styles.privacyText}>
-                    Informasi lokasi GPS hanya dikirim jika
-                    kamu secara terpisah memilih fitur berbagi
-                    lokasi dan memberikan izin melalui browser.
-                    GPS bukan persyaratan pengiriman survei.
+                    Informasi lokasi GPS hanya dikirim jika kamu
+                    secara terpisah memilih fitur berbagi lokasi
+                    dan memberikan izin melalui browser.
+                    Berbagi GPS bukan persyaratan pengiriman survei.
                   </p>
 
-                  <a href="/privacy" className={styles.privacyLink}>
-                    Baca kebijakan privasi →
-                  </a>
+                  <Link
+                    href="/legal"
+                    className={styles.privacyLink}
+                  >
+                    Lihat kebijakan dan informasi legal Riz.Net →
+                  </Link>
                 </div>
 
+                {/* Optional GPS */}
                 <div className={styles.locationPanel}>
                   <div>
                     <h3 className={styles.locationTitle}>
-                      Informasi lokasi
+                      Berbagi lokasi GPS
                     </h3>
 
                     <p className={styles.locationDescription}>
-                      Bagikan lokasi GPS untuk membantu
-                      analisis wilayah layanan. Fitur ini
-                      bersifat opsional.
+                      Bantu kami memahami jangkauan wilayah layanan
+                      dengan membagikan lokasi perangkatmu.
+                      Fitur ini sepenuhnya opsional.
                     </p>
 
                     {gpsStatus && (
@@ -426,15 +471,24 @@ export default function SurveyClient() {
                   <button
                     type="button"
                     onClick={handleShareLocation}
-                    disabled={gpsLoading || gpsRequested.current}
+                    disabled={
+                      gpsLoading || gpsRequested.current || gpsShared
+                    }
                     className={styles.locationButton}
                   >
-                    {gpsLoading ? 'Mengambil lokasi...' : 'Bagikan lokasi'}
+                    {gpsLoading
+                      ? 'Mengambil lokasi...'
+                      : gpsShared
+                        ? 'Lokasi dibagikan'
+                        : 'Bagikan lokasi'}
                   </button>
                 </div>
 
                 {message && (
-                  <p role="alert" className={styles.message}>
+                  <p
+                    role="alert"
+                    className={styles.message}
+                  >
                     {message}
                   </p>
                 )}
@@ -469,22 +523,28 @@ export default function SurveyClient() {
 
               <p className={styles.successDescription}>
                 Jawaban surveimu telah berhasil diterima.
-                Masukanmu menjadi bagian dari evaluasi
+                Masukanmu menjadi bagian dari evaluasi dan
                 peningkatan layanan Riz.Net.
               </p>
 
-              <a href="/" className={styles.primaryButton}>
+              <Link
+                href="/"
+                className={styles.primaryButton}
+              >
                 Kembali ke Riz.Net
-              </a>
+              </Link>
             </div>
           )}
         </div>
       </section>
 
+      {/* Enterprise Footer */}
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            Riz<span>.</span>Net
+            <Link href="/">
+              Riz<span>.</span>Net
+            </Link>
           </div>
 
           <p className={styles.footerDescription}>
@@ -492,9 +552,9 @@ export default function SurveyClient() {
           </p>
 
           <div className={styles.footerLinks}>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-            <a href="/contact">Contact</a>
+            <Link href="/">Homepage</Link>
+            <Link href="/legal">Legal Center</Link>
+            <Link href="/legal">Privacy &amp; Policies</Link>
           </div>
 
           <div className={styles.footerBottom}>
@@ -503,7 +563,9 @@ export default function SurveyClient() {
               All rights reserved.
             </span>
 
-            <span>Official Community Survey</span>
+            <span>
+              Official Community Survey
+            </span>
           </div>
         </div>
       </footer>
