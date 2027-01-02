@@ -1,3 +1,4 @@
+
 'use server';
 
 import 'server-only';
@@ -6,7 +7,20 @@ import { headers } from 'next/headers';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-const pageViewSchema = z.object({}).strict();
+const pageViewSchema = z.object({
+  pagePath: z
+    .string()
+    .trim()
+    .min(1)
+    .max(500)
+    .refine(
+      (value) =>
+        value.startsWith('/') &&
+        !value.startsWith('//') &&
+        !value.includes('\\'),
+      'Invalid page path'
+    ),
+});
 
 type GeoInfo = {
   isp_name: string | null;
@@ -92,7 +106,7 @@ async function getGeoInfo(ip: string | null): Promise<GeoInfo> {
       city: data.city ?? null,
     };
   } catch (error) {
-    console.error('[Survey] GeoIP lookup failed:', error);
+    console.error('[Visitor Tracking] GeoIP lookup failed:', error);
     return empty;
   }
 }
@@ -119,7 +133,7 @@ async function getVisitorInfo() {
   };
 }
 
-export async function recordSurveyPageView(input: unknown) {
+export async function recordPageView(input: unknown) {
   const parsed = pageViewSchema.safeParse(input);
 
   if (!parsed.success) {
@@ -137,7 +151,7 @@ export async function recordSurveyPageView(input: unknown) {
       .from('visitor_events')
       .insert({
         event_type: 'page_view',
-        page_path: '/survei-riznet',
+        page_path: parsed.data.pagePath,
         ...visitor,
       });
 
@@ -148,7 +162,7 @@ export async function recordSurveyPageView(input: unknown) {
       message: 'Kunjungan berhasil dicatat.',
     };
   } catch (error) {
-    console.error('[Survey] Page view error:', error);
+    console.error('[Visitor Tracking] Page view error:', error);
 
     return {
       success: false,
