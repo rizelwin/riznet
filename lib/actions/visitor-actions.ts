@@ -1,4 +1,3 @@
-
 'use server';
 
 import 'server-only';
@@ -7,18 +6,7 @@ import { headers } from 'next/headers';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 
-const CONSENT_VERSION = '2027-01';
-
-const pageViewSchema = z.object({
-  consent: z.literal(true),
-});
-
-const gpsSchema = z.object({
-  consent: z.literal(true),
-  latitude: z.number().min(-90).max(90),
-  longitude: z.number().min(-180).max(180),
-  accuracy: z.number().min(0).max(100000),
-});
+const pageViewSchema = z.object({}).strict();
 
 type GeoInfo = {
   isp_name: string | null;
@@ -47,14 +35,29 @@ function parseUserAgent(ua: string | null) {
 
   let device_type: string | null = null;
 
-  if (/iPad|Tablet/i.test(value)) device_type = 'Tablet';
-  else if (/Mobile|Android|iPhone|iPod/i.test(value)) {
+  if (/iPad|Tablet/i.test(value)) {
+    device_type = 'Tablet';
+  } else if (/Mobile|Android|iPhone|iPod/i.test(value)) {
     device_type = 'Mobile';
   } else if (value) {
     device_type = 'Desktop';
   }
 
-  return { device_type, browser_name, os_name };
+  return {
+    device_type,
+    browser_name,
+    os_name,
+  };
+}
+
+function isPrivateIp(ip: string) {
+  return (
+    /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip) ||
+    ip === '::1' ||
+    /^fc/i.test(ip) ||
+    /^fd/i.test(ip) ||
+    /^fe80:/i.test(ip)
+  );
 }
 
 async function getGeoInfo(ip: string | null): Promise<GeoInfo> {
@@ -64,11 +67,7 @@ async function getGeoInfo(ip: string | null): Promise<GeoInfo> {
     city: null,
   };
 
-  if (
-    !ip ||
-    /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip) ||
-    ip === '::1'
-  ) {
+  if (!ip || isPrivateIp(ip)) {
     return empty;
   }
 
@@ -126,7 +125,7 @@ export async function recordSurveyPageView(input: unknown) {
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Persetujuan diperlukan.',
+      message: 'Data kunjungan tidak valid.',
     };
   }
 
@@ -140,57 +139,20 @@ export async function recordSurveyPageView(input: unknown) {
         event_type: 'page_view',
         page_path: '/survei-riznet',
         ...visitor,
-        consent_version: CONSENT_VERSION,
       });
 
     if (error) throw error;
 
-    return { success: true };
+    return {
+      success: true,
+      message: 'Kunjungan berhasil dicatat.',
+    };
   } catch (error) {
     console.error('[Survey] Page view error:', error);
 
     return {
       success: false,
       message: 'Gagal mencatat kunjungan.',
-    };
-  }
-}
-
-export async function recordSurveyGps(input: unknown) {
-  const parsed = gpsSchema.safeParse(input);
-
-  if (!parsed.success) {
-    return {
-      success: false,
-      message: 'Data lokasi tidak valid atau persetujuan belum diberikan.',
-    };
-  }
-
-  try {
-    const admin = createAdminClient();
-    const visitor = await getVisitorInfo();
-
-    const { error } = await admin
-      .from('visitor_events')
-      .insert({
-        event_type: 'gps_share',
-        page_path: '/survei-riznet',
-        ...visitor,
-        latitude: parsed.data.latitude,
-        longitude: parsed.data.longitude,
-        accuracy_m: parsed.data.accuracy,
-        consent_version: CONSENT_VERSION,
-      });
-
-    if (error) throw error;
-
-    return { success: true };
-  } catch (error) {
-    console.error('[Survey] GPS error:', error);
-
-    return {
-      success: false,
-      message: 'Gagal menyimpan lokasi.',
     };
   }
 }
