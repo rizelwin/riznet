@@ -1,10 +1,10 @@
+
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import styles from './survey.module.css';
 
-import { recordSurveyPageView } from '@/lib/actions/visitor-actions';
 import { submitSurvey } from '@/lib/actions/survey-response-actions';
 
 type Experience = 'sangat_baik' | 'baik' | 'cukup' | 'kurang';
@@ -53,8 +53,6 @@ const satisfactionOptions: {
 ];
 
 export default function SurveyClient() {
-  const pageViewRecorded = useRef(false);
-
   const [experience, setExperience] = useState<Experience | ''>('');
   const [satisfaction, setSatisfaction] = useState<Satisfaction | ''>('');
   const [suggestion, setSuggestion] = useState('');
@@ -62,17 +60,6 @@ export default function SurveyClient() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState('');
-
-  // Catat kunjungan secara otomatis ketika halaman dibuka.
-  useEffect(() => {
-    if (pageViewRecorded.current) return;
-
-    pageViewRecorded.current = true;
-
-    void recordSurveyPageView({}).catch((error) => {
-      console.error('[Survey] Page view tracking error:', error);
-    });
-  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
