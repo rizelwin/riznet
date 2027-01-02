@@ -2,8 +2,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import styles from '../survei.module.css';
-
+import styles from './survei.module.css';
 import { submitSurvey } from '@/lib/actions/survey-response-actions';
 import {
   recordSurveyPageView,
