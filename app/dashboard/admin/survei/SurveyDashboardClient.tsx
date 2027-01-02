@@ -2,8 +2,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+
 import {
-  Activity,
   RefreshCw,
   ClipboardList,
   Users,
@@ -23,26 +24,29 @@ type SurveyResponse = {
 
 type VisitorEvent = {
   id: string;
-  created_at: string;
   event_type: string;
+  page_path: string | null;
   ip_address: string | null;
   user_agent: string | null;
-  isp_name: string | null;
-  country: string | null;
-  city: string | null;
-  device_type: string | null;
-  browser_name: string | null;
-  os_name: string | null;
   latitude: number | null;
   longitude: number | null;
   accuracy_m: number | null;
+  consent_version: string | null;
+  created_at: string;
 };
 
-const formatDate = (value: string) =>
-  new Intl.DateTimeFormat('id-ID', {
+const formatDate = (value: string) => {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return '-';
+  }
+
+  return new Intl.DateTimeFormat('id-ID', {
     dateStyle: 'medium',
     timeStyle: 'short',
-  }).format(new Date(value));
+  }).format(date);
+};
 
 const experienceLabel: Record<string, string> = {
   sangat_baik: 'Sangat baik',
@@ -78,10 +82,14 @@ export default function SurveyDashboardClient() {
         return;
       }
 
-      setResponses(result.responses as SurveyResponse[]);
-      setVisitors(result.visitors as VisitorEvent[]);
-    } catch {
+      setResponses(result.responses);
+      setVisitors(result.visitors);
+    } catch (err) {
+      console.error('[Survey Dashboard Client]', err);
+
       setError('Tidak dapat memuat data dashboard.');
+      setResponses([]);
+      setVisitors([]);
     } finally {
       setLoading(false);
     }
@@ -108,9 +116,11 @@ export default function SurveyDashboardClient() {
             <p className="text-sm font-semibold tracking-widest text-blue-400">
               RIZNET ADMIN
             </p>
+
             <h1 className="mt-2 text-3xl font-bold">
               Dashboard Survei
             </h1>
+
             <p className="mt-2 text-sm text-slate-400">
               Ringkasan jawaban dan aktivitas pengunjung.
             </p>
@@ -140,7 +150,6 @@ export default function SurveyDashboardClient() {
         )}
 
         <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
           <StatCard
             title="Jawaban Survei"
             value={responses.length}
@@ -164,7 +173,6 @@ export default function SurveyDashboardClient() {
             value={loading ? 'Memuat' : error ? 'Error' : 'Aktif'}
             icon={<ShieldCheck size={22} />}
           />
-
         </section>
 
         <section className="mb-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
@@ -172,6 +180,7 @@ export default function SurveyDashboardClient() {
             <h2 className="text-lg font-semibold">
               Jawaban Survei
             </h2>
+
             <p className="mt-1 text-sm text-slate-400">
               Maksimal 100 jawaban terbaru.
             </p>
@@ -194,12 +203,15 @@ export default function SurveyDashboardClient() {
                     <td className="whitespace-nowrap p-4 text-slate-400">
                       {formatDate(item.created_at)}
                     </td>
+
                     <td className="p-4">
                       {experienceLabel[item.experience] ?? item.experience}
                     </td>
+
                     <td className="p-4">
                       {satisfactionLabel[item.satisfaction] ?? item.satisfaction}
                     </td>
+
                     <td className="max-w-xs whitespace-pre-wrap p-4 text-slate-300">
                       {item.suggestion || '-'}
                     </td>
@@ -208,7 +220,10 @@ export default function SurveyDashboardClient() {
 
                 {!loading && responses.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="p-8 text-center text-slate-500">
+                    <td
+                      colSpan={4}
+                      className="p-8 text-center text-slate-500"
+                    >
                       Belum ada jawaban survei.
                     </td>
                   </tr>
@@ -223,8 +238,9 @@ export default function SurveyDashboardClient() {
             <h2 className="text-lg font-semibold">
               Aktivitas Pengunjung
             </h2>
+
             <p className="mt-1 text-sm text-slate-400">
-              Informasi teknis yang dikumpulkan sesuai persetujuan.
+              Informasi kunjungan dan lokasi yang dibagikan pengunjung.
             </p>
           </div>
 
@@ -235,10 +251,10 @@ export default function SurveyDashboardClient() {
                   <th className="p-4">Tanggal</th>
                   <th className="p-4">Aktivitas</th>
                   <th className="p-4">IP</th>
-                  <th className="p-4">ISP</th>
-                  <th className="p-4">Lokasi jaringan</th>
-                  <th className="p-4">Perangkat</th>
+                  <th className="p-4">Halaman</th>
+                  <th className="p-4">Perangkat / Browser</th>
                   <th className="p-4">GPS</th>
+                  <th className="p-4">Akurasi</th>
                 </tr>
               </thead>
 
@@ -252,7 +268,9 @@ export default function SurveyDashboardClient() {
                     <td className="p-4">
                       {item.event_type === 'gps_share'
                         ? 'Berbagi GPS'
-                        : 'Kunjungan'}
+                        : item.event_type === 'page_view'
+                          ? 'Kunjungan'
+                          : item.event_type}
                     </td>
 
                     <td className="p-4 font-mono text-xs">
@@ -260,21 +278,18 @@ export default function SurveyDashboardClient() {
                     </td>
 
                     <td className="p-4">
-                      {item.isp_name || '-'}
+                      {item.page_path || '-'}
+                    </td>
+
+                    <td className="max-w-xs p-4 text-xs text-slate-300">
+                      <span className="line-clamp-3">
+                        {item.user_agent || '-'}
+                      </span>
                     </td>
 
                     <td className="p-4">
-                      {[item.city, item.country].filter(Boolean).join(', ') || '-'}
-                    </td>
-
-                    <td className="p-4">
-                      {[item.device_type, item.browser_name, item.os_name]
-                        .filter(Boolean)
-                        .join(' / ') || '-'}
-                    </td>
-
-                    <td className="p-4">
-                      {item.latitude !== null && item.longitude !== null ? (
+                      {item.latitude !== null &&
+                      item.longitude !== null ? (
                         <a
                           href={`https://www.google.com/maps?q=${item.latitude},${item.longitude}`}
                           target="_blank"
@@ -287,12 +302,21 @@ export default function SurveyDashboardClient() {
                         '-'
                       )}
                     </td>
+
+                    <td className="whitespace-nowrap p-4">
+                      {item.accuracy_m !== null
+                        ? `${Math.round(item.accuracy_m)} meter`
+                        : '-'}
+                    </td>
                   </tr>
                 ))}
 
                 {!loading && visitors.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="p-8 text-center text-slate-500">
+                    <td
+                      colSpan={7}
+                      className="p-8 text-center text-slate-500"
+                    >
                       Belum ada aktivitas pengunjung.
                     </td>
                   </tr>
@@ -303,9 +327,8 @@ export default function SurveyDashboardClient() {
         </section>
 
         <p className="mt-6 text-xs leading-5 text-slate-500">
-          Data pribadi hanya boleh diakses oleh administrator yang
-          berwenang. Jangan membagikan tangkapan layar tabel ini kepada
-          publik tanpa menghapus informasi identitas pengunjung.
+          Informasi pengunjung dan koordinat GPS merupakan data pribadi.
+          Akses hanya untuk administrator yang berwenang.
         </p>
 
       </div>
@@ -320,7 +343,7 @@ function StatCard({
 }: {
   title: string;
   value: string | number;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
