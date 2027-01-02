@@ -20,9 +20,19 @@ export type SurveyDashboardVisitor = {
   page_path: string | null;
   ip_address: string | null;
   user_agent: string | null;
+
+  isp_name: string | null;
+  country: string | null;
+  city: string | null;
+
+  device_type: string | null;
+  browser_name: string | null;
+  os_name: string | null;
+
   latitude: number | null;
   longitude: number | null;
   accuracy_m: number | null;
+
   consent_version: string | null;
   created_at: string;
 };
@@ -42,7 +52,14 @@ export async function getSurveyDashboardData(): Promise<SurveyDashboardResult> {
       admin
         .from('survey_responses')
         .select(
-          'id, experience, satisfaction, suggestion, consent_version, created_at'
+          `
+            id,
+            experience,
+            satisfaction,
+            suggestion,
+            consent_version,
+            created_at
+          `
         )
         .order('created_at', { ascending: false })
         .limit(100),
@@ -50,7 +67,24 @@ export async function getSurveyDashboardData(): Promise<SurveyDashboardResult> {
       admin
         .from('visitor_events')
         .select(
-          'id, event_type, page_path, ip_address, user_agent, latitude, longitude, accuracy_m, consent_version, created_at'
+          `
+            id,
+            event_type,
+            page_path,
+            ip_address,
+            user_agent,
+            isp_name,
+            country,
+            city,
+            device_type,
+            browser_name,
+            os_name,
+            latitude,
+            longitude,
+            accuracy_m,
+            consent_version,
+            created_at
+          `
         )
         .order('created_at', { ascending: false })
         .limit(100),
