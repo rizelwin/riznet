@@ -16,12 +16,14 @@ const surveySchema = z.object({
     'cukup',
     'kurang',
   ]),
+
   satisfaction: z.enum([
     'sangat_puas',
     'puas',
     'netral',
     'tidak_puas',
   ]),
+
   suggestion: z.string().trim().max(2000).default(''),
 });
 
@@ -39,12 +41,12 @@ export async function submitSurvey(input: unknown) {
     const requestHeaders = await headers();
     const origin = requestHeaders.get('origin');
 
-    const allowedOrigins = [
+    const allowedOrigins = new Set([
       'https://riznetofficial.com',
       'https://www.riznetofficial.com',
-    ];
+    ]);
 
-    if (origin && !allowedOrigins.includes(origin)) {
+    if (!origin || !allowedOrigins.has(origin)) {
       return {
         success: false,
         message: 'Permintaan tidak diizinkan.',
@@ -59,9 +61,6 @@ export async function submitSurvey(input: unknown) {
         experience: parsed.data.experience,
         satisfaction: parsed.data.satisfaction,
         suggestion: parsed.data.suggestion || null,
-
-        // Legacy database field: stores the displayed
-        // privacy notice version, not a consent assertion.
         consent_version: NOTICE_VERSION,
       });
 
