@@ -629,10 +629,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .page {
     scroll-behavior: auto !important;
+  }
+
+  .page *,
+  .page *::before,
+  .page *::after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
