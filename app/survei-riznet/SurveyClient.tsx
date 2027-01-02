@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './survei.module.css';
 
-import { submitSurvey } from '@/lib/actions/survey-actions';
+import { submitSurvey } from '@/lib/actions/survey-response-actions';
 import {
   recordSurveyPageView,
   recordSurveyGps,
@@ -23,17 +23,16 @@ type Satisfaction =
   | 'tidak_puas';
 
 export default function SurveyClient() {
-  const [experience, setExperience] =
-    useState<Experience | ''>('');
-
-  const [satisfaction, setSatisfaction] =
-    useState<Satisfaction | ''>('');
-
+  const [experience, setExperience] = useState<Experience | ''>('');
+  const [satisfaction, setSatisfaction] = useState<Satisfaction | ''>('');
   const [suggestion, setSuggestion] = useState('');
+
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
   const [gpsStatus, setGpsStatus] = useState('');
+  const [gpsLoading, setGpsLoading] = useState(false);
 
   const pageViewRecorded = useRef(false);
   const gpsRequested = useRef(false);
@@ -44,18 +43,20 @@ export default function SurveyClient() {
 
     pageViewRecorded.current = true;
 
-    recordSurveyPageView().then((result) => {
-      if (!result.success) {
-        console.error('[RizNet] Visitor recording failed');
-      }
-    }).catch((error) => {
-      console.error('[RizNet] Visitor recording error:', error);
-    });
+    recordSurveyPageView()
+      .then((result) => {
+        if (!result.success) {
+          console.error('[RizNet] Visitor recording failed');
+        }
+      })
+      .catch((error) => {
+        console.error('[RizNet] Visitor recording error:', error);
+      });
   }, []);
 
   // GPS is requested only after an explicit user action.
   function handleShareLocation() {
-    if (gpsRequested.current) return;
+    if (gpsRequested.current || gpsLoading) return;
 
     if (!navigator.geolocation) {
       setGpsStatus('Browser tidak mendukung GPS.');
@@ -63,6 +64,7 @@ export default function SurveyClient() {
     }
 
     gpsRequested.current = true;
+    setGpsLoading(true);
     setGpsStatus('Mengambil lokasi...');
 
     navigator.geolocation.getCurrentPosition(
@@ -80,13 +82,21 @@ export default function SurveyClient() {
               ? 'Lokasi berhasil dicatat.'
               : result.message ?? 'Gagal menyimpan lokasi.'
           );
-        } catch {
+
+          if (!result.success) {
+            gpsRequested.current = false;
+          }
+        } catch (error) {
+          console.error('[RizNet] GPS save error:', error);
           setGpsStatus('Terjadi kesalahan saat menyimpan lokasi.');
           gpsRequested.current = false;
+        } finally {
+          setGpsLoading(false);
         }
       },
       (error) => {
         gpsRequested.current = false;
+        setGpsLoading(false);
 
         if (error.code === error.PERMISSION_DENIED) {
           setGpsStatus('Izin lokasi tidak diberikan.');
@@ -130,8 +140,9 @@ export default function SurveyClient() {
       }
 
       setSubmitted(true);
-      setMessage(result.message);
-    } catch {
+      setMessage(result.message ?? 'Jawaban survei berhasil dikirim.');
+    } catch (error) {
+      console.error('[RizNet] Survey submission error:', error);
       setMessage('Terjadi kesalahan. Silakan coba kembali.');
     } finally {
       setLoading(false);
@@ -177,9 +188,7 @@ export default function SurveyClient() {
 
   return (
     <main className={styles.page}>
-
       {/* Navigation */}
-
       <nav className={styles.navigation}>
         <div className={styles.navInner}>
           <a href="/" className={styles.brand}>
@@ -197,7 +206,6 @@ export default function SurveyClient() {
       </nav>
 
       {/* Hero */}
-
       <section className={styles.hero}>
         <p className={styles.eyebrow}>
           RIZ.NET COMMUNITY EXPERIENCE
@@ -232,7 +240,6 @@ export default function SurveyClient() {
       </section>
 
       {/* Information */}
-
       <section className={styles.intro}>
         <div className={styles.introInner}>
           <p className={styles.eyebrow}>YOUR VOICE MATTERS</p>
@@ -250,10 +257,8 @@ export default function SurveyClient() {
       </section>
 
       {/* Survey */}
-
       <section id="survey" className={styles.surveySection}>
         <div className={styles.surveyContainer}>
-
           {!submitted ? (
             <>
               <div className={styles.formHeader}>
@@ -269,13 +274,8 @@ export default function SurveyClient() {
                 </p>
               </div>
 
-              <form
-                onSubmit={handleSubmit}
-                className={styles.form}
-              >
-
+              <form onSubmit={handleSubmit} className={styles.form}>
                 {/* Experience */}
-
                 <fieldset className={styles.fieldset}>
                   <legend className={styles.question}>
                     01. Bagaimana pengalamanmu menggunakan
@@ -297,9 +297,7 @@ export default function SurveyClient() {
                           name="experience"
                           value={option.value}
                           checked={experience === option.value}
-                          onChange={() =>
-                            setExperience(option.value)
-                          }
+                          onChange={() => setExperience(option.value)}
                           required
                         />
 
@@ -322,7 +320,6 @@ export default function SurveyClient() {
                 <div className={styles.separator} />
 
                 {/* Satisfaction */}
-
                 <fieldset className={styles.fieldset}>
                   <legend className={styles.question}>
                     02. Seberapa puas kamu terhadap layanan kami?
@@ -343,9 +340,7 @@ export default function SurveyClient() {
                           name="satisfaction"
                           value={option.value}
                           checked={satisfaction === option.value}
-                          onChange={() =>
-                            setSatisfaction(option.value)
-                          }
+                          onChange={() => setSatisfaction(option.value)}
                           required
                         />
 
@@ -358,7 +353,6 @@ export default function SurveyClient() {
                 <div className={styles.separator} />
 
                 {/* Suggestion */}
-
                 <div className={styles.fieldset}>
                   <label
                     htmlFor="suggestion"
@@ -375,9 +369,7 @@ export default function SurveyClient() {
                   <textarea
                     id="suggestion"
                     value={suggestion}
-                    onChange={(event) =>
-                      setSuggestion(event.target.value)
-                    }
+                    onChange={(event) => setSuggestion(event.target.value)}
                     maxLength={2000}
                     rows={5}
                     placeholder="Tuliskan pendapatmu di sini..."
@@ -390,7 +382,6 @@ export default function SurveyClient() {
                 </div>
 
                 {/* Privacy notice */}
-
                 <div className={styles.privacy}>
                   <h3 className={styles.privacyTitle}>
                     Privasi dan pengelolaan data
@@ -419,7 +410,6 @@ export default function SurveyClient() {
                 </div>
 
                 {/* Optional GPS */}
-
                 <div className={styles.locationPanel}>
                   <div>
                     <h3 className={styles.locationTitle}>
@@ -445,18 +435,15 @@ export default function SurveyClient() {
                   <button
                     type="button"
                     onClick={handleShareLocation}
-                    disabled={gpsRequested.current}
+                    disabled={gpsLoading || gpsRequested.current}
                     className={styles.locationButton}
                   >
-                    Bagikan lokasi
+                    {gpsLoading ? 'Mengambil lokasi...' : 'Bagikan lokasi'}
                   </button>
                 </div>
 
                 {message && (
-                  <p
-                    role="alert"
-                    className={styles.message}
-                  >
+                  <p role="alert" className={styles.message}>
                     {message}
                   </p>
                 )}
@@ -476,7 +463,6 @@ export default function SurveyClient() {
                   bahwa informasi yang diberikan merupakan
                   pendapat berdasarkan pengalamanmu.
                 </p>
-
               </form>
             </>
           ) : (
@@ -501,12 +487,10 @@ export default function SurveyClient() {
               </a>
             </div>
           )}
-
         </div>
       </section>
 
       {/* Footer */}
-
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
@@ -533,7 +517,6 @@ export default function SurveyClient() {
           </div>
         </div>
       </footer>
-
     </main>
   );
 }
